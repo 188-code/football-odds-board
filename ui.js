@@ -6,22 +6,28 @@
 'use strict';
 /* UI 版本戳（供线上验收 grep 用；engine.js 有 ENGINE_V，前端这一侧原本没有版本标记，
    「改动到底上线没有」只能靠源码特征串猜，这里补一个明确的）。 */
-const UI_V = '2026-11-28-标签竞态兜底-v27';   // ★ v27：fundplateHistoryHTML 渲染瞬间同步兜底建 _triEliteTag 索引（__TRI_ELITE__ gzip 异步事件偶发丢失→ready 永远 false→标签全空=「又不见了」）。v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
+const UI_V = '2026-11-29-赛前档位锁定-v30';   // ★ v30：赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
 /* ★ 2026-11-27 v19~v21：精选/优选标签的 tid 索引。__TRI_ELITE__ 是异步 gzip 注入，
    到达后建索引并触发一次卡片增量刷新（只更新标签，不重建整页）。
    v21 增 upS/upA/upN：赛前候选（未来场未结算），只在资金板展示，不进命中/ROI 分母。 */
-window._triEliteTag = { elite:{}, prefer:{}, near:{}, upS:{}, upA:{}, upN:{}, ready:false };
+window._triEliteTag = { elite:{}, prefer:{}, near:{}, upS:{}, upA:{}, upN:{}, pS:{}, pA:{}, pN:{}, ready:false };
 function _buildTriEliteTag(){
   try{
     const d = window.__TRI_ELITE__ || {};
     const T = window._triEliteTag;
-    T.elite = {}; T.prefer = {}; T.near = {}; T.upS = {}; T.upA = {}; T.upN = {};
+    T.elite = {}; T.prefer = {}; T.near = {}; T.upS = {}; T.upA = {}; T.upN = {}; T.pS = {}; T.pA = {}; T.pN = {};
     (d.elite||[]).forEach(r=>{ T.elite[String(r.tid)] = r; });
     (d.prefer||[]).forEach(r=>{ T.prefer[String(r.tid)] = r; });
     (d.near||[]).forEach(r=>{ T.near[String(r.tid)] = r; });
     (d.upcoming && d.upcoming.elite||[]).forEach(r=>{ T.upS[String(r.tid)] = r; });
     (d.upcoming && d.upcoming.prefer||[]).forEach(r=>{ T.upA[String(r.tid)] = r; });
     (d.upcoming && d.upcoming.near||[]).forEach(r=>{ T.upN[String(r.tid)] = r; });
+    /* ★ v30：已开赛未结算（锁档承接）按锁定 tier 分池，best-effort 不覆盖已结算池。
+       注意 near 在既有口径里不是 prefer 子集，必须按 r.tier 而不是 r.elite/r.prefer 判档。 */
+    (d.pending||[]).forEach(r=>{
+      const k = String(r && r.tid || ''), t = String(r && r.tier || '');
+      if (t === 'S') T.pS[k] = r; else if (t === 'A') T.pA[k] = r; else if (t === 'N') T.pN[k] = r;
+    });
     T.ready = true;
   }catch(e){}
 }
@@ -8870,6 +8876,10 @@ function fundplateHistoryHTML(){
       else if (T.upS[tid])    { code='uS';  label='★S级精选·赛前';  col='#f59e0b'; title='S级精选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
       else if (T.upA[tid])    { code='uA';  label='★A级优选·赛前';  col='#2563eb'; title='A级优选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
       else if (T.upN[tid])    { code='uN';  label='准精选·赛前';    col='#7c3aed'; title='准精选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
+      /* ★ v30：已开赛未结算——沿用赛前锁定档位，标签不因开赛消失；明确标注待结算、不进任何分母。 */
+      else if (T.pS[tid])     { code='pS';  label='★S级精选·待结算'; col='#f59e0b'; title='S级精选：赛前已锁定档位，已开赛未结算；沿用赛前判断，不进业绩/命中率分母'; }
+      else if (T.pA[tid])     { code='pA';  label='★A级优选·待结算'; col='#2563eb'; title='A级优选：赛前已锁定档位，已开赛未结算；沿用赛前判断，不进业绩/命中率分母'; }
+      else if (T.pN[tid])     { code='pN';  label='准精选·待结算';   col='#7c3aed'; title='准精选：赛前已锁定档位，已开赛未结算；沿用赛前判断，不进业绩/命中率分母'; }
       if (!code) return '';
       return '<span data-fp-elite-tag="'+code+'" class="pill" style="color:'+col+';border-color:'+col+';font-weight:800;margin-left:6px" title="'+esc(title)+'">'+label+'</span>';
     }catch(_e){ return ''; }
@@ -9695,24 +9705,32 @@ function fundplateHistoryHTML(){
       const T = window._triEliteTag || {};
       if (!T.ready) return '';
       const U = (window.__TRI_ELITE__ && window.__TRI_ELITE__.upcoming) || {};
+      /* ★ v30：并入 pending（已开赛未结算·赛前锁档承接），填平「开赛后标签消失」空窗。 */
+      const P = (window.__TRI_ELITE__ && window.__TRI_ELITE__.pending) || [];
+      const _pendingTid = {}; P.forEach(function(r){ _pendingTid[String(r && r.tid || '')] = 1; });
       /* S级 ⊂ A级优选 ⊂ 准精选（上位池），按 tid 去重只显示最高档，避免同场列三行 */
       const _seenU = {};
-      const allU = [].concat(U.elite||[], U.prefer||[], U.near||[]).filter(function(r){
+      const allU = [].concat(U.elite||[], U.prefer||[], U.near||[], P).filter(function(r){
         const kt = Number(r && r.kickTs) || 0;
-        if (!kt || kt <= Date.now()) return false;           // 真未开赛
-        if (VIEW.day !== 'all' && String(r.day||'') !== VIEW.day) return false;
+        if (!kt) return false;
         const k = String(r && r.tid || '');
+        if (!_pendingTid[k] && kt <= Date.now()) return false; // 未锁档且已开赛=陈旧赛前候选，排除
+        if (VIEW.day !== 'all' && String(r.day||'') !== VIEW.day) return false;
         if (_seenU[k]) return false;
         _seenU[k] = 1;
         return true;
       }).sort(function(a,b){ return (a.kickTs||0)-(b.kickTs||0); });
       if (!allU.length) return '';
-      const nS = allU.filter(r=>r.elite).length, nA = allU.filter(r=>r.prefer && !r.elite).length;
+      const nS = allU.filter(r=>String(r.tier||'')==='S'||r.elite).length;
+      const nA = allU.filter(r=>(String(r.tier||'')==='A'||r.prefer) && String(r.tier||'')!=='S' && !r.elite).length;
+      const nP = allU.filter(r=>_pendingTid[String(r && r.tid || '')]).length;
       const body = allU.map(function(r){
         const tag = _fpEliteTag(r);
         const fn = function(x){ try{ return decodeName(x) || x; }catch(_e){ return x; } };
         const sig = [r.fund?'资金破缺口':'', r.converge?'序列三端同向':'', r.elite?'S级合流':''].filter(Boolean).join(' · ') || '—';
         const left = Math.max(0, Math.round(((r.kickTs||0)-Date.now())/60000));
+        const isP = !!_pendingTid[String(r && r.tid || '')];
+        const stateTxt = isP ? '已开赛 · 待结算 · 赛前档位已锁定' : ('未开赛 · '+left+'分后 · 待结算');
         return '<tr style="border-top:1px solid rgba(148,163,184,.14)">'
           + '<td style="padding:4px 6px;white-space:nowrap;opacity:.85">'+esc(String(r.day||'').slice(4,6)+'-'+String(r.day||'').slice(6,8)+' '+String(r.kickoff||''))+'</td>'
           + '<td style="padding:4px 6px">'+esc(fn(r.home))+' vs '+esc(fn(r.away))+'</td>'
@@ -9720,11 +9738,11 @@ function fundplateHistoryHTML(){
           + '<td style="padding:4px 6px;font-size:10.5px;max-width:280px">'+esc(String(r.dir||'').slice(0,56))+'</td>'
           + '<td style="padding:4px 6px;white-space:nowrap">'+esc(r.hcap==null?'—':r.hcap)+'</td>'
           + '<td style="padding:4px 6px;font-size:10.5px">'+esc(sig)+'</td>'
-          + '<td style="padding:4px 6px;white-space:nowrap;color:#94a3b8;font-size:10px">未开赛 · '+left+'分后 · 待结算</td></tr>';
+          + '<td style="padding:4px 6px;white-space:nowrap;color:#94a3b8;font-size:10px">'+esc(stateTxt)+'</td></tr>';
       }).join('');
       return '<div id="fpUpcomingElite" data-upcoming-elite="1" style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.35)">'
-        + '<div style="font-size:12px;font-weight:800;color:#f59e0b;margin-bottom:4px">🎯 赛前精选/优选候选（S '+nS+' · A '+nA+' · 共 '+allU.length+' 场）— <span style="font-weight:400;opacity:.85">开赛前可见</span></div>'
-        + '<div style="font-size:10.5px;opacity:.82;line-height:1.6;margin-bottom:6px">与历史精选<b>同一严格口径</b>算出的<b>未开赛</b>场次；<b style="color:#fca5a5">未结算，不进业绩/命中率/ROI 分母，不是下注指令</b>。开赛结算后自动转入下方历史行。</div>'
+        + '<div style="font-size:12px;font-weight:800;color:#f59e0b;margin-bottom:4px">🎯 赛前精选/优选候选（S '+nS+' · A '+nA+' · 共 '+allU.length+' 场）— <span style="font-weight:400;opacity:.85">开赛前可见'+(nP?' · 含 '+nP+' 场已开赛待结算（档位已锁定）':'')+'</span></div>'
+        + '<div style="font-size:10.5px;opacity:.82;line-height:1.6;margin-bottom:6px">与历史精选<b>同一严格口径</b>算出的场次；<b style="color:#fca5a5">未结算，不进业绩/命中率/ROI 分母，不是下注指令</b>。<b style="color:#fbbf24">赛前档位一经符合即锁定，开赛后沿用到结算，不会中途消失</b>；结算后按锁定档位转入下方历史行。</div>'
         + '<div style="overflow-x:auto"><table style="width:100%;border-collapse-collapse:collapse;font-size:11px"><thead><tr style="opacity:.6;font-size:10px;text-align:left"><th>开赛</th><th>对阵</th><th>档位</th><th>冻结方向</th><th>盘口</th><th>信号</th><th>状态</th></tr></thead><tbody>'+body+'</tbody></table></div></div>';
     }catch(_e){ return ''; }
   };
@@ -17769,6 +17787,10 @@ function _triEliteBadge(m){
     if (T.elite[tid])  return '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" title="S级精选三盘合流：三端齐+方向+浅盘+资金/序列合流；训练4/4·留出3/4，小样本不放量">★S级精选</span>';
     if (T.prefer[tid]) return '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" title="A级优选：两盘齐+浅盘+有方向（S级⊂优选）；全期60%·训练60.6%·留出57.1%，是已知浅盘边的扩大复用，不放量">★A级优选</span>';
     if (T.near[tid])   return '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" title="准精选：两盘齐但非三盘，不冒称三盘合流">准精选</span>';
+    /* ★ v30：赛前锁档承接——已开赛未结算仍显示原档位，标注待结算，不进分母。 */
+    if (T.pS[tid])     return '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" title="S级精选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">★S级精选·待结算</span>';
+    if (T.pA[tid])     return '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" title="A级优选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">★A级优选·待结算</span>';
+    if (T.pN[tid])     return '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" title="准精选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">准精选·待结算</span>';
   }catch(e){}
   return '';
 }
