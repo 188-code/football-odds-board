@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_overheatref_deepguard_20261125",
-  "updated": "2026-11-28T12:31:31.368Z",
+  "updated": "2026-11-28T13:32:51.624Z",
   "summary": {
     "total": 101,
     "byTier": {
@@ -15,8 +15,8 @@
       "2026-11-26": 9,
       "2026-11-21": 14,
       "2026-11-25": 5,
-      "2026-11-29": 4,
       "2026-11-22": 12,
+      "2026-11-29": 4,
       "2026-11-20": 7,
       "2026-11-27": 7,
       "2026-11-24": 7,
@@ -943,74 +943,6 @@
       }
     },
     {
-      "id": "2043140",
-      "day": "2026-11-29",
-      "league": "美国职业篮球联盟",
-      "home": "夏洛特黄蜂",
-      "away": "布鲁克林篮网",
-      "kickTs": 1795906800,
-      "tier": "强推",
-      "hot": "home",
-      "hotName": "夏洛特黄蜂",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 63.8,
-      "blendP": 65.3,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.33,
-        "jcMnl": {
-          "home": 1.33,
-          "away": 2.34
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 1.46,
-          "away": 3.16,
-          "line": "-6.5"
-        }
-      },
-      "line": -7.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-28T20:27:31+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 63.8,
-          "hot": "home"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 68.4,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 夏洛特黄蜂)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.33,
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "布鲁克林篮网",
-        "text": "过热反向·站客 布鲁克林篮网",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "一盘大热主·北单共振→站对面(客)"
-      }
-    },
-    {
       "id": "2042961",
       "day": "2026-11-22",
       "league": "美国职业篮球联盟",
@@ -1081,6 +1013,74 @@
         "side": "away",
         "team": "洛杉矶快船",
         "text": "过热反向·站客 洛杉矶快船",
+        "sameAsOurs": false,
+        "heatScore": 2,
+        "verdict": "一盘大热主·北单共振→站对面(客)"
+      }
+    },
+    {
+      "id": "2043140",
+      "day": "2026-11-29",
+      "league": "美国职业篮球联盟",
+      "home": "夏洛特黄蜂",
+      "away": "布鲁克林篮网",
+      "kickTs": 1795906800,
+      "tier": "强推",
+      "hot": "home",
+      "hotName": "夏洛特黄蜂",
+      "pickSide": "home",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 63.8,
+      "blendP": 65,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.33,
+        "jcMnl": {
+          "home": 1.33,
+          "away": 2.34
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 1.48,
+          "away": 3.06,
+          "line": "-6.5"
+        }
+      },
+      "line": -6.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-28T20:27:31+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 63.8,
+          "hot": "home"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 67.4,
+          "hot": "home"
+        }
+      ],
+      "direction": "跟强队(主 夏洛特黄蜂)",
+      "advice": null,
+      "deepOddsRisk": false,
+      "strongOdds": 1.33,
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "布鲁克林篮网",
+        "text": "过热反向·站客 布鲁克林篮网",
         "sameAsOurs": false,
         "heatScore": 2,
         "verdict": "一盘大热主·北单共振→站对面(客)"
@@ -4063,6 +4063,65 @@
       }
     },
     {
+      "id": "2043143",
+      "day": "2026-11-29",
+      "league": "美国职业篮球联盟",
+      "home": "休斯敦火箭",
+      "away": "费城76人",
+      "kickTs": 1795915800,
+      "tier": "观察",
+      "hot": "home",
+      "hotName": "休斯敦火箭",
+      "pickSide": "home",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": true,
+      "lineSpread": 0,
+      "strongP": 81.5,
+      "blendP": 81.5,
+      "nSrc": 1,
+      "agree": 1,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.04,
+        "jcMnl": {
+          "home": 1.04,
+          "away": 4.58
+        },
+        "euMnl": null,
+        "bd": null
+      },
+      "line": -11.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-28T21:13:49+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 81.5,
+          "hot": "home"
+        }
+      ],
+      "direction": "跟强队(主 休斯敦火箭)",
+      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
+      "deepOddsRisk": true,
+      "strongOdds": 1.04,
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "away",
+        "team": "费城76人",
+        "text": "过热反向·站客 费城76人",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热主·仅一盘→站对面(客)"
+      }
+    },
+    {
       "id": "2042874",
       "day": "2026-11-20",
       "league": "欧洲篮球联赛",
@@ -4417,65 +4476,6 @@
       "hotFlag": false,
       "heatScore": null,
       "overheatFade": null
-    },
-    {
-      "id": "2043143",
-      "day": "2026-11-29",
-      "league": "美国职业篮球联盟",
-      "home": "休斯敦火箭",
-      "away": "费城76人",
-      "kickTs": 1795915800,
-      "tier": "观察",
-      "hot": "home",
-      "hotName": "休斯敦火箭",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": true,
-      "lineSpread": 0,
-      "strongP": 77.8,
-      "blendP": 77.8,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.09,
-        "jcMnl": {
-          "home": 1.09,
-          "away": 3.82
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": -11.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-28T17:40:27+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 77.8,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 休斯敦火箭)",
-      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
-      "deepOddsRisk": true,
-      "strongOdds": 1.09,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "费城76人",
-        "text": "过热反向·站客 费城76人",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
-      }
     },
     {
       "id": "2042955",
@@ -5211,6 +5211,74 @@
       }
     },
     {
+      "id": "2043142",
+      "day": "2026-11-29",
+      "league": "美国职业篮球联盟",
+      "home": "密尔沃基雄鹿",
+      "away": "俄克拉荷马城雷霆",
+      "kickTs": 1795914000,
+      "tier": "观察",
+      "hot": "away",
+      "hotName": "俄克拉荷马城雷霆",
+      "pickSide": "away",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": true,
+      "lineSpread": 0,
+      "strongP": 81.6,
+      "blendP": 74.4,
+      "nSrc": 2,
+      "agree": 1,
+      "disagree": 1,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.04,
+        "jcMnl": {
+          "home": 4.6,
+          "away": 1.04
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 1.66,
+          "away": 2.5,
+          "line": "11.5"
+        }
+      },
+      "line": 11.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-28T19:26:40+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 18.4,
+          "hot": "away"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 60.1,
+          "hot": "home"
+        }
+      ],
+      "direction": "跟强队(客 俄克拉荷马城雷霆)",
+      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
+      "deepOddsRisk": true,
+      "strongOdds": 1.04,
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "home",
+        "team": "密尔沃基雄鹿",
+        "text": "过热反向·站主 密尔沃基雄鹿",
+        "sameAsOurs": false,
+        "heatScore": 2,
+        "verdict": "一盘大热客·北单共振→站对面(主)"
+      }
+    },
+    {
       "id": "2042895",
       "day": "2026-11-21",
       "league": "美国职业篮球联盟",
@@ -5672,74 +5740,6 @@
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热客·北单分歧→降档"
-      }
-    },
-    {
-      "id": "2043142",
-      "day": "2026-11-29",
-      "league": "美国职业篮球联盟",
-      "home": "密尔沃基雄鹿",
-      "away": "俄克拉荷马城雷霆",
-      "kickTs": 1795914000,
-      "tier": "观察",
-      "hot": "away",
-      "hotName": "俄克拉荷马城雷霆",
-      "pickSide": "away",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": true,
-      "lineSpread": 0,
-      "strongP": 81.6,
-      "blendP": 73.1,
-      "nSrc": 2,
-      "agree": 1,
-      "disagree": 1,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.04,
-        "jcMnl": {
-          "home": 4.6,
-          "away": 1.04
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 1.77,
-          "away": 2.28,
-          "line": "11.5"
-        }
-      },
-      "line": 11.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-28T19:26:40+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 18.4,
-          "hot": "away"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 56.3,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(客 俄克拉荷马城雷霆)",
-      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
-      "deepOddsRisk": true,
-      "strongOdds": 1.04,
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "home",
-        "team": "密尔沃基雄鹿",
-        "text": "过热反向·站主 密尔沃基雄鹿",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "一盘大热客·北单共振→站对面(主)"
       }
     },
     {
