@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_overheatref_deepguard_20261125",
-  "updated": "2026-11-28T16:37:15.192Z",
+  "updated": "2026-11-28T17:39:19.127Z",
   "summary": {
     "total": 101,
     "byTier": {
@@ -1381,74 +1381,6 @@
       }
     },
     {
-      "id": "2043140",
-      "day": "2026-11-29",
-      "league": "美国职业篮球联盟",
-      "home": "夏洛特黄蜂",
-      "away": "布鲁克林篮网",
-      "kickTs": 1795906800,
-      "tier": "精选",
-      "hot": "home",
-      "hotName": "夏洛特黄蜂",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 66.2,
-      "blendP": 64.1,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.28,
-        "jcMnl": {
-          "home": 1.28,
-          "away": 2.51
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 1.67,
-          "away": 2.48,
-          "line": "-6.5"
-        }
-      },
-      "line": -6.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-28T22:45:32+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 66.2,
-          "hot": "home"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 59.8,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 夏洛特黄蜂)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.28,
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "布鲁克林篮网",
-        "text": "过热反向·站客 布鲁克林篮网",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "一盘大热主·北单共振→站对面(客)"
-      }
-    },
-    {
       "id": "2042977",
       "day": "2026-11-23",
       "league": "美国职业篮球联盟",
@@ -1665,6 +1597,74 @@
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热客·仅一盘→站对面(主)"
+      }
+    },
+    {
+      "id": "2043140",
+      "day": "2026-11-29",
+      "league": "美国职业篮球联盟",
+      "home": "夏洛特黄蜂",
+      "away": "布鲁克林篮网",
+      "kickTs": 1795906800,
+      "tier": "精选",
+      "hot": "home",
+      "hotName": "夏洛特黄蜂",
+      "pickSide": "home",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 66.2,
+      "blendP": 63.4,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.28,
+        "jcMnl": {
+          "home": 1.28,
+          "away": 2.51
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 1.73,
+          "away": 2.36,
+          "line": "-6.5"
+        }
+      },
+      "line": -6.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-28T22:45:32+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 66.2,
+          "hot": "home"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 57.7,
+          "hot": "home"
+        }
+      ],
+      "direction": "跟强队(主 夏洛特黄蜂)",
+      "advice": null,
+      "deepOddsRisk": false,
+      "strongOdds": 1.28,
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "布鲁克林篮网",
+        "text": "过热反向·站客 布鲁克林篮网",
+        "sameAsOurs": false,
+        "heatScore": 2,
+        "verdict": "一盘大热主·北单共振→站对面(客)"
       }
     },
     {
@@ -5925,10 +5925,10 @@
       "deep": true,
       "lineSpread": 0,
       "strongP": 81.6,
-      "blendP": 72,
+      "blendP": 71.8,
       "nSrc": 2,
-      "agree": 1,
-      "disagree": 1,
+      "agree": 2,
+      "disagree": 0,
       "mainSrc": "竞彩独赢",
       "odds": {
         "strong": 1.04,
@@ -5938,8 +5938,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 1.89,
-          "away": 2.11,
+          "home": 2.09,
+          "away": 1.91,
           "line": "11.5"
         }
       },
@@ -5959,8 +5959,8 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 52.8,
-          "hot": "home"
+          "homeP": 47.8,
+          "hot": "away"
         }
       ],
       "direction": "跟强队(客 俄克拉荷马城雷霆)",
