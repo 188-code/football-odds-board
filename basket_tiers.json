@@ -1,13 +1,13 @@
 {
   "version": "basket_tier_overheatref_deepguard_20261125",
-  "updated": "2026-11-29T11:25:41.210Z",
+  "updated": "2026-11-29T12:27:28.511Z",
   "summary": {
     "total": 116,
     "byTier": {
       "强推": 13,
-      "精选": 18,
+      "精选": 17,
       "优选": 32,
-      "观察": 53
+      "观察": 54
     },
     "byDay": {
       "2026-11-23": 10,
@@ -26,7 +26,7 @@
     },
     "withLine": 116,
     "settledByLine": 46,
-    "deepOddsGuard": 53,
+    "deepOddsGuard": 54,
     "withOverheatFade": 108,
     "overheatConflict": 108,
     "tierStat": {
@@ -44,7 +44,7 @@
         }
       },
       "精选": {
-        "n": 18,
+        "n": 17,
         "mnl": {
           "n": 7,
           "hit": 5,
@@ -1048,7 +1048,7 @@
         "euMnl": null,
         "bd": null
       },
-      "line": -6.5,
+      "line": -7.5,
       "lineSrc": "jc/hdc",
       "capturedAt": "2026-11-29T16:40:21+08:00",
       "locked": true,
@@ -1312,65 +1312,6 @@
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热主·仅一盘→站对面(客)"
-      }
-    },
-    {
-      "id": "2043157",
-      "day": "2026-11-30",
-      "league": "美国职业篮球联盟",
-      "home": "犹他爵士",
-      "away": "菲尼克斯太阳",
-      "kickTs": 1795989600,
-      "tier": "精选",
-      "hot": "away",
-      "hotName": "菲尼克斯太阳",
-      "pickSide": "away",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 65.8,
-      "blendP": 65.8,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.29,
-        "jcMnl": {
-          "home": 2.48,
-          "away": 1.29
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": 6.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-29T16:40:21+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 34.2,
-          "hot": "away"
-        }
-      ],
-      "direction": "跟强队(客 菲尼克斯太阳)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.29,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "犹他爵士",
-        "text": "过热反向·站主 犹他爵士",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热客·仅一盘→站对面(主)"
       }
     },
     {
@@ -1932,7 +1873,7 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 2.77,
+          "home": 2.75,
           "away": 1.56,
           "line": "3.5"
         }
@@ -1953,7 +1894,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 36,
+          "homeP": 36.2,
           "hot": "away"
         }
       ],
@@ -2363,65 +2304,6 @@
         "side": "away",
         "team": "赫罗纳",
         "text": "过热反向·站客 赫罗纳",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
-      }
-    },
-    {
-      "id": "2043162",
-      "day": "2026-11-30",
-      "league": "男篮世界杯预选赛",
-      "home": "巴拿马",
-      "away": "巴哈马",
-      "kickTs": 1795993800,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "巴拿马",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 61.9,
-      "blendP": 61.9,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.37,
-        "jcMnl": {
-          "home": 1.37,
-          "away": 2.23
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": -4.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-29T16:40:21+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 61.9,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 巴拿马)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.37,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "巴哈马",
-        "text": "过热反向·站客 巴哈马",
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热主·仅一盘→站对面(客)"
@@ -2916,6 +2798,65 @@
       "hotFlag": false,
       "heatScore": 1,
       "overheatFade": null
+    },
+    {
+      "id": "2043162",
+      "day": "2026-11-30",
+      "league": "男篮世界杯预选赛",
+      "home": "巴拿马",
+      "away": "巴哈马",
+      "kickTs": 1795993800,
+      "tier": "优选",
+      "hot": "home",
+      "hotName": "巴拿马",
+      "pickSide": "home",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 58.9,
+      "blendP": 58.9,
+      "nSrc": 1,
+      "agree": 1,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.44,
+        "jcMnl": {
+          "home": 1.44,
+          "away": 2.06
+        },
+        "euMnl": null,
+        "bd": null
+      },
+      "line": -3.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-29T19:42:32+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 58.9,
+          "hot": "home"
+        }
+      ],
+      "direction": "跟强队(主 巴拿马)",
+      "advice": null,
+      "deepOddsRisk": false,
+      "strongOdds": 1.44,
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "away",
+        "team": "巴哈马",
+        "text": "过热反向·站客 巴哈马",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热主·仅一盘→站对面(客)"
+      }
     },
     {
       "id": "2043054",
@@ -3762,7 +3703,7 @@
       "deep": false,
       "lineSpread": 0,
       "strongP": 58.9,
-      "blendP": 56.2,
+      "blendP": 56.4,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -3775,8 +3716,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 2.03,
-          "away": 1.96,
+          "home": 2.06,
+          "away": 1.93,
           "line": "3.5"
         }
       },
@@ -3796,7 +3737,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 49.1,
+          "homeP": 48.4,
           "hot": "away"
         }
       ],
@@ -4641,7 +4582,7 @@
         "euMnl": null,
         "bd": null
       },
-      "line": -15.5,
+      "line": -16.5,
       "lineSrc": "jc/hdc",
       "capturedAt": "2026-11-29T16:40:21+08:00",
       "locked": true,
@@ -7488,6 +7429,65 @@
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热主·仅一盘→站对面(客)"
+      }
+    },
+    {
+      "id": "2043157",
+      "day": "2026-11-30",
+      "league": "美国职业篮球联盟",
+      "home": "犹他爵士",
+      "away": "菲尼克斯太阳",
+      "kickTs": 1795989600,
+      "tier": "观察",
+      "hot": "away",
+      "hotName": "菲尼克斯太阳",
+      "pickSide": "away",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 67.9,
+      "blendP": 67.9,
+      "nSrc": 1,
+      "agree": 1,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.25,
+        "jcMnl": {
+          "home": 2.64,
+          "away": 1.25
+        },
+        "euMnl": null,
+        "bd": null
+      },
+      "line": 6.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-29T19:57:43+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 32.1,
+          "hot": "away"
+        }
+      ],
+      "direction": "跟强队(客 菲尼克斯太阳)",
+      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
+      "deepOddsRisk": true,
+      "strongOdds": 1.25,
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "home",
+        "team": "犹他爵士",
+        "text": "过热反向·站主 犹他爵士",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热客·仅一盘→站对面(主)"
       }
     }
   ]
