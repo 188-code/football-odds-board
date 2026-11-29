@@ -25661,7 +25661,7 @@
    "kickoff": "2026-11-29T09:30:00+08:00",
    "kickTs": 1795915800,
    "firstSeen": 1795910409,
-   "lastSeen": 1795913111,
+   "lastSeen": 1795914010,
    "pre": true,
    "home": "休斯敦火箭",
    "away": "费城76人",
@@ -25712,7 +25712,7 @@
    "kickoff": "2026-11-29T09:30:00+08:00",
    "kickTs": 1795915800,
    "firstSeen": 1795910409,
-   "lastSeen": 1795913111,
+   "lastSeen": 1795914010,
    "pre": true,
    "home": "休斯敦火箭",
    "away": "费城76人",
@@ -25758,7 +25758,7 @@
    "kickoff": "2026-11-29T09:30:00+08:00",
    "kickTs": 1795915800,
    "firstSeen": 1795910409,
-   "lastSeen": 1795913111,
+   "lastSeen": 1795914010,
    "pre": true,
    "home": "休斯敦火箭",
    "away": "费城76人",
@@ -35561,11 +35561,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-28T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728385 夏洛特黄蜂-布鲁克林篮网 92-102 | 队名严格配对(日期±2天/开赛±18h) | calc:92-102 → away",
+   "settledAt": 1795914010,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795835703,
@@ -35625,7 +35625,8 @@
     "first": "2026-11-28T11:15:03+08:00",
     "last": "2026-11-28T22:45:03+08:00",
     "frames": 4
-   }
+   },
+   "finalScore": "92-102"
   },
   "2043140:hdc": {
    "id": "2043140",
@@ -35657,11 +35658,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-28T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728385 夏洛特黄蜂-布鲁克林篮网 92-102 | 队名严格配对(日期±2天/开赛±18h) | calc:92-4.5=87.5 vs 102 → away",
+   "settledAt": 1795914010,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795835703,
@@ -35786,7 +35787,8 @@
     "first": "2026-11-28T11:15:03+08:00",
     "last": "2026-11-28T21:45:03+08:00",
     "frames": 9
-   }
+   },
+   "finalScore": "92-102"
   },
   "2043140:hilo": {
    "id": "2043140",
@@ -35818,11 +35820,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-28T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728385 夏洛特黄蜂-布鲁克林篮网 92-102 | 队名严格配对(日期±2天/开赛±18h) | calc:92+102=194 vs 214.5 → under",
+   "settledAt": 1795914010,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795835703,
@@ -35999,60 +36001,61 @@
     "first": "2026-11-28T11:15:03+08:00",
     "last": "2026-11-28T22:45:03+08:00",
     "frames": 13
-   }
+   },
+   "finalScore": "92-102"
   }
  },
  "summary": {
-  "updatedAt": 1795913111,
+  "updatedAt": 1795914010,
   "srcUsed": "cloud_app basket_heat.json(离线兜底)(竞彩真实报价·赛前冻结)",
   "ruleV": "basket_odds_lean_observe_1",
   "total": 422,
-  "settled": 334,
-  "pending": 88,
+  "settled": 337,
+  "pending": 85,
   "pre": 422,
   "post": 0,
   "all": {
-   "n": 334,
+   "n": 337,
    "win": 152,
-   "lose": 182,
+   "lose": 185,
    "push": 0,
-   "hit": 45.5,
-   "roi": -30.3,
-   "se": 5.5,
+   "hit": 45.1,
+   "roi": -30.9,
+   "se": 5.4,
    "significant": true,
    "crossZero": false
   },
   "byPick": {
    "主胜": {
-    "n": 63,
+    "n": 64,
     "win": 32,
-    "lose": 31,
+    "lose": 32,
     "push": 0,
-    "hit": 50.8,
-    "roi": -35.3,
-    "se": 12.6,
+    "hit": 50,
+    "roi": -36.3,
+    "se": 12.5,
     "significant": true,
     "crossZero": false
    },
    "让分主胜": {
-    "n": 91,
+    "n": 92,
     "win": 40,
-    "lose": 51,
+    "lose": 52,
     "push": 0,
-    "hit": 44,
-    "roi": -26.3,
-    "se": 10.5,
+    "hit": 43.5,
+    "roi": -27.1,
+    "se": 10.4,
     "significant": true,
     "crossZero": false
    },
    "大分": {
-    "n": 114,
+    "n": 115,
     "win": 40,
-    "lose": 74,
+    "lose": 75,
     "push": 0,
-    "hit": 35.1,
-    "roi": -41.1,
-    "se": 9.4,
+    "hit": 34.8,
+    "roi": -41.6,
+    "se": 9.3,
     "significant": true,
     "crossZero": false
    },
@@ -36092,34 +36095,34 @@
   },
   "byMarket": {
    "mnl": {
-    "n": 104,
+    "n": 105,
     "win": 56,
-    "lose": 48,
+    "lose": 49,
     "push": 0,
-    "hit": 53.8,
-    "roi": -30.4,
+    "hit": 53.3,
+    "roi": -31.1,
     "se": 9.8,
     "significant": true,
     "crossZero": false
    },
    "hdc": {
-    "n": 115,
+    "n": 116,
     "win": 55,
-    "lose": 60,
+    "lose": 61,
     "push": 0,
-    "hit": 47.8,
-    "roi": -20.3,
+    "hit": 47.4,
+    "roi": -20.9,
     "se": 9.3,
     "significant": true,
     "crossZero": false
    },
    "hilo": {
-    "n": 115,
+    "n": 116,
     "win": 41,
-    "lose": 74,
+    "lose": 75,
     "push": 0,
-    "hit": 35.7,
-    "roi": -40.2,
+    "hit": 35.3,
+    "roi": -40.7,
     "se": 9.3,
     "significant": true,
     "crossZero": false
@@ -36248,26 +36251,26 @@
     "crossZero": false
    },
    "2026-11-29": {
-    "n": 3,
+    "n": 6,
     "win": 1,
-    "lose": 2,
+    "lose": 5,
     "push": 0,
-    "hit": 33.3,
-    "roi": -49.3,
-    "se": 57.7,
+    "hit": 16.7,
+    "roi": -74.7,
+    "se": 40.8,
     "significant": false,
-    "crossZero": true
+    "crossZero": false
    }
   },
   "byRuleV": {
    "basket_odds_lean_observe_1": {
-    "n": 334,
+    "n": 337,
     "win": 152,
-    "lose": 182,
+    "lose": 185,
     "push": 0,
-    "hit": 45.5,
-    "roi": -30.3,
-    "se": 5.5,
+    "hit": 45.1,
+    "roi": -30.9,
+    "se": 5.4,
     "significant": true,
     "crossZero": false
    }
