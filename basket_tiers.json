@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_overheatref_deepguard_20261125",
-  "updated": "2026-11-29T20:38:47.293Z",
+  "updated": "2026-11-29T21:40:34.153Z",
   "summary": {
     "total": 117,
     "byTier": {
@@ -1733,7 +1733,7 @@
       "league": "美国职业篮球联盟",
       "home": "孟菲斯灰熊",
       "away": "洛杉矶湖人",
-      "kickTs": 1795986000,
+      "kickTs": null,
       "tier": "精选",
       "hot": "away",
       "hotName": "洛杉矶湖人",
@@ -1742,7 +1742,7 @@
       "deep": false,
       "lineSpread": 0,
       "strongP": 62.3,
-      "blendP": 61.4,
+      "blendP": 61.3,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -1755,7 +1755,7 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 2.46,
+          "home": 2.45,
           "away": 1.68,
           "line": "3.5"
         }
@@ -1763,7 +1763,7 @@
       "line": 5.5,
       "lineSrc": "jc/hdc",
       "capturedAt": "2026-11-29T22:00:15+08:00",
-      "locked": true,
+      "locked": false,
       "settledByLine": null,
       "settleNote": null,
       "mnlWin": null,
@@ -1776,7 +1776,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 40.6,
+          "homeP": 40.7,
           "hot": "away"
         }
       ],
@@ -1790,6 +1790,74 @@
         "side": "home",
         "team": "孟菲斯灰熊",
         "text": "过热反向·站主 孟菲斯灰熊",
+        "sameAsOurs": false,
+        "heatScore": 2,
+        "verdict": "一盘大热客·北单共振→站对面(主)"
+      }
+    },
+    {
+      "id": "2043160",
+      "day": "2026-11-30",
+      "league": "美国职业篮球联盟",
+      "home": "多伦多猛龙",
+      "away": "丹佛掘金",
+      "kickTs": 1795993200,
+      "tier": "精选",
+      "hot": "away",
+      "hotName": "丹佛掘金",
+      "pickSide": "away",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 63.3,
+      "blendP": 60.9,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.34,
+        "jcMnl": {
+          "home": 2.31,
+          "away": 1.34
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 2.27,
+          "away": 1.78,
+          "line": "3.5"
+        }
+      },
+      "line": 5.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-29T21:44:53+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 36.7,
+          "hot": "away"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 44,
+          "hot": "away"
+        }
+      ],
+      "direction": "跟强队(客 丹佛掘金)",
+      "advice": null,
+      "deepOddsRisk": false,
+      "strongOdds": 1.34,
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "home",
+        "team": "多伦多猛龙",
+        "text": "过热反向·站主 多伦多猛龙",
         "sameAsOurs": false,
         "heatScore": 2,
         "verdict": "一盘大热客·北单共振→站对面(主)"
@@ -1939,74 +2007,6 @@
       }
     },
     {
-      "id": "2043160",
-      "day": "2026-11-30",
-      "league": "美国职业篮球联盟",
-      "home": "多伦多猛龙",
-      "away": "丹佛掘金",
-      "kickTs": 1795993200,
-      "tier": "精选",
-      "hot": "away",
-      "hotName": "丹佛掘金",
-      "pickSide": "away",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 63.3,
-      "blendP": 60.3,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.34,
-        "jcMnl": {
-          "home": 2.31,
-          "away": 1.34
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 2.18,
-          "away": 1.84,
-          "line": "3.5"
-        }
-      },
-      "line": 5.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-29T21:44:53+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 36.7,
-          "hot": "away"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 45.8,
-          "hot": "away"
-        }
-      ],
-      "direction": "跟强队(客 丹佛掘金)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.34,
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "home",
-        "team": "多伦多猛龙",
-        "text": "过热反向·站主 多伦多猛龙",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "一盘大热客·北单共振→站对面(主)"
-      }
-    },
-    {
       "id": "2042983",
       "day": "2026-11-24",
       "league": "美国职业篮球联盟",
@@ -2088,7 +2088,7 @@
       "league": "美国职业篮球联盟",
       "home": "圣安东尼奥马刺",
       "away": "波士顿凯尔特人",
-      "kickTs": 1795986000,
+      "kickTs": null,
       "tier": "精选",
       "hot": "home",
       "hotName": "圣安东尼奥马刺",
@@ -2110,7 +2110,7 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 1.92,
+          "home": 1.93,
           "away": 2.07,
           "line": "-5.5"
         }
@@ -2118,7 +2118,7 @@
       "line": -4.5,
       "lineSrc": "jc/hdc",
       "capturedAt": "2026-11-29T17:25:54+08:00",
-      "locked": true,
+      "locked": false,
       "settledByLine": null,
       "settleNote": null,
       "mnlWin": null,
@@ -2131,7 +2131,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 51.9,
+          "homeP": 51.8,
           "hot": "home"
         }
       ],
@@ -7328,7 +7328,7 @@
       "league": "男篮世界杯预选赛",
       "home": "阿根廷",
       "away": "加拿大",
-      "kickTs": 1795986600,
+      "kickTs": null,
       "tier": "观察",
       "hot": "home",
       "hotName": "阿根廷",
@@ -7354,7 +7354,7 @@
       "line": -5.5,
       "lineSrc": "jc/hdc",
       "capturedAt": "2026-11-29T21:29:34+08:00",
-      "locked": true,
+      "locked": false,
       "settledByLine": null,
       "settleNote": null,
       "mnlWin": null,
