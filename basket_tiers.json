@@ -1,13 +1,13 @@
 {
   "version": "basket_tier_overheatref_deepguard_20261125",
-  "updated": "2026-11-29T15:31:42.467Z",
+  "updated": "2026-11-29T16:33:05.876Z",
   "summary": {
-    "total": 119,
+    "total": 118,
     "byTier": {
       "强推": 13,
       "精选": 17,
       "优选": 33,
-      "观察": 56
+      "观察": 55
     },
     "byDay": {
       "2026-11-23": 10,
@@ -18,17 +18,17 @@
       "2026-11-22": 12,
       "2026-11-20": 7,
       "2026-11-27": 7,
-      "2026-11-30": 17,
+      "2026-11-30": 16,
       "2026-11-29": 5,
       "2026-11-24": 7,
       "2026-11-19": 1,
       "2026-11-18": 8
     },
-    "withLine": 119,
+    "withLine": 118,
     "settledByLine": 46,
-    "deepOddsGuard": 56,
-    "withOverheatFade": 110,
-    "overheatConflict": 110,
+    "deepOddsGuard": 55,
+    "withOverheatFade": 109,
+    "overheatConflict": 109,
     "tierStat": {
       "强推": {
         "n": 13,
@@ -1742,7 +1742,7 @@
       "deep": false,
       "lineSpread": 0,
       "strongP": 63.3,
-      "blendP": 61.9,
+      "blendP": 62,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -1755,8 +1755,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 2.44,
-          "away": 1.69,
+          "home": 2.46,
+          "away": 1.68,
           "line": "3.5"
         }
       },
@@ -1776,7 +1776,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 40.9,
+          "homeP": 40.6,
           "hot": "away"
         }
       ],
@@ -1790,6 +1790,142 @@
         "side": "home",
         "team": "多伦多猛龙",
         "text": "过热反向·站主 多伦多猛龙",
+        "sameAsOurs": false,
+        "heatScore": 2,
+        "verdict": "一盘大热客·北单共振→站对面(主)"
+      }
+    },
+    {
+      "id": "2043155",
+      "day": "2026-11-30",
+      "league": "美国职业篮球联盟",
+      "home": "圣安东尼奥马刺",
+      "away": "波士顿凯尔特人",
+      "kickTs": 1795986000,
+      "tier": "精选",
+      "hot": "home",
+      "hotName": "圣安东尼奥马刺",
+      "pickSide": "home",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 64.2,
+      "blendP": 61.6,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.32,
+        "jcMnl": {
+          "home": 1.32,
+          "away": 2.37
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 1.77,
+          "away": 2.28,
+          "line": "-5.5"
+        }
+      },
+      "line": -4.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-29T17:25:54+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 64.2,
+          "hot": "home"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 56.3,
+          "hot": "home"
+        }
+      ],
+      "direction": "跟强队(主 圣安东尼奥马刺)",
+      "advice": null,
+      "deepOddsRisk": false,
+      "strongOdds": 1.32,
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "away",
+        "team": "波士顿凯尔特人",
+        "text": "过热反向·站客 波士顿凯尔特人",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热主·北单分歧→降档"
+      }
+    },
+    {
+      "id": "2043154",
+      "day": "2026-11-30",
+      "league": "美国职业篮球联盟",
+      "home": "孟菲斯灰熊",
+      "away": "洛杉矶湖人",
+      "kickTs": 1795986000,
+      "tier": "精选",
+      "hot": "away",
+      "hotName": "洛杉矶湖人",
+      "pickSide": "away",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 62.3,
+      "blendP": 61.4,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.36,
+        "jcMnl": {
+          "home": 2.25,
+          "away": 1.36
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 2.46,
+          "away": 1.68,
+          "line": "3.5"
+        }
+      },
+      "line": 5.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-29T22:00:15+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 37.7,
+          "hot": "away"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 40.6,
+          "hot": "away"
+        }
+      ],
+      "direction": "跟强队(客 洛杉矶湖人)",
+      "advice": null,
+      "deepOddsRisk": false,
+      "strongOdds": 1.36,
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "home",
+        "team": "孟菲斯灰熊",
+        "text": "过热反向·站主 孟菲斯灰熊",
         "sameAsOurs": false,
         "heatScore": 2,
         "verdict": "一盘大热客·北单共振→站对面(主)"
@@ -1939,74 +2075,6 @@
       }
     },
     {
-      "id": "2043154",
-      "day": "2026-11-30",
-      "league": "美国职业篮球联盟",
-      "home": "孟菲斯灰熊",
-      "away": "洛杉矶湖人",
-      "kickTs": 1795986000,
-      "tier": "精选",
-      "hot": "away",
-      "hotName": "洛杉矶湖人",
-      "pickSide": "away",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 62.3,
-      "blendP": 60.4,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.36,
-        "jcMnl": {
-          "home": 2.25,
-          "away": 1.36
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 2.3,
-          "away": 1.76,
-          "line": "3.5"
-        }
-      },
-      "line": 5.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-29T22:00:15+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 37.7,
-          "hot": "away"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 43.3,
-          "hot": "away"
-        }
-      ],
-      "direction": "跟强队(客 洛杉矶湖人)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.36,
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "home",
-        "team": "孟菲斯灰熊",
-        "text": "过热反向·站主 孟菲斯灰熊",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "一盘大热客·北单共振→站对面(主)"
-      }
-    },
-    {
       "id": "2042983",
       "day": "2026-11-24",
       "league": "美国职业篮球联盟",
@@ -2080,74 +2148,6 @@
         "sameAsOurs": false,
         "heatScore": 2,
         "verdict": "一盘大热客·北单共振→站对面(主)"
-      }
-    },
-    {
-      "id": "2043155",
-      "day": "2026-11-30",
-      "league": "美国职业篮球联盟",
-      "home": "圣安东尼奥马刺",
-      "away": "波士顿凯尔特人",
-      "kickTs": 1795986000,
-      "tier": "精选",
-      "hot": "home",
-      "hotName": "圣安东尼奥马刺",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 64.2,
-      "blendP": 60.1,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.32,
-        "jcMnl": {
-          "home": 1.32,
-          "away": 2.37
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 1.92,
-          "away": 2.07,
-          "line": "-5.5"
-        }
-      },
-      "line": -4.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-29T17:25:54+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 64.2,
-          "hot": "home"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 51.9,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 圣安东尼奥马刺)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.32,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "波士顿凯尔特人",
-        "text": "过热反向·站客 波士顿凯尔特人",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热主·北单分歧→降档"
       }
     },
     {
@@ -4087,7 +4087,7 @@
       "deep": false,
       "lineSpread": 0,
       "strongP": 53.1,
-      "blendP": 55.3,
+      "blendP": 55.1,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -4100,8 +4100,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 2.47,
-          "away": 1.67,
+          "home": 2.44,
+          "away": 1.69,
           "line": "-1.5"
         }
       },
@@ -4121,7 +4121,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 40.3,
+          "homeP": 40.9,
           "hot": "away"
         }
       ],
@@ -4629,7 +4629,7 @@
       "league": "男篮世界杯预选赛",
       "home": "土耳其",
       "away": "冰岛",
-      "kickTs": 1795968000,
+      "kickTs": null,
       "tier": "观察",
       "hot": "home",
       "hotName": "土耳其",
@@ -4655,7 +4655,7 @@
       "line": -15.5,
       "lineSrc": "jc/hdc",
       "capturedAt": "2026-11-29T16:40:21+08:00",
-      "locked": true,
+      "locked": false,
       "settledByLine": null,
       "settleNote": null,
       "mnlWin": null,
@@ -6781,7 +6781,7 @@
       "league": "男篮世界杯预选赛",
       "home": "沙特阿拉伯",
       "away": "韩国",
-      "kickTs": 1795968000,
+      "kickTs": null,
       "tier": "观察",
       "hot": "away",
       "hotName": "韩国",
@@ -6807,7 +6807,7 @@
       "line": 6.5,
       "lineSrc": "jc/hdc",
       "capturedAt": "2026-11-29T18:56:59+08:00",
-      "locked": true,
+      "locked": false,
       "settledByLine": null,
       "settleNote": null,
       "mnlWin": null,
@@ -7617,74 +7617,6 @@
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热客·仅一盘→站对面(主)"
-      }
-    },
-    {
-      "id": "2043158",
-      "day": "2026-11-30",
-      "league": "美国职业篮球联盟",
-      "home": "纽约尼克斯",
-      "away": "亚特兰大老鹰",
-      "kickTs": 1795993200,
-      "tier": "观察",
-      "hot": "home",
-      "hotName": "纽约尼克斯",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 69.5,
-      "blendP": 63.4,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.22,
-        "jcMnl": {
-          "home": 1.22,
-          "away": 2.78
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 1.95,
-          "away": 2.04,
-          "line": "-6.5"
-        }
-      },
-      "line": -6.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-29T16:40:21+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 69.5,
-          "hot": "home"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 51.1,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 纽约尼克斯)",
-      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
-      "deepOddsRisk": true,
-      "strongOdds": 1.22,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "亚特兰大老鹰",
-        "text": "过热反向·站客 亚特兰大老鹰",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热主·北单分歧→降档"
       }
     }
   ]
