@@ -202,7 +202,7 @@ function main() {
     }
     // ★v5 资金确认层：只有 heatScore>=2 且强方赔率>1.25 才叫资金确认；n<40 仅展示不进引擎。
     if (fundConfirm && tier !== '观察' && !advice) {
-      advice = '资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）';
+      advice = '产品口径资金确认层：heat≥2 且强方赔率>1.25（含365备源，训练/留出同向正ROI，n<40仅展示不进下注引擎）';
     }
     // 用户主锚展示档：heat=1 非资金确认，但用户判精选/优选的主锚不能砍，只标清证据等级。
     if (anchorDisplay && tier !== '观察' && !advice) {
@@ -265,7 +265,7 @@ function main() {
       resonant: !!_resonant,
       fundConfirm,
       anchorDisplay,
-      heatGate: fundConfirm ? '资金确认(heat≥2且强方赔率>1.25)'
+      heatGate: fundConfirm ? '产品口径资金确认(heat≥2且强方>1.25)'
         : deepOddsRisk ? '深盘高危否决(强方≤1.25)'
         : anchorDisplay ? '主锚展示档(heat=1·非资金确认)' : '普通观察',
     });
@@ -313,6 +313,15 @@ function main() {
   const isHeat1Ok = x => x.heatScore === 1 && x.deepOddsRisk === false;
   const heatCalibration = {
     threshold: '资金确认 = heatScore>=2 且 强方赔率>1.25；heatScore=1 仅用户主锚展示档，非资金确认；强方<=1.25 硬否决',
+    sourceScope: '产品heatScore来自 basket_overheat.json：一盘竞彩mnl(D盘) + 北单sfgg(D盘近似) + 365独赢(D盘eu帧/CVM t7bb备源)。本地D盘快照里 bd/sfgg 与 eu 帧被采集器标 analysisEligible=false，只能作近似参考，不是严格可分析三盘真值。',
+    rawDDriveAudit: {
+      script: '_audit_1130_settle/_basket_d_raw_audit.cjs',
+      files: 14, pollFrames: 4841, eligibleJc: 1011, ineligibleBdEu: 2176,
+      ids: 103, coverage: { jc_mnl: 93, eu_mnl: 46, bd_sfgg: 29, three: 20 },
+      settled: 43, rawThree: 15, heatMatchWithProduct: 19,
+      rawHeat2OkOdds: { n: 18, rate: 66.7, roi: 3.6, z: 0.2 },
+      verdict: '纯本地D盘原始三盘口径 heat>=2且强方>1.25 只有 n=18、ROI+3.6%、z=0.2，未站住；产品口径+34.1%来自含365备源的heatScore，不能冒充纯D盘三盘实证。',
+    },
     split: { total: settledSorted.length, train: trainSet.length, test: testSet.length, splitDay: testSet[0] ? testSet[0].day : null },
     fundConfirm: { full: roiStat(settledSorted.filter(isFund)), train: roiStat(trainSet.filter(isFund)), test: roiStat(testSet.filter(isFund)) },
     heat1Ok: { full: roiStat(settledSorted.filter(isHeat1Ok)), train: roiStat(trainSet.filter(isHeat1Ok)), test: roiStat(testSet.filter(isHeat1Ok)) },
@@ -333,7 +342,7 @@ function main() {
     heatCalibration,
     sourceNote: 'D盘快照流水真实临盘帧；赛前<kickTs硬过滤；方向=跟强队(365独赢隐含高方)，深盘不翻；档位=信号强度分级；资金确认=heatScore>=2且强方赔率>1.25(n<40仅展示)；lineSpread只用365/竞彩独赢两源、>=15pp 假共振降一档（北单sfgg让分盘不参与，避免假分歧）',
     settleNote: '结算主口径=按本表推荐方(pickSide=强队)的独赢胜负；lineWinSide=已核验让分赢盘方，供对照外部软件「主让N·推荐X队方向」的让分受让口径，不是本表预测方向',
-    risk: '整体跟强队仍未达进引擎铁律(n=43但ROI z未达标)，不进方向账本/ROI/投注建议；heatScore>=2且强方赔率>1.25 子层训练/留出同向正但 n<40，只作展示层资金确认/排序，不构成独立下注信号。v2深盘站对面已证伪撤销，勿再单场拟合阈值。★强方≤1.25深盘一律标观察·不建议出注；heatScore=1 仅用户主锚展示档，非资金确认；overheatFade仅并列参考、不进我方方向。',
+    risk: '整体跟强队仍未达进引擎铁律(n=43但ROI z未达标)，不进方向账本/ROI/投注建议；产品口径heatScore>=2且强方赔率>1.25 子层训练/留出同向正但 n<40，只作展示层资金确认/排序，不构成独立下注信号；纯本地D盘三盘原始口径未站住(见 heatCalibration.rawDDriveAudit)。v2深盘站对面已证伪撤销，勿再单场拟合阈值。★强方≤1.25深盘一律标观察·不建议出注；heatScore=1 仅用户主锚展示档，非资金确认；overheatFade仅并列参考、不进我方方向。',
     directionEvidence: '★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。',
   };
   const out = { version: VERSION, updated: new Date().toISOString(), summary, items };
