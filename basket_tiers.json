@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_overheatref_deepguard_20261125",
-  "updated": "2026-11-30T17:46:14.404Z",
+  "updated": "2026-11-30T18:47:32.353Z",
   "summary": {
     "total": 123,
     "byTier": {
@@ -6594,7 +6594,7 @@
       "league": "男篮世界杯预选赛",
       "home": "德国",
       "away": "波兰",
-      "kickTs": 1796063400,
+      "kickTs": null,
       "tier": "观察",
       "hot": "home",
       "hotName": "德国",
@@ -6620,7 +6620,7 @@
       "line": -8.5,
       "lineSrc": "jc/hdc",
       "capturedAt": "2026-11-30T19:46:30+08:00",
-      "locked": true,
+      "locked": false,
       "settledByLine": null,
       "settleNote": null,
       "mnlWin": null,
@@ -7008,6 +7008,74 @@
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热主·仅一盘→站对面(客)"
+      }
+    },
+    {
+      "id": "2043176",
+      "day": "2026-12-01",
+      "league": "美国职业篮球联盟",
+      "home": "布鲁克林篮网",
+      "away": "俄克拉荷马城雷霆",
+      "kickTs": 1796085000,
+      "tier": "观察",
+      "hot": "away",
+      "hotName": "俄克拉荷马城雷霆",
+      "pickSide": "away",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": true,
+      "lineSpread": 0,
+      "strongP": 74.4,
+      "blendP": 70.7,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.14,
+        "jcMnl": {
+          "home": 3.32,
+          "away": 1.14
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 2.71,
+          "away": 1.58,
+          "line": "7.5"
+        }
+      },
+      "line": 8.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-30T11:10:18+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 25.6,
+          "hot": "away"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 36.8,
+          "hot": "away"
+        }
+      ],
+      "direction": "跟强队(客 俄克拉荷马城雷霆)",
+      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
+      "deepOddsRisk": true,
+      "strongOdds": 1.14,
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "home",
+        "team": "布鲁克林篮网",
+        "text": "过热反向·站主 布鲁克林篮网",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热客·北单分歧→降档"
       }
     },
     {
@@ -7793,74 +7861,6 @@
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热主·仅一盘→站对面(客)"
-      }
-    },
-    {
-      "id": "2043176",
-      "day": "2026-12-01",
-      "league": "美国职业篮球联盟",
-      "home": "布鲁克林篮网",
-      "away": "俄克拉荷马城雷霆",
-      "kickTs": 1796085000,
-      "tier": "观察",
-      "hot": "away",
-      "hotName": "俄克拉荷马城雷霆",
-      "pickSide": "away",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": true,
-      "lineSpread": 0,
-      "strongP": 74.4,
-      "blendP": 68.5,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.14,
-        "jcMnl": {
-          "home": 3.32,
-          "away": 1.14
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 2.3,
-          "away": 1.76,
-          "line": "7.5"
-        }
-      },
-      "line": 8.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-30T11:10:18+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 25.6,
-          "hot": "away"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 43.3,
-          "hot": "away"
-        }
-      ],
-      "direction": "跟强队(客 俄克拉荷马城雷霆)",
-      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
-      "deepOddsRisk": true,
-      "strongOdds": 1.14,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "布鲁克林篮网",
-        "text": "过热反向·站主 布鲁克林篮网",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热客·北单分歧→降档"
       }
     },
     {
