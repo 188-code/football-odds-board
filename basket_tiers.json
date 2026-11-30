@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_overheatref_deepguard_20261125",
-  "updated": "2026-11-30T05:16:26.046Z",
+  "updated": "2026-11-30T06:22:27.216Z",
   "summary": {
     "total": 122,
     "byTier": {
@@ -22,8 +22,8 @@
       "2026-11-29": 5,
       "2026-11-24": 7,
       "2026-11-19": 1,
-      "2026-11-18": 8,
-      "2026-12-01": 5
+      "2026-12-01": 5,
+      "2026-11-18": 8
     },
     "withLine": 122,
     "settledByLine": 46,
@@ -3208,6 +3208,65 @@
       }
     },
     {
+      "id": "2043180",
+      "day": "2026-12-01",
+      "league": "美国职业篮球联盟",
+      "home": "萨克拉门托国王",
+      "away": "新奥尔良鹈鹕",
+      "kickTs": 1796094000,
+      "tier": "优选",
+      "hot": "away",
+      "hotName": "新奥尔良鹈鹕",
+      "pickSide": "away",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 57.3,
+      "blendP": 57.3,
+      "nSrc": 1,
+      "agree": 1,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.48,
+        "jcMnl": {
+          "home": 1.99,
+          "away": 1.48
+        },
+        "euMnl": null,
+        "bd": null
+      },
+      "line": 2.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-30T13:57:18+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 42.7,
+          "hot": "away"
+        }
+      ],
+      "direction": "跟强队(客 新奥尔良鹈鹕)",
+      "advice": null,
+      "deepOddsRisk": false,
+      "strongOdds": 1.48,
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "home",
+        "team": "萨克拉门托国王",
+        "text": "过热反向·站主 萨克拉门托国王",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热客·仅一盘→站对面(主)"
+      }
+    },
+    {
       "id": "2043072",
       "day": "2026-11-28",
       "league": "男篮世界杯预选赛",
@@ -3761,65 +3820,6 @@
         "side": "home",
         "team": "米兰",
         "text": "过热反向·站主 米兰",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热客·仅一盘→站对面(主)"
-      }
-    },
-    {
-      "id": "2043180",
-      "day": "2026-12-01",
-      "league": "美国职业篮球联盟",
-      "home": "萨克拉门托国王",
-      "away": "新奥尔良鹈鹕",
-      "kickTs": 1796094000,
-      "tier": "优选",
-      "hot": "away",
-      "hotName": "新奥尔良鹈鹕",
-      "pickSide": "away",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 55.8,
-      "blendP": 55.8,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.52,
-        "jcMnl": {
-          "home": 1.92,
-          "away": 1.52
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": 2.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-30T11:10:18+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 44.2,
-          "hot": "away"
-        }
-      ],
-      "direction": "跟强队(客 新奥尔良鹈鹕)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.52,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "萨克拉门托国王",
-        "text": "过热反向·站主 萨克拉门托国王",
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热客·仅一盘→站对面(主)"
@@ -6530,6 +6530,65 @@
       }
     },
     {
+      "id": "2043166",
+      "day": "2026-12-01",
+      "league": "男篮世界杯预选赛",
+      "home": "芬兰",
+      "away": "爱沙尼亚",
+      "kickTs": 1796056200,
+      "tier": "观察",
+      "hot": "home",
+      "hotName": "芬兰",
+      "pickSide": "home",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": true,
+      "lineSpread": 0,
+      "strongP": 73.1,
+      "blendP": 73.1,
+      "nSrc": 1,
+      "agree": 1,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.16,
+        "jcMnl": {
+          "home": 1.16,
+          "away": 3.15
+        },
+        "euMnl": null,
+        "bd": null
+      },
+      "line": -8.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-30T14:12:29+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 73.1,
+          "hot": "home"
+        }
+      ],
+      "direction": "跟强队(主 芬兰)",
+      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
+      "deepOddsRisk": true,
+      "strongOdds": 1.16,
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "away",
+        "team": "爱沙尼亚",
+        "text": "过热反向·站客 爱沙尼亚",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热主·仅一盘→站对面(客)"
+      }
+    },
+    {
       "id": "2043052",
       "day": "2026-11-27",
       "league": "男篮世界杯预选赛",
@@ -6831,65 +6890,6 @@
         "sameAsOurs": false,
         "heatScore": 2,
         "verdict": "一盘大热客·北单共振→站对面(主)"
-      }
-    },
-    {
-      "id": "2043166",
-      "day": "2026-12-01",
-      "league": "男篮世界杯预选赛",
-      "home": "芬兰",
-      "away": "爱沙尼亚",
-      "kickTs": 1796056200,
-      "tier": "观察",
-      "hot": "home",
-      "hotName": "芬兰",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": true,
-      "lineSpread": 0,
-      "strongP": 71.9,
-      "blendP": 71.9,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.18,
-        "jcMnl": {
-          "home": 1.18,
-          "away": 3.02
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": -8.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-30T11:10:18+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 71.9,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 芬兰)",
-      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
-      "deepOddsRisk": true,
-      "strongOdds": 1.18,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "爱沙尼亚",
-        "text": "过热反向·站客 爱沙尼亚",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
       }
     },
     {
