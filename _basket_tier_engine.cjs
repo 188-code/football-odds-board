@@ -12,6 +12,8 @@
  *   观察  其余
  * 风控：本引擎产出为「观察分档」，n=25<40、ROI z≈0，未达项目进引擎铁律，
  *       不写方向账本、不进 ROI 统计、不构成投注建议；仅还原参考软件的信号分级能力。
+ * ★2026-12-01 v5 热度阈值：fundConfirm=heatScore>=2 且强方赔率>1.25（43场已结算，训练/留出同向正ROI，
+ *   但n=9<40，只作展示层资金确认/排序）；heatScore=1 仅用户主锚展示档、非资金确认；强方≤1.25 硬否决。
  */
 const fs = require('fs');
 const path = require('path');
@@ -186,14 +188,25 @@ function main() {
     //   不翻方向(没验证过)、不删场(不漏)，只摘掉「强推」光环→标观察，明确建议不出注。
     const strongOdds = num(info.strongOdds);
     const deepOddsRisk = strongOdds !== null && strongOdds <= 1.25;
+    // ★2026-12-01 v5 热度阈值实测（按已结算43场，时间70/30训练/留出）：
+    //   heatScore>=2 且 强方赔率>1.25：全量 8/9=88.9%, ROI+34.1%(z≈1.97)；训练 6/6 ROI+44.2%，留出 2/3 ROI+14.0%。
+    //   heatScore=1 且 强方赔率>1.25：全量 7/14=50.0%, ROI−22.1%；训练/留出同负 → 不是资金确认层。
+    //   强方赔率<=1.25：无论 heatScore 均 ROI 负(heat2 −12.3%, heat1 −28.9%) → 硬否决。
+    //   ★n=9<40，故只作「展示层资金确认/排序」，绝不进独立下注引擎；非共振主锚仍可保留精选/优选展示。
+    const fundConfirm = !!_resonant && !deepOddsRisk;
+    const anchorDisplay = !_resonant && !deepOddsRisk && info.blendP >= 60;
     let advice = null;
     if (deepOddsRisk) {
       advice = '深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)';
       tier = '观察';
     }
-    // ★v5 共振加分留痕（不改档位）：三盘共振是强度加分，看板标清；非共振不降档（主锚证明其可为精选）。
-    if (_resonant && tier !== '观察' && !advice) {
-      advice = '三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)';
+    // ★v5 资金确认层：只有 heatScore>=2 且强方赔率>1.25 才叫资金确认；n<40 仅展示不进引擎。
+    if (fundConfirm && tier !== '观察' && !advice) {
+      advice = '资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）';
+    }
+    // 用户主锚展示档：heat=1 非资金确认，但用户判精选/优选的主锚不能砍，只标清证据等级。
+    if (anchorDisplay && tier !== '观察' && !advice) {
+      advice = '用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认';
     }
 
     // ★v4-b 过热反向参考方向：过热板 fadeSide=站对面。并列展示、不进我方方向账本。
@@ -246,17 +259,23 @@ function main() {
       lineWinSide: (rHdc && rHdc.verified === true && ['home', 'away'].includes(rHdc.result)) ? rHdc.result : null,
       sources: info.sources,
       direction: '跟强队(' + (pickSide === 'home' ? '主' : '客') + ' ' + pickName + ')',
-      // ★v4 过热参照字段 + v5 共振加分标记
+      // ★v4 过热参照字段 + v5 共振加分 / 资金确认标记
       advice, deepOddsRisk, strongOdds,
       hotFlag, heatScore, overheatFade, heatDowngraded,
       resonant: !!_resonant,
+      fundConfirm,
+      anchorDisplay,
+      heatGate: fundConfirm ? '资金确认(heat≥2且强方赔率>1.25)'
+        : deepOddsRisk ? '深盘高危否决(强方≤1.25)'
+        : anchorDisplay ? '主锚展示档(heat=1·非资金确认)' : '普通观察',
     });
   }
-  // 分档排序：强推>精选>优选>观察(深盘降级)；同档先按三盘共振优先、再按强度降序、日期降序
-  // ★ 2026-12-01 v5：共振是主锚验证的强度加分（全量66.7%/留出80% vs 非共振56.4%/44.4%），
-  //   同档内优先展示，但不跨档升级、不改方向（ROI 仍负，不包装成强推）。
+  // 分档排序：强推>精选>优选>观察(深盘降级)；同档先按资金确认优先、再按共振、强度、日期降序
+  // ★ 2026-12-01 v5：fundConfirm（heat>=2 且强方赔率>1.25）训练/留出同向正 ROI，
+  //   同档内优先展示；n=9<40，不跨档升级、不改方向、不进下注引擎。
   const rank = { 强推: 0, 精选: 1, 优选: 2, 观察: 3 };
   items.sort((a, b) => (rank[a.tier] - rank[b.tier])
+    || ((b.fundConfirm ? 1 : 0) - (a.fundConfirm ? 1 : 0))
     || ((b.resonant ? 1 : 0) - (a.resonant ? 1 : 0))
     || (b.blendP - a.blendP) || String(b.day).localeCompare(a.day));
   // 分档区分度验证：档位应跟独赢命中率正相关；让分线是另一口径(强队赢球≠赢盘)，仅参考
@@ -273,6 +292,33 @@ function main() {
       byLine: { n: lDone.length, hit: lHit, rate: lDone.length ? +(100 * lHit / lDone.length).toFixed(1) : null },
     };
   }
+  // ★2026-12-01 v5 热度阈值标定：只用本表已核验独赢结算，时间70/30训练/留出，ROI按强方赔率每注1单位。
+  const roiOf = x => (x.mnlWin === 'hit' ? +x.strongOdds : 0) - 1;
+  function roiStat(a) {
+    const n = a.length;
+    if (!n) return { n: 0, hit: 0, rate: null, roi: null, se: null, z: null };
+    const hit = a.filter(x => x.mnlWin === 'hit').length;
+    const mean = a.reduce((s, x) => s + roiOf(x), 0) / n;
+    const sd = n > 1 ? Math.sqrt(a.reduce((s, x) => s + (roiOf(x) - mean) ** 2, 0) / (n - 1)) : 0;
+    const se = sd / Math.sqrt(n);
+    return { n, hit, rate: +(100 * hit / n).toFixed(1), roi: +(100 * mean).toFixed(1),
+             se: +(100 * se).toFixed(1), z: se ? +(mean / se).toFixed(2) : null };
+  }
+  const settledSorted = items.filter(x => x.mnlWin === 'hit' || x.mnlWin === 'miss')
+    .sort((a, b) => String(a.day).localeCompare(String(b.day)));
+  const cutAt = Math.floor(settledSorted.length * 0.7);
+  const trainSet = settledSorted.slice(0, cutAt);
+  const testSet = settledSorted.slice(cutAt);
+  const isFund = x => x.fundConfirm === true;
+  const isHeat1Ok = x => x.heatScore === 1 && x.deepOddsRisk === false;
+  const heatCalibration = {
+    threshold: '资金确认 = heatScore>=2 且 强方赔率>1.25；heatScore=1 仅用户主锚展示档，非资金确认；强方<=1.25 硬否决',
+    split: { total: settledSorted.length, train: trainSet.length, test: testSet.length, splitDay: testSet[0] ? testSet[0].day : null },
+    fundConfirm: { full: roiStat(settledSorted.filter(isFund)), train: roiStat(trainSet.filter(isFund)), test: roiStat(testSet.filter(isFund)) },
+    heat1Ok: { full: roiStat(settledSorted.filter(isHeat1Ok)), train: roiStat(trainSet.filter(isHeat1Ok)), test: roiStat(testSet.filter(isHeat1Ok)) },
+    oddsRisk: roiStat(settledSorted.filter(x => x.deepOddsRisk === true)),
+    verdict: '资金确认层训练/留出同向正，但 n<40，按铁律只作展示层资金确认/排序，不进独立下注引擎；非共振主锚保留精选/优选展示。',
+  };
   const summary = {
     total: items.length,
     byTier: items.reduce((o, x) => (o[x.tier] = (o[x.tier] || 0) + 1, o), {}),
@@ -284,9 +330,10 @@ function main() {
     withOverheatFade: items.filter(x => x.overheatFade).length,
     overheatConflict: items.filter(x => x.overheatFade && !x.overheatFade.sameAsOurs).length,
     tierStat,
-    sourceNote: 'D盘快照流水真实临盘帧；赛前<kickTs硬过滤；方向=跟强队(365独赢隐含高方)，深盘不翻；档位=信号强度分级；lineSpread只用365/竞彩独赢两源、>=15pp 假共振降一档（北单sfgg让分盘不参与，避免假分歧）',
+    heatCalibration,
+    sourceNote: 'D盘快照流水真实临盘帧；赛前<kickTs硬过滤；方向=跟强队(365独赢隐含高方)，深盘不翻；档位=信号强度分级；资金确认=heatScore>=2且强方赔率>1.25(n<40仅展示)；lineSpread只用365/竞彩独赢两源、>=15pp 假共振降一档（北单sfgg让分盘不参与，避免假分歧）',
     settleNote: '结算主口径=按本表推荐方(pickSide=强队)的独赢胜负；lineWinSide=已核验让分赢盘方，供对照外部软件「主让N·推荐X队方向」的让分受让口径，不是本表预测方向',
-    risk: '观察分档未达进引擎铁律(n=43但ROI z未达标)，不进方向账本/ROI/投注建议；v2深盘站对面已证伪撤销，勿再单场拟合阈值。★v4:强方≤1.25深盘一律标观察·不建议出注(全场最确定亏损区)；overheatFade仅并列参考、不进我方方向。',
+    risk: '整体跟强队仍未达进引擎铁律(n=43但ROI z未达标)，不进方向账本/ROI/投注建议；heatScore>=2且强方赔率>1.25 子层训练/留出同向正但 n<40，只作展示层资金确认/排序，不构成独立下注信号。v2深盘站对面已证伪撤销，勿再单场拟合阈值。★强方≤1.25深盘一律标观察·不建议出注；heatScore=1 仅用户主锚展示档，非资金确认；overheatFade仅并列参考、不进我方方向。',
     directionEvidence: '★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。',
   };
   const out = { version: VERSION, updated: new Date().toISOString(), summary, items };
@@ -299,7 +346,7 @@ function main() {
     const x = items.find(y => y.id === id);
     if (!x) { console.log(id, '未产出档位(观察)'); continue; }
     console.log(id, x.tier, x.direction, '强度' + x.blendP + '%', x.nSrc + '源共振' + x.agree + '/' + (x.agree + x.disagree),
-      '主源' + x.mainSrc, '线' + x.line, x.settledByLine || (x.mnlWin ? '独赢' + x.mnlWin : '未结算'));
+      '资金门' + x.heatGate, '主源' + x.mainSrc, '线' + x.line, x.settledByLine || (x.mnlWin ? '独赢' + x.mnlWin : '未结算'));
     console.log('   源:', x.sources.map(s => s.src + ' ' + s.homeP + '%→' + s.hot).join(' | '));
   }
 }

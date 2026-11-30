@@ -449,8 +449,12 @@
       const fadeCell = of
         ? '<span style="color:#7c3aed">' + esc(of.text || '') + '</span><br><small>heat=' + esc(of.heatScore === null || of.heatScore === undefined ? '?' : of.heatScore) + (of.sameAsOurs ? ' · 同侧' : ' · 与我方相反') + '</small>'
         : '<small style="color:#94a3b8">无过热信号</small>';
+      // ★v5 资金确认门：heat>=2且强方赔率>1.25才叫资金确认；heat=1只作用户主锚展示档；强方<=1.25硬否决。
+      const heatTag = x.heatGate
+        ? '<br><small style="color:' + (x.fundConfirm ? '#16a34a' : x.deepOddsRisk ? '#e11d48' : '#94a3b8') + '">' + esc(x.heatGate) + '</small>'
+        : '';
       return '<tr><td>' + badge(x.tier) + '</td><td>' + esc(x.day) + '</td><td>' + esc(x.home) + ' vs ' + esc(x.away) +
-        '</td><td>' + dirCell + '</td><td>' + esc(x.blendP) + '%<br><small>' + esc(x.nSrc) + '源·共振' + esc(x.agree) + '</small></td>' +
+        '</td><td>' + dirCell + '</td><td>' + esc(x.blendP) + '%<br><small>' + esc(x.nSrc) + '源·共振' + esc(x.agree) + '</small>' + heatTag + '</td>' +
         '<td>' + (x.line !== null && x.line !== undefined ? '让 ' + esc(x.line) : '—') + '<br><small>' + esc(x.lineSrc || '') + '</small>' + lineTag + '</td>' +
         '<td>' + st + lockTag + '</td><td><small>' + srcs + '</small></td><td>' + fadeCell + '</td></tr>';
     }).join('');
@@ -464,6 +468,8 @@
       '（⚠ 无开赛时刻的场次无法上此护栏，标「未锁」不冒充。）' +
       '<strong style="color:#7c3aed">★方向纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队 28/43=65.1% vs 深翻 58.1%；深盘19场跟强队 57.9% vs 站对面 42.1%；阈值敏感性 thr1.15~1.32 命中 50%~73.7% 剧烈波动(n=19)=过拟合，故统一跟强队、不再按单场翻盘。凯尔特人场假分歧31.2pp 系北单让分盘homeP=53 混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。</strong> ' +
       '<strong style="color:#e11d48">★过热参照改造 v4（2026-11-25，用户确认以外部软件过热精选为参照）：①强方赔率≤1.25 的深盘一律降为「观察·不建议出注」——全场最确定亏损区(n=43 ROI−34.8% z−4.11)，场次照常展示不漏、只摘掉误导性强推光环。②新增「过热反向参考」列=外部软件「过热站对面」方向，仅并列对照，不进我方方向/账本/ROI。③不整体翻盘：过热反向全量+32.6%但 z=1.62 不显著、北单共振分支留出−72.4%、去掉最赚5场仅+6.9%靠尾部，按「不靠单场/不稳阈值」铁律拒绝翻盘；改以前瞻账本逐场追踪两套方向、用后续真实场次积累证据。</strong> ' +
+      '<strong style="color:#16a34a">★热度阈值 v5（2026-12-01，用户4场主锚+43场已结算时间70/30训练/留出）：资金确认=heatScore≥2 且强方赔率&gt;1.25——全量8/9=88.9%、ROI+34.1%(z≈1.97)，训练6/6 ROI+44.2%、留出2/3 ROI+14.0%；heatScore=1且强方赔率&gt;1.25 仅7/14=50%、ROI−22.1%(训练/留出同负)，故只作用户主锚展示档、不是资金确认；强方赔率≤1.25 无论热度均否决。</strong> ' +
+      '<strong style="color:#e11d48">n=9&lt;40，资金确认层只作展示层排序/标清证据等级，不进独立下注引擎、不构成投注建议。</strong> ' +
       'ROI edge 样本未达 n≥40 铁律，' +
       '<strong>本表仅复现参考软件分档能力，不进方向账本/ROI/引擎，不构成投注建议</strong>。</p>' +
       '<p class="bh-muted">版本 ' + esc(t.version) + ' · 更新 ' + moment(t.updated) + ' · 全库 ' + esc(s.total) +

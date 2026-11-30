@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_anchor_calibrated_v5_20261201",
-  "updated": "2026-11-30T23:30:52.360Z",
+  "updated": "2026-11-30T23:38:02.084Z",
   "summary": {
     "total": 123,
     "byTier": {
@@ -71,9 +71,79 @@
         }
       }
     },
-    "sourceNote": "D盘快照流水真实临盘帧；赛前<kickTs硬过滤；方向=跟强队(365独赢隐含高方)，深盘不翻；档位=信号强度分级；lineSpread只用365/竞彩独赢两源、>=15pp 假共振降一档（北单sfgg让分盘不参与，避免假分歧）",
+    "heatCalibration": {
+      "threshold": "资金确认 = heatScore>=2 且 强方赔率>1.25；heatScore=1 仅用户主锚展示档，非资金确认；强方<=1.25 硬否决",
+      "split": {
+        "total": 43,
+        "train": 30,
+        "test": 13,
+        "splitDay": "2026-11-23"
+      },
+      "fundConfirm": {
+        "full": {
+          "n": 9,
+          "hit": 8,
+          "rate": 88.9,
+          "roi": 34.1,
+          "se": 17.3,
+          "z": 1.97
+        },
+        "train": {
+          "n": 6,
+          "hit": 6,
+          "rate": 100,
+          "roi": 44.2,
+          "se": 2.4,
+          "z": 18.4
+        },
+        "test": {
+          "n": 3,
+          "hit": 2,
+          "rate": 66.7,
+          "roi": 14,
+          "se": 57.1,
+          "z": 0.25
+        }
+      },
+      "heat1Ok": {
+        "full": {
+          "n": 14,
+          "hit": 7,
+          "rate": 50,
+          "roi": -22.1,
+          "se": 21.8,
+          "z": -1.01
+        },
+        "train": {
+          "n": 10,
+          "hit": 5,
+          "rate": 50,
+          "roi": -23.6,
+          "se": 25.7,
+          "z": -0.92
+        },
+        "test": {
+          "n": 4,
+          "hit": 2,
+          "rate": 50,
+          "roi": -18.3,
+          "se": 47.2,
+          "z": -0.39
+        }
+      },
+      "oddsRisk": {
+        "n": 20,
+        "hit": 13,
+        "rate": 65,
+        "roi": -25.6,
+        "se": 12.6,
+        "z": -2.04
+      },
+      "verdict": "资金确认层训练/留出同向正，但 n<40，按铁律只作展示层资金确认/排序，不进独立下注引擎；非共振主锚保留精选/优选展示。"
+    },
+    "sourceNote": "D盘快照流水真实临盘帧；赛前<kickTs硬过滤；方向=跟强队(365独赢隐含高方)，深盘不翻；档位=信号强度分级；资金确认=heatScore>=2且强方赔率>1.25(n<40仅展示)；lineSpread只用365/竞彩独赢两源、>=15pp 假共振降一档（北单sfgg让分盘不参与，避免假分歧）",
     "settleNote": "结算主口径=按本表推荐方(pickSide=强队)的独赢胜负；lineWinSide=已核验让分赢盘方，供对照外部软件「主让N·推荐X队方向」的让分受让口径，不是本表预测方向",
-    "risk": "观察分档未达进引擎铁律(n=43但ROI z未达标)，不进方向账本/ROI/投注建议；v2深盘站对面已证伪撤销，勿再单场拟合阈值。★v4:强方≤1.25深盘一律标观察·不建议出注(全场最确定亏损区)；overheatFade仅并列参考、不进我方方向。",
+    "risk": "整体跟强队仍未达进引擎铁律(n=43但ROI z未达标)，不进方向账本/ROI/投注建议；heatScore>=2且强方赔率>1.25 子层训练/留出同向正但 n<40，只作展示层资金确认/排序，不构成独立下注信号。v2深盘站对面已证伪撤销，勿再单场拟合阈值。★强方≤1.25深盘一律标观察·不建议出注；heatScore=1 仅用户主锚展示档，非资金确认；overheatFade仅并列参考、不进我方方向。",
     "directionEvidence": "★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。"
   },
   "items": [
@@ -139,7 +209,7 @@
         }
       ],
       "direction": "跟强队(主 亚特兰大老鹰)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.38,
       "hotFlag": true,
@@ -153,7 +223,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2042896",
@@ -217,7 +290,7 @@
         }
       ],
       "direction": "跟强队(客 奥兰多魔术)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.38,
       "hotFlag": true,
@@ -231,7 +304,10 @@
         "verdict": "一盘大热客·北单共振→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2042961",
@@ -295,7 +371,7 @@
         }
       ],
       "direction": "跟强队(主 达拉斯独行侠)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.5,
       "hotFlag": true,
@@ -309,7 +385,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2042982",
@@ -364,7 +443,7 @@
         }
       ],
       "direction": "跟强队(客 波士顿凯尔特人)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.3,
       "hotFlag": true,
@@ -378,7 +457,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043086",
@@ -442,7 +524,7 @@
         }
       ],
       "direction": "跟强队(主 波特兰开拓者)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.29,
       "hotFlag": true,
@@ -456,7 +538,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043035",
@@ -511,7 +596,7 @@
         }
       ],
       "direction": "跟强队(主 迪拜)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.26,
       "hotFlag": true,
@@ -525,7 +610,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043077",
@@ -589,7 +677,7 @@
         }
       ],
       "direction": "跟强队(主 多伦多猛龙)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.26,
       "hotFlag": true,
@@ -603,7 +691,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2042894",
@@ -658,7 +749,7 @@
         }
       ],
       "direction": "跟强队(主 底特律活塞)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.36,
       "hotFlag": true,
@@ -672,7 +763,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043079",
@@ -736,7 +830,7 @@
         }
       ],
       "direction": "跟强队(主 波士顿凯尔特人)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.26,
       "hotFlag": true,
@@ -750,7 +844,10 @@
         "verdict": "一盘大热主·北单分歧→降档"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043034",
@@ -814,7 +911,7 @@
         }
       ],
       "direction": "跟强队(主 丹佛掘金)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.32,
       "hotFlag": true,
@@ -828,7 +925,10 @@
         "verdict": "一盘大热主·北单分歧→降档"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043042",
@@ -883,7 +983,7 @@
         }
       ],
       "direction": "跟强队(主 孟菲斯灰熊)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.37,
       "hotFlag": true,
@@ -897,7 +997,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043044",
@@ -952,7 +1055,7 @@
         }
       ],
       "direction": "跟强队(主 金州勇士)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.3,
       "hotFlag": true,
@@ -966,7 +1069,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043083",
@@ -1030,7 +1136,7 @@
         }
       ],
       "direction": "跟强队(主 圣安东尼奥马刺)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.43,
       "hotFlag": true,
@@ -1044,7 +1150,10 @@
         "verdict": "一盘大热主·北单分歧→降档"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043140",
@@ -1100,7 +1209,7 @@
         }
       ],
       "direction": "跟强队(主 夏洛特黄蜂)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.28,
       "hotFlag": true,
@@ -1114,7 +1223,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2042977",
@@ -1178,7 +1290,7 @@
         }
       ],
       "direction": "跟强队(主 迈阿密热火)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.52,
       "hotFlag": true,
@@ -1192,7 +1304,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2042963",
@@ -1256,7 +1371,7 @@
         }
       ],
       "direction": "跟强队(主 明尼苏达森林狼)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.43,
       "hotFlag": true,
@@ -1270,7 +1385,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2043154",
@@ -1326,7 +1444,7 @@
         }
       ],
       "direction": "跟强队(客 洛杉矶湖人)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.36,
       "hotFlag": true,
@@ -1340,7 +1458,10 @@
         "verdict": "一盘大热客·北单共振→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2043160",
@@ -1396,7 +1517,7 @@
         }
       ],
       "direction": "跟强队(客 丹佛掘金)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.34,
       "hotFlag": true,
@@ -1410,7 +1531,10 @@
         "verdict": "一盘大热客·北单共振→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2042983",
@@ -1474,7 +1598,7 @@
         }
       ],
       "direction": "跟强队(客 孟菲斯灰熊)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.65,
       "hotFlag": true,
@@ -1488,7 +1612,10 @@
         "verdict": "一盘大热客·北单共振→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2042873",
@@ -1535,7 +1662,7 @@
         }
       ],
       "direction": "跟强队(客 费内巴切)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.26,
       "hotFlag": true,
@@ -1549,7 +1676,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043051",
@@ -1596,7 +1726,7 @@
         }
       ],
       "direction": "跟强队(客 波黑)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.28,
       "hotFlag": true,
@@ -1610,7 +1740,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2042968",
@@ -1657,7 +1790,7 @@
         }
       ],
       "direction": "跟强队(主 拉科鲁尼亚)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.28,
       "hotFlag": true,
@@ -1671,7 +1804,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043159",
@@ -1718,7 +1854,7 @@
         }
       ],
       "direction": "跟强队(主 底特律活塞)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.29,
       "hotFlag": true,
@@ -1732,7 +1868,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043071",
@@ -1779,7 +1918,7 @@
         }
       ],
       "direction": "跟强队(主 斯洛文尼亚)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.29,
       "hotFlag": true,
@@ -1793,7 +1932,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043076",
@@ -1840,7 +1982,7 @@
         }
       ],
       "direction": "跟强队(客 费城76人)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.3,
       "hotFlag": true,
@@ -1854,7 +1996,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2042892",
@@ -1909,7 +2054,7 @@
         }
       ],
       "direction": "跟强队(主 贝尔格莱德游击)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.42,
       "hotFlag": true,
@@ -1923,7 +2068,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2042899",
@@ -1978,7 +2126,7 @@
         }
       ],
       "direction": "跟强队(客 菲尼克斯太阳)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.55,
       "hotFlag": true,
@@ -1992,7 +2140,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2042989",
@@ -2047,7 +2198,7 @@
         }
       ],
       "direction": "跟强队(客 菲尼克斯太阳)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.66,
       "hotFlag": true,
@@ -2061,7 +2212,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2042978",
@@ -2125,7 +2279,7 @@
         }
       ],
       "direction": "跟强队(客 奥兰多魔术)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.51,
       "hotFlag": true,
@@ -2139,7 +2293,10 @@
         "verdict": "一盘大热客·北单分歧→降档"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043155",
@@ -2195,7 +2352,7 @@
         }
       ],
       "direction": "跟强队(主 圣安东尼奥马刺)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.32,
       "hotFlag": true,
@@ -2209,7 +2366,10 @@
         "verdict": "一盘大热主·北单分歧→降档"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043075",
@@ -2273,7 +2433,7 @@
         }
       ],
       "direction": "跟强队(主 纽约尼克斯)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.62,
       "hotFlag": true,
@@ -2287,7 +2447,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2042984",
@@ -2351,7 +2514,7 @@
         }
       ],
       "direction": "跟强队(主 费城76人)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.85,
       "hotFlag": true,
@@ -2365,7 +2528,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2042852",
@@ -2421,7 +2587,7 @@
         }
       ],
       "direction": "跟强队(客 纽约尼克斯)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.44,
       "hotFlag": true,
@@ -2435,7 +2601,10 @@
         "verdict": "一盘大热客·北单共振→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2043032",
@@ -2499,7 +2668,7 @@
         }
       ],
       "direction": "跟强队(客 底特律活塞)",
-      "advice": "三盘资金共振确认·强队方向加分(命中率高但ROI仍负，仅强度参考不构成独立投注理由)",
+      "advice": "资金确认层：heat≥2 且强方赔率>1.25（训练/留出同向正ROI，n<40仅展示不进下注引擎）",
       "deepOddsRisk": false,
       "strongOdds": 1.77,
       "hotFlag": true,
@@ -2513,7 +2682,10 @@
         "verdict": "一盘大热客·北单共振→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "资金确认(heat≥2且强方赔率>1.25)"
     },
     {
       "id": "2042889",
@@ -2560,7 +2732,7 @@
         }
       ],
       "direction": "跟强队(主 维尔茨堡)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.31,
       "hotFlag": true,
@@ -2574,7 +2746,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2042950",
@@ -2621,7 +2796,7 @@
         }
       ],
       "direction": "跟强队(主 塔斯马尼亚跳蚁)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.33,
       "hotFlag": true,
@@ -2635,7 +2810,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2042967",
@@ -2682,7 +2860,7 @@
         }
       ],
       "direction": "跟强队(主 奥布拉多伊罗)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.36,
       "hotFlag": true,
@@ -2696,7 +2874,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043050",
@@ -2743,7 +2924,7 @@
         }
       ],
       "direction": "跟强队(主 意大利)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.37,
       "hotFlag": true,
@@ -2757,7 +2938,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2043152",
@@ -2804,7 +2988,7 @@
         }
       ],
       "direction": "跟强队(主 黎巴嫩)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.4,
       "hotFlag": true,
@@ -2818,7 +3002,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2042985",
@@ -2865,7 +3052,7 @@
         }
       ],
       "direction": "跟强队(客 俄克拉荷马城雷霆)",
-      "advice": null,
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.4,
       "hotFlag": true,
@@ -2879,7 +3066,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
       "id": "2042871",
@@ -2940,7 +3130,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043036",
@@ -3001,7 +3194,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043045",
@@ -3070,7 +3266,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043081",
@@ -3139,7 +3338,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043031",
@@ -3208,7 +3410,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2042875",
@@ -3263,7 +3468,10 @@
       "heatScore": 1,
       "overheatFade": null,
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043180",
@@ -3324,7 +3532,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043054",
@@ -3385,7 +3596,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043038",
@@ -3447,7 +3661,10 @@
       "heatScore": 1,
       "overheatFade": null,
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043070",
@@ -3508,7 +3725,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043072",
@@ -3562,7 +3782,10 @@
       "heatScore": 1,
       "overheatFade": null,
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043082",
@@ -3624,7 +3847,10 @@
       "heatScore": 1,
       "overheatFade": null,
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2042853",
@@ -3685,7 +3911,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043085",
@@ -3763,7 +3992,10 @@
         "verdict": "一盘大热主·北单分歧→降档"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2042891",
@@ -3832,7 +4064,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043162",
@@ -3893,7 +4128,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043163",
@@ -3954,7 +4192,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2042848",
@@ -4015,7 +4256,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043164",
@@ -4076,7 +4320,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043141",
@@ -4130,7 +4377,10 @@
       "heatScore": 1,
       "overheatFade": null,
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2042878",
@@ -4184,7 +4434,10 @@
       "heatScore": 1,
       "overheatFade": null,
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2043039",
@@ -4254,7 +4507,10 @@
         "verdict": "一盘大热主·北单分歧→降档"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2042979",
@@ -4323,7 +4579,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "普通观察"
     },
     {
       "id": "2042955",
@@ -4401,7 +4660,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043078",
@@ -4479,7 +4741,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042980",
@@ -4557,7 +4822,10 @@
         "verdict": "一盘大热客·北单共振→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043142",
@@ -4627,7 +4895,10 @@
         "verdict": "一盘大热客·北单共振→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042856",
@@ -4697,7 +4968,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042855",
@@ -4767,7 +5041,10 @@
         "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": true
+      "resonant": true,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043172",
@@ -4828,7 +5105,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042971",
@@ -4889,7 +5169,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042975",
@@ -4950,7 +5233,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042898",
@@ -5019,7 +5305,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043068",
@@ -5080,7 +5369,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042957",
@@ -5141,7 +5433,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042962",
@@ -5204,7 +5499,10 @@
       "heatScore": null,
       "overheatFade": null,
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043053",
@@ -5265,7 +5563,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043149",
@@ -5326,7 +5627,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043143",
@@ -5387,7 +5691,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042874",
@@ -5448,7 +5755,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043161",
@@ -5509,7 +5819,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042877",
@@ -5570,7 +5883,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043151",
@@ -5631,7 +5947,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043043",
@@ -5692,7 +6011,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043046",
@@ -5753,7 +6075,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042981",
@@ -5814,7 +6139,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042900",
@@ -5877,7 +6205,10 @@
       "heatScore": null,
       "overheatFade": null,
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043165",
@@ -5938,7 +6269,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043048",
@@ -5999,7 +6333,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042851",
@@ -6060,7 +6397,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043028",
@@ -6129,7 +6469,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042987",
@@ -6207,7 +6550,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043073",
@@ -6268,7 +6614,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042988",
@@ -6329,7 +6678,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042888",
@@ -6398,7 +6750,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043166",
@@ -6459,7 +6814,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042952",
@@ -6520,7 +6878,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042986",
@@ -6598,7 +6959,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042895",
@@ -6659,7 +7023,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043084",
@@ -6737,7 +7104,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042974",
@@ -6798,7 +7168,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042872",
@@ -6859,7 +7232,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042846",
@@ -6920,7 +7296,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043033",
@@ -6998,7 +7377,10 @@
         "verdict": "一盘大热客·北单分歧→降档"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043168",
@@ -7059,7 +7441,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043052",
@@ -7120,7 +7505,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042951",
@@ -7181,7 +7569,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042876",
@@ -7242,7 +7633,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042959",
@@ -7303,7 +7697,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043175",
@@ -7364,7 +7761,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043148",
@@ -7425,7 +7825,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042956",
@@ -7486,7 +7889,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042973",
@@ -7547,7 +7953,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043176",
@@ -7617,7 +8026,10 @@
         "verdict": "一盘大热客·北单分歧→降档"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043069",
@@ -7678,7 +8090,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043047",
@@ -7739,7 +8154,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042953",
@@ -7800,7 +8218,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042954",
@@ -7861,7 +8282,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042849",
@@ -7922,7 +8346,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043156",
@@ -7983,7 +8410,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043147",
@@ -8044,7 +8474,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2042970",
@@ -8105,7 +8538,10 @@
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
       "id": "2043157",
@@ -8166,7 +8602,10 @@
         "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
-      "resonant": false
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
     }
   ]
 }
