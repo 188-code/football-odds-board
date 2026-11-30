@@ -6,7 +6,7 @@
 'use strict';
 /* UI 版本戳（供线上验收 grep 用；engine.js 有 ENGINE_V，前端这一侧原本没有版本标记，
    「改动到底上线没有」只能靠源码特征串猜，这里补一个明确的）。 */
-const UI_V = '2026-11-29-赛前档位锁定-v30';   // ★ v30：赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
+const UI_V = '2026-11-30-浅主让观察标-v31';   // ★ v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
 /* ★ 2026-11-27 v19~v21：精选/优选标签的 tid 索引。__TRI_ELITE__ 是异步 gzip 注入，
    到达后建索引并触发一次卡片增量刷新（只更新标签，不重建整页）。
    v21 增 upS/upA/upN：赛前候选（未来场未结算），只在资金板展示，不进命中/ROI 分母。 */
@@ -30,6 +30,38 @@ function _buildTriEliteTag(){
     });
     T.ready = true;
   }catch(e){}
+}
+/* ★★ 2026-11-30 v31：独立观察标记 —— 浅盘主让 +0.25。
+   依据：11-28/29 S/A 已结算 23 场里，hcap=+0.25（主让球半/一？按真实盘口数值 0.25）
+   18 场 15 中 = 83.3%，z=2.07；时间训练段 70% / 留出段 100%(n=8)，最近两天 7/7。
+   ★ 铁律：纯展示提示，不进 S/A 判定、不改 recDir/方向、不进结算/命中率/ROI 分母、非下注指令；
+     n=18 仍属小样本，只做观察加权，禁止据此满仓或替代原档位。 */
+const TRI_SHALLOW_OBS = { hcap: 0.25, n: 18, hit: 15, z: 2.07, holdout: '8/8', recent: '7/7' };
+function triShallowObsPill(hcap){
+  try{
+    const v = (hcap === null || hcap === undefined || hcap === '') ? NaN : Number(hcap);
+    if (!Number.isFinite(v) || Math.abs(v - TRI_SHALLOW_OBS.hcap) > 0.0001) return '';
+    const tip = '独立观察标·浅盘主让+0.25：11-28/29 S/A ' + TRI_SHALLOW_OBS.hit + '/' + TRI_SHALLOW_OBS.n
+      + ' (' + Math.round(100*TRI_SHALLOW_OBS.hit/TRI_SHALLOW_OBS.n) + '%) z=' + TRI_SHALLOW_OBS.z
+      + '，训练70%/留出' + TRI_SHALLOW_OBS.holdout + '，最近两天' + TRI_SHALLOW_OBS.recent
+      + '。⚠ n小·仅观察加权，不改S/A判定/方向/结算/分母，非下注指令';
+    return '<span class="pill" data-shallow-home-obs="1" style="color:#0f766e;border-color:#0f766e;font-weight:800;margin-left:6px" title="' + esc(tip) + '">浅主让+0.25·观察</span>';
+  }catch(e){ return ''; }
+}
+function triShallowHcapOf(src, tid){
+  const pick = v => (v === null || v === undefined || v === '') ? null : (Number.isFinite(+v) ? +v : null);
+  let v = pick(src && src.realHcap);
+  if (v === null) v = pick(src && src.hcap);
+  if (v !== null) return v;
+  try{
+    const T = window._triEliteTag || {}, k = String(tid || '');
+    const pools = [T.elite, T.prefer, T.near, T.upS, T.upA, T.upN, T.pS, T.pA, T.pN];
+    for (const pool of pools){
+      const r = pool && pool[k];
+      if (r && (v = pick(r.hcap)) !== null) return v;
+    }
+  }catch(e){}
+  return null;
 }
 /* ★★ 2026-11-16 纯2盘「反北单净Δ」观察方向 —— 全局轻量版（实时板按 tid 读 tri_trail）。
    只读 __TRI_TRAIL__ 的 bd.net / eu.net，与回测 bNet 同口径（79场零差异已核对）。
@@ -8880,8 +8912,11 @@ function fundplateHistoryHTML(){
       else if (T.pS[tid])     { code='pS';  label='★S级精选·待结算'; col='#f59e0b'; title='S级精选：赛前已锁定档位，已开赛未结算；沿用赛前判断，不进业绩/命中率分母'; }
       else if (T.pA[tid])     { code='pA';  label='★A级优选·待结算'; col='#2563eb'; title='A级优选：赛前已锁定档位，已开赛未结算；沿用赛前判断，不进业绩/命中率分母'; }
       else if (T.pN[tid])     { code='pN';  label='准精选·待结算';   col='#7c3aed'; title='准精选：赛前已锁定档位，已开赛未结算；沿用赛前判断，不进业绩/命中率分母'; }
-      if (!code) return '';
-      return '<span data-fp-elite-tag="'+code+'" class="pill" style="color:'+col+';border-color:'+col+';font-weight:800;margin-left:6px" title="'+esc(title)+'">'+label+'</span>';
+      /* ★ v31：+0.25 浅主让独立观察标——追加在 S/A 主标签之后；无 S/A 档位也照常提示。
+         只拼 HTML 字符串，不碰 code/label、不碰任何判定与分母。 */
+      const obs = triShallowObsPill(triShallowHcapOf(e, tid));
+      if (!code) return obs;
+      return '<span data-fp-elite-tag="'+code+'" class="pill" style="color:'+col+';border-color:'+col+';font-weight:800;margin-left:6px" title="'+esc(title)+'">'+label+'</span>' + obs;
     }catch(_e){ return ''; }
   };
   const H = (typeof window !== 'undefined' && window.__FUNDPLATE_HISTORY__) || {};
@@ -11101,10 +11136,11 @@ function triEliteRowsHTML(rows, withWhy, tier){
   /* ★ v19：每行首列打「精选/优选」标签，tier 由调用方给定；无 tier 时按行字段兜底 */
   const _tag = r => {
     const t = tier || (r.elite ? 'S' : (r.prefer ? 'A' : (r.near ? 'N' : '')));
-    if (t === 'S') return '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" data-tri-elite-tag="S">★S级精选</span>';
-    if (t === 'A') return '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" data-tri-elite-tag="A">★A级优选</span>';
-    if (t === 'N') return '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" data-tri-elite-tag="N">准精选</span>';
-    return '<span style="opacity:.4">—</span>';
+    const obs = triShallowObsPill(triShallowHcapOf(r, r && r.tid));
+    if (t === 'S') return '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" data-tri-elite-tag="S">★S级精选</span>' + obs;
+    if (t === 'A') return '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" data-tri-elite-tag="A">★A级优选</span>' + obs;
+    if (t === 'N') return '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" data-tri-elite-tag="N">准精选</span>' + obs;
+    return '<span style="opacity:.4">—</span>' + obs;
   };
   /* ★ 2026-11-28 v27：精选复盘池队名/联赛/方向文案是 gqj2 裸 PUA 码点（"冠忠\ue966区"），
      此前直接 esc(r.home) 输出 → 方块乱码。统一走 decodeName（engine.js 全局，幂等）还原。 */
@@ -11157,7 +11193,8 @@ function renderTriElite(){
     + '<h3>A级优选（两盘齐·浅盘·有方向；含S级）</h3>' + triEliteRowsHTML(d.prefer || [], false, 'A')
     + '<h3>准精选（两盘齐·非三盘，不冒称合流）</h3>' + triEliteRowsHTML(d.near || [], false, 'N')
     + '<h3>旧正式强推但未进精选</h3>' + triEliteRowsHTML(d.formalRejected || [], true, '')
-    + '<p class="note" style="margin-top:10px"><b>边界：</b>两级都是小样本（S级训练4/留出4，优选留出'+((pfH.settled)||0)+'场），只做逐场复盘与展示，<b>不并入主账KPI，不改冻结方向，不放量</b>。</p>';
+    + '<p class="note" style="margin-top:10px"><b>边界：</b>两级都是小样本（S级训练4/留出4，优选留出'+((pfH.settled)||0)+'场），只做逐场复盘与展示，<b>不并入主账KPI，不改冻结方向，不放量</b>。'
+    + '<br><b style="color:#0f766e">浅主让+0.25·观察：</b>11-28/29 S/A 中 18 场 15 中（83.3%，z=2.07，训练70%/留出8/8，最近两天7/7）；这是<b>独立观察标记</b>，n=18 小样本，不参与 S/A 判定/冻结方向/结算/命中率分母，非下注指令。</p>';
 }
 function openTriElite(){
   const m = $('triEliteModal'); if(m) m.classList.add('show');
@@ -17784,13 +17821,17 @@ function _triEliteBadge(m){
   try{
     const T = window._triEliteTag; if(!T || !T.ready) return '';
     const tid = String(m && m.tid);
-    if (T.elite[tid])  return '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" title="S级精选三盘合流：三端齐+方向+浅盘+资金/序列合流；训练4/4·留出3/4，小样本不放量">★S级精选</span>';
-    if (T.prefer[tid]) return '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" title="A级优选：两盘齐+浅盘+有方向（S级⊂优选）；全期60%·训练60.6%·留出57.1%，是已知浅盘边的扩大复用，不放量">★A级优选</span>';
-    if (T.near[tid])   return '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" title="准精选：两盘齐但非三盘，不冒称三盘合流">准精选</span>';
+    let main = '';
+    if (T.elite[tid])  main = '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" title="S级精选三盘合流：三端齐+方向+浅盘+资金/序列合流；训练4/4·留出3/4，小样本不放量">★S级精选</span>';
+    else if (T.prefer[tid]) main = '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" title="A级优选：两盘齐+浅盘+有方向（S级⊂优选）；全期60%·训练60.6%·留出57.1%，是已知浅盘边的扩大复用，不放量">★A级优选</span>';
+    else if (T.near[tid])   main = '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" title="准精选：两盘齐但非三盘，不冒称三盘合流">准精选</span>';
     /* ★ v30：赛前锁档承接——已开赛未结算仍显示原档位，标注待结算，不进分母。 */
-    if (T.pS[tid])     return '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" title="S级精选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">★S级精选·待结算</span>';
-    if (T.pA[tid])     return '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" title="A级优选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">★A级优选·待结算</span>';
-    if (T.pN[tid])     return '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" title="准精选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">准精选·待结算</span>';
+    else if (T.pS[tid])     main = '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" title="S级精选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">★S级精选·待结算</span>';
+    else if (T.pA[tid])     main = '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" title="A级优选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">★A级优选·待结算</span>';
+    else if (T.pN[tid])     main = '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" title="准精选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">准精选·待结算</span>';
+    if (!main) return '';
+    /* ★ v31：独立观察标只作为第二枚 pill 追加；主标签判定与 data-tri-elite-tag 不变。 */
+    return main + triShallowObsPill(triShallowHcapOf(m, tid));
   }catch(e){}
   return '';
 }
@@ -17847,7 +17888,7 @@ function _triEliteHistoryHTML(){
           + '<td>'+esc(home)+' vs '+esc(away)+'</td>'
           + '<td style="opacity:.8">'+esc(lgn)+'</td>'
           + '<td style="max-width:260px">'+esc(String(r.dir||'').slice(0,34))+'</td>'
-          + '<td>'+esc(r.hcap==null?'—':r.hcap)+'</td>'
+          + '<td>'+esc(r.hcap==null?'—':r.hcap)+triShallowObsPill(triShallowHcapOf(r, r && r.tid))+'</td>'
           + '<td>'+esc(r.heatScore)+' / '+esc(sig)+'</td>'
           + '<td>'+res+'</td></tr>';
       }
