@@ -25370,7 +25370,7 @@
    "kickoff": "2026-11-30T09:30:00+08:00",
    "kickTs": 1796002200,
    "firstSeen": 1796000408,
-   "lastSeen": 1796000410,
+   "lastSeen": 1796001311,
    "pre": true,
    "home": "金州勇士",
    "away": "洛杉矶快船",
@@ -25421,7 +25421,7 @@
    "kickoff": "2026-11-30T09:30:00+08:00",
    "kickTs": 1796002200,
    "firstSeen": 1796000408,
-   "lastSeen": 1796000410,
+   "lastSeen": 1796001311,
    "pre": true,
    "home": "金州勇士",
    "away": "洛杉矶快船",
@@ -25467,7 +25467,7 @@
    "kickoff": "2026-11-30T09:30:00+08:00",
    "kickTs": 1796002200,
    "firstSeen": 1796000408,
-   "lastSeen": 1796000410,
+   "lastSeen": 1796001311,
    "pre": true,
    "home": "金州勇士",
    "away": "洛杉矶快船",
@@ -25513,7 +25513,7 @@
    "kickoff": "2026-11-30T10:00:00+08:00",
    "kickTs": 1796004000,
    "firstSeen": 1796000408,
-   "lastSeen": 1796000410,
+   "lastSeen": 1796001311,
    "pre": true,
    "home": "萨克拉门托国王",
    "away": "明尼苏达森林狼",
@@ -25564,7 +25564,7 @@
    "kickoff": "2026-11-30T10:00:00+08:00",
    "kickTs": 1796004000,
    "firstSeen": 1796000408,
-   "lastSeen": 1796000410,
+   "lastSeen": 1796001311,
    "pre": true,
    "home": "萨克拉门托国王",
    "away": "明尼苏达森林狼",
@@ -25610,7 +25610,7 @@
    "kickoff": "2026-11-30T10:00:00+08:00",
    "kickTs": 1796004000,
    "firstSeen": 1796000408,
-   "lastSeen": 1796000410,
+   "lastSeen": 1796001311,
    "pre": true,
    "home": "萨克拉门托国王",
    "away": "明尼苏达森林狼",
@@ -41205,11 +41205,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728389 纽约尼克斯-亚特兰大老鹰 101-126 | 队名严格配对(日期±2天/开赛±18h) | calc:101-126 → away",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -41230,7 +41230,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T11:15:03+08:00",
     "frames": 1
-   }
+   },
+   "finalScore": "101-126"
   },
   "2043158:hdc": {
    "id": "2043158",
@@ -41262,11 +41263,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728389 纽约尼克斯-亚特兰大老鹰 101-126 | 队名严格配对(日期±2天/开赛±18h) | calc:101-6.5=94.5 vs 126 → away",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -41313,7 +41314,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T21:45:03+08:00",
     "frames": 3
-   }
+   },
+   "finalScore": "101-126"
   },
   "2043158:hilo": {
    "id": "2043158",
@@ -41345,11 +41347,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "win",
+   "pl": 0.7,
+   "settleSrc": "球探完场比分 results_t7 sid=728389 纽约尼克斯-亚特兰大老鹰 101-126 | 队名严格配对(日期±2天/开赛±18h) | calc:101+126=227 vs 217.5 → over",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -41396,7 +41398,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T18:00:03+08:00",
     "frames": 3
-   }
+   },
+   "finalScore": "101-126"
   },
   "2043159:mnl": {
    "id": "2043159",
@@ -41428,11 +41431,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728388 底特律活塞-奥兰多魔术 92-97 | 队名严格配对(日期±2天/开赛±18h) | calc:92-97 → away",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -41453,7 +41456,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T11:15:03+08:00",
     "frames": 1
-   }
+   },
+   "finalScore": "92-97"
   },
   "2043159:hdc": {
    "id": "2043159",
@@ -41485,11 +41489,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728388 底特律活塞-奥兰多魔术 92-97 | 队名严格配对(日期±2天/开赛±18h) | calc:92-5.5=86.5 vs 97 → away",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -41588,7 +41592,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T22:30:03+08:00",
     "frames": 7
-   }
+   },
+   "finalScore": "92-97"
   },
   "2043159:hilo": {
    "id": "2043159",
@@ -41620,11 +41625,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728388 底特律活塞-奥兰多魔术 92-97 | 队名严格配对(日期±2天/开赛±18h) | calc:92+97=189 vs 208.5 → under",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -41671,7 +41676,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T22:00:03+08:00",
     "frames": 3
-   }
+   },
+   "finalScore": "92-97"
   },
   "2043160:mnl": {
    "id": "2043160",
@@ -41703,11 +41709,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728390 多伦多猛龙-丹佛掘金 98-95 | 队名严格配对(日期±2天/开赛±18h) | calc:98-95 → home",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -41767,7 +41773,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T21:45:03+08:00",
     "frames": 4
-   }
+   },
+   "finalScore": "98-95"
   },
   "2043160:hdc": {
    "id": "2043160",
@@ -41799,11 +41806,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "win",
+   "pl": 0.7,
+   "settleSrc": "球探完场比分 results_t7 sid=728390 多伦多猛龙-丹佛掘金 98-95 | 队名严格配对(日期±2天/开赛±18h) | calc:98+3.5=101.5 vs 95 → home",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -41889,7 +41896,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T20:45:03+08:00",
     "frames": 6
-   }
+   },
+   "finalScore": "98-95"
   },
   "2043160:hilo": {
    "id": "2043160",
@@ -41921,11 +41929,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728390 多伦多猛龙-丹佛掘金 98-95 | 队名严格配对(日期±2天/开赛±18h) | calc:98+95=193 vs 223.5 → under",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -42037,7 +42045,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T23:00:03+08:00",
     "frames": 8
-   }
+   },
+   "finalScore": "98-95"
   },
   "2043161:mnl": {
    "id": "2043161",
@@ -42069,11 +42078,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728994 波特兰开拓者-新奥尔良鹈鹕 83-90 | 队名严格配对(日期±2天/开赛±18h) | calc:83-90 → away",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -42094,7 +42103,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T11:15:03+08:00",
     "frames": 1
-   }
+   },
+   "finalScore": "83-90"
   },
   "2043161:hdc": {
    "id": "2043161",
@@ -42126,11 +42136,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728994 波特兰开拓者-新奥尔良鹈鹕 83-90 | 队名严格配对(日期±2天/开赛±18h) | calc:83-9.5=73.5 vs 90 → away",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -42203,7 +42213,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T21:15:03+08:00",
     "frames": 5
-   }
+   },
+   "finalScore": "83-90"
   },
   "2043161:hilo": {
    "id": "2043161",
@@ -42235,11 +42246,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-11-29T11:15:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728994 波特兰开拓者-新奥尔良鹈鹕 83-90 | 队名严格配对(日期±2天/开赛±18h) | calc:83+90=173 vs 228.5 → under",
+   "settledAt": 1796001311,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1795922103,
@@ -42325,7 +42336,8 @@
     "first": "2026-11-29T11:15:03+08:00",
     "last": "2026-11-29T20:00:03+08:00",
     "frames": 6
-   }
+   },
+   "finalScore": "83-90"
   },
   "2043162:mnl": {
    "id": "2043162",
@@ -42791,67 +42803,67 @@
   }
  },
  "summary": {
-  "updatedAt": 1796000410,
+  "updatedAt": 1796001311,
   "srcUsed": "cloud_app basket_heat.json(离线兜底)(竞彩真实报价·赛前冻结)",
   "ruleV": "basket_odds_lean_observe_1",
   "total": 485,
-  "settled": 388,
-  "pending": 97,
+  "settled": 400,
+  "pending": 85,
   "pre": 485,
   "post": 0,
   "all": {
-   "n": 388,
-   "win": 173,
-   "lose": 215,
+   "n": 400,
+   "win": 175,
+   "lose": 225,
    "push": 0,
-   "hit": 44.6,
-   "roi": -32.1,
-   "se": 5.1,
+   "hit": 43.8,
+   "roi": -33.3,
+   "se": 5,
    "significant": true,
    "crossZero": false
   },
   "byPick": {
    "主胜": {
-    "n": 75,
+    "n": 78,
     "win": 40,
-    "lose": 35,
+    "lose": 38,
     "push": 0,
-    "hit": 53.3,
-    "roi": -32.7,
-    "se": 11.5,
+    "hit": 51.3,
+    "roi": -35.2,
+    "se": 11.3,
     "significant": true,
     "crossZero": false
    },
    "让分主胜": {
-    "n": 105,
-    "win": 46,
-    "lose": 59,
+    "n": 109,
+    "win": 47,
+    "lose": 62,
     "push": 0,
-    "hit": 43.8,
-    "roi": -26.7,
-    "se": 9.8,
+    "hit": 43.1,
+    "roi": -27.8,
+    "se": 9.6,
     "significant": true,
     "crossZero": false
    },
    "大分": {
-    "n": 133,
-    "win": 44,
-    "lose": 89,
+    "n": 137,
+    "win": 45,
+    "lose": 92,
     "push": 0,
-    "hit": 33.1,
-    "roi": -44.5,
-    "se": 8.7,
+    "hit": 32.8,
+    "roi": -44.8,
+    "se": 8.5,
     "significant": true,
     "crossZero": false
    },
    "客胜": {
-    "n": 45,
+    "n": 46,
     "win": 27,
-    "lose": 18,
+    "lose": 19,
     "push": 0,
-    "hit": 60,
-    "roi": -20.7,
-    "se": 14.9,
+    "hit": 58.7,
+    "roi": -22.4,
+    "se": 14.7,
     "significant": true,
     "crossZero": false
    },
@@ -42880,35 +42892,35 @@
   },
   "byMarket": {
    "mnl": {
-    "n": 120,
+    "n": 124,
     "win": 67,
-    "lose": 53,
+    "lose": 57,
     "push": 0,
-    "hit": 55.8,
-    "roi": -28.2,
-    "se": 9.1,
+    "hit": 54,
+    "roi": -30.5,
+    "se": 9,
     "significant": true,
     "crossZero": false
    },
    "hdc": {
-    "n": 134,
-    "win": 61,
-    "lose": 73,
+    "n": 138,
+    "win": 62,
+    "lose": 76,
     "push": 0,
-    "hit": 45.5,
-    "roi": -24.2,
-    "se": 8.6,
+    "hit": 44.9,
+    "roi": -25.1,
+    "se": 8.5,
     "significant": true,
     "crossZero": false
    },
    "hilo": {
-    "n": 134,
-    "win": 45,
-    "lose": 89,
+    "n": 138,
+    "win": 46,
+    "lose": 92,
     "push": 0,
-    "hit": 33.6,
-    "roi": -43.6,
-    "se": 8.6,
+    "hit": 33.3,
+    "roi": -44,
+    "se": 8.5,
     "significant": true,
     "crossZero": false
    }
@@ -43047,26 +43059,26 @@
     "crossZero": false
    },
    "2026-11-30": {
-    "n": 33,
-    "win": 13,
-    "lose": 20,
+    "n": 45,
+    "win": 15,
+    "lose": 30,
     "push": 0,
-    "hit": 39.4,
-    "roi": -45.2,
-    "se": 17.4,
-    "significant": false,
+    "hit": 33.3,
+    "roi": -52.3,
+    "se": 14.9,
+    "significant": true,
     "crossZero": false
    }
   },
   "byRuleV": {
    "basket_odds_lean_observe_1": {
-    "n": 388,
-    "win": 173,
-    "lose": 215,
+    "n": 400,
+    "win": 175,
+    "lose": 225,
     "push": 0,
-    "hit": 44.6,
-    "roi": -32.1,
-    "se": 5.1,
+    "hit": 43.8,
+    "roi": -33.3,
+    "se": 5,
     "significant": true,
     "crossZero": false
    }
