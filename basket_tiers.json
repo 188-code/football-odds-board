@@ -1,12 +1,12 @@
 {
   "version": "basket_tier_overheatref_deepguard_20261125",
-  "updated": "2026-11-30T04:15:04.610Z",
+  "updated": "2026-11-30T05:16:26.046Z",
   "summary": {
-    "total": 123,
+    "total": 122,
     "byTier": {
       "强推": 13,
       "精选": 17,
-      "优选": 34,
+      "优选": 33,
       "观察": 59
     },
     "byDay": {
@@ -23,13 +23,13 @@
       "2026-11-24": 7,
       "2026-11-19": 1,
       "2026-11-18": 8,
-      "2026-12-01": 6
+      "2026-12-01": 5
     },
-    "withLine": 123,
+    "withLine": 122,
     "settledByLine": 46,
     "deepOddsGuard": 59,
-    "withOverheatFade": 115,
-    "overheatConflict": 115,
+    "withOverheatFade": 114,
+    "overheatConflict": 114,
     "tierStat": {
       "强推": {
         "n": 13,
@@ -58,7 +58,7 @@
         }
       },
       "优选": {
-        "n": 34,
+        "n": 33,
         "mnl": {
           "n": 10,
           "hit": 7,
@@ -3764,65 +3764,6 @@
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热客·仅一盘→站对面(主)"
-      }
-    },
-    {
-      "id": "2043167",
-      "day": "2026-12-01",
-      "league": "男篮世界杯预选赛",
-      "home": "匈牙利",
-      "away": "斯洛文尼亚",
-      "kickTs": 1796058000,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "匈牙利",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 55.8,
-      "blendP": 55.8,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.52,
-        "jcMnl": {
-          "home": 1.52,
-          "away": 1.92
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": -2.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-30T11:25:29+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 55.8,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 匈牙利)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.52,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "斯洛文尼亚",
-        "text": "过热反向·站客 斯洛文尼亚",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
       }
     },
     {
