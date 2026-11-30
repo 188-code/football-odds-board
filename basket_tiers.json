@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_overheatref_deepguard_20261125",
-  "updated": "2026-11-30T21:54:31.865Z",
+  "updated": "2026-11-30T22:55:47.558Z",
   "summary": {
     "total": 123,
     "byTier": {
@@ -7188,74 +7188,6 @@
       }
     },
     {
-      "id": "2043176",
-      "day": "2026-12-01",
-      "league": "美国职业篮球联盟",
-      "home": "布鲁克林篮网",
-      "away": "俄克拉荷马城雷霆",
-      "kickTs": 1796085000,
-      "tier": "观察",
-      "hot": "away",
-      "hotName": "俄克拉荷马城雷霆",
-      "pickSide": "away",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": true,
-      "lineSpread": 0,
-      "strongP": 74.4,
-      "blendP": 69.9,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.14,
-        "jcMnl": {
-          "home": 3.32,
-          "away": 1.14
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 2.55,
-          "away": 1.64,
-          "line": "7.5"
-        }
-      },
-      "line": 8.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-11-30T11:10:18+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 25.6,
-          "hot": "away"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 39.1,
-          "hot": "away"
-        }
-      ],
-      "direction": "跟强队(客 俄克拉荷马城雷霆)",
-      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
-      "deepOddsRisk": true,
-      "strongOdds": 1.14,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "布鲁克林篮网",
-        "text": "过热反向·站主 布鲁克林篮网",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热客·北单分歧→降档"
-      }
-    },
-    {
       "id": "2042856",
       "day": "2026-11-18",
       "league": "美国职业篮球联盟",
@@ -7321,6 +7253,74 @@
         "sameAsOurs": false,
         "heatScore": 2,
         "verdict": "一盘大热主·北单共振→站对面(客)"
+      }
+    },
+    {
+      "id": "2043176",
+      "day": "2026-12-01",
+      "league": "美国职业篮球联盟",
+      "home": "布鲁克林篮网",
+      "away": "俄克拉荷马城雷霆",
+      "kickTs": 1796085000,
+      "tier": "观察",
+      "hot": "away",
+      "hotName": "俄克拉荷马城雷霆",
+      "pickSide": "away",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": true,
+      "lineSpread": 0,
+      "strongP": 74.4,
+      "blendP": 69.6,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.14,
+        "jcMnl": {
+          "home": 3.32,
+          "away": 1.14
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 2.49,
+          "away": 1.67,
+          "line": "7.5"
+        }
+      },
+      "line": 8.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-11-30T11:10:18+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 25.6,
+          "hot": "away"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 40.1,
+          "hot": "away"
+        }
+      ],
+      "direction": "跟强队(客 俄克拉荷马城雷霆)",
+      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
+      "deepOddsRisk": true,
+      "strongOdds": 1.14,
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "home",
+        "team": "布鲁克林篮网",
+        "text": "过热反向·站主 布鲁克林篮网",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热客·北单分歧→降档"
       }
     },
     {
