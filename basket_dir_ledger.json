@@ -26372,11 +26372,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-01T06:30:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "win",
+   "pl": 0.7,
+   "settleSrc": "球探完场比分 results_t7 sid=728395 密尔沃基雄鹿-圣安东尼奥马刺 112-100 | 队名严格配对(日期±2天/开赛±18h) | calc:112+13.5=125.5 vs 100 → home",
+   "settledAt": 1796094013,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1796079609,
@@ -26391,7 +26391,8 @@
      "dB": null,
      "obs": "2026-12-01T06:30:03+08:00"
     }
-   ]
+   ],
+   "finalScore": "112-100"
   },
   "2043178:hilo": {
    "id": "2043178",
@@ -26418,11 +26419,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-01T06:30:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=728395 密尔沃基雄鹿-圣安东尼奥马刺 112-100 | 队名严格配对(日期±2天/开赛±18h) | calc:112+100=212 vs 226.5 → under",
+   "settledAt": 1796094013,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1796079609,
@@ -26437,7 +26438,8 @@
      "dB": null,
      "obs": "2026-12-01T06:30:03+08:00"
     }
-   ]
+   ],
+   "finalScore": "112-100"
   },
   "2043179:hdc": {
    "id": "2043179",
@@ -26464,11 +26466,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-01T06:30:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=727992 哥伦比亚-美国 62-106 | 队名严格配对(日期±2天/开赛±18h) | calc:62+27.5=89.5 vs 106 → away",
+   "settledAt": 1796094013,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1796079609,
@@ -26483,7 +26485,8 @@
      "dB": null,
      "obs": "2026-12-01T06:30:03+08:00"
     }
-   ]
+   ],
+   "finalScore": "62-106"
   },
   "2043179:hilo": {
    "id": "2043179",
@@ -26510,11 +26513,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-01T06:30:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=727992 哥伦比亚-美国 62-106 | 队名严格配对(日期±2天/开赛±18h) | calc:62+106=168 vs 179.5 → under",
+   "settledAt": 1796094013,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1796079609,
@@ -26529,7 +26532,8 @@
      "dB": null,
      "obs": "2026-12-01T06:30:03+08:00"
     }
-   ]
+   ],
+   "finalScore": "62-106"
   },
   "2043180:mnl": {
    "id": "2043180",
@@ -45692,21 +45696,21 @@
   }
  },
  "summary": {
-  "updatedAt": 1796092212,
+  "updatedAt": 1796094013,
   "srcUsed": "cloud_app basket_heat.json(离线兜底)(竞彩真实报价·赛前冻结)",
   "ruleV": "basket_odds_lean_observe_1",
   "total": 526,
-  "settled": 431,
-  "pending": 95,
+  "settled": 435,
+  "pending": 91,
   "pre": 526,
   "post": 0,
   "all": {
-   "n": 431,
-   "win": 187,
-   "lose": 244,
+   "n": 435,
+   "win": 188,
+   "lose": 247,
    "push": 0,
-   "hit": 43.4,
-   "roi": -33.9,
+   "hit": 43.2,
+   "roi": -34.1,
    "se": 4.8,
    "significant": true,
    "crossZero": false
@@ -45724,23 +45728,23 @@
     "crossZero": false
    },
    "让分主胜": {
-    "n": 116,
-    "win": 49,
-    "lose": 67,
+    "n": 118,
+    "win": 50,
+    "lose": 68,
     "push": 0,
-    "hit": 42.2,
-    "roi": -29.1,
-    "se": 9.3,
+    "hit": 42.4,
+    "roi": -28.9,
+    "se": 9.2,
     "significant": true,
     "crossZero": false
    },
    "大分": {
-    "n": 148,
+    "n": 150,
     "win": 51,
-    "lose": 97,
+    "lose": 99,
     "push": 0,
-    "hit": 34.5,
-    "roi": -42.1,
+    "hit": 34,
+    "roi": -42.9,
     "se": 8.2,
     "significant": true,
     "crossZero": false
@@ -45792,24 +45796,24 @@
     "crossZero": false
    },
    "hdc": {
-    "n": 149,
-    "win": 64,
-    "lose": 85,
+    "n": 151,
+    "win": 65,
+    "lose": 86,
     "push": 0,
     "hit": 43,
-    "roi": -28.3,
-    "se": 8.2,
+    "roi": -28.1,
+    "se": 8.1,
     "significant": true,
     "crossZero": false
    },
    "hilo": {
-    "n": 149,
+    "n": 151,
     "win": 52,
-    "lose": 97,
+    "lose": 99,
     "push": 0,
-    "hit": 34.9,
-    "roi": -41.4,
-    "se": 8.2,
+    "hit": 34.4,
+    "roi": -42.1,
+    "se": 8.1,
     "significant": true,
     "crossZero": false
    }
@@ -45915,13 +45919,13 @@
     "crossZero": false
    },
    "2026-12-01": {
-    "n": 28,
-    "win": 9,
-    "lose": 19,
+    "n": 32,
+    "win": 10,
+    "lose": 22,
     "push": 0,
-    "hit": 32.1,
-    "roi": -53.2,
-    "se": 18.9,
+    "hit": 31.3,
+    "roi": -53.8,
+    "se": 17.7,
     "significant": false,
     "crossZero": false
    },
@@ -45972,12 +45976,12 @@
   },
   "byRuleV": {
    "basket_odds_lean_observe_1": {
-    "n": 431,
-    "win": 187,
-    "lose": 244,
+    "n": 435,
+    "win": 188,
+    "lose": 247,
     "push": 0,
-    "hit": 43.4,
-    "roi": -33.9,
+    "hit": 43.2,
+    "roi": -34.1,
     "se": 4.8,
     "significant": true,
     "crossZero": false
