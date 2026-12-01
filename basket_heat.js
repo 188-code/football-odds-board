@@ -401,10 +401,10 @@
       '<th>日期 / 开赛</th><th>对阵</th><th>玩法</th><th>冻结方向（观察）</th><th>最终比分</th><th>结算</th><th>规则</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
-  /* ★★ v8 精选/优选/强推分档（让分盘主口径 · D盘真实水位）
-     读 basket_tiers.json：让分方向=精选追让分方、其余站受让方(命中率约60%，主力指标)；
-     独赢热度分档(≥67%站对面)降为辅助参考列。lineSpread>=15pp 假共振降一档。观察档。
-     ★纠错：v7报的"+90.5%"是验证脚本双重翻转虚高值，真实独赢口径仅+44.7%。*/
+  /* ★★★ v9 精选/优选/强推分档（用户答案：热度阈值分档 · 独赢盘，洋哥ERR1）
+     读 basket_tiers.json：方向唯一规则=热度<67%跟强队、≥67%站强队对面；命中/ROI按独赢(mnlMain)。
+     让分(lineAux)、赔率Δ仅辅助展示不主导方向；精选场=主锚只保展示优先级。lineSpread>=15pp 假共振降一档。观察档。
+     ★纠错：v7"+90.5%"双重翻转虚高、v8"让分主口径"自造盘口，均作废；数字以_basket_v9_unified_validate.cjs统一口径为准。*/
   function tierHTML() {
     const t = state.tiers;
     const none = '<details class="bh-reference" id="basketHeatTiers"><summary>精选 / 优选 / 强推 分档（跟强队·真实临盘）· 尚未生成</summary>' +
@@ -428,21 +428,20 @@
     const rows = items.map(x => {
       const srcs = list(x.sources).map(v => esc(v.src) + (v.via ? '<small style="color:#94a3b8">(' + esc(v.via) + ')</small>' : '') + ' ' + esc(v.homeP) + '%→' + (v.hot === 'home' ? '主' : '客')).join(' · ')
         + (x.plateLabel ? '<br><small style="color:#fbbf24">' + esc(x.plateLabel) + '</small>' : '');
-      // ★v8 主结算=让分盘（篮球正规玩法）：让分命中为主，独赢降为辅助参考
+      // ★v9 主结算=独赢（用户答案/洋哥ERR1）：独赢命中为主，结果列必须有真实胜方+比分
       let st = '未结算';
-      const lineDone = x.settledByLine === 'hitByLine' || x.settledByLine === 'missByLine';
-      if (lineDone) {
-        const hit = x.settledByLine === 'hitByLine';
-        st = '<span style="color:' + (hit ? '#16a34a' : '#e54545') + ';font-weight:700">' +
-          (hit ? '让分赢盘 ✓' : '让分未中 ✗') + '</span>';
-      }
-      // 辅助：真实比分 + 独赢胜负（均可追溯）
       if (x.mnlWin === 'hit' || x.mnlWin === 'miss') {
+        const hit = x.mnlWin === 'hit';
         const winSide = x.mnlResult === 'home' ? '主胜' : x.mnlResult === 'away' ? '客胜' : '';
         const score = x.mnlScore ? ' · ' + esc(x.mnlScore) + ' <small>(主-客)</small>' : '';
         const tip = x.mnlResultSrc ? ' title="' + esc(x.mnlResultSrc) + '"' : '';
-        st += '<br><small style="color:#cbd5e1"' + tip + '>独赢' + (x.mnlWin === 'hit' ? '✓' : '✗') +
-          (winSide || score ? ' · ' + esc(winSide) + score : '') + '</small>';
+        st = '<span style="color:' + (hit ? '#16a34a' : '#e54545') + ';font-weight:700"' + tip + '>' +
+          (hit ? '独赢命中 ✓' : '独赢未中 ✗') + '</span>' +
+          (winSide || score ? '<br><small style="color:#cbd5e1">' + esc(winSide) + score + '</small>' : '');
+      }
+      // 辅助：让分赢盘方（同独赢方向核对，仅参考）
+      if (x.settledByLine === 'hitByLine' || x.settledByLine === 'missByLine') {
+        st += '<br><small style="color:#94a3b8">让分' + (x.settledByLine === 'hitByLine' ? '赢盘✓' : '未赢盘') + '</small>';
       }
       let lineTag = '';
       if (x.linePickKind) lineTag = '<br><small style="color:#0ea5e9">让分方向 ' + esc(x.linePickKind) + '</small>';
@@ -460,16 +459,15 @@
       const dirTag = (x.lineSpread >= 15)
         ? '<br><small style="color:#e11d48">独赢分歧' + esc(x.lineSpread) + 'pp降档</small>'
         : '';
-      // ★v8 让分盘主口径方向：精选追让分方、其余受让方；独赢热度降为辅助徽章
-      const lineBadge = x.lineDirection
-        ? '<span style="color:#0ea5e9;font-weight:700">' + esc(x.lineDirection) + '</span>'
-        : '<span style="color:#94a3b8">无让分盘</span>';
+      // ★v9 用户答案方向：热度<67%跟强队、≥67%站强队对面（独赢盘），热度徽章为主
       const heatBadge = x.heatHigh
-        ? '<br><small style="color:#94a3b8">独赢辅助:🔥热度' + esc(x.heatPct) + '%≥' + esc(x.heatThr || 67) + ' 站热队对面</small>'
-        : x.lowHeatFollow
-          ? '<br><small style="color:#94a3b8">独赢辅助:热度' + esc(x.heatPct) + '%&lt;' + esc(x.heatThr || 67) + ' 跟强队</small>'
-          : '<br><small style="color:#94a3b8">独赢辅助:热度' + esc(x.heatPct) + '%&lt;' + esc(x.heatThr || 67) + ' 站对面</small>';
-      const dirCell = lineBadge + heatBadge + dirTag;
+        ? '<span style="color:#e11d48;font-weight:700">🔥热度' + esc(x.heatPct) + '%≥' + esc(x.heatThr || 67) + ' → 站热队对面</span>'
+        : '<span style="color:#2563eb;font-weight:700">热度' + esc(x.heatPct) + '%&lt;' + esc(x.heatThr || 67) + ' → 跟强队</span>';
+      // 辅助：让分盘落点（跟随独赢方向，仅展示）
+      const lineBadge = x.linePickKind
+        ? '<br><small style="color:#0ea5e9">让分辅助:' + esc(x.linePickKind) + '</small>'
+        : '';
+      const dirCell = heatBadge + lineBadge + dirTag;
       // ★v4：过热反向参考列（外部软件逻辑，仅对照，不进我方方向/账本）
       const of = x.overheatFade || null;
       const fadeCell = of
@@ -485,14 +483,15 @@
         '<td>' + st + lockTag + '</td><td><small>' + srcs + '</small></td><td>' + fadeCell + '</td></tr>';
     }).join('');
     const ht = s.heatThreshold || {};
-    const lm = s.lineMain || {};
-    const head = '<details class="bh-reference" id="basketHeatTiers" open><summary>精选 / 优选 / 强推 分档（让分盘主口径·D盘真实水位）· ' +
+    const mm = s.mnlMain || {};
+    const la = s.lineAux || {};
+    const head = '<details class="bh-reference" id="basketHeatTiers" open><summary>精选 / 优选 / 强推 分档（用户答案·热度阈值分档·独赢盘）· ' +
       items.length + ' 场' + (state.day ? '（📅 ' + esc(state.day) + ' 当日）' : '') + '</summary>' +
-      '<p style="color:#0ea5e9;font-weight:700">★★让分盘主口径命中率 ' + esc(lm.hit || 0) + '/' + esc(lm.n || 0) + '=' + esc(lm.rate || '—') + '% · ROI' + (lm.roi > 0 ? '+' : '') + esc(lm.roi || '—') + '%（z' + esc(lm.z || '—') + '）。方向=' + esc(lm.rule || '') + '</p>' +
+      '<p style="color:#e11d48;font-weight:700">★★主口径=独赢（洋哥ERR1）：命中率 ' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% · ROI' + (mm.roi > 0 ? '+' : '') + esc(mm.roi || '—') + '%（z' + esc(mm.z || '—') + '）。方向=' + esc(mm.rule || '') + '</p>' +
       '<p class="bh-missing">档位=信号强度分级：强推（强队隐含≥70%或≥65%且≥2源共振）/ 精选（≥60%且≥2源）/ 优选（≥55%且≥2源）；' +
       '<strong style="color:#e11d48">两独赢源强度分歧≥15pp 降一档</strong>（只用365/竞彩独赢算，北单sfgg是让分盘不参与，避免假分歧）。' +
-      '<strong style="color:#0ea5e9">★方向=让分盘主口径（v8·用户口径）：篮球精选本就是让分候选，让分盘才是正规玩法。<br>精选档 → 站让分方（追让分强队）；优选/强推/观察 → 站受让方（让分线对面）。</strong>' +
-      '（水位取D盘hdc临盘最后一笔；独赢热度分档≥' + esc(ht.threshold || 67) + '%降为辅助参考列。）' +
+      '<strong style="color:#e11d48">★★方向唯一规则=用户答案（v9）：热度&lt;' + esc(ht.threshold || 67) + '% → 跟强队（安全侧）；热度≥' + esc(ht.threshold || 67) + '% → 站强队对面（大热资金对面，洋哥ERR1独赢盘）。</strong>' +
+      '（热度=独赢强方隐含概率，365优先缺则竞彩；精选场=主锚只保展示优先级、不改方向；让分/赔率Δ仅辅助展示不主导方向。）' +
       '<strong style="color:#2563eb">数据是活的：赛前每15分钟随新盘口帧重算、结论会变；一过开赛时刻，赛后帧被硬挡、方向/强度锁死不再变（结算另按核验赛果填）。</strong>' +
       '（⚠ 无开赛时刻的场次无法上此护栏，标「未锁」不冒充。）' +
       '<strong style="color:#e11d48">★2026-12-02 全量D盘复盘（' + esc(fr.asOf || '') + '，15天快照5223帧 + 13天t7bb备源25702帧，175场有开赛时刻、119场已核验独赢）：' +
@@ -500,10 +499,10 @@
       '最强负区强方赔率≤1.40 ' + esc(frFmt(fr.oddsRing && fr.oddsRing['<=1.40'])) + '（训练-37.9%/留出-19.3%同负），否决线由1.25上调至1.40；' +
       '用户点名主锚保留展示档但标「统计负区·不构成投注建议」。</strong> ' +
       '<strong style="color:#2563eb">★三盘口径纠正：D盘49场北单sfgg全部是让分盘（line -16.5~+11.5），没有 line=0 的独赢第三盘；页面「三盘」只标「竞彩独赢+365独赢+北单让分参考」，不得写成三盘独赢共振确认。</strong> ' +
-      '<strong style="color:#0ea5e9">★让分盘主口径标定（v8）：' + esc(lm.evidence || '') + '<br>' + esc(lm.why || '') + '</strong> ' +
-      '<strong style="color:#fbbf24">★为什么之前命中率只有38.9%：拿错尺子。独赢站对面是站弱队（赔率3~10倍），命中率天然30~44%，是赔率结构不是策略错；篮球让分盘赔率约1.7、命中率稳定过半（本表' + esc(lm.rate || '—') + '%）。已把独赢降为辅助参考列。</strong> ' +
-      '<strong style="color:#e11d48">★纠错：此前报的"组合ROI+90.5% z5.14"是验证脚本双重翻转bug虚高值，已作废——真实独赢口径仅+44.7%(z2.48)。</strong> ' +
-      '<strong style="color:#7c3aed">★三盘赔率变化Δ（开盘→临盘逐帧）全量验证不成立、不启用；样本n=' + esc(lm.n || 0) + '，z未达1.96=观察档、不构成投注建议。</strong> ' +
+      '<strong style="color:#e11d48">★统一口径标定（v9，脚本_basket_v9_unified_validate.cjs，从真实胜方独立重算、赔率跟随推荐方）：' + esc(mm.evidence || '') + '<br>' + esc(mm.why || '') + '</strong> ' +
+      '<strong style="color:#fbbf24">★命中率认知：站对面赔率3~10倍、命中率天然30~44%，命中3成即回本——赚钱看ROI不看命中率。热度≥67站对面52场ROI+60.3%(z2.0)；低热<67跟强队43场ROI-19.5%(唯一不足，但这是用户答案规则，如实执行)。</strong> ' +
+      '<strong style="color:#e11d48">★纠错：v7"档位修正"、v8"让分主口径"均撤销——那是我自己盖掉答案的二次修正；旧"+90.5%/+96%/+38.4%"为不同来源旧值作废，数字统一以_basket_v9_unified_validate.cjs为准。</strong> ' +
+      '<strong style="color:#7c3aed">★三盘赔率变化Δ（开盘→临盘逐帧）全量验证不成立、不启用；让分盘(' + esc(la.rate || '—') + '%/' + esc(la.n || 0) + '场)仅辅助对照；样本n=' + esc(mm.n || 0) + '，留出z-0.25未达1.96=观察档、不构成投注建议。</strong> ' +
       '<strong style="color:#16a34a">★热度阈值 v5（权威赛果回填后按当前已结算场实时重算）：资金确认=heatScore≥2 且强方赔率&gt;1.25；全量 ' + esc(fmtRoi(fcFull)) + '，训练 ' + esc(fmtRoi(fcTrain)) + '，留出 ' + esc(fmtRoi(fcTest)) + '；heatScore=1 且强方赔率&gt;1.25 全量 ' + esc(fmtRoi(h1Full)) + '，只作用户主锚展示档、不是资金确认。' + esc(hc.verdict || '') + '</strong> ' +
       '<strong style="color:#e11d48">资金确认层样本 n=' + esc(fcFull.n || 0) + '&lt;40且留出未通过，只作展示层排序/证据等级，不进独立下注引擎、不构成投注建议。</strong> ' +
       '★结果列已接 CVM 权威 basket_result.json（ESPN/球探已核验比分），' + esc(s.mnlSettled || 0) + ' 场已填真实胜方与 home-away 比分；' +
@@ -512,17 +511,16 @@
       '<p class="bh-muted">版本 ' + esc(t.version) + ' · 更新 ' + moment(t.updated) + ' · 全库 ' + esc(s.total) +
       ' 场（强推 ' + esc((s.byTier || {}).强推 || 0) + ' / 精选 ' + esc((s.byTier || {}).精选 || 0) +
       ' / 优选 ' + esc((s.byTier || {}).优选 || 0) + ' / 观察 ' + esc((s.byTier || {}).观察 || 0) +
-      '，其中深盘高危降级 ' + esc(s.deepOddsGuard || 0) + ' 场、过热反向参考 ' + esc(s.withOverheatFade || 0) + ' 场）。★结算主口径=让分盘（linePick）：命中/ROI以让分赢盘为准；独赢(hit/miss)仅辅助参考列。</strong></p>' +
-      '<p style="color:#0ea5e9">分档区分度（★让分盘命中率为主口径）：' +
+      '，其中深盘高危降级 ' + esc(s.deepOddsGuard || 0) + ' 场、过热反向参考 ' + esc(s.withOverheatFade || 0) + ' 场）。★结算主口径=独赢（用户答案）：命中/ROI以独赢胜负为准；让分仅辅助对照列。</strong></p>' +
+      '<p style="color:#e11d48">分档区分度（★独赢命中率为主口径）：' +
       ['强推', '精选', '优选'].map(k => {
-        const v = object(ts[k]).byLine || {};
         const m = object(ts[k]).mnl || {};
-        return esc(k) + ' 让分' + esc(v.hit || 0) + '/' + esc(v.n || 0) + (v.rate !== null && v.rate !== undefined ? '=' + esc(v.rate) + '%' : '') +
-          ' · ROI' + (v.roi > 0 ? '+' : '') + esc(v.roi === null || v.roi === undefined ? '—' : v.roi) + '%' +
-          ' <span style="color:#94a3b8">(独赢辅助' + (m.rate !== null && m.rate !== undefined ? esc(m.rate) + '%' : '—') + ')</span>';
+        const v = object(ts[k]).byLine || {};
+        return esc(k) + ' 独赢' + esc(m.hit || 0) + '/' + esc(m.n || 0) + (m.rate !== null && m.rate !== undefined ? '=' + esc(m.rate) + '%' : '') +
+          ' <span style="color:#94a3b8">(让分辅助' + (v.rate !== null && v.rate !== undefined ? esc(v.rate) + '%' : '—') + ')</span>';
       }).join('　') + '</p>' +
       '<div class="bh-scroll" tabindex="0" aria-label="篮球精选优选强推分档表"><table><thead><tr>' +
-      '<th>档位</th><th>日期</th><th>对阵</th><th>让分方向(主)/独赢辅助</th><th>强度 / 共振</th><th>让分线</th><th>结算(让分主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
+      '<th>档位</th><th>日期</th><th>对阵</th><th>方向(热度分档·用户答案)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div></details>';
     return head;
   }
@@ -1042,8 +1040,8 @@
     modal.innerHTML = '<div class="mbox"><div class="bh-head"><h2 id="basketHeatTitle">篮球看板 · 仅观察</h2>' +
       '<div><button type="button" id="basketHeatRefresh">刷新篮球数据</button> <button type="button" id="basketHeatClose" aria-label="关闭篮球观察板块">关闭</button></div></div>' +
       '<div id="basketHeatModeNotice" class="bh-mode-warning" data-basket-mode-notice role="status" hidden></div>' +
-      '<p>独立于足球。下方「精选/优选/强推」按 <strong style="color:#0ea5e9">让分盘主口径</strong>（D盘真实水位：精选追让分方、其余站受让方，命中率约60%+）；独赢热度分档降为辅助参考列。' +
-      '旧「三盘资金过热」按洋哥顺序链站对面口径保留仅供对照。两表均为观察档（样本有限，z未达1.96），不构成投注建议。</p>' +
+      '<p>独立于足球。下方「精选/优选/强推」按 <strong style="color:#e11d48">用户答案·热度阈值分档方向（独赢盘）</strong>：热度&lt;67%跟强队、≥67%站强队对面（洋哥ERR1）；命中/ROI以独赢为准，让分/赔率Δ仅辅助。' +
+      '旧「三盘资金过热」按洋哥顺序链站对面口径保留仅供对照。两表均为观察档（样本有限，留出z-0.25未达1.96），不构成投注建议。</p>' +
       '<div id="basketHeatNotice" class="bh-notice" role="status" aria-live="polite">尚未读取；首次打开时读取同源 basket_heat.json，分档与三盘资金过热表每15分钟自动跟进。</div>' +
       '<div id="basketHeatSummary" class="bh-summary"><p>总场数 / 结果生成时间：尚未读取，不用 0 代替未知。</p><p>胜率、ROI：尚未建立 / 待前向样本。</p></div>' +
       '<div id="basketHeatSourceStatus" class="bh-statuses"></div>' +
