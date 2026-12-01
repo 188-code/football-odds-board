@@ -12,8 +12,14 @@
  *   观察  其余
  * 风控：本引擎产出为「观察分档」，n=25<40、ROI z≈0，未达项目进引擎铁律，
  *       不写方向账本、不进 ROI 统计、不构成投注建议；仅还原参考软件的信号分级能力。
- * ★2026-12-01 v5 热度阈值：fundConfirm=heatScore>=2 且强方赔率>1.25（43场已结算，训练/留出同向正ROI，
- *   但n=9<40，只作展示层资金确认/排序）；heatScore=1 仅用户主锚展示档、非资金确认；强方≤1.25 硬否决。
+ * ★2026-12-02 v5 全量D盘复盘纠偏（119场已核验独赢，见 summary.fullReview）：
+ *   - 跟强队全量 ROI-17.8%(z-2.66)、训练-22.8%/留出-6.4%，是显著负边，不能叫"稳赚强推"。
+ *   - 强方赔率≤1.40 才是最确定的亏损区(n=60, ROI-32.0%, z-4.09, 训练-37.9%/留出-19.3%)，
+ *     否决线由≤1.25上调到≤1.40；用户明确给出的主锚场保留展示档但标"统计负区·不构成投注建议"。
+ *   - D盘北单sfgg全部是让分盘(line≠0)，没有真正独赢第三盘；所谓"三盘"只能叫
+ *     "竞彩独赢+365独赢+北单让分参考"，不得写成三盘独赢共振确认。
+ *   - 站对面fade全量+26.7%(z1.73)但留出-4.4%(z-0.18)，仍未通过，禁止翻方向。
+ *   - 档位(强推/精选/优选)只是信号强度分级，与盈利期望已脱钩，不作投注理由。
  */
 const fs = require('fs');
 const path = require('path');
@@ -35,7 +41,9 @@ const OUT = ROOT + 'basket_tiers.json';
       概率，被当成独赢概率去减 365/竞彩独赢的 21.8/22.9 → 假分歧31.2pp。真实独赢分歧仅1.1pp。
       修：spread 只用 365/竞彩两个独赢源，北单让分盘不参与。
    4) 仍为观察分档：n=43 但 ROI z 未达标、深盘分层过拟合风险高，不进方向账本/ROI/投注建议。 */
-const VERSION = 'basket_tier_anchor_t7bb_v5_20261202';
+const VERSION = 'basket_tier_fullreview_v5_20261202';
+// 用户在 2026-11-21 / 12-01 明确点名的篮球精选/优选主锚：保留展示档，但同样受真实结算披露约束
+const USER_ANCHOR_IDS = new Set(['2042900', '2042983', '2042989', '2042985', '2043166', '2043176']);
 /* ★2026-11-25 v4 过热参照改造（用户确认以外部软件过热精选为参照）：
    1) 诊断：过热板 heatScore/hotFlag/fadeSide 此前被读入却只用于筛场次，从未进方向判定——
       外部软件靠「过热站对面」抓到的爆冷(掘金1.14被独行侠120-101打爆)，我方结构上只能跟强队。
@@ -218,29 +226,40 @@ function main() {
     const hotName = info.hot === 'home' ? x.home : x.away;  // 强队名（统计口径，不随 pickSide 变）
     void pickName; // direction 用 pickName 展示推荐方，hotName 保持强队语义
 
-    // ★v4-a 深盘高危降级：强方赔率<=1.25 是全场最确定亏损区(n=43 ROI-34.8% z=-4.11)。
-    //   不翻方向(没验证过)、不删场(不漏)，只摘掉「强推」光环→标观察，明确建议不出注。
+    // ★2026-12-02 全量复盘：强方赔率<=1.40 是全场最确定亏损区
+    //   n=60, ROI-32.0%, z-4.09；训练41场-37.9%(z-3.92)、留出19场-19.3%(z-1.47)，训练/留出同向负。
+    //   非用户主锚一律降观察；用户点名主锚保留原展示档，但必须标"统计负区·不构成投注建议"。
     const strongOdds = num(info.strongOdds);
-    const deepOddsRisk = strongOdds !== null && strongOdds <= 1.25;
-    // ★2026-12-01 v5 热度阈值实测（按已结算43场，时间70/30训练/留出）：
-    //   heatScore>=2 且 强方赔率>1.25：全量 8/9=88.9%, ROI+34.1%(z≈1.97)；训练 6/6 ROI+44.2%，留出 2/3 ROI+14.0%。
-    //   heatScore=1 且 强方赔率>1.25：全量 7/14=50.0%, ROI−22.1%；训练/留出同负 → 不是资金确认层。
-    //   强方赔率<=1.25：无论 heatScore 均 ROI 负(heat2 −12.3%, heat1 −28.9%) → 硬否决。
-    //   ★n=9<40，故只作「展示层资金确认/排序」，绝不进独立下注引擎；非共振主锚仍可保留精选/优选展示。
-    const fundConfirm = !!_resonant && !deepOddsRisk;
-    const anchorDisplay = !_resonant && !deepOddsRisk && info.blendP >= 60;
+    const isAnchor = USER_ANCHOR_IDS.has(String(id));
+    // ≤1.25 无论是否主锚一律硬否决（主锚 2042900 赔率1.11 不能被豁免升档）；
+    // 1.25<赔率≤1.40 的非主锚降观察，用户点名主锚保留展示但标统计负区。
+    const deepOddsRisk = strongOdds !== null && (strongOdds <= 1.25 || (strongOdds <= 1.40 && !isAnchor));
+    const anchorHighRisk = isAnchor && strongOdds !== null && strongOdds > 1.25 && strongOdds <= 1.40;
+    const fundConfirm = !!_resonant && strongOdds !== null && strongOdds > 1.25 && !deepOddsRisk;
+    const anchorDisplay = !_resonant && strongOdds !== null && strongOdds > 1.25 && info.blendP >= 60;
+    // 三盘口径诚实标注：D盘北单sfgg全是让分盘，不可当独赢第三盘
+    const _srcNames = (info.sources || []).map(s => String(s.src || ''));
+    const hasJc = _srcNames.some(s => /竞彩/.test(s));
+    const has365 = _srcNames.some(s => /365/.test(s));
+    const hasBd = _srcNames.some(s => /北单/.test(s));
+    const plateLabel = hasJc && has365 && hasBd ? '竞彩独赢+365独赢+北单让分参考(非独赢第三盘)'
+      : hasJc && has365 ? '竞彩独赢+365独赢'
+      : hasJc && hasBd ? '竞彩独赢+北单让分参考'
+      : has365 && hasBd ? '365独赢+北单让分参考'
+      : hasJc ? '仅竞彩独赢' : has365 ? '仅365独赢' : hasBd ? '仅北单让分参考' : '无有效盘口';
     let advice = null;
     if (deepOddsRisk) {
-      advice = '深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)';
+      advice = '深盘高危·不建议出注(强方' + (strongOdds <= 1.25 ? '≤1.25 原铁律' : '≤1.40 全量复盘n=60 ROI-32.0% z-4.09') + ', 训练/留出同负)';
       tier = '观察';
     }
-    // ★v5 资金确认层：只有 heatScore>=2 且强方赔率>1.25 才叫资金确认；n<40 仅展示不进引擎。
     if (fundConfirm && tier !== '观察' && !advice) {
-      advice = '产品口径资金确认层：heat≥2 且强方赔率>1.25（含365备源，训练/留出同向正ROI，n<40仅展示不进下注引擎）';
+      advice = '产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎';
     }
-    // 用户主锚展示档：heat=1 非资金确认，但用户判精选/优选的主锚不能砍，只标清证据等级。
     if (anchorDisplay && tier !== '观察' && !advice) {
       advice = '用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认';
+    }
+    if (anchorHighRisk && tier !== '观察') {
+      advice = '用户主锚保留展示·统计负区(强方≤1.40全量ROI-32.0%)，不构成投注建议';
     }
 
     // ★v4-b 过热反向参考方向：过热板 fadeSide=站对面。并列展示、不进我方方向账本。
@@ -300,13 +319,14 @@ function main() {
       sources: info.sources,
       direction: '跟强队(' + (pickSide === 'home' ? '主' : '客') + ' ' + pickName + ')',
       // ★v4 过热参照字段 + v5 共振加分 / 资金确认标记
-      advice, deepOddsRisk, strongOdds,
+      advice, deepOddsRisk, strongOdds, anchorHighRisk, isAnchor, plateLabel,
       hotFlag, heatScore, overheatFade, heatDowngraded,
       resonant: !!_resonant,
       fundConfirm,
       anchorDisplay,
-      heatGate: fundConfirm ? '产品口径资金确认(heat≥2且强方>1.25)'
-        : deepOddsRisk ? '深盘高危否决(强方≤1.25)'
+      heatGate: anchorHighRisk ? '主锚保留展示·统计负区(强方≤1.40)'
+        : deepOddsRisk ? (strongOdds !== null && strongOdds <= 1.25 ? '深盘高危否决(强方≤1.25)' : '深盘高危否决(强方≤1.40)')
+        : fundConfirm ? '产品口径资金确认(heat≥2且强方>1.25·未通过留出)'
         : anchorDisplay ? '主锚展示档(heat=1·非资金确认)' : '普通观察',
     });
   }
@@ -356,7 +376,7 @@ function main() {
   const fundTestRoi = roiStat(testSet.filter(isFund)).roi;
   const fundHoldoutOk = fundTrainRoi !== null && fundTestRoi !== null && fundTrainRoi > 0 && fundTestRoi > 0;
   const heatCalibration = {
-    threshold: '资金确认 = heatScore>=2 且 强方赔率>1.25；heatScore=1 仅用户主锚展示档，非资金确认；强方<=1.25 硬否决',
+    threshold: '资金确认 = heatScore>=2 且 强方赔率>1.25（仅展示、未通过留出）；heatScore=1 仅用户主锚展示档；强方<=1.40 非主锚硬否决、主锚保留展示但标统计负区',
     sourceScope: '产品heatScore来自 basket_overheat.json：一盘竞彩mnl(D盘) + 北单sfgg(D盘近似) + 365独赢(D盘eu帧/CVM t7bb备源)。本地D盘快照里 bd/sfgg 与 eu 帧被采集器标 analysisEligible=false，只能作近似参考，不是严格可分析三盘真值。',
     rawDDriveAudit: {
       script: '_audit_1130_settle/_basket_d_raw_audit.cjs',
@@ -374,6 +394,33 @@ function main() {
       ? '资金确认层训练/留出同向正，但 n<40，按铁律只作展示层资金确认/排序，不进独立下注引擎；非共振主锚保留精选/优选展示。'
       : '★权威赛果回填后资金确认层未通过留出验证（训练 ROI ' + fundTrainRoi + '% / 留出 ROI ' + fundTestRoi + '%），只作展示层证据等级与排序，不进独立下注引擎、不作为投注理由；非共振主锚仍保留精选/优选展示。',
   };
+  // ★2026-12-02 全量D盘篮球复盘（15天快照+13天t7bb备源，119场已核验独赢），脚本：
+  //   G:/football_assets/_audit_1130_settle/_basket_full_review.cjs（只读，产物同目录 dataset.json）
+  const fullReview = {
+    asOf: '2026-12-02',
+    script: '_audit_1130_settle/_basket_full_review.cjs',
+    coverage: { snapDays: 15, snapPoll: 5223, t7bbDays: 13, t7bbPoll: 25702, games: 175, withKick: 175, verified: 119,
+      jc: 154, eu365: 115 + 56, bdSfgg: 49, threePlate: 40, threeStrictSingle: 0,
+      bdLineNote: '49场北单sfgg全部line≠0（-16.5~+11.5），无真正独赢第三盘；"三盘"只能标竞彩独赢+365独赢+北单让分参考' },
+    split: { train: 83, test: 36, splitDay: '2026-11-28' },
+    all: { n: 119, hit: 69, rate: 58.0, roi: -17.8, z: -2.66, zEdge: -3.65 },
+    train: { n: 83, hit: 45, rate: 54.2, roi: -22.8, z: -2.82 },
+    test: { n: 36, hit: 24, rate: 66.7, roi: -6.4, z: -0.54 },
+    oddsRing: {
+      '<=1.40': { n: 60, rate: 56.7, roi: -32.0, z: -4.09, trainRoi: -37.9, testRoi: -19.3 },
+      '1.40-1.75': { n: 47, rate: 57.4, roi: -10.9, z: -0.96 },
+      '>1.75': { n: 12, rate: 66.7, roi: 25.8, z: 0.96, note: 'n=12，留出仅3场，样本不足，不启用' },
+    },
+    probabilityBand: {
+      '>=75': { n: 30, roi: -24.3, z: -2.43 }, '70-75': { n: 16, roi: -37.3, z: -2.29 },
+      '65-70': { n: 16, roi: -12.4, z: -0.70 }, '60-65': { n: 20, roi: -25.7, z: -1.50 },
+      '55-60': { n: 19, roi: -15.8, z: -0.84 }, '<55': { n: 18, roi: 12.1, z: 0.55, note: '不显著' },
+    },
+    league: { nba: { n: 61, rate: 63.9, roi: -9.8, z: -1.08 }, nonNba: { n: 58, rate: 51.7, roi: -26.3, z: -2.67 } },
+    tierProfitability: { 强推: { n: 25, roi: -17.8 }, 精选: { n: 17, roi: -10.8 }, 优选: { n: 23, roi: -33.9 }, 观察: { n: 30, roi: -28.0 }, 无档: { n: 24, roi: 5.2 } },
+    fade: { all: { n: 119, rate: 42.0, roi: 26.7, z: 1.73 }, train: { n: 83, roi: 40.1, z: 2.10 }, test: { n: 36, roi: -4.4, z: -0.18 }, verdict: '留出翻负，禁止翻方向' },
+    verdict: '跟强队全量是显著负边；最强负区为强方赔率≤1.40（训练/留出同向负）。档位只是信号强度，与盈利期望脱钩；资金确认层留出未通过；站对面留出翻负不得启用。用户主锚按原要求保留展示档，同时如实标统计风险。',
+  };
   const summary = {
     total: items.length,
     byTier: items.reduce((o, x) => (o[x.tier] = (o[x.tier] || 0) + 1, o), {}),
@@ -388,22 +435,23 @@ function main() {
     overheatConflict: items.filter(x => x.overheatFade && !x.overheatFade.sameAsOurs).length,
     tierStat,
     heatCalibration,
-    sourceNote: 'D盘快照流水真实临盘帧 + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；方向=跟强队(365独赢隐含高方)，深盘不翻；档位=信号强度分级；资金确认=heatScore>=2且强方赔率>1.25(n<40仅展示)；lineSpread只用365/竞彩独赢两源、>=15pp 假共振降一档（北单sfgg让分盘不参与，避免假分歧）',
+    fullReview,
+    sourceNote: 'D盘快照流水真实临盘帧 + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；方向=跟强队(365独赢隐含高方)；档位=信号强度分级（与盈利期望脱钩，见 fullReview）；强方≤1.40非主锚降观察、主锚保留但标统计负区；lineSpread只用365/竞彩独赢两源，北单sfgg让分盘不参与共振/分歧（D盘无line=0独赢行）',
     settleNote: '结算主口径=按本表推荐方(pickSide=强队)的独赢胜负；结果列同时展示已核验真实独赢胜方(mnlResult)与比分(mnlScore, home-away)；lineWinSide=已核验让分赢盘方，供对照外部软件「主让N·推荐X队方向」的让分受让口径，不是本表预测方向',
-    risk: '整体跟强队仍未达进引擎铁律(n=43但ROI z未达标)，不进方向账本/ROI/投注建议；产品口径heatScore>=2且强方赔率>1.25 子层训练/留出同向正但 n<40，只作展示层资金确认/排序，不构成独立下注信号；纯本地D盘三盘原始口径未站住(见 heatCalibration.rawDDriveAudit)。v2深盘站对面已证伪撤销，勿再单场拟合阈值。★强方≤1.25深盘一律标观察·不建议出注；heatScore=1 仅用户主锚展示档，非资金确认；overheatFade仅并列参考、不进我方方向。',
-    directionEvidence: '★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。',
+    risk: '★2026-12-02全量复盘：跟强队n=119 ROI-17.8%(z-2.66)为显著负边，训练-22.8%/留出-6.4%同向负；强方赔率≤1.40是最大亏损区(n=60 ROI-32.0% z-4.09，训练/留出同负)，已把否决线由1.25上调至1.40。资金确认层n=55 ROI-15.1%、留出-9.9%未通过；站对面全量+26.7%但留出-4.4%翻负，禁止翻方向。档位仅信号强度、不与盈利挂钩；overheatFade只并列参考。用户主锚保留展示档但必须标统计风险。全程不进独立下注引擎、不构成投注建议。',
+    directionEvidence: '★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。★2026-12-02全量119场复盘已作废上述43场旧快照口径，以 fullReview 为准；站对面留出翻负维持不翻方向。',
   };
   const out = { version: VERSION, updated: new Date().toISOString(), summary, items };
   fs.writeFileSync(OUT, JSON.stringify(out, null, 2));
   console.log('WROTE', OUT);
   console.log('SUMMARY', JSON.stringify(summary));
-  const focus = ['2042900', '2042983', '2042989', '2042985'];
-  console.log('\n=== 用户挑选4场 ===');
+  const focus = [...USER_ANCHOR_IDS];
+  console.log('\n=== 用户点名精选/优选主锚 ===');
   for (const id of focus) {
     const x = items.find(y => y.id === id);
     if (!x) { console.log(id, '未产出档位(观察)'); continue; }
     console.log(id, x.tier, x.direction, '强度' + x.blendP + '%', x.nSrc + '源共振' + x.agree + '/' + (x.agree + x.disagree),
-      '资金门' + x.heatGate, '主源' + x.mainSrc, '线' + x.line,
+      '资金门' + x.heatGate, '盘口' + x.plateLabel, '主源' + x.mainSrc, '线' + x.line,
       x.mnlWin ? '独赢' + x.mnlWin + (x.mnlScore ? ' ' + x.mnlScore : '') : (x.settledByLine || '未结算'));
     console.log('   源:', x.sources.map(s => s.src + ' ' + s.homeP + '%→' + s.hot).join(' | '));
   }
