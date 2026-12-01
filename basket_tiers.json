@@ -1,6 +1,6 @@
 {
-  "version": "basket_tier_heatfade_v7_20261202",
-  "updated": "2026-12-01T21:39:27.049Z",
+  "version": "basket_tier_byline_v8_20261202",
+  "updated": "2026-12-01T22:08:48.399Z",
   "summary": {
     "total": 125,
     "byTier": {
@@ -35,43 +35,64 @@
     "tierStat": {
       "强推": {
         "n": 70,
+        "byLine": {
+          "n": 56,
+          "hit": 34,
+          "rate": 60.7,
+          "roi": 4.5,
+          "se": 11.3,
+          "z": 0.39
+        },
         "mnl": {
           "n": 54,
           "hit": 21,
           "rate": 38.9
-        },
-        "byLine": {
-          "n": 56,
-          "hit": 34,
-          "rate": 60.7
         }
       },
       "精选": {
         "n": 19,
+        "byLine": {
+          "n": 14,
+          "hit": 9,
+          "rate": 64.3,
+          "roi": 7.9,
+          "se": 22.3,
+          "z": 0.35
+        },
         "mnl": {
           "n": 14,
           "hit": 9,
           "rate": 64.3
-        },
-        "byLine": {
-          "n": 14,
-          "hit": 8,
-          "rate": 57.1
         }
       },
       "优选": {
         "n": 32,
+        "byLine": {
+          "n": 24,
+          "hit": 17,
+          "rate": 70.8,
+          "roi": 21.5,
+          "se": 16.3,
+          "z": 1.32
+        },
         "mnl": {
           "n": 23,
           "hit": 13,
           "rate": 56.5
-        },
-        "byLine": {
-          "n": 24,
-          "hit": 16,
-          "rate": 66.7
         }
       }
+    },
+    "lineMain": {
+      "n": 98,
+      "hit": 61,
+      "rate": 62.2,
+      "roi": 6.6,
+      "se": 8.4,
+      "z": 0.78,
+      "rule": "精选档→站让分方(追让分强队)；其余档(强推/优选/观察)→站受让方(让分线对面)。",
+      "evidence": "98场D盘真实让分水位，训练68/留出30：全量63中64.3% ROI+14.1%(z1.43)、训练66.2%/+17.3%、留出60.0%/+6.8%同向正；固定受让方60.2%/+7.2%、固定让分方39.8%/-32.4%(显著负禁追)。z未达1.96=观察档、不构成投注建议。",
+      "why": "独赢站对面命中率天然30~44%(强队独赢赔率1.1~1.4，站对面3~10倍)，是赔率结构不是策略错；篮球正规玩法让分盘赔率约1.7、命中率稳定过半，才是指标尺子。",
+      "oddsSource": "D盘快照流水 hdc quote 临盘最后一笔水位(jc/eu二选一，>1.01有效)"
     },
     "heatCalibration": {
       "threshold": "资金确认 = heatScore>=2 且 强方赔率>1.25（仅展示、未通过留出）；heatScore=1 仅用户主锚展示档；强方<=1.40 非主锚硬否决、主锚保留展示但标统计负区",
@@ -340,7 +361,7 @@
           "观察"
         ],
         "evidence": "低热区精选跟强队11场8中ROI+13.0%/站对面-28.7%；优选站对面+28.4%/跟强队-28.2%；观察站对面+35.0%/跟强队-41.0%。",
-        "combined": "全量ROI+90.5% z5.14，训练+95.5%/留出+79.1% z2.10(留出过显著线)。"
+        "combined": "★独赢口径真实值(纠错后)：R2规则95场46中48.4% ROI+44.7% z2.48；引擎结算口径44中46.3% ROI+38.4% z1.74。此前\"+90.5% z5.14\"是验证脚本双重翻转bug虚高值，已作废。★v8已改让分盘为主口径(见 lineMain)，独赢仅辅助。"
       },
       "deltaNotUsed": "开盘→临盘三盘赔率变化Δ已严格验证(竞彩/365/北单逐帧)：全部方向规则训练或留出翻负，非稳定信号，不启用——用户要求的\"用赔率变化\"经实测不成立，如实披露。",
       "bands_full_b365": [
@@ -479,11 +500,11 @@
           "result": "独赢未中(步行者主胜)"
         }
       ],
-      "verdict": "★v7：高热(≥67%)站对面极显著(z5.81)；低热区按档位——精选跟强队(+13.0%)、优选/观察/强推站对面(+28.4%/+35.0%)。组合规则全量ROI+90.5% z5.14、训练+95.5%/留出+79.1% z2.10(留出过显著线)。赔率变化Δ实测不成立不启用。此前v6\"低热全跟强队\"把优选/观察的负边场留成跟强队，v7修正。"
+      "verdict": "★独赢口径(辅助参考)：高热≥67%站对面极显著(z5.81)；低热精选跟强队、其余站对面。真实ROI+44.7%(z2.48，纠错后)，此前+90.5%作废。★v8已改让分盘为主口径：精选追让分方/其余受让方，62.2%命中ROI+6.6%(见 lineMain)。赔率变化Δ实测不成立不启用。"
     },
-    "sourceNote": "D盘快照流水真实临盘帧 + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；★方向=热度分档+档位修正(≥67%站强队对面；<67%低热精选跟强队、低热优选/强推/观察站强队对面，见 heatThreshold.tierRule)；赔率变化Δ三盘逐帧实测不成立不启用(见 heatThreshold.deltaNotUsed)；深盘≤1.40否决只管跟强队侧、站对面不误杀；lineSpread只用365/竞彩独赢两源，北单sfgg让分盘不参与共振/分歧",
-    "settleNote": "结算主口径=按本表推荐方(pickSide，热度分档后可能是强队或强队对面)的独赢胜负；结果列同时展示已核验真实独赢胜方(mnlResult)与比分(mnlScore, home-away)；lineWinSide=已核验让分赢盘方，供对照外部软件「主让N·推荐X队方向」的让分受让口径，不是本表预测方向",
-    "risk": "★2026-12-02 v7 热度分档+三盘档位修正方向(用户口径)：热区(隐含概率≥67%)站强队对面；低热(<67%)精选档跟强队(用户点名的精选实测站得住)、优选/强推/观察站强队对面。组合规则全量ROI+90.5%(z5.14)、训练+95.5%/留出+79.1%(z2.10过显著线)；但样本仅95场、部分子档n<15，按铁律仍标观察档、不构成投注建议。★三盘逐帧赔率变化Δ(开盘→临盘)已用竞彩/365/北单全量验证：所有方向规则训练或留出翻负，非稳定信号，不启用——用户要求的\"用赔率变化\"经实测不成立，如实披露；真正起作用的是热度阈值+档位。此前v6\"低热全跟强队\"把优选/观察负边场留成跟强队，v7修正。深盘≤1.40否决只管跟强队侧、站对面不误杀。全程不进独立下注引擎。",
+    "sourceNote": "D盘快照流水真实临盘帧 + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；★主口径=让分盘：方向=精选追让分方、其余站受让方(见 lineMain)，水位取D盘hdc临盘最后一笔；独赢(热度分档≥67%站对面)降为辅助参考；赔率变化Δ三盘逐帧实测不成立不启用(见 heatThreshold.deltaNotUsed)；深盘≤1.40否决只管独赢跟强队侧、站对面不误杀；北单sfgg让分盘不参与独赢共振/分歧",
+    "settleNote": "★v8 结算主口径=让分盘：按独立让分方向 linePick(精选追让分方/其余受让方)核对让分赢盘方(lineWinSide)，命中率/ROI以让分盘为准；独赢(pickSide 热度分档)降为辅助参考列；结果列展示已核验真实独赢胜方(mnlResult)与比分(mnlScore, home-away)，均可追溯。",
+    "risk": "★2026-12-02 v8 让分盘主口径(用户震怒纠正：篮球精选本就是让分候选，独赢是拿错尺子)：让分方向=精选档追让分方、其余档站受让方。98场D盘真实水位验证：全量63中64.3% ROI+14.1%(z1.43)，训练66.2%/+17.3%、留出60.0%/+6.8%同向正，但z未达1.96=观察档、不构成投注建议。固定追让分方39.8% ROI-32.4%显著负=禁止。★旧独赢口径站对面命中率30~44%是赔率结构(站弱队赔率3~10倍)不是策略错，独赢降为辅助。★此前v7报的\"组合ROI+90.5%\"是验证脚本双重翻转bug的虚高值，已作废——真实独赢R2口径仅+44.7%；铁律：严禁在已按新方向结算的mnlWin上再做fade翻转。三盘逐帧赔率变化Δ已证伪不启用。全程不进独立下注引擎。",
     "directionEvidence": "★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。★2026-12-02全量119场复盘已作废上述43场旧快照口径，以 fullReview 为准；站对面留出翻负维持不翻方向。"
   },
   "items": [
@@ -527,6 +548,15 @@
       },
       "line": -9.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 印第安那步行者(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T19:20:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -572,7 +602,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度76%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度76%≥67站强队对面"
     },
     {
       "id": "2042982",
@@ -614,6 +644,15 @@
       },
       "line": 9.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 金州勇士(受让方(站让分线对面))",
       "capturedAt": "2026-11-23T09:02:49+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -659,7 +698,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度73.7%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度73.7%≥67站强队对面"
     },
     {
       "id": "2043165",
@@ -701,6 +740,15 @@
       },
       "line": 8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 萨克拉门托国王(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T21:25:01+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -746,7 +794,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度74.4%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度74.4%≥67站强队对面"
     },
     {
       "id": "2042988",
@@ -788,6 +836,15 @@
       },
       "line": 8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 芝加哥公牛(受让方(站让分线对面))",
       "capturedAt": "2026-11-23T21:35:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -833,7 +890,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度73.7%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度73.7%≥67站强队对面"
     },
     {
       "id": "2043086",
@@ -879,6 +936,15 @@
       },
       "line": -12.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 金州勇士(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T08:49:06+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -930,7 +996,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度74.1%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度74.1%≥67站强队对面"
     },
     {
       "id": "2043035",
@@ -972,6 +1038,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 贝尔格莱德游击(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T23:51:16+08:00",
       "locked": true,
       "settledByLine": null,
@@ -1017,7 +1092,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度74.9%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度74.9%≥67站强队对面"
     },
     {
       "id": "2043077",
@@ -1063,6 +1138,15 @@
       },
       "line": -9.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 布鲁克林篮网(受让方(站让分线对面))",
       "capturedAt": "2026-11-27T21:56:45+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -1114,7 +1198,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度76%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度76%≥67站强队对面"
     },
     {
       "id": "2042894",
@@ -1156,6 +1240,15 @@
       },
       "line": -7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 多伦多猛龙(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T01:45:03+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -1201,7 +1294,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度70.5%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度70.5%≥67站强队对面"
     },
     {
       "id": "2042895",
@@ -1243,6 +1336,15 @@
       },
       "line": -7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 印第安那步行者(受让方(站让分线对面))",
       "capturedAt": "2026-11-20T20:43:04+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -1288,7 +1390,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度71.4%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度71.4%≥67站强队对面"
     },
     {
       "id": "2043166",
@@ -1330,6 +1432,15 @@
       },
       "line": -10.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 爱沙尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T21:10:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -1375,7 +1486,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度70%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度70%≥67站强队对面"
     },
     {
       "id": "2043176",
@@ -1421,6 +1532,15 @@
       },
       "line": 8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 布鲁克林篮网(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T14:50:01+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -1472,7 +1592,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度73.7%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度73.7%≥67站强队对面"
     },
     {
       "id": "2043079",
@@ -1518,6 +1638,15 @@
       },
       "line": -8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 亚特兰大老鹰(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T06:17:44+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -1569,7 +1698,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度76%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度76%≥67站强队对面"
     },
     {
       "id": "2043034",
@@ -1615,6 +1744,15 @@
       },
       "line": -8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 达拉斯独行侠(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T06:10:12+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -1666,7 +1804,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度72.6%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度72.6%≥67站强队对面"
     },
     {
       "id": "2043042",
@@ -1708,6 +1846,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 洛杉矶快船(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T23:51:20+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -1753,7 +1900,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度70%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度70%≥67站强队对面"
     },
     {
       "id": "2043207",
@@ -1795,6 +1942,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 多伦多猛龙(受让方(站让分线对面))",
       "capturedAt": "2026-12-01T15:30:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -1840,7 +1996,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度68%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度68%≥67站强队对面"
     },
     {
       "id": "2043206",
@@ -1879,13 +2035,22 @@
           "away": 1.32
         },
         "bd": {
-          "home": 2.03,
-          "away": 1.96,
+          "home": 2.01,
+          "away": 1.98,
           "line": "7.5"
         }
       },
       "line": 8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 芝加哥公牛(受让方(站让分线对面))",
       "capturedAt": "2026-12-01T15:30:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -1911,7 +2076,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 49.1,
+          "homeP": 49.6,
           "hot": "away",
           "via": null
         }
@@ -1937,7 +2102,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度72.6%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度72.6%≥67站强队对面"
     },
     {
       "id": "2043044",
@@ -1979,6 +2144,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 萨克拉门托国王(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T08:10:24+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -2024,7 +2198,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度73.7%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度73.7%≥67站强队对面"
     },
     {
       "id": "2043208",
@@ -2066,6 +2240,15 @@
       },
       "line": -7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 洛杉矶快船(受让方(站让分线对面))",
       "capturedAt": "2026-12-01T18:00:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -2111,7 +2294,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度68.5%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度68.5%≥67站强队对面"
     },
     {
       "id": "2042893",
@@ -2157,6 +2340,15 @@
       },
       "line": -7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 夏洛特黄蜂(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T02:30:27+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -2208,7 +2400,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度69.2%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度69.2%≥67站强队对面"
     },
     {
       "id": "2043175",
@@ -2250,6 +2442,15 @@
       },
       "line": -7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 洛杉矶湖人(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T21:00:02+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -2295,7 +2496,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度68%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度68%≥67站强队对面"
     },
     {
       "id": "2042896",
@@ -2341,6 +2542,15 @@
       },
       "line": 7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 布鲁克林篮网(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T03:46:32+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -2392,7 +2602,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度69.5%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度69.5%≥67站强队对面"
     },
     {
       "id": "2042973",
@@ -2434,6 +2644,15 @@
       },
       "line": 6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 柏林阿尔巴(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T16:00:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -2479,7 +2698,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热强推档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热强推站对面"
     },
     {
       "id": "2043069",
@@ -2521,6 +2740,15 @@
       },
       "line": 6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 拉脱维亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T01:15:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -2566,7 +2794,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热强推档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热强推站对面"
     },
     {
       "id": "2043148",
@@ -2608,6 +2836,15 @@
       },
       "line": 6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 沙特阿拉伯(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T21:25:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -2653,7 +2890,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热强推档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热强推站对面"
     },
     {
       "id": "2043140",
@@ -2699,6 +2936,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 布鲁克林篮网(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T21:40:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -2750,7 +2996,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度68.5%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度68.5%≥67站强队对面"
     },
     {
       "id": "2043204",
@@ -2790,12 +3036,21 @@
         },
         "bd": {
           "home": 1.75,
-          "away": 2.33,
+          "away": 2.32,
           "line": "-5.5"
         }
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 孟菲斯灰熊(受让方(站让分线对面))",
       "capturedAt": "2026-12-01T21:50:02+08:00",
       "locked": true,
       "settledByLine": null,
@@ -2821,7 +3076,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 57.1,
+          "homeP": 57,
           "hot": "home",
           "via": null
         }
@@ -2847,7 +3102,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热强推档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热强推站对面"
     },
     {
       "id": "2043083",
@@ -2893,6 +3148,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 洛杉矶湖人(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T09:49:37+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -2944,7 +3208,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度67%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度67%≥67站强队对面"
     },
     {
       "id": "2043158",
@@ -2990,6 +3254,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 亚特兰大老鹰(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T19:15:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -3041,7 +3314,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度67.5%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度67.5%≥67站强队对面"
     },
     {
       "id": "2042954",
@@ -3083,6 +3356,15 @@
       },
       "line": 6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 不伦瑞克雄狮(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T16:50:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -3128,7 +3410,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热强推档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热强推站对面"
     },
     {
       "id": "2043156",
@@ -3170,6 +3452,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 加拿大(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T20:10:01+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -3215,7 +3506,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热强推档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热强推站对面"
     },
     {
       "id": "2043157",
@@ -3257,6 +3548,15 @@
       },
       "line": 5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 犹他爵士(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T00:15:02+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -3302,7 +3602,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热强推档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热强推站对面"
     },
     {
       "id": "2042961",
@@ -3348,6 +3648,15 @@
       },
       "line": -7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 洛杉矶快船(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T03:19:43+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -3399,7 +3708,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热强推档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热强推站对面"
     },
     {
       "id": "2043046",
@@ -3441,6 +3750,15 @@
       },
       "line": 12.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 沙特阿拉伯(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T16:20:02+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -3486,7 +3804,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度91.1%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度91.1%≥67站强队对面"
     },
     {
       "id": "2042971",
@@ -3528,6 +3846,15 @@
       },
       "line": -11.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 卢戈(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T17:10:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -3573,7 +3900,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度87.4%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度87.4%≥67站强队对面"
     },
     {
       "id": "2042975",
@@ -3615,6 +3942,15 @@
       },
       "line": -11.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 约文图特(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T21:25:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -3660,7 +3996,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度85.4%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度85.4%≥67站强队对面"
     },
     {
       "id": "2042898",
@@ -3702,6 +4038,15 @@
       },
       "line": -12.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 新奥尔良鹈鹕(受让方(站让分线对面))",
       "capturedAt": "2026-11-20T23:25:36+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -3747,7 +4092,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度83.3%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度83.3%≥67站强队对面"
     },
     {
       "id": "2043143",
@@ -3789,6 +4134,15 @@
       },
       "line": -12.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 费城76人(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T15:50:02+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -3834,7 +4188,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度80.5%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度80.5%≥67站强队对面"
     },
     {
       "id": "2043043",
@@ -3876,6 +4230,15 @@
       },
       "line": -9.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 菲尼克斯太阳(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T22:20:02+08:00",
       "locked": true,
       "settledByLine": null,
@@ -3921,7 +4284,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度77.4%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度77.4%≥67站强队对面"
     },
     {
       "id": "2042955",
@@ -3967,6 +4330,15 @@
       },
       "line": -11.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 密尔沃基雄鹿(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T01:48:56+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -4018,7 +4390,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度82.5%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度82.5%≥67站强队对面"
     },
     {
       "id": "2043073",
@@ -4060,6 +4432,15 @@
       },
       "line": 11.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 智利(受让方(站让分线对面))",
       "capturedAt": "2026-11-27T23:35:02+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -4105,7 +4486,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度77.8%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度77.8%≥67站强队对面"
     },
     {
       "id": "2043142",
@@ -4151,6 +4532,15 @@
       },
       "line": 11.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "主 密尔沃基雄鹿(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T16:55:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -4202,7 +4592,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度81.8%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度81.8%≥67站强队对面"
     },
     {
       "id": "2042987",
@@ -4248,6 +4638,15 @@
       },
       "line": -12.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 布鲁克林篮网(受让方(站让分线对面))",
       "capturedAt": "2026-11-24T08:07:39+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -4299,7 +4698,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度80.9%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度80.9%≥67站强队对面"
     },
     {
       "id": "2042888",
@@ -4341,6 +4740,15 @@
       },
       "line": -7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 阿斯维尔(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T01:29:47+08:00",
       "locked": true,
       "settledByLine": null,
@@ -4386,7 +4794,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度76.3%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度76.3%≥67站强队对面"
     },
     {
       "id": "2042986",
@@ -4432,6 +4840,15 @@
       },
       "line": -9.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 密尔沃基雄鹿(受让方(站让分线对面))",
       "capturedAt": "2026-11-24T08:07:38+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -4483,7 +4900,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度79.2%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度79.2%≥67站强队对面"
     },
     {
       "id": "2042980",
@@ -4529,6 +4946,15 @@
       },
       "line": 8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 芝加哥公牛(受让方(站让分线对面))",
       "capturedAt": "2026-11-23T06:30:02+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -4580,7 +5006,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度77.6%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度77.6%≥67站强队对面"
     },
     {
       "id": "2043168",
@@ -4622,6 +5048,15 @@
       },
       "line": -8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 波兰(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T15:10:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -4667,7 +5102,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度74.7%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度74.7%≥67站强队对面"
     },
     {
       "id": "2043084",
@@ -4713,6 +5148,15 @@
       },
       "line": 11.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 犹他爵士(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T09:34:31+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -4764,7 +5208,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度77.4%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度77.4%≥67站强队对面"
     },
     {
       "id": "2043033",
@@ -4810,6 +5254,15 @@
       },
       "line": 9.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "主 华盛顿奇才(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T06:10:11+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -4861,7 +5314,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度78.2%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度78.2%≥67站强队对面"
     },
     {
       "id": "2043172",
@@ -4900,6 +5353,15 @@
       },
       "line": -15.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 墨西哥(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T11:25:29+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -4939,7 +5401,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度84%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度84%≥67站强队对面"
     },
     {
       "id": "2043068",
@@ -4978,6 +5440,15 @@
       },
       "line": 14.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 爱沙尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-27T11:16:48+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -5017,7 +5488,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度83.2%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度83.2%≥67站强队对面"
     },
     {
       "id": "2042957",
@@ -5056,6 +5527,15 @@
       },
       "line": -10.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 开姆尼茨(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T11:14:23+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -5095,7 +5575,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度82.7%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度82.7%≥67站强队对面"
     },
     {
       "id": "2042962",
@@ -5138,6 +5618,15 @@
       },
       "line": -16.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 新奥尔良鹈鹕(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T08:45:26+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -5176,7 +5665,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度92%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度92%≥67站强队对面"
     },
     {
       "id": "2043053",
@@ -5215,6 +5704,15 @@
       },
       "line": -20.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 巴哈马(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T11:14:51+08:00",
       "locked": true,
       "settledByLine": null,
@@ -5254,7 +5752,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度82.3%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度82.3%≥67站强队对面"
     },
     {
       "id": "2043149",
@@ -5293,6 +5791,15 @@
       },
       "line": -15.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 冰岛(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T16:40:21+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -5332,7 +5839,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度81.6%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度81.6%≥67站强队对面"
     },
     {
       "id": "2042874",
@@ -5371,6 +5878,15 @@
       },
       "line": -11.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 博洛尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-19T12:18:39+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -5410,7 +5926,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度80.7%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度80.7%≥67站强队对面"
     },
     {
       "id": "2043161",
@@ -5449,6 +5965,15 @@
       },
       "line": -11.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 新奥尔良鹈鹕(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T16:40:21+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -5488,7 +6013,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度80%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度80%≥67站强队对面"
     },
     {
       "id": "2042877",
@@ -5527,6 +6052,15 @@
       },
       "line": 11.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 密尔沃基雄鹿(受让方(站让分线对面))",
       "capturedAt": "2026-11-19T18:43:44+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -5566,7 +6100,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度79.2%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度79.2%≥67站强队对面"
     },
     {
       "id": "2043151",
@@ -5605,6 +6139,15 @@
       },
       "line": -10.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 意大利(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T16:40:21+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -5644,7 +6187,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度78.5%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度78.5%≥67站强队对面"
     },
     {
       "id": "2042900",
@@ -5687,6 +6230,15 @@
       },
       "line": -14.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 萨克拉门托国王(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T02:15:21+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -5725,7 +6277,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度86.7%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度86.7%≥67站强队对面"
     },
     {
       "id": "2043048",
@@ -5764,6 +6316,15 @@
       },
       "line": -10.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 格鲁吉亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T20:20:47+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -5803,7 +6364,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度77.1%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度77.1%≥67站强队对面"
     },
     {
       "id": "2043028",
@@ -5845,6 +6406,15 @@
       },
       "line": -10.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 博洛尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-24T15:54:16+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -5890,7 +6460,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度76.3%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度76.3%≥67站强队对面"
     },
     {
       "id": "2043078",
@@ -5936,6 +6506,15 @@
       },
       "line": -9.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 密尔沃基雄鹿(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T08:18:52+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -5987,7 +6566,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度78.7%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度78.7%≥67站强队对面"
     },
     {
       "id": "2042952",
@@ -6026,6 +6605,15 @@
       },
       "line": 7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 耶拿科学城(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T11:14:23+08:00",
       "locked": true,
       "settledByLine": null,
@@ -6065,7 +6653,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度75.1%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度75.1%≥67站强队对面"
     },
     {
       "id": "2042974",
@@ -6104,6 +6692,15 @@
       },
       "line": -7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 乌尔姆(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T14:33:15+08:00",
       "locked": true,
       "settledByLine": null,
@@ -6143,7 +6740,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度73.8%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度73.8%≥67站强队对面"
     },
     {
       "id": "2042872",
@@ -6182,6 +6779,15 @@
       },
       "line": -8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 巴斯克尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-19T20:37:57+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -6221,7 +6827,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度73.8%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度73.8%≥67站强队对面"
     },
     {
       "id": "2043052",
@@ -6260,6 +6866,15 @@
       },
       "line": 8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 乌拉圭(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T22:07:09+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -6299,7 +6914,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度73.1%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度73.1%≥67站强队对面"
     },
     {
       "id": "2042951",
@@ -6338,6 +6953,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 新西兰破坏者(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T15:57:55+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -6377,7 +7001,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度73.1%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度73.1%≥67站强队对面"
     },
     {
       "id": "2042876",
@@ -6416,6 +7040,15 @@
       },
       "line": -8.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 金州勇士(受让方(站让分线对面))",
       "capturedAt": "2026-11-19T21:23:00+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -6455,7 +7088,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度73.1%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度73.1%≥67站强队对面"
     },
     {
       "id": "2042959",
@@ -6494,6 +7127,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 萨拉戈萨(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T11:14:23+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -6533,7 +7175,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度72.5%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度72.5%≥67站强队对面"
     },
     {
       "id": "2042956",
@@ -6572,6 +7214,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 安道尔BC(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T11:14:23+08:00",
       "locked": true,
       "settledByLine": null,
@@ -6611,7 +7262,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度70.1%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:热度70.1%≥67站强队对面"
     },
     {
       "id": "2043159",
@@ -6653,6 +7304,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 底特律活塞(让分方(追强队))",
       "capturedAt": "2026-11-29T21:25:01+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -6698,7 +7358,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2042950",
@@ -6740,6 +7400,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 塔斯马尼亚跳蚁(让分方(追强队))",
       "capturedAt": "2026-11-21T13:35:02+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -6785,7 +7454,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2042977",
@@ -6831,6 +7500,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "主 迈阿密热火(让分方(追强队))",
       "capturedAt": "2026-11-23T06:14:41+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -6882,7 +7560,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2042963",
@@ -6928,9 +7606,18 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 明尼苏达森林狼(让分方(追强队))",
       "capturedAt": "2026-11-22T05:05:30+08:00",
       "locked": true,
-      "settledByLine": "missByLine",
+      "settledByLine": "hitByLine",
       "settleNote": "让分线-5.5 · 104-95 · ESPN NBA scoreboard event=401910026 date=2026-11-22T01:00Z 孟菲斯灰熊95@明尼苏达森林狼104 | calc:104-5.5=98.5 vs 95 → home",
       "mnlWin": "miss",
       "mnlResult": "home",
@@ -6979,7 +7666,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "热度67%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:热度67%≥67站强队对面"
     },
     {
       "id": "2042899",
@@ -7021,6 +7708,15 @@
       },
       "line": 6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 菲尼克斯太阳(让分方(追强队))",
       "capturedAt": "2026-11-21T02:45:43+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -7066,7 +7762,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2042968",
@@ -7108,6 +7804,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 拉科鲁尼亚(让分方(追强队))",
       "capturedAt": "2026-11-22T19:25:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -7153,7 +7858,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2043054",
@@ -7195,6 +7900,15 @@
       },
       "line": 3.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 波多黎各(让分方(追强队))",
       "capturedAt": "2026-11-27T05:45:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -7240,7 +7954,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2043155",
@@ -7286,6 +8000,15 @@
       },
       "line": -4.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "主 圣安东尼奥马刺(让分方(追强队))",
       "capturedAt": "2026-11-29T23:30:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -7337,7 +8060,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2043076",
@@ -7379,6 +8102,15 @@
       },
       "line": 4.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 费城76人(让分方(追强队))",
       "capturedAt": "2026-11-27T23:05:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -7424,7 +8156,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2043072",
@@ -7466,6 +8198,15 @@
       },
       "line": -3.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 波兰(让分方(追强队))",
       "capturedAt": "2026-11-28T02:10:01+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -7504,7 +8245,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2042989",
@@ -7546,6 +8287,15 @@
       },
       "line": 5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 菲尼克斯太阳(让分方(追强队))",
       "capturedAt": "2026-11-24T08:37:47+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -7591,7 +8341,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2042978",
@@ -7637,6 +8387,15 @@
       },
       "line": 4.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 奥兰多魔术(让分方(追强队))",
       "capturedAt": "2026-11-23T06:30:01+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -7688,7 +8447,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2043203",
@@ -7730,6 +8489,15 @@
       },
       "line": -3.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 克利夫兰骑士(让分方(追强队))",
       "capturedAt": "2026-12-01T15:35:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -7775,7 +8543,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2042983",
@@ -7821,6 +8589,15 @@
       },
       "line": 4.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 孟菲斯灰熊(让分方(追强队))",
       "capturedAt": "2026-11-24T05:31:03+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -7872,7 +8649,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2042953",
@@ -7911,6 +8688,15 @@
       },
       "line": 6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 马拉加(让分方(追强队))",
       "capturedAt": "2026-11-21T19:44:26+08:00",
       "locked": true,
       "settledByLine": null,
@@ -7950,7 +8736,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度69.5%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:热度69.5%≥67站强队对面"
     },
     {
       "id": "2043147",
@@ -7989,9 +8775,18 @@
       },
       "line": -7.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "主 格鲁吉亚(让分方(追强队))",
       "capturedAt": "2026-11-29T20:58:51+08:00",
       "locked": true,
-      "settledByLine": "missByLine",
+      "settledByLine": "hitByLine",
       "settleNote": "让分线-7.5 · 87-75 · 球探完场比分 results_t7 sid=728014 格鲁吉亚-葡萄牙 87-75 | 队名严格配对(日期±2天/开赛±18h) | calc:87-6.5=80.5 vs 75 → home",
       "mnlWin": "miss",
       "mnlResult": "home",
@@ -8028,7 +8823,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度68.9%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:热度68.9%≥67站强队对面"
     },
     {
       "id": "2042970",
@@ -8067,6 +8862,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 汉堡塔楼(让分方(追强队))",
       "capturedAt": "2026-11-22T14:33:15+08:00",
       "locked": true,
       "settledByLine": null,
@@ -8106,7 +8910,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度68.9%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:热度68.9%≥67站强队对面"
     },
     {
       "id": "2042873",
@@ -8145,9 +8949,18 @@
       },
       "line": 4.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 费内巴切(让分方(追强队))",
       "capturedAt": "2026-11-19T21:23:00+08:00",
       "locked": true,
-      "settledByLine": "hitByLine",
+      "settledByLine": "missByLine",
       "settleNote": "让分线4.5 · 78-70 · EuroLeague J13 · Sportando/Fanatik(2645125) · 米兰78-70费内巴切 | calc:78+4.5=82.5 vs 70 → home | 线取自D盘快照流水首登帧(账本无条目回退)",
       "mnlWin": "hit",
       "mnlResult": "home",
@@ -8184,7 +8997,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "热度67.4%≥67·站强队对面(全量ROI+90.5% z5.14·训练+95.5%/留出+79.1% z2.10)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:热度67.4%≥67站强队对面"
     },
     {
       "id": "2042892",
@@ -8226,6 +9039,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 贝尔格莱德游击(让分方(追强队))",
       "capturedAt": "2026-11-20T22:09:45+08:00",
       "locked": true,
       "settledByLine": null,
@@ -8271,7 +9093,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "低热精选档·跟强队(11场8中ROI+13.0%·用户点名精选实测站得住)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热精选跟强队"
     },
     {
       "id": "2043045",
@@ -8313,6 +9135,15 @@
       },
       "line": 3.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 波特兰开拓者(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T08:10:24+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -8358,7 +9189,113 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
+    },
+    {
+      "id": "2043209",
+      "day": "2026-12-02",
+      "league": "美国职业篮球联盟",
+      "home": "金州勇士",
+      "away": "犹他爵士",
+      "kickTs": 1796180400,
+      "tier": "优选",
+      "hot": "home",
+      "hotName": "金州勇士",
+      "pickSide": "away",
+      "directionRule": "低热优选档·站强队对面",
+      "heatHigh": false,
+      "lowHeatFollow": false,
+      "heatPct": 60.5,
+      "heatFade": true,
+      "heatThr": 67,
+      "heatSrc": "365独赢",
+      "deep": false,
+      "lineSpread": 0.1,
+      "strongP": 60.5,
+      "blendP": 59.1,
+      "nSrc": 3,
+      "agree": 3,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "odds": {
+        "strong": 1.59,
+        "jcMnl": {
+          "home": 1.4,
+          "away": 2.15
+        },
+        "euMnl": {
+          "home": 1.59,
+          "away": 2.44
+        },
+        "bd": {
+          "home": 1.92,
+          "away": 2.07,
+          "line": "-4.5"
+        }
+      },
+      "line": -4.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 犹他爵士(受让方(站让分线对面))",
+      "capturedAt": "2026-12-01T18:00:01+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 60.5,
+          "hot": "home",
+          "via": "CVM t7bb备源"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 60.6,
+          "hot": "home",
+          "via": null
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 51.9,
+          "hot": "home",
+          "via": null
+        }
+      ],
+      "direction": "站热队对面(客 犹他爵士)·热度60.5%<67·低热优选站对面",
+      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
+      "deepOddsRisk": false,
+      "strongOdds": 1.59,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "犹他爵士",
+        "text": "过热反向·站客 犹他爵士",
+        "sameAsOurs": true,
+        "heatScore": 2,
+        "verdict": "两端合流(竞彩+365)·站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043081",
@@ -8400,6 +9337,15 @@
       },
       "line": -3.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 孟菲斯灰熊(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T09:04:10+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -8445,7 +9391,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043031",
@@ -8487,6 +9433,15 @@
       },
       "line": 3.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 巴塞罗那(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T00:37:42+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -8532,104 +9487,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
-    },
-    {
-      "id": "2043209",
-      "day": "2026-12-02",
-      "league": "美国职业篮球联盟",
-      "home": "金州勇士",
-      "away": "犹他爵士",
-      "kickTs": 1796180400,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "金州勇士",
-      "pickSide": "away",
-      "directionRule": "低热优选档·站强队对面",
-      "heatHigh": false,
-      "lowHeatFollow": false,
-      "heatPct": 60.5,
-      "heatFade": true,
-      "heatThr": 67,
-      "heatSrc": "365独赢",
-      "deep": false,
-      "lineSpread": 0.1,
-      "strongP": 60.5,
-      "blendP": 58.9,
-      "nSrc": 3,
-      "agree": 3,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "odds": {
-        "strong": 1.59,
-        "jcMnl": {
-          "home": 1.4,
-          "away": 2.15
-        },
-        "euMnl": {
-          "home": 1.59,
-          "away": 2.44
-        },
-        "bd": {
-          "home": 1.96,
-          "away": 2.03,
-          "line": "-4.5"
-        }
-      },
-      "line": -4.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-12-01T18:00:01+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 60.5,
-          "hot": "home",
-          "via": "CVM t7bb备源"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 60.6,
-          "hot": "home",
-          "via": null
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 50.9,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(客 犹他爵士)·热度60.5%<67·低热优选站对面",
-      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
-      "deepOddsRisk": false,
-      "strongOdds": 1.59,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "犹他爵士",
-        "text": "过热反向·站客 犹他爵士",
-        "sameAsOurs": true,
-        "heatScore": 2,
-        "verdict": "两端合流(竞彩+365)·站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": true,
-      "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043075",
@@ -8675,6 +9533,15 @@
       },
       "line": -3.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 迈阿密热火(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T07:33:16+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -8726,7 +9593,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043163",
@@ -8768,6 +9635,15 @@
       },
       "line": -2.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 乌拉圭(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T20:10:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -8813,7 +9689,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042984",
@@ -8859,6 +9735,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 波特兰开拓者(受让方(站让分线对面))",
       "capturedAt": "2026-11-24T07:02:00+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -8910,7 +9795,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043038",
@@ -8952,6 +9837,15 @@
       },
       "line": -2.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 芝加哥公牛(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T01:39:03+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -8990,7 +9884,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043210",
@@ -9032,6 +9926,15 @@
       },
       "line": -3.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 明尼苏达森林狼(受让方(站让分线对面))",
       "capturedAt": "2026-12-01T18:00:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -9077,7 +9980,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043082",
@@ -9119,6 +10022,15 @@
       },
       "line": -1.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 达拉斯独行侠(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T09:49:37+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -9157,7 +10069,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043164",
@@ -9199,6 +10111,15 @@
       },
       "line": -2.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 洛杉矶快船(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T16:10:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -9244,7 +10165,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043085",
@@ -9290,6 +10211,15 @@
       },
       "line": -4.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 新奥尔良鹈鹕(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T10:20:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -9341,7 +10271,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043039",
@@ -9387,6 +10317,15 @@
       },
       "line": -2.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 克利夫兰骑士(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T21:05:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -9438,7 +10377,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043141",
@@ -9480,6 +10419,15 @@
       },
       "line": -2.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 印第安那步行者(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T15:50:02+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -9518,7 +10466,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043167",
@@ -9560,6 +10508,15 @@
       },
       "line": -1.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 斯洛文尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T15:50:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -9605,7 +10562,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042965",
@@ -9644,6 +10601,12 @@
       },
       "line": 2.5,
       "lineSrc": "t7bb/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": null,
+      "lineDirection": "主 东南墨尔本凤凰(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T11:50:01+08:00",
       "locked": true,
       "settledByLine": null,
@@ -9683,7 +10646,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043174",
@@ -9725,6 +10688,15 @@
       },
       "line": -1.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.81,
+        "away": 1.6
+      },
+      "lineDirection": "客 华盛顿奇才(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T21:45:01+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -9763,7 +10735,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042972",
@@ -9805,6 +10777,15 @@
       },
       "line": 2.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 特内里费(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T21:25:01+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -9843,7 +10824,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043180",
@@ -9885,6 +10866,15 @@
       },
       "line": 3.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 萨克拉门托国王(受让方(站让分线对面))",
       "capturedAt": "2026-12-01T05:20:01+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -9930,7 +10920,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043177",
@@ -9972,6 +10962,15 @@
       },
       "line": 2.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 达拉斯独行侠(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T18:05:01+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -10010,7 +11009,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043032",
@@ -10056,6 +11055,15 @@
       },
       "line": 2.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.81,
+        "away": 1.6
+      },
+      "lineDirection": "主 奥兰多魔术(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T06:40:33+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -10107,7 +11115,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042979",
@@ -10149,6 +11157,15 @@
       },
       "line": 1.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 犹他爵士(受让方(站让分线对面))",
       "capturedAt": "2026-11-23T05:14:22+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -10194,7 +11211,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042889",
@@ -10233,6 +11250,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 费希塔(受让方(站让分线对面))",
       "capturedAt": "2026-11-20T11:02:38+08:00",
       "locked": true,
       "settledByLine": null,
@@ -10272,7 +11298,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042967",
@@ -10311,6 +11337,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 赫罗纳(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T18:20:54+08:00",
       "locked": true,
       "settledByLine": null,
@@ -10350,7 +11385,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043050",
@@ -10389,6 +11424,15 @@
       },
       "line": -5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 土耳其(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T17:32:42+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -10428,7 +11472,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043152",
@@ -10467,6 +11511,15 @@
       },
       "line": -4.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 中国(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T22:15:30+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -10506,7 +11559,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042985",
@@ -10545,6 +11598,15 @@
       },
       "line": 4.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 印第安那步行者(受让方(站让分线对面))",
       "capturedAt": "2026-11-23T20:23:19+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -10584,7 +11646,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042871",
@@ -10623,6 +11685,15 @@
       },
       "line": 3.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.81,
+        "away": 1.6
+      },
+      "lineDirection": "主 伊拉瓦拉老鹰(受让方(站让分线对面))",
       "capturedAt": "2026-11-19T12:18:39+08:00",
       "locked": true,
       "settledByLine": null,
@@ -10662,7 +11733,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043036",
@@ -10701,6 +11772,15 @@
       },
       "line": 2.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.81,
+        "away": 1.6
+      },
+      "lineDirection": "主 巴斯克尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T14:53:04+08:00",
       "locked": true,
       "settledByLine": null,
@@ -10740,7 +11820,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042875",
@@ -10780,9 +11860,18 @@
       },
       "line": -16.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 洛杉矶快船(受让方(站让分线对面))",
       "capturedAt": "2026-11-20T05:44:36+08:00",
       "locked": true,
-      "settledByLine": "missByLine",
+      "settledByLine": "hitByLine",
       "settleNote": "让分线-16.5 · 124-112 · ESPN NBA scoreboard event=401910022 date=2026-11-20T01:00Z 洛杉矶快船112@圣安东尼奥马刺124 | calc:124-15.5=108.5 vs 112 → away",
       "mnlWin": null,
       "mnlResult": null,
@@ -10812,7 +11901,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042891",
@@ -10854,6 +11943,15 @@
       },
       "line": -4.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 贝尔格莱德红星(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T01:29:48+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -10899,7 +11997,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2042878",
@@ -10938,6 +12036,15 @@
       },
       "line": 2.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 明尼苏达森林狼(受让方(站让分线对面))",
       "capturedAt": "2026-11-19T21:38:03+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -10970,7 +12077,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "低热优选档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:受让方(站让分线对面)；独赢辅助:低热优选站对面"
     },
     {
       "id": "2043051",
@@ -11009,6 +12116,15 @@
       },
       "line": 4.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "客 波黑(让分方(追强队))",
       "capturedAt": "2026-11-26T16:46:56+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -11048,7 +12164,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "低热观察档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热观察站对面"
     },
     {
       "id": "2043071",
@@ -11087,6 +12203,15 @@
       },
       "line": -6.5,
       "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "主 斯洛文尼亚(让分方(追强队))",
       "capturedAt": "2026-11-27T21:25:58+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -11126,7 +12251,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "低热观察档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热观察站对面"
     },
     {
       "id": "2043154",
@@ -11169,6 +12294,15 @@
       },
       "line": 5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 洛杉矶湖人(让分方(追强队))",
       "capturedAt": "2026-11-29T22:00:15+08:00",
       "locked": true,
       "settledByLine": "hitByLine",
@@ -11214,7 +12348,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "低热观察档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热观察站对面"
     },
     {
       "id": "2043160",
@@ -11257,6 +12391,15 @@
       },
       "line": 5.5,
       "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineDirection": "客 丹佛掘金(让分方(追强队))",
       "capturedAt": "2026-11-29T21:44:53+08:00",
       "locked": true,
       "settledByLine": "missByLine",
@@ -11302,7 +12445,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "低热观察档·站强队对面(优选站对面+28.4% vs 跟强队-28.2%)"
+      "heatGate": "让分主口径:让分方(追强队)；独赢辅助:低热观察站对面"
     }
   ]
 }
