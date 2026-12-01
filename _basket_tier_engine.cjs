@@ -35,7 +35,7 @@ const OUT = ROOT + 'basket_tiers.json';
       概率，被当成独赢概率去减 365/竞彩独赢的 21.8/22.9 → 假分歧31.2pp。真实独赢分歧仅1.1pp。
       修：spread 只用 365/竞彩两个独赢源，北单让分盘不参与。
    4) 仍为观察分档：n=43 但 ROI z 未达标、深盘分层过拟合风险高，不进方向账本/ROI/投注建议。 */
-const VERSION = 'basket_tier_anchor_result_v5_20261202';
+const VERSION = 'basket_tier_anchor_t7bb_v5_20261202';
 /* ★2026-11-25 v4 过热参照改造（用户确认以外部软件过热精选为参照）：
    1) 诊断：过热板 heatScore/hotFlag/fadeSide 此前被读入却只用于筛场次，从未进方向判定——
       外部软件靠「过热站对面」抓到的爆冷(掘金1.14被独行侠120-101打爆)，我方结构上只能跟强队。
@@ -83,10 +83,43 @@ function collectFrames(kickOf) {
   return frames;
 }
 
+// ★2026-12-02：把过热板已读到的 CVM t7bb 365 独赢帧注入 frames。
+//   本地 D盘快照流水没有 eu 帧，但 CVM t7_bb.py 有 365 真逐次盘；漏掉它时
+//   2043166/2043176 会被竞彩深赔 1.13/1.14 误判成「深盘高危」并降观察。
+function injectB365FromHeat(frames, heat, kickOf) {
+  for (const h of (heat.items || [])) {
+    const id = String(h.id || '');
+    const b = h.b365 || {};
+    if (!id || !b.mnl || !(num(b.mnl.home) > 1.01 && num(b.mnl.away) > 1.01)) continue;
+    const kick = kickOf[id];
+    const obs = Date.parse(b.observed_at || '') / 1000;
+    if (Number.isFinite(kick) && !(obs < kick)) continue;
+    if (!frames[id]) frames[id] = {};
+    const prev = frames[id].eu_mnl;
+    if (!prev || (b.observed_at || '') > (prev.observed_at || '')) {
+      frames[id].eu_mnl = {
+        quote: { home: +b.mnl.home, away: +b.mnl.away }, line: null,
+        observed_at: b.observed_at || null, source: 't7bb', market: 'mnl',
+        via: 'CVM t7bb备源',
+      };
+    }
+    if (b.hdc && Number.isFinite(+b.hdc.line)) {
+      const ph = frames[id].eu_hdc;
+      if (!ph || (b.observed_at || '') > (ph.observed_at || '')) {
+        frames[id].eu_hdc = {
+          quote: { home: +b.hdc.home, away: +b.hdc.away, line: +b.hdc.line }, line: +b.hdc.line,
+          observed_at: b.observed_at || null, source: 't7bb', market: 'hdc',
+          via: 'CVM t7bb备源',
+        };
+      }
+    }
+  }
+}
+
 function pickStrong(fr) {
   // 强队=隐含概率高方。源优先级：365独赢 > 竞彩独赢 > 北单sfgg > 365让分隐含
   const sources = [];
-  if (fr.eu_mnl) { const p = prob(fr.eu_mnl.quote.home, fr.eu_mnl.quote.away); if (p !== null) sources.push({ src: '365独赢', p, q: fr.eu_mnl.quote, w: 3 }); }
+  if (fr.eu_mnl) { const p = prob(fr.eu_mnl.quote.home, fr.eu_mnl.quote.away); if (p !== null) sources.push({ src: '365独赢', p, q: fr.eu_mnl.quote, w: 3, via: fr.eu_mnl.via || 'D盘快照' }); }
   if (fr.jc_mnl) { const p = prob(fr.jc_mnl.quote.home, fr.jc_mnl.quote.away); if (p !== null) sources.push({ src: '竞彩独赢', p, q: fr.jc_mnl.quote, w: 2 }); }
   if (fr.bd_sfgg) { const p = prob(fr.bd_sfgg.quote.home, fr.bd_sfgg.quote.away); if (p !== null) sources.push({ src: '北单sfgg', p, q: fr.bd_sfgg.quote, w: 1 }); }
   if (!sources.length) return null;
@@ -110,7 +143,7 @@ function pickStrong(fr) {
   const blendP = ws ? ps / ws : strongP;
   return { hot, strongP: +(strongP * 100).toFixed(1), blendP: +(blendP * 100).toFixed(1),
            agree, disagree, nSrc: sources.length, mainSrc: main.src, strongOdds,
-           sources: sources.map(s => ({ src: s.src, homeP: +(s.p * 100).toFixed(1), hot: s.p >= 0.5 ? 'home' : 'away' })) };
+           sources: sources.map(s => ({ src: s.src, homeP: +(s.p * 100).toFixed(1), hot: s.p >= 0.5 ? 'home' : 'away', via: s.via || null })) };
 }
 
 function tierOf(info) {
@@ -144,6 +177,7 @@ function main() {
     if (r.kickTs && r.captureTimeVerified === true) kickOf[id] = +r.kickTs;
   }
   const frames = collectFrames(kickOf);
+  injectB365FromHeat(frames, heat, kickOf); // ★补 CVM t7bb 365 独赢帧（12-02 两场误降根因）
   const items = [];
   for (const x of (heat.items || [])) {
     const id = String(x.id);
@@ -354,7 +388,7 @@ function main() {
     overheatConflict: items.filter(x => x.overheatFade && !x.overheatFade.sameAsOurs).length,
     tierStat,
     heatCalibration,
-    sourceNote: 'D盘快照流水真实临盘帧；赛前<kickTs硬过滤；方向=跟强队(365独赢隐含高方)，深盘不翻；档位=信号强度分级；资金确认=heatScore>=2且强方赔率>1.25(n<40仅展示)；lineSpread只用365/竞彩独赢两源、>=15pp 假共振降一档（北单sfgg让分盘不参与，避免假分歧）',
+    sourceNote: 'D盘快照流水真实临盘帧 + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；方向=跟强队(365独赢隐含高方)，深盘不翻；档位=信号强度分级；资金确认=heatScore>=2且强方赔率>1.25(n<40仅展示)；lineSpread只用365/竞彩独赢两源、>=15pp 假共振降一档（北单sfgg让分盘不参与，避免假分歧）',
     settleNote: '结算主口径=按本表推荐方(pickSide=强队)的独赢胜负；结果列同时展示已核验真实独赢胜方(mnlResult)与比分(mnlScore, home-away)；lineWinSide=已核验让分赢盘方，供对照外部软件「主让N·推荐X队方向」的让分受让口径，不是本表预测方向',
     risk: '整体跟强队仍未达进引擎铁律(n=43但ROI z未达标)，不进方向账本/ROI/投注建议；产品口径heatScore>=2且强方赔率>1.25 子层训练/留出同向正但 n<40，只作展示层资金确认/排序，不构成独立下注信号；纯本地D盘三盘原始口径未站住(见 heatCalibration.rawDDriveAudit)。v2深盘站对面已证伪撤销，勿再单场拟合阈值。★强方≤1.25深盘一律标观察·不建议出注；heatScore=1 仅用户主锚展示档，非资金确认；overheatFade仅并列参考、不进我方方向。',
     directionEvidence: '★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。',

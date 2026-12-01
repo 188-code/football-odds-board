@@ -41,7 +41,7 @@ const SNAP_DIR = arg('--snap-dir', process.env.BASKET_SNAP_DIR || (process.platf
 // ★ 2026-11-20 二盘补位：球探(titan007)滚动采集的 365/皇冠帧 + 独立完场赛果
 //   （t7_bb.py 每5分钟落 POOL_BASE/basketball/b365/；365被封后二盘首次有真实数据源）
 const B365_DIR = arg('--b365-dir', process.env.B365_DIR || path.join(path.dirname(SNAP_DIR), 'b365'));
-const RULE_V = 'basket_overheat_seqchain_mnl_20261119';
+const RULE_V = 'basket_overheat_seqchain_mnl_20261202t7bbbdguard';
 const MIN_N = 40;
 
 function readJSON(p) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return null; } }
@@ -62,14 +62,31 @@ function readSnapshotFrames(meta) {
       try { o = JSON.parse(ln); } catch (e) { continue; }
       if (o.kind !== 'poll' || !o.id || !o.quote) continue;
       const src = o.source, q = o.quote;
-      if (src !== 'jc' && src !== 'bd') continue;
+      if (src !== 'jc' && src !== 'bd' && src !== 'eu') continue;
       if (!(num(q.home) > 1.01 && num(q.away) > 1.01)) continue;
       const id = String(o.id);
       // 只认有元数据的场次(方向账本曾采到)，否则无法标注对阵/联赛
       if (!meta[id]) continue;
+      // ★2026-11-24二次复核：D盘快照本身没有 kick_ts 字段，必须用方向账本 kickTs 硬过滤赛后帧。
+      const obsTs = o.observed_at ? Date.parse(o.observed_at) / 1000 : null;
+      if (meta[id].kickTs && obsTs !== null && obsTs >= meta[id].kickTs) continue;
       if (!out[id]) out[id] = {};
-      // ★重构:分离独赢(mnl=一盘主口径)与让分(hdc)。旧版只存 jc(hdc)导致用错盘口。
-      const key = src === 'jc' ? (o.market === 'mnl' ? 'mnl' : 'hdc') : 'bd';
+      // ★2026-11-24 修：D盘快照里的 eu 帧 id 已是竞彩id（basket_collect.py 配对后落盘），
+      //   旧版只读 jc/bd，把三盘中的365整条链丢掉。现在按市场分存，绝不混玩法。
+      let key;
+      if (src === 'jc') key = (o.market === 'mnl' ? 'mnl' : 'hdc');
+      else if (src === 'bd') key = 'bd';
+      else {
+        if (!out[id].eu) out[id].eu = {};
+        key = o.market === 'mnl' ? 'mnl' : o.market === 'hdc' ? 'hdc' : o.market === 'hilo' ? 'total' : null;
+        if (!key) continue;
+        out[id].eu[key] = {
+          home: +q.home, away: +q.away,
+          line: q.line !== undefined && q.line !== null && q.line !== '' ? q.line : (o.line !== undefined ? o.line : null),
+          observed_at: o.observed_at || null,
+        };
+        continue;
+      }
       // 后写覆盖先写(fn按日期排序，取最临盘最后一条)
       out[id][key] = {
         home: +q.home, away: +q.away,
@@ -130,7 +147,7 @@ function readDirLedgerMeta() {
   if (!d || typeof d.items !== 'object') return meta;
   for (const x of Object.values(d.items)) {
     if (!x || !x.id) continue;
-    if (!meta[x.id]) meta[x.id] = { day: x.day, league: x.league, home: x.home, away: x.away };
+    if (!meta[x.id]) meta[x.id] = { day: x.day, league: x.league, home: x.home, away: x.away, kickoff: x.kickoff || null, kickTs: x.kickTs || null };
     if (x.market === 'hdc' && !meta[x.id].jcFallback && num(x.oddsA) > 1.01 && num(x.oddsB) > 1.01) {
       meta[x.id].jcFallback = { home: +x.oddsA, away: +x.oddsB, line: x.line, observed_at: x.observed_at };
     }
@@ -189,6 +206,7 @@ function collectMatches() {
         mnl: { home: +mnl.home, away: +mnl.away },
         jc: (num(hdc && hdc.home) > 1.01) ? { home: +hdc.home, away: +hdc.away, line: hdc.line } : null,
         bd: (num(bd && bd.home) > 1.01) ? { home: +bd.home, away: +bd.away, line: r.bd.rawHandicap } : null,
+        eu: r.eu || null,
         observed_at: r.observed_at,
       });
     }
@@ -199,16 +217,31 @@ function collectMatches() {
   for (const id of Object.keys(frames).sort()) {
     const fr = frames[id];
     const mnl = fr.mnl || meta[id].mnlFallback; // 优先快照独赢帧，兜底方向账本
-    if (!mnl) continue;
-    if (!(num(mnl.home) > 1.01 && num(mnl.away) > 1.01)) continue;
-    enrichMNL(id, mnl, fr.mnl ? 'mnl' : 'fallback'); // 旧账本兜底场也用真mnl帧刷新
-    if (map[id]) continue;
+    const validMnl = mnl && num(mnl.home) > 1.01 && num(mnl.away) > 1.01;
+    const hdc = (num(fr.hdc && fr.hdc.home) > 1.01 && num(fr.hdc && fr.hdc.away) > 1.01) ? fr.hdc : null;
+    const bd = (num(fr.bd && fr.bd.home) > 1.01 && num(fr.bd && fr.bd.away) > 1.01) ? fr.bd : null;
+    const euMnl = fr.eu && fr.eu.mnl && num(fr.eu.mnl.home) > 1.01 && num(fr.eu.mnl.away) > 1.01 ? fr.eu.mnl : null;
+    // ★二次修正：候选必须真的有365独赢；只有 jc hdc + bd sfgg 没有365的场，不得叫“让分独赢候选”。
+    const candReady = !validMnl && hdc && bd && euMnl;
+    if (map[id]) {
+      if (fr.eu) map[id].eu = fr.eu;
+      if (validMnl) enrichMNL(id, mnl, fr.mnl ? 'mnl' : 'fallback');
+      if (candReady && !map[id].mnl) {
+        map[id]._hdcCandidate = true;
+        map[id].jc = { home: +hdc.home, away: +hdc.away, line: hdc.line };
+        map[id].bd = { home: +bd.home, away: +bd.away, line: bd.line };
+      }
+      continue;
+    }
+    if (!validMnl && !candReady) continue;
     put({
       id, day: meta[id].day, league: meta[id].league, home: meta[id].home, away: meta[id].away,
-      mnl: { home: +mnl.home, away: +mnl.away },
-      jc: (num(fr.hdc && fr.hdc.home) > 1.01) ? { home: +fr.hdc.home, away: +fr.hdc.away, line: fr.hdc.line } : (meta[id].jcFallback || null),
-      bd: (num(fr.bd && fr.bd.home) > 1.01) ? { home: +fr.bd.home, away: +fr.bd.away, line: fr.bd.line } : null,
-      observed_at: mnl.observed_at || null,
+      mnl: validMnl ? { home: +mnl.home, away: +mnl.away } : null,
+      jc: hdc ? { home: +hdc.home, away: +hdc.away, line: hdc.line } : (meta[id].jcFallback || null),
+      bd: bd ? { home: +bd.home, away: +bd.away, line: bd.line } : null,
+      eu: fr.eu || null,
+      observed_at: validMnl ? (mnl.observed_at || null) : (hdc && hdc.observed_at) || null,
+      _hdcCandidate: !!candReady,
     });
   }
   // ★2026-11-20 二盘补位：把球探 365/皇冠 最临盘帧挂到账本场（历史场无帧=保持缺位，不编造）
@@ -216,7 +249,68 @@ function collectMatches() {
   for (const id of Object.keys(b365ById)) {
     if (map[id]) map[id].b365 = b365ById[id];
   }
+  // ★二次修正：D盘 eu 缺帧但球探365有独赢帧时，仍允许候选；没有365独赢则永不候选。
+  for (const id of Object.keys(map)) {
+    const m = map[id];
+    if (m.mnl || m._hdcCandidate || !m.jc || !m.bd) continue;
+    const bm = m.b365 && m.b365.mnl;
+    if (num(m.jc.home) > 1.01 && num(m.jc.away) > 1.01 && num(m.bd.home) > 1.01 && num(m.bd.away) > 1.01 && bm && num(bm.home) > 1.01 && num(bm.away) > 1.01) {
+      m._hdcCandidate = true;
+    }
+  }
   return map;
+}
+
+// ★★ 2026-11-24 让分独赢「观察候选」通道（不是方向票、不进 stats/引擎）
+//   触发条件：竞彩 mnl 未开售，但 D盘快照同场有赛前 jc hdc + bd sfgg + 365 mnl/hdc。
+//   候选方向只从「365独赢隐含强方」取对面，绝不用 jc hdc 的 51% 近均势赔率硬定方向；
+//   结算按真实让分线单独记 settleByLine，不写 settle/hotFlag，统计集口径保持不动。
+function evaluateHdcCandidate(m, hdcRes) {
+  const jc = m.jc || {}, bd = m.bd || {};
+  const hH = num(jc.home), hA = num(jc.away), bH = num(bd.home), bA = num(bd.away);
+  const euD = m.eu && m.eu.mnl && num(m.eu.mnl.home) > 1.01 && num(m.eu.mnl.away) > 1.01 ? m.eu.mnl : null;
+  const euT = m.b365 && m.b365.mnl && num(m.b365.mnl.home) > 1.01 && num(m.b365.mnl.away) > 1.01 ? m.b365.mnl : null;
+  const eMnl = euD || euT;
+  const euOut = {
+    mnl: eMnl || null,
+    hdc: (m.eu && m.eu.hdc) || (m.b365 && m.b365.hdc) || null,
+  };
+  const prob = (h, a) => (h > 0 && a > 0) ? (1 / h) / (1 / h + 1 / a) : null;
+  const pHdc = prob(hH, hA), pBd = prob(bH, bA);
+  const p365 = eMnl ? prob(num(eMnl.home), num(eMnl.away)) : null;
+  const lineJc = num(jc.line), lineBd = num(bd.line);
+  const lineAligned = lineJc !== null && lineBd !== null && Math.abs(lineJc - lineBd) < 0.01;
+  // ★二次修正：365独赢必须达到 ≥55% / ≤45% 才叫“强方”；0.1pp 的均势不算方向。
+  const strong365 = p365 !== null && (p365 >= 0.55 || p365 <= 0.45);
+  const hot365 = strong365 ? (p365 >= 0.5 ? 'home' : 'away') : null;
+  const candidateSide = hot365 === 'home' ? 'away' : hot365 === 'away' ? 'home' : null;
+  // ★二次修正：没有365强方、或竞彩/北单让分线不一致的场，直接不作为候选，避免“缺365还写365强方”。
+  if (!candidateSide || !lineAligned) return null;
+  let settleByLine = null;
+  if (hdcRes && hdcRes.verified === true && ['home', 'away'].includes(hdcRes.result)) {
+    settleByLine = hdcRes.result === candidateSide ? 'hitByLine' : 'missByLine';
+  }
+  return {
+    id: m.id, day: m.day, league: m.league, home: m.home, away: m.away,
+    capturedAt: m.observed_at || null,
+    _hdcCandidate: true, directionEligible: false,
+    mnl: null, jc: { home: hH, away: hA, line: lineJc }, bd: { home: bH, away: bA, line: lineBd },
+    eu: euOut,
+    b365: m.b365 || null,
+    fadeSide: candidateSide,
+    verdict: '让分独赢候选·观察（365独赢强方≥55%/≤45% + 竞彩/北单同线）·不进引擎/账本/ROI',
+    hotFlag: false, strongTier: false, settle: null,
+    result: null, resultScore: hdcRes ? hdcRes.score || null : null,
+    resSrc: hdcRes ? hdcRes.src || null : null,
+    settleByLine,
+    metrics: {
+      hdcHomeProb: pHdc === null ? null : +(pHdc * 100).toFixed(1),
+      bdHomeProb: pBd === null ? null : +(pBd * 100).toFixed(1),
+      p365MnlHome: p365 === null ? null : +(p365 * 100).toFixed(1),
+      hot365, lineJc, lineBd, lineAligned, candidateSide, settleByLine,
+      note: '观察候选只复现外部精选的错位线索；强方阈≥55%/≤45%，n<40且训练/留出未验证，不给投注方向',
+    },
+  };
 }
 
 // ★★ 洋哥三盘顺序链判定（2026-11-19框架重构）
@@ -224,9 +318,12 @@ function collectMatches() {
 //   二盘(365操盘)：篮球被封，缺位标注（洋哥原文此环判断异常操盘，篮球做不到）
 //   三盘(北单sfgg)：资金分布确认。有→看是否与一盘共振；无→降档"仅一盘"，不吞方向
 //   洋哥原文P.S.：篮球如何具体用北单热度有单独文章，不在5文件内 → 三盘仅为近似确认
-function evaluate(m, result, t7Results) {
+function evaluate(m, result, t7Results, hdcRes) {
+  // ★2026-11-24：竞彩mnl未开售但D盘三盘齐的场，走独立「让分独赢观察候选」，
+  //   不再用 jc hdc 51% 近均势赔率伪装成独赢一盘，也不被整场跳过。
+  if (m._hdcCandidate && !m.mnl) return evaluateHdcCandidate(m, hdcRes);
   // 旧账本历史场次只有让分盘jc、无独赢mnl → 用jc兜底(标注口径退化)，绝不让脚本崩
-  if (!m.mnl && m.jc) m = Object.assign({}, m, { mnl: { home: m.jc.home, away: m.jc.away }, _mnlFallback: true });
+  if (!m.mnl && m.jc && !m._hdcCandidate) m = Object.assign({}, m, { mnl: { home: m.jc.home, away: m.jc.away }, _mnlFallback: true });
   if (!m.mnl) return null;
   const H = m.mnl.home, A = m.mnl.away;
   const Rjc = 1 / (1 / H + 1 / A);          // 竞彩独赢返还率
@@ -241,7 +338,7 @@ function evaluate(m, result, t7Results) {
 
   // 三盘：北单资金分布（有则算，无则 null）—— 独赢口径近似：北单sfgg让分胜负两项的池份额
   let shareHome = null, shareAway = null, hotBd = null, resonance = '无北单·仅一盘';
-  let devHome = null, devAway = null, upDev = null, sumBd = null, lineJc = null, lineBd = null, sameLine = null;
+  let devHome = null, devAway = null, upDev = null, sumBd = null, lineJc = null, lineBd = null, sameLine = null, bdComparable = false;
   if (m.bd) {
     sumBd = 1 / m.bd.home + 1 / m.bd.away;
     shareHome = (1 / m.bd.home) / sumBd;
@@ -255,8 +352,12 @@ function evaluate(m, result, t7Results) {
     lineJc = m.jc ? num(m.jc.line) : null;
     lineBd = num(m.bd.line);
     sameLine = lineJc !== null && lineBd !== null && Math.abs(lineJc - lineBd) < 0.01;
-    // 共振：北单资金高方与一盘大热门方同侧 → 三盘确认；异侧 → 分歧降档
-    resonance = hotBd === hot1 ? '三盘共振·确认' : '三盘分歧·降档';
+    bdComparable = lineBd !== null && Math.abs(lineBd) < 0.01; // line=0 才是独赢可比；让分盘不算分歧
+    // ★2026-12-02：北单sfgg是让分胜负盘( line≠0 )，其隐含热方不能与竞彩/365独赢判分歧。
+    //   只有 line=0 的真独赢才可共振/分歧；让分盘只作参考列，不造“北单分歧→降档”。
+    resonance = bdComparable
+      ? (hotBd === hot1 ? '三盘共振·确认' : '三盘分歧·降档')
+      : (m.b365 && m.b365.mnl ? '两端合流(竞彩+365)·北单让分参考' : '北单让分参考·不与独赢判分歧');
   }
 
   // 二盘（2026-11-20 补位）：球探转引 365 独赢 → 去水隐含 → 热方投票
@@ -269,7 +370,7 @@ function evaluate(m, result, t7Results) {
     b365Agree = hot365 === hot1;
     b365Obs = m.b365.observed_at || null;
   }
-  const bdAgree = m.bd && hotBd ? (hotBd === hot1) : null;
+  const bdAgree = (m.bd && hotBd && bdComparable) ? (hotBd === hot1) : null;
   // ★热端合流分（同足球 heatScore 口径）：一盘(竞彩独赢)=1起算 + 北单同侧 + 365同侧
   const heatScore = 1 + (bdAgree === true ? 1 : 0) + (b365Agree === true ? 1 : 0);
 
@@ -284,12 +385,7 @@ function evaluate(m, result, t7Results) {
   let verdict;
   if (!strong) verdict = '一盘趋势弱(' + hotPct.toFixed(1) + '%)·方向参考';
   else if (heatScore === 3) verdict = '三端合流(竞彩+365+北单)·站对面(' + (fadeSide === 'home' ? '主' : '客') + ')【强置信·观察】';
-  else if (b365Agree === false || bdAgree === false) {
-    const dis = [];
-    if (bdAgree === false) dis.push('北单分歧');
-    if (b365Agree === false) dis.push('365分歧');
-    verdict = '一盘大热' + (hot1 === 'home' ? '主' : '客') + '·' + dis.join('+') + '→降档';
-  }
+  else if (b365Agree === false) verdict = '一盘大热' + (hot1 === 'home' ? '主' : '客') + '·365分歧→降档';
   else if (b365Agree === true && bdAgree === null) verdict = '两端合流(竞彩+365)·站对面(' + (fadeSide === 'home' ? '主' : '客') + ')';
   else if (bdAgree === true && b365Agree === null) verdict = '一盘大热' + (hot1 === 'home' ? '主' : '客') + '·北单共振→站对面(' + (fadeSide === 'home' ? '主' : '客') + ')';
   else verdict = '一盘大热' + (hot1 === 'home' ? '主' : '客') + '·仅一盘→站对面(' + (fadeSide === 'home' ? '主' : '客') + ')';
@@ -336,7 +432,7 @@ function evaluate(m, result, t7Results) {
       devHome: devHome === null ? null : +devHome.toFixed(2),
       devAway: devAway === null ? null : +devAway.toFixed(2),
       upDev: upDev === null ? null : +upDev.toFixed(2),
-      sameLine, lineJc, lineBd,
+      sameLine, lineJc, lineBd, bdComparable,
     },
     verdict, hotFlag, fadeSide,
     strongTier: hotFlag && heatScore === 3,
@@ -349,34 +445,62 @@ function evaluate(m, result, t7Results) {
 
 // 统计(展示集=统计集): 只对 sameLine 且已判大热的场次算命中/ROI
 function summarize(items) {
-  const judged = items.filter(x => x.hotFlag); // ★一盘方向为判定起点，不再要求让分线一致
+  // ★二次修正：主统计集严格排除让分独赢观察候选；候选只在 candidate* 字段单独统计。
+  const mainItems = items.filter(x => x._hdcCandidate !== true);
+  const cand = items.filter(x => x._hdcCandidate === true);
+  const judged = mainItems.filter(x => x.hotFlag); // ★一盘方向为判定起点，不再要求让分线一致
   const settled = judged.filter(x => x.settle);
   const n = settled.length, hit = settled.filter(x => x.settle === 'hit').length;
   const hitRate = n ? +(100 * hit / n).toFixed(1) : null;
   const se = n ? +(Math.sqrt(hitRate * (100 - hitRate) / n)).toFixed(1) : null;
-  const reson = items.filter(x => x.metrics.resonance === '三盘共振·确认').length;
+  // ★2026-11-30 统计修正：盈亏平衡=Σ1/o（不是50%）；z 用二项方差；significant 用真实 z 检验，不再等于"样本够"。
+  //   balanceRate=Σ1/o/n ；z=(hit-Σ1/o)/sqrt(Σ p(1-p)) ；significant=z>=1.96 且 n>=MIN_N。
+  let invSum = 0, varSum = 0;
+  for (const x of settled) {
+    const o = Number((x.mnl || {})[x.fadeSide]);
+    if (o > 1 && isFinite(o)) { const p = 1 / o; invSum += p; varSum += p * (1 - p); }
+  }
+  const balanceRate = n ? +(100 * invSum / n).toFixed(1) : null;
+  const zEdge = varSum > 0 ? +((hit - invSum) / Math.sqrt(varSum)).toFixed(2) : null;
+  const sampleEnough = n >= MIN_N;
+  // significant：样本够 + 命中率相对盈亏平衡达单侧 1.96σ（仍观察档，不进下注引擎）
+  const significant = !!(sampleEnough && zEdge !== null && zEdge >= 1.96);
+  const reson = mainItems.filter(x => x.metrics.resonance === '三盘共振·确认').length;
   // ★2026-11-20 二盘补位统计：三端合流(强置信) 与 三端已结算
-  const b365N = items.filter(x => x.b365 && x.b365.mnl).length;
-  const strongN = items.filter(x => x.strongTier).length;
-  const strongSettled = items.filter(x => x.strongTier && x.settle);
+  const b365N = mainItems.filter(x => x.b365 && x.b365.mnl).length;
+  const strongN = mainItems.filter(x => x.strongTier).length;
+  const strongSettled = mainItems.filter(x => x.strongTier && x.settle);
   const sN = strongSettled.length, sHit = strongSettled.filter(x => x.settle === 'hit').length;
   const sRate = sN ? +(100 * sHit / sN).toFixed(1) : null;
   const sSe = sN ? +(Math.sqrt(sRate * (100 - sRate) / sN)).toFixed(1) : null;
-  const t7Settled = items.filter(x => x.resSrc === '球探完场比分').length;
+  const t7Settled = mainItems.filter(x => x.resSrc === '球探完场比分').length;
+  const candSettled = cand.filter(x => x.settleByLine);
+  const candHit = candSettled.filter(x => x.settleByLine === 'hitByLine').length;
   return {
-    totalMatches: items.length,
-    withNorth: items.filter(x => x.bd).length,       // 有第三环北单
-    noNorth: items.filter(x => !x.bd).length,        // 仅一盘(北单缺失)
+    totalMatches: mainItems.length,
+    withNorth: mainItems.filter(x => x.bd).length,       // 有第三环北单
+    noNorth: mainItems.filter(x => !x.bd).length,        // 仅一盘(北单缺失)
     resonanceN: reson,                               // 一盘+三盘共振
     withB365: b365N,                                 // ★二盘365有帧
     strongN,                                         // ★三端合流(强置信观察)
     strongSettled: sN, strongHit: sHit, strongHitRate: sRate, strongSe: sSe,
     t7SettledN: t7Settled,                           // ★球探完场比分结算场数(含欧篮联)
     hotFlagged: judged.length,
+    candidateN: cand.length,
+    candidateWith365: cand.filter(x => (x.eu && x.eu.mnl) || (x.b365 && x.b365.mnl)).length,
+    candidateSettledN: candSettled.length,
+    candidateHitN: candHit,
+    candidateHitRate: candSettled.length ? +(100 * candHit / candSettled.length).toFixed(1) : null,
     settledN: n, hit, hitRate, se,
-    significant: n >= MIN_N,
-    crossZero: hitRate !== null && se !== null && Math.abs(hitRate) <= se,
-    caveat: 'n<40观察档;一盘=竞彩独赢资金趋势(洋哥顺序链起点);二盘365自2026-11-20起用球探滚动帧补位(此前缺位,历史场无365=真实缺,不回补);三盘北单让分近似确认;强置信=三端合流(JC+365+北单同侧),前瞻口径无历史回测,不进引擎;第4步临场序列篮球做不到',
+    // ★2026-11-30：balanceRate/zEdge/significant 走真实统计检验；sampleEnough 保留旧"样本够"语义兼容下游。
+    balanceRate, zEdge, sampleEnough, significant,
+    // ★2026-11-30 修：crossZero 旧式 abs(hitRate)<=se 恒 false（hitRate~42.6 vs se~4.9）。
+    //   正确口径=命中率相对【盈亏平衡线】的偏离是否跨过 1.96σ：|hitRate-balanceRate| <= 1.96*se。
+    crossZero: !!(hitRate !== null && balanceRate !== null && se !== null &&
+      Math.abs(hitRate - balanceRate) <= 1.96 * se),
+    caveat: '当前结算样本 n=' + n + '（' + (sampleEnough ? '已达' : '未达') + 'n≥' + MIN_N + '档；' +
+      (significant ? 'z=' + zEdge + ' 达显著' : 'z=' + zEdge + ' 未达显著(1.96)，仍观察档') + '不进引擎）;' +
+      '一盘=竞彩独赢隐含概率高方(赔率隐含,非真实资金占比;洋哥PPI资金趋势在篮球无逐笔源,属迁移取舍);二盘365自2026-11-20起用球探滚动帧补位(此前缺位,历史场无365=真实缺,不回补);三盘北单让分近似确认;强置信=三端合流(JC+365+北单同侧),前瞻口径无历史回测,不进引擎;第4步临场序列篮球做不到;★★2026-11-24新增并二次修正hdc观察候选:竞彩mnl未开售但D盘jc hdc+bd sfgg+365独赢齐、同线且365强方≥55%/≤45%时单列,方向仅取强方对面,按真实让分线记settleByLine,不写hotFlag/不进stats/不进引擎/不给投注方向;主汇总已排除候选,D盘快照按kickTs过滤赛后帧',
   };
 }
 
@@ -423,13 +547,14 @@ function main() {
     // ★2026-11-20 拆雷：不再拿让分盘 :hdc 赛果当独赢结算。让分胜负方向≠独赢胜负方向
     //   （如主队独赢小胜但让分-10.5为让分客胜），混用会算反。只认 :mnl verified。
     const mnlRes = results[id + ':mnl'];
-    const ev = evaluate(m, mnlRes, t7Results);
+    const hdcRes = results[id + ':hdc'];
+    const ev = evaluate(m, mnlRes, t7Results, hdcRes);
     if (ev) items.push(ev);
   }
   const out = {
     version: RULE_V,
     updated: new Date().toISOString(),
-    note: '★★2026-11-19框架重构:洋哥三盘=顺序链。一盘=竞彩独赢mnl资金趋势→大热门方(隐含概率高方)→站对面给方向(篮球完全可得);三盘北单sfgg让分近似确认(共振/分歧,缺失则降档仅一盘,不吞方向)。★★2026-11-20二盘补位:365篮球此前被567封死长期缺位,自今日起用球探(titan007)滚动帧补位——ch_nbaGoal8.xml(365让分/总分/半场/独赢)+sbOddsDataBsk第3组(皇冠,双场实测与ch_nbaGoal3全字段一致),t7_bb.py每5分钟只为白名单场落帧,kick前硬护栏;365是滚动变更表,历史场无365=真实缺,不回补不编造。★强置信口径=三端合流:heatScore=1(竞彩)+北单同侧+365同侧,3/3才标【强置信·观察】,前瞻口径无历史回测(365篮球无历史源),n<40绝不进引擎。★符号约定(球探篮球让分线正=主让,与竞彩相反;独赢列[13]=主[14]=客,736161/740063双场验证)。★赛果兜底:球探完场比分(t7_bb results_t7.json,含欧篮联——修ESPN无赛果缺口)按比分推独赢胜方,resSrc标注。结算=站对面方向vs独赢赛果。展示集=统计集=版本集。',
+    note: '★★2026-11-19框架重构:洋哥三盘=顺序链。一盘=竞彩独赢mnl资金趋势→大热门方(隐含概率高方)→站对面给方向(篮球完全可得);三盘北单sfgg让分近似确认(共振/分歧,缺失则降档仅一盘,不吞方向)。★★2026-11-20二盘补位:365篮球此前被567封死长期缺位,自今日起用球探(titan007)滚动帧补位——ch_nbaGoal8.xml(365让分/总分/半场/独赢)+sbOddsDataBsk第3组(皇冠,双场实测与ch_nbaGoal3全字段一致),t7_bb.py每5分钟只为白名单场落帧,kick前硬护栏;365是滚动变更表,历史场无365=真实缺,不回补不编造。★强置信口径=三端合流:heatScore=1(竞彩)+北单同侧+365同侧,3/3才标【强置信·观察】,前瞻口径无历史回测(365篮球无历史源),引擎门槛见 summary.significant(n≥40 且相对盈亏平衡 z≥1.96),当前为观察档不进引擎。★统计修正(11-30):significant改真实z检验、crossZero改与盈亏平衡线比较、caveat动态带n。★符号约定(球探篮球让分线正=主让,与竞彩相反;独赢列[13]=主[14]=客,736161/740063双场验证)。★赛果兜底:球探完场比分(t7_bb results_t7.json,含欧篮联——修ESPN无赛果缺口)按比分推独赢胜方,resSrc标注。结算=站对面方向vs独赢赛果。★★2026-11-24修:①D盘快照eu帧按竞彩id读入,不再丢365;②竞彩mnl未开售但jc hdc+bd sfgg+365独赢齐、且竞彩/北单让分线一致的场单列_hdcCandidate观察候选,方向只取365独赢强方(≥55%/≤45%)对面并按真实让分线记settleByLine,hotFlag=false不进统计/引擎/账本/投注方向;③二次复核修正:无365独赢不得候选、主统计集严格排除候选、D盘快照按账本kickTs过滤赛后帧;④候选只复现外部精选错位线索,训练/留出未验证。展示集=统计集=版本集。',
     summary: summarize(items),
     items,
   };
@@ -437,8 +562,17 @@ function main() {
   console.log('OUTPUT', OUT);
   console.log('SUMMARY', JSON.stringify(out.summary));
   for (const x of items) {
-    console.log(x.day, x.away.slice(0, 6) + '@' + x.home.slice(0, 6),
-      '| 竞彩独赢' + x.mnl.home + '/' + x.mnl.away + ' 隐含' + x.metrics.pH + '/' + x.metrics.pA + '%',
+    const who = x.day + ' ' + String(x.away || '').slice(0, 6) + '@' + String(x.home || '').slice(0, 6);
+    if (x._hdcCandidate) {
+      console.log(who, '| HDC候选 竞彩' + (x.jc ? x.jc.home + '/' + x.jc.away + '@' + x.jc.line : '缺'),
+        '| 365' + (x.eu && x.eu.mnl ? x.eu.mnl.home + '/' + x.eu.mnl.away : '缺'),
+        '| 北单' + (x.bd ? x.bd.home + '/' + x.bd.away + '@' + x.bd.line : '缺'),
+        '| 候选站' + (x.fadeSide === 'home' ? '主' : x.fadeSide === 'away' ? '客' : '—'),
+        '|', x.verdict, '| 让分线核对', x.settleByLine || '待赛果');
+      continue;
+    }
+    console.log(who,
+      '| 竞彩独赢' + (x.mnl ? x.mnl.home + '/' + x.mnl.away + ' 隐含' + x.metrics.pH + '/' + x.metrics.pA + '%' : '缺'),
       '| 365' + (x.b365 && x.b365.mnl ? ' ' + x.b365.mnl.home + '/' + x.b365.mnl.away + ' 隐含' + x.metrics.p365H + '/' + x.metrics.p365A + '%' : ' 缺'),
       '| 北单' + (x.bd ? x.bd.home + '/' + x.bd.away : '缺'),
       '| 合流' + x.metrics.heatScore + '/3',

@@ -423,7 +423,7 @@
       (rankBadge[tier] || '#64748b') + '">' + esc(tier) + '</span>';
     const ts = object(s.tierStat);
     const rows = items.map(x => {
-      const srcs = list(x.sources).map(v => esc(v.src) + ' ' + esc(v.homeP) + '%→' + (v.hot === 'home' ? '主' : '客')).join(' · ');
+      const srcs = list(x.sources).map(v => esc(v.src) + (v.via ? '<small style="color:#94a3b8">(' + esc(v.via) + ')</small>' : '') + ' ' + esc(v.homeP) + '%→' + (v.hot === 'home' ? '主' : '客')).join(' · ');
       // 主结算=独赢跟强队；结果列必须显示真实比赛结果(胜利方+比分)，让分线只作参考徽章
       let st = '未结算';
       if (x.mnlWin === 'hit' || x.mnlWin === 'miss') {
