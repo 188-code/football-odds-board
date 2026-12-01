@@ -25487,11 +25487,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-01T06:30:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "win",
+   "pl": 0.01,
+   "settleSrc": "球探完场比分 results_t7 sid=727990 巴西-墨西哥 85-69 | 队名严格配对(日期±2天/开赛±18h) | calc:85-69 → home",
+   "settledAt": 1796086813,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1796079609,
@@ -25506,7 +25506,8 @@
      "dB": -0.4575700204235561,
      "obs": "2026-12-01T06:30:03+08:00"
     }
-   ]
+   ],
+   "finalScore": "85-69"
   },
   "2043172:hdc": {
    "id": "2043172",
@@ -25538,11 +25539,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-01T06:30:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "win",
+   "pl": 0.7,
+   "settleSrc": "球探完场比分 results_t7 sid=727990 巴西-墨西哥 85-69 | 队名严格配对(日期±2天/开赛±18h) | calc:85-15.5=69.5 vs 69 → home",
+   "settledAt": 1796086813,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1796079609,
@@ -25557,7 +25558,8 @@
      "dB": 1.4705882352941235,
      "obs": "2026-12-01T06:30:03+08:00"
     }
-   ]
+   ],
+   "finalScore": "85-69"
   },
   "2043172:hilo": {
    "id": "2043172",
@@ -25589,11 +25591,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-01T06:30:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "球探完场比分 results_t7 sid=727990 巴西-墨西哥 85-69 | 队名严格配对(日期±2天/开赛±18h) | calc:85+69=154 vs 166.5 → under",
+   "settledAt": 1796086813,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1796079609,
@@ -25608,7 +25610,8 @@
      "dB": -1.1764705882352955,
      "obs": "2026-12-01T06:30:03+08:00"
     }
-   ]
+   ],
+   "finalScore": "85-69"
   },
   "2043173:mnl": {
    "id": "2043173",
@@ -26433,7 +26436,7 @@
    "kickoff": "2026-12-01T09:10:00+08:00",
    "kickTs": 1796087400,
    "firstSeen": 1796079609,
-   "lastSeen": 1796085012,
+   "lastSeen": 1796086813,
    "pre": true,
    "home": "哥伦比亚",
    "away": "美国",
@@ -26479,7 +26482,7 @@
    "kickoff": "2026-12-01T09:10:00+08:00",
    "kickTs": 1796087400,
    "firstSeen": 1796079609,
-   "lastSeen": 1796085012,
+   "lastSeen": 1796086813,
    "pre": true,
    "home": "哥伦比亚",
    "away": "美国",
@@ -26525,7 +26528,7 @@
    "kickoff": "2026-12-01T11:00:00+08:00",
    "kickTs": 1796094000,
    "firstSeen": 1796079609,
-   "lastSeen": 1796085012,
+   "lastSeen": 1796086813,
    "pre": true,
    "home": "萨克拉门托国王",
    "away": "新奥尔良鹈鹕",
@@ -26576,7 +26579,7 @@
    "kickoff": "2026-12-01T11:00:00+08:00",
    "kickTs": 1796094000,
    "firstSeen": 1796079609,
-   "lastSeen": 1796085012,
+   "lastSeen": 1796086813,
    "pre": true,
    "home": "萨克拉门托国王",
    "away": "新奥尔良鹈鹕",
@@ -26622,7 +26625,7 @@
    "kickoff": "2026-12-01T11:00:00+08:00",
    "kickTs": 1796094000,
    "firstSeen": 1796079609,
-   "lastSeen": 1796085012,
+   "lastSeen": 1796086813,
    "pre": true,
    "home": "萨克拉门托国王",
    "away": "新奥尔良鹈鹕",
@@ -45680,55 +45683,55 @@
   }
  },
  "summary": {
-  "updatedAt": 1796085012,
-  "srcUsed": "CVM公网 basket_heat.json(权威·cron15min)(竞彩真实报价·赛前冻结)",
+  "updatedAt": 1796086813,
+  "srcUsed": "cloud_app basket_heat.json(离线兜底)(竞彩真实报价·赛前冻结)",
   "ruleV": "basket_odds_lean_observe_1",
   "total": 526,
-  "settled": 419,
-  "pending": 107,
+  "settled": 422,
+  "pending": 104,
   "pre": 526,
   "post": 0,
   "all": {
-   "n": 419,
-   "win": 182,
-   "lose": 237,
+   "n": 422,
+   "win": 184,
+   "lose": 238,
    "push": 0,
-   "hit": 43.4,
-   "roi": -33.7,
+   "hit": 43.6,
+   "roi": -33.5,
    "se": 4.9,
    "significant": true,
    "crossZero": false
   },
   "byPick": {
    "主胜": {
-    "n": 82,
-    "win": 42,
+    "n": 83,
+    "win": 43,
     "lose": 40,
     "push": 0,
-    "hit": 51.2,
-    "roi": -35.5,
+    "hit": 51.8,
+    "roi": -35.1,
     "se": 11,
     "significant": true,
     "crossZero": false
    },
    "让分主胜": {
-    "n": 114,
-    "win": 47,
+    "n": 115,
+    "win": 48,
     "lose": 67,
     "push": 0,
-    "hit": 41.2,
-    "roi": -30.8,
-    "se": 9.4,
+    "hit": 41.7,
+    "roi": -30,
+    "se": 9.3,
     "significant": true,
     "crossZero": false
    },
    "大分": {
-    "n": 144,
+    "n": 145,
     "win": 51,
-    "lose": 93,
+    "lose": 94,
     "push": 0,
-    "hit": 35.4,
-    "roi": -40.5,
+    "hit": 35.2,
+    "roi": -40.9,
     "se": 8.3,
     "significant": true,
     "crossZero": false
@@ -45769,34 +45772,34 @@
   },
   "byMarket": {
    "mnl": {
-    "n": 129,
-    "win": 68,
+    "n": 130,
+    "win": 69,
     "lose": 61,
     "push": 0,
-    "hit": 52.7,
-    "roi": -32.6,
+    "hit": 53.1,
+    "roi": -32.3,
     "se": 8.8,
     "significant": true,
     "crossZero": false
    },
    "hdc": {
-    "n": 145,
-    "win": 62,
+    "n": 146,
+    "win": 63,
     "lose": 83,
     "push": 0,
-    "hit": 42.8,
-    "roi": -28.7,
+    "hit": 43.2,
+    "roi": -28,
     "se": 8.3,
     "significant": true,
     "crossZero": false
    },
    "hilo": {
-    "n": 145,
+    "n": 146,
     "win": 52,
-    "lose": 93,
+    "lose": 94,
     "push": 0,
-    "hit": 35.9,
-    "roi": -39.8,
+    "hit": 35.6,
+    "roi": -40.2,
     "se": 8.3,
     "significant": true,
     "crossZero": false
@@ -45903,13 +45906,13 @@
     "crossZero": false
    },
    "2026-12-01": {
-    "n": 16,
-    "win": 4,
-    "lose": 12,
+    "n": 19,
+    "win": 6,
+    "lose": 13,
     "push": 0,
-    "hit": 25,
-    "roi": -63.4,
-    "se": 25,
+    "hit": 31.6,
+    "roi": -54.9,
+    "se": 22.9,
     "significant": false,
     "crossZero": false
    },
@@ -45960,12 +45963,12 @@
   },
   "byRuleV": {
    "basket_odds_lean_observe_1": {
-    "n": 419,
-    "win": 182,
-    "lose": 237,
+    "n": 422,
+    "win": 184,
+    "lose": 238,
     "push": 0,
-    "hit": 43.4,
-    "roi": -33.7,
+    "hit": 43.6,
+    "roi": -33.5,
     "se": 4.9,
     "significant": true,
     "crossZero": false
