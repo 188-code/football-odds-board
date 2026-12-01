@@ -1,12 +1,12 @@
 {
   "version": "basket_tier_anchor_result_v5_20261202",
-  "updated": "2026-12-01T16:15:24.603Z",
+  "updated": "2026-12-01T16:57:45.412Z",
   "summary": {
-    "total": 123,
+    "total": 122,
     "byTier": {
       "强推": 13,
       "精选": 17,
-      "优选": 34,
+      "优选": 33,
       "观察": 59
     },
     "byDay": {
@@ -21,17 +21,17 @@
       "2026-11-24": 7,
       "2026-11-20": 7,
       "2026-11-27": 7,
-      "2026-12-02": 8,
+      "2026-12-02": 7,
       "2026-11-19": 1,
       "2026-12-01": 6
     },
-    "withLine": 123,
+    "withLine": 122,
     "settledByLine": 96,
     "resultSource": "CVM权威 basket_result.json + basket_dir_ledger.json（本地只读拉回；ESPN/球探已核验比分，含 home-away 比分与胜方）",
     "mnlSettled": 93,
     "deepOddsGuard": 59,
-    "withOverheatFade": 115,
-    "overheatConflict": 115,
+    "withOverheatFade": 114,
+    "overheatConflict": 114,
     "tierStat": {
       "强推": {
         "n": 13,
@@ -60,7 +60,7 @@
         }
       },
       "优选": {
-        "n": 34,
+        "n": 33,
         "mnl": {
           "n": 24,
           "hit": 11,
@@ -2519,83 +2519,6 @@
       "heatGate": "主锚展示档(heat=1·非资金确认)"
     },
     {
-      "id": "2043209",
-      "day": "2026-12-02",
-      "league": "美国职业篮球联盟",
-      "home": "金州勇士",
-      "away": "犹他爵士",
-      "kickTs": 1796180400,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "金州勇士",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 60.6,
-      "blendP": 59.3,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.4,
-        "jcMnl": {
-          "home": 1.4,
-          "away": 2.15
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 1.76,
-          "away": 2.3,
-          "line": "-4.5"
-        }
-      },
-      "line": -4.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-12-01T20:20:49+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 60.6,
-          "hot": "home"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 56.7,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 金州勇士)",
-      "advice": "产品口径资金确认层：heat≥2 且强方赔率>1.25（含365备源，训练/留出同向正ROI，n<40仅展示不进下注引擎）",
-      "deepOddsRisk": false,
-      "strongOdds": 1.4,
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "犹他爵士",
-        "text": "过热反向·站客 犹他爵士",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "一盘大热主·北单共振→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": true,
-      "anchorDisplay": false,
-      "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
-    },
-    {
       "id": "2043075",
       "day": "2026-11-28",
       "league": "美国职业篮球联盟",
@@ -2681,6 +2604,83 @@
       "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
     },
     {
+      "id": "2043209",
+      "day": "2026-12-02",
+      "league": "美国职业篮球联盟",
+      "home": "金州勇士",
+      "away": "犹他爵士",
+      "kickTs": 1796180400,
+      "tier": "优选",
+      "hot": "home",
+      "hotName": "金州勇士",
+      "pickSide": "home",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 60.6,
+      "blendP": 58.3,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.4,
+        "jcMnl": {
+          "home": 1.4,
+          "away": 2.15
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 1.86,
+          "away": 2.16,
+          "line": "-4.5"
+        }
+      },
+      "line": -4.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-12-01T20:20:49+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 60.6,
+          "hot": "home"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 53.7,
+          "hot": "home"
+        }
+      ],
+      "direction": "跟强队(主 金州勇士)",
+      "advice": "产品口径资金确认层：heat≥2 且强方赔率>1.25（含365备源，训练/留出同向正ROI，n<40仅展示不进下注引擎）",
+      "deepOddsRisk": false,
+      "strongOdds": 1.4,
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "犹他爵士",
+        "text": "过热反向·站客 犹他爵士",
+        "sameAsOurs": false,
+        "heatScore": 2,
+        "verdict": "一盘大热主·北单共振→站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
+    },
+    {
       "id": "2042984",
       "day": "2026-11-24",
       "league": "美国职业篮球联盟",
@@ -2755,83 +2755,6 @@
         "side": "away",
         "team": "波特兰开拓者",
         "text": "过热反向·站客 波特兰开拓者",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "一盘大热主·北单共振→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": true,
-      "anchorDisplay": false,
-      "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
-    },
-    {
-      "id": "2043205",
-      "day": "2026-12-02",
-      "league": "美国职业篮球联盟",
-      "home": "迈阿密热火",
-      "away": "亚特兰大老鹰",
-      "kickTs": 1796171400,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "迈阿密热火",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 58.9,
-      "blendP": 56.6,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.44,
-        "jcMnl": {
-          "home": 1.44,
-          "away": 2.06
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 1.92,
-          "away": 2.08,
-          "line": "-2.5"
-        }
-      },
-      "line": -2.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-12-01T15:47:02+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 58.9,
-          "hot": "home"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 52,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 迈阿密热火)",
-      "advice": "产品口径资金确认层：heat≥2 且强方赔率>1.25（含365备源，训练/留出同向正ROI，n<40仅展示不进下注引擎）",
-      "deepOddsRisk": false,
-      "strongOdds": 1.44,
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "亚特兰大老鹰",
-        "text": "过热反向·站客 亚特兰大老鹰",
         "sameAsOurs": false,
         "heatScore": 2,
         "verdict": "一盘大热主·北单共振→站对面(客)"
@@ -5287,7 +5210,7 @@
       "deep": false,
       "lineSpread": 0,
       "strongP": 71.3,
-      "blendP": 65.9,
+      "blendP": 66.4,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -5300,8 +5223,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 1.8,
-          "away": 2.23,
+          "home": 1.76,
+          "away": 2.31,
           "line": "-5.5"
         }
       },
@@ -5325,7 +5248,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 55.3,
+          "homeP": 56.8,
           "hot": "home"
         }
       ],
@@ -9073,7 +8996,7 @@
       "deep": true,
       "lineSpread": 0,
       "strongP": 75.8,
-      "blendP": 67.2,
+      "blendP": 67.3,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -9086,8 +9009,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 2,
-          "away": 1.99,
+          "home": 2.01,
+          "away": 1.98,
           "line": "7.5"
         }
       },
@@ -9111,7 +9034,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 49.9,
+          "homeP": 49.6,
           "hot": "away"
         }
       ],
