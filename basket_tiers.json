@@ -1,11 +1,11 @@
 {
   "version": "basket_tier_anchor_calibrated_v5_20261201",
-  "updated": "2026-12-01T06:42:41.008Z",
+  "updated": "2026-12-01T07:44:17.117Z",
   "summary": {
-    "total": 130,
+    "total": 129,
     "byTier": {
       "强推": 13,
-      "精选": 18,
+      "精选": 17,
       "优选": 35,
       "观察": 64
     },
@@ -18,19 +18,19 @@
       "2026-11-25": 5,
       "2026-11-29": 5,
       "2026-11-30": 15,
-      "2026-12-02": 7,
       "2026-11-24": 7,
       "2026-11-20": 7,
       "2026-11-27": 7,
       "2026-11-18": 8,
+      "2026-12-02": 6,
       "2026-11-19": 1,
       "2026-12-01": 6
     },
-    "withLine": 130,
+    "withLine": 129,
     "settledByLine": 46,
     "deepOddsGuard": 64,
-    "withOverheatFade": 122,
-    "overheatConflict": 122,
+    "withOverheatFade": 121,
+    "overheatConflict": 121,
     "tierStat": {
       "强推": {
         "n": 13,
@@ -46,7 +46,7 @@
         }
       },
       "精选": {
-        "n": 18,
+        "n": 17,
         "mnl": {
           "n": 7,
           "hit": 5,
@@ -1555,79 +1555,6 @@
         "sameAsOurs": false,
         "heatScore": 2,
         "verdict": "一盘大热客·北单共振→站对面(主)"
-      },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": true,
-      "anchorDisplay": false,
-      "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
-    },
-    {
-      "id": "2043205",
-      "day": "2026-12-02",
-      "league": "美国职业篮球联盟",
-      "home": "迈阿密热火",
-      "away": "亚特兰大老鹰",
-      "kickTs": 1796171400,
-      "tier": "精选",
-      "hot": "home",
-      "hotName": "迈阿密热火",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 57.3,
-      "blendP": 60.7,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.48,
-        "jcMnl": {
-          "home": 1.48,
-          "away": 1.99
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 1.48,
-          "away": 3.07,
-          "line": "-2.5"
-        }
-      },
-      "line": -3.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-12-01T12:14:29+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 57.3,
-          "hot": "home"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 67.5,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 迈阿密热火)",
-      "advice": "产品口径资金确认层：heat≥2 且强方赔率>1.25（含365备源，训练/留出同向正ROI，n<40仅展示不进下注引擎）",
-      "deepOddsRisk": false,
-      "strongOdds": 1.48,
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "亚特兰大老鹰",
-        "text": "过热反向·站客 亚特兰大老鹰",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "一盘大热主·北单共振→站对面(客)"
       },
       "heatDowngraded": false,
       "resonant": true,
@@ -5302,7 +5229,7 @@
         "euMnl": null,
         "bd": {
           "home": 1.46,
-          "away": 3.13,
+          "away": 3.14,
           "line": "-5.5"
         }
       },
@@ -5322,7 +5249,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 68.2,
+          "homeP": 68.3,
           "hot": "home"
         }
       ],
@@ -9050,7 +8977,7 @@
       "deep": false,
       "lineSpread": 0,
       "strongP": 71.3,
-      "blendP": 65.2,
+      "blendP": 64.7,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -9063,8 +8990,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 2.12,
-          "away": 1.88,
+          "home": 2.06,
+          "away": 1.94,
           "line": "7.5"
         }
       },
@@ -9084,7 +9011,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 47,
+          "homeP": 48.5,
           "hot": "away"
         }
       ],
