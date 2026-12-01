@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_anchor_calibrated_v5_20261201",
-  "updated": "2026-12-01T04:25:54.647Z",
+  "updated": "2026-12-01T05:27:44.543Z",
   "summary": {
     "total": 130,
     "byTier": {
@@ -1417,79 +1417,6 @@
       "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
     },
     {
-      "id": "2043204",
-      "day": "2026-12-02",
-      "league": "美国职业篮球联盟",
-      "home": "费城76人",
-      "away": "孟菲斯灰熊",
-      "kickTs": 1796169600,
-      "tier": "精选",
-      "hot": "home",
-      "hotName": "费城76人",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 65.8,
-      "blendP": 62.4,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.29,
-        "jcMnl": {
-          "home": 1.29,
-          "away": 2.48
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 1.79,
-          "away": 2.25,
-          "line": "-5.5"
-        }
-      },
-      "line": -5.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-12-01T11:13:47+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 65.8,
-          "hot": "home"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 55.7,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 费城76人)",
-      "advice": "产品口径资金确认层：heat≥2 且强方赔率>1.25（含365备源，训练/留出同向正ROI，n<40仅展示不进下注引擎）",
-      "deepOddsRisk": false,
-      "strongOdds": 1.29,
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "孟菲斯灰熊",
-        "text": "过热反向·站客 孟菲斯灰熊",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "一盘大热主·北单共振→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": true,
-      "anchorDisplay": false,
-      "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
-    },
-    {
       "id": "2043205",
       "day": "2026-12-02",
       "league": "美国职业篮球联盟",
@@ -1504,7 +1431,7 @@
       "deep": false,
       "lineSpread": 0,
       "strongP": 57.3,
-      "blendP": 62.4,
+      "blendP": 63.1,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -1517,8 +1444,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 1.38,
-          "away": 3.62,
+          "home": 1.34,
+          "away": 3.91,
           "line": "-2.5"
         }
       },
@@ -1538,7 +1465,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 72.4,
+          "homeP": 74.5,
           "hot": "home"
         }
       ],
@@ -1552,6 +1479,79 @@
         "side": "away",
         "team": "亚特兰大老鹰",
         "text": "过热反向·站客 亚特兰大老鹰",
+        "sameAsOurs": false,
+        "heatScore": 2,
+        "verdict": "一盘大热主·北单共振→站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
+    },
+    {
+      "id": "2043204",
+      "day": "2026-12-02",
+      "league": "美国职业篮球联盟",
+      "home": "费城76人",
+      "away": "孟菲斯灰熊",
+      "kickTs": 1796169600,
+      "tier": "精选",
+      "hot": "home",
+      "hotName": "费城76人",
+      "pickSide": "home",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 65.8,
+      "blendP": 62.9,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.29,
+        "jcMnl": {
+          "home": 1.29,
+          "away": 2.48
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 1.75,
+          "away": 2.32,
+          "line": "-5.5"
+        }
+      },
+      "line": -5.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-12-01T11:13:47+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 65.8,
+          "hot": "home"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 57,
+          "hot": "home"
+        }
+      ],
+      "direction": "跟强队(主 费城76人)",
+      "advice": "产品口径资金确认层：heat≥2 且强方赔率>1.25（含365备源，训练/留出同向正ROI，n<40仅展示不进下注引擎）",
+      "deepOddsRisk": false,
+      "strongOdds": 1.29,
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "孟菲斯灰熊",
+        "text": "过热反向·站客 孟菲斯灰熊",
         "sameAsOurs": false,
         "heatScore": 2,
         "verdict": "一盘大热主·北单共振→站对面(客)"
@@ -9050,7 +9050,7 @@
       "deep": false,
       "lineSpread": 0,
       "strongP": 71.3,
-      "blendP": 64.2,
+      "blendP": 64.8,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -9063,8 +9063,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 2,
-          "away": 1.99,
+          "home": 2.08,
+          "away": 1.92,
           "line": "7.5"
         }
       },
@@ -9084,7 +9084,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 49.9,
+          "homeP": 48,
           "hot": "away"
         }
       ],
