@@ -1,12 +1,12 @@
 {
   "version": "basket_tier_anchor_calibrated_v5_20261201",
-  "updated": "2026-12-01T13:53:28.745Z",
+  "updated": "2026-12-01T14:54:33.956Z",
   "summary": {
     "total": 130,
     "byTier": {
       "强推": 13,
-      "精选": 17,
-      "优选": 36,
+      "精选": 18,
+      "优选": 35,
       "观察": 64
     },
     "byDay": {
@@ -19,9 +19,9 @@
       "2026-11-29": 5,
       "2026-11-30": 15,
       "2026-11-24": 7,
+      "2026-12-02": 7,
       "2026-11-20": 7,
       "2026-11-27": 7,
-      "2026-12-02": 7,
       "2026-11-18": 8,
       "2026-11-19": 1,
       "2026-12-01": 6
@@ -46,7 +46,7 @@
         }
       },
       "精选": {
-        "n": 17,
+        "n": 18,
         "mnl": {
           "n": 7,
           "hit": 5,
@@ -59,7 +59,7 @@
         }
       },
       "优选": {
-        "n": 36,
+        "n": 35,
         "mnl": {
           "n": 10,
           "hit": 7,
@@ -1644,6 +1644,79 @@
       "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
     },
     {
+      "id": "2043209",
+      "day": "2026-12-02",
+      "league": "美国职业篮球联盟",
+      "home": "金州勇士",
+      "away": "犹他爵士",
+      "kickTs": 1796180400,
+      "tier": "精选",
+      "hot": "home",
+      "hotName": "金州勇士",
+      "pickSide": "home",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 60.6,
+      "blendP": 60.1,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.4,
+        "jcMnl": {
+          "home": 1.4,
+          "away": 2.15
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 1.68,
+          "away": 2.45,
+          "line": "-4.5"
+        }
+      },
+      "line": -4.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-12-01T20:20:49+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 60.6,
+          "hot": "home"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 59.3,
+          "hot": "home"
+        }
+      ],
+      "direction": "跟强队(主 金州勇士)",
+      "advice": "产品口径资金确认层：heat≥2 且强方赔率>1.25（含365备源，训练/留出同向正ROI，n<40仅展示不进下注引擎）",
+      "deepOddsRisk": false,
+      "strongOdds": 1.4,
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "犹他爵士",
+        "text": "过热反向·站客 犹他爵士",
+        "sameAsOurs": false,
+        "heatScore": 2,
+        "verdict": "一盘大热主·北单共振→站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
+    },
+    {
       "id": "2042873",
       "day": "2026-11-20",
       "league": "欧洲篮球联赛",
@@ -2396,79 +2469,6 @@
       "fundConfirm": false,
       "anchorDisplay": true,
       "heatGate": "主锚展示档(heat=1·非资金确认)"
-    },
-    {
-      "id": "2043209",
-      "day": "2026-12-02",
-      "league": "美国职业篮球联盟",
-      "home": "金州勇士",
-      "away": "犹他爵士",
-      "kickTs": 1796180400,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "金州勇士",
-      "pickSide": "home",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 60.6,
-      "blendP": 59.8,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.4,
-        "jcMnl": {
-          "home": 1.4,
-          "away": 2.15
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 1.71,
-          "away": 2.39,
-          "line": "-4.5"
-        }
-      },
-      "line": -4.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-12-01T20:20:49+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 60.6,
-          "hot": "home"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 58.3,
-          "hot": "home"
-        }
-      ],
-      "direction": "跟强队(主 金州勇士)",
-      "advice": "产品口径资金确认层：heat≥2 且强方赔率>1.25（含365备源，训练/留出同向正ROI，n<40仅展示不进下注引擎）",
-      "deepOddsRisk": false,
-      "strongOdds": 1.4,
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "犹他爵士",
-        "text": "过热反向·站客 犹他爵士",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "一盘大热主·北单共振→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": true,
-      "anchorDisplay": false,
-      "heatGate": "产品口径资金确认(heat≥2且强方>1.25)"
     },
     {
       "id": "2043075",
@@ -5288,7 +5288,7 @@
       "deep": false,
       "lineSpread": 0,
       "strongP": 71.3,
-      "blendP": 69.1,
+      "blendP": 67.9,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -5301,8 +5301,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 1.54,
-          "away": 2.84,
+          "home": 1.63,
+          "away": 2.56,
           "line": "-5.5"
         }
       },
@@ -5322,7 +5322,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 64.8,
+          "homeP": 61.1,
           "hot": "home"
         }
       ],
@@ -8972,79 +8972,6 @@
       "heatGate": "深盘高危否决(强方≤1.25)"
     },
     {
-      "id": "2043206",
-      "day": "2026-12-02",
-      "league": "美国职业篮球联盟",
-      "home": "芝加哥公牛",
-      "away": "纽约尼克斯",
-      "kickTs": 1796173200,
-      "tier": "观察",
-      "hot": "away",
-      "hotName": "纽约尼克斯",
-      "pickSide": "away",
-      "directionRule": "跟强队(独赢隐含高方)",
-      "deep": true,
-      "lineSpread": 0,
-      "strongP": 75.8,
-      "blendP": 68.5,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.12,
-        "jcMnl": {
-          "home": 3.5,
-          "away": 1.12
-        },
-        "euMnl": null,
-        "bd": {
-          "home": 2.16,
-          "away": 1.85,
-          "line": "7.5"
-        }
-      },
-      "line": 8.5,
-      "lineSrc": "jc/hdc",
-      "capturedAt": "2026-12-01T21:37:11+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 24.2,
-          "hot": "away"
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 46.1,
-          "hot": "away"
-        }
-      ],
-      "direction": "跟强队(客 纽约尼克斯)",
-      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
-      "deepOddsRisk": true,
-      "strongOdds": 1.12,
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "芝加哥公牛",
-        "text": "过热反向·站主 芝加哥公牛",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热客·北单分歧→降档"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "深盘高危否决(强方≤1.25)"
-    },
-    {
       "id": "2043157",
       "day": "2026-11-30",
       "league": "美国职业篮球联盟",
@@ -9101,6 +9028,79 @@
         "sameAsOurs": false,
         "heatScore": 1,
         "verdict": "一盘大热客·仅一盘→站对面(主)"
+      },
+      "heatDowngraded": false,
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "深盘高危否决(强方≤1.25)"
+    },
+    {
+      "id": "2043206",
+      "day": "2026-12-02",
+      "league": "美国职业篮球联盟",
+      "home": "芝加哥公牛",
+      "away": "纽约尼克斯",
+      "kickTs": 1796173200,
+      "tier": "观察",
+      "hot": "away",
+      "hotName": "纽约尼克斯",
+      "pickSide": "away",
+      "directionRule": "跟强队(独赢隐含高方)",
+      "deep": true,
+      "lineSpread": 0,
+      "strongP": 75.8,
+      "blendP": 67.3,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "odds": {
+        "strong": 1.12,
+        "jcMnl": {
+          "home": 3.5,
+          "away": 1.12
+        },
+        "euMnl": null,
+        "bd": {
+          "home": 2.02,
+          "away": 1.98,
+          "line": "7.5"
+        }
+      },
+      "line": 8.5,
+      "lineSrc": "jc/hdc",
+      "capturedAt": "2026-12-01T21:37:11+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 24.2,
+          "hot": "away"
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 49.5,
+          "hot": "away"
+        }
+      ],
+      "direction": "跟强队(客 纽约尼克斯)",
+      "advice": "深盘高危·不建议出注(强方≤1.25, ROI-34.8% z-4.11)",
+      "deepOddsRisk": true,
+      "strongOdds": 1.12,
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "home",
+        "team": "芝加哥公牛",
+        "text": "过热反向·站主 芝加哥公牛",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热客·北单分歧→降档"
       },
       "heatDowngraded": false,
       "resonant": false,

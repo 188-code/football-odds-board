@@ -1,6 +1,6 @@
 {
   "version": "basket_overheat_seqchain_mnl_20261130statfix",
-  "updated": "2026-12-01T14:28:14.238Z",
+  "updated": "2026-12-01T15:00:32.118Z",
   "note": "★★2026-11-19框架重构:洋哥三盘=顺序链。一盘=竞彩独赢mnl资金趋势→大热门方(隐含概率高方)→站对面给方向(篮球完全可得);三盘北单sfgg让分近似确认(共振/分歧,缺失则降档仅一盘,不吞方向)。★★2026-11-20二盘补位:365篮球此前被567封死长期缺位,自今日起用球探(titan007)滚动帧补位——ch_nbaGoal8.xml(365让分/总分/半场/独赢)+sbOddsDataBsk第3组(皇冠,双场实测与ch_nbaGoal3全字段一致),t7_bb.py每5分钟只为白名单场落帧,kick前硬护栏;365是滚动变更表,历史场无365=真实缺,不回补不编造。★强置信口径=三端合流:heatScore=1(竞彩)+北单同侧+365同侧,3/3才标【强置信·观察】,前瞻口径无历史回测(365篮球无历史源),引擎门槛见 summary.significant(n≥40 且相对盈亏平衡 z≥1.96),当前为观察档不进引擎。★统计修正(11-30):significant改真实z检验、crossZero改与盈亏平衡线比较、caveat动态带n。★符号约定(球探篮球让分线正=主让,与竞彩相反;独赢列[13]=主[14]=客,736161/740063双场验证)。★赛果兜底:球探完场比分(t7_bb results_t7.json,含欧篮联——修ESPN无赛果缺口)按比分推独赢胜方,resSrc标注。结算=站对面方向vs独赢赛果。★★2026-11-24修:①D盘快照eu帧按竞彩id读入,不再丢365;②竞彩mnl未开售但jc hdc+bd sfgg+365独赢齐、且竞彩/北单让分线一致的场单列_hdcCandidate观察候选,方向只取365独赢强方(≥55%/≤45%)对面并按真实让分线记settleByLine,hotFlag=false不进统计/引擎/账本/投注方向;③二次复核修正:无365独赢不得候选、主统计集严格排除候选、D盘快照按账本kickTs过滤赛后帧;④候选只复现外部精选错位线索,训练/留出未验证。展示集=统计集=版本集。",
   "summary": {
     "totalMatches": 170,
@@ -9,27 +9,27 @@
     "resonanceN": 33,
     "withB365": 100,
     "strongN": 17,
-    "strongSettled": 14,
-    "strongHit": 4,
-    "strongHitRate": 28.6,
-    "strongSe": 12.1,
-    "t7SettledN": 42,
+    "strongSettled": 15,
+    "strongHit": 5,
+    "strongHitRate": 33.3,
+    "strongSe": 12.2,
+    "t7SettledN": 4,
     "hotFlagged": 141,
     "candidateN": 2,
     "candidateWith365": 2,
     "candidateSettledN": 2,
     "candidateHitN": 1,
     "candidateHitRate": 50,
-    "settledN": 104,
-    "hit": 47,
-    "hitRate": 45.2,
-    "se": 4.9,
-    "balanceRate": 36.2,
+    "settledN": 122,
+    "hit": 54,
+    "hitRate": 44.3,
+    "se": 4.5,
+    "balanceRate": 35.9,
     "zEdge": 1.96,
     "sampleEnough": true,
     "significant": true,
     "crossZero": true,
-    "caveat": "当前结算样本 n=104（已达n≥40档；z=1.96 达显著不进引擎）;一盘=竞彩独赢隐含概率高方(赔率隐含,非真实资金占比;洋哥PPI资金趋势在篮球无逐笔源,属迁移取舍);二盘365自2026-11-20起用球探滚动帧补位(此前缺位,历史场无365=真实缺,不回补);三盘北单让分近似确认;强置信=三端合流(JC+365+北单同侧),前瞻口径无历史回测,不进引擎;第4步临场序列篮球做不到;★★2026-11-24新增并二次修正hdc观察候选:竞彩mnl未开售但D盘jc hdc+bd sfgg+365独赢齐、同线且365强方≥55%/≤45%时单列,方向仅取强方对面,按真实让分线记settleByLine,不写hotFlag/不进stats/不进引擎/不给投注方向;主汇总已排除候选,D盘快照按kickTs过滤赛后帧"
+    "caveat": "当前结算样本 n=122（已达n≥40档；z=1.96 达显著不进引擎）;一盘=竞彩独赢隐含概率高方(赔率隐含,非真实资金占比;洋哥PPI资金趋势在篮球无逐笔源,属迁移取舍);二盘365自2026-11-20起用球探滚动帧补位(此前缺位,历史场无365=真实缺,不回补);三盘北单让分近似确认;强置信=三端合流(JC+365+北单同侧),前瞻口径无历史回测,不进引擎;第4步临场序列篮球做不到;★★2026-11-24新增并二次修正hdc观察候选:竞彩mnl未开售但D盘jc hdc+bd sfgg+365独赢齐、同线且365强方≥55%/≤45%时单列,方向仅取强方对面,按真实让分线记settleByLine,不写hotFlag/不进stats/不进引擎/不给投注方向;主汇总已排除候选,D盘快照按kickTs过滤赛后帧"
   },
   "items": [
     {
@@ -6805,7 +6805,7 @@
       "settle": "hit",
       "result": "home",
       "resultScore": "80-79",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043047",
@@ -6876,7 +6876,7 @@
       "settle": "miss",
       "result": "away",
       "resultScore": "52-74",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043048",
@@ -6927,10 +6927,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "hit",
+      "result": "away",
+      "resultScore": "75-75",
+      "resSrc": "verified"
     },
     {
       "id": "2043050",
@@ -6981,10 +6981,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "home",
+      "resultScore": "81-72",
+      "resSrc": "verified"
     },
     {
       "id": "2043051",
@@ -7035,10 +7035,10 @@
       "hotFlag": true,
       "fadeSide": "home",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "hit",
+      "result": "home",
+      "resultScore": "113-101",
+      "resSrc": "verified"
     },
     {
       "id": "2043052",
@@ -7089,10 +7089,10 @@
       "hotFlag": true,
       "fadeSide": "home",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "hit",
+      "result": "home",
+      "resultScore": "79-73",
+      "resSrc": "verified"
     },
     {
       "id": "2043053",
@@ -7217,7 +7217,7 @@
       "settle": "miss",
       "result": "away",
       "resultScore": "72-99",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043068",
@@ -7268,10 +7268,10 @@
       "hotFlag": true,
       "fadeSide": "home",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "away",
+      "resultScore": "68-75",
+      "resSrc": "verified"
     },
     {
       "id": "2043069",
@@ -7342,7 +7342,7 @@
       "settle": "miss",
       "result": "away",
       "resultScore": "76-78",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043070",
@@ -7413,7 +7413,7 @@
       "settle": "miss",
       "result": "home",
       "resultScore": "77-74",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043071",
@@ -7464,10 +7464,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "hit",
+      "result": "away",
+      "resultScore": "92-107",
+      "resSrc": "verified"
     },
     {
       "id": "2043072",
@@ -7538,7 +7538,7 @@
       "settle": null,
       "result": "away",
       "resultScore": "65-77",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043073",
@@ -7609,7 +7609,7 @@
       "settle": "hit",
       "result": "home",
       "resultScore": "66-64",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043074",
@@ -7661,9 +7661,9 @@
       "fadeSide": "home",
       "strongTier": false,
       "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "result": "home",
+      "resultScore": "91-88",
+      "resSrc": "verified"
     },
     {
       "id": "2043075",
@@ -7737,8 +7737,8 @@
       "strongTier": true,
       "settle": "hit",
       "result": "away",
-      "resultScore": "95-95",
-      "resSrc": "球探完场比分"
+      "resultScore": "105-108",
+      "resSrc": "verified"
     },
     {
       "id": "2043076",
@@ -7806,10 +7806,10 @@
       "hotFlag": true,
       "fadeSide": "home",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "away",
+      "resultScore": "87-111",
+      "resSrc": "verified"
     },
     {
       "id": "2043077",
@@ -7877,10 +7877,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "home",
+      "resultScore": "124-100",
+      "resSrc": "verified"
     },
     {
       "id": "2043078",
@@ -7935,10 +7935,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "home",
+      "resultScore": "113-98",
+      "resSrc": "verified"
     },
     {
       "id": "2043079",
@@ -8012,8 +8012,8 @@
       "strongTier": false,
       "settle": "hit",
       "result": "away",
-      "resultScore": "83-86",
-      "resSrc": "球探完场比分"
+      "resultScore": "86-87",
+      "resSrc": "verified"
     },
     {
       "id": "2043081",
@@ -8083,8 +8083,8 @@
       "strongTier": false,
       "settle": "hit",
       "result": "away",
-      "resultScore": "105-111",
-      "resSrc": "球探完场比分"
+      "resultScore": "109-114",
+      "resSrc": "verified"
     },
     {
       "id": "2043082",
@@ -8154,8 +8154,8 @@
       "strongTier": false,
       "settle": null,
       "result": "away",
-      "resultScore": "106-110",
-      "resSrc": "球探完场比分"
+      "resultScore": "109-113",
+      "resSrc": "verified"
     },
     {
       "id": "2043083",
@@ -8229,8 +8229,8 @@
       "strongTier": false,
       "settle": "miss",
       "result": "home",
-      "resultScore": "98-96",
-      "resSrc": "球探完场比分"
+      "resultScore": "99-96",
+      "resSrc": "verified"
     },
     {
       "id": "2043084",
@@ -8300,8 +8300,8 @@
       "strongTier": false,
       "settle": "miss",
       "result": "away",
-      "resultScore": "107-113",
-      "resSrc": "球探完场比分"
+      "resultScore": "107-120",
+      "resSrc": "verified"
     },
     {
       "id": "2043085",
@@ -8375,8 +8375,8 @@
       "strongTier": false,
       "settle": "hit",
       "result": "away",
-      "resultScore": "101-104",
-      "resSrc": "球探完场比分"
+      "resultScore": "104-105",
+      "resSrc": "verified"
     },
     {
       "id": "2043086",
@@ -8446,8 +8446,8 @@
       "strongTier": false,
       "settle": "miss",
       "result": "home",
-      "resultScore": "114-90",
-      "resSrc": "球探完场比分"
+      "resultScore": "116-94",
+      "resSrc": "verified"
     },
     {
       "id": "2043139",
@@ -8521,8 +8521,8 @@
       "strongTier": false,
       "settle": null,
       "result": "away",
-      "resultScore": "89-116",
-      "resSrc": "球探完场比分"
+      "resultScore": "91-116",
+      "resSrc": "verified"
     },
     {
       "id": "2043140",
@@ -8596,8 +8596,8 @@
       "strongTier": true,
       "settle": "hit",
       "result": "away",
-      "resultScore": "101-112",
-      "resSrc": "球探完场比分"
+      "resultScore": "116-118",
+      "resSrc": "verified"
     },
     {
       "id": "2043141",
@@ -8668,7 +8668,7 @@
       "settle": null,
       "result": "home",
       "resultScore": "108-107",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043142",
@@ -8740,10 +8740,10 @@
       "hotFlag": true,
       "fadeSide": "home",
       "strongTier": true,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "hit",
+      "result": "home",
+      "resultScore": "119-111",
+      "resSrc": "verified"
     },
     {
       "id": "2043143",
@@ -8813,8 +8813,8 @@
       "strongTier": false,
       "settle": "miss",
       "result": "home",
-      "resultScore": "129-89",
-      "resSrc": "球探完场比分"
+      "resultScore": "131-93",
+      "resSrc": "verified"
     },
     {
       "id": "2043147",
@@ -8865,10 +8865,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "home",
+      "resultScore": "87-75",
+      "resSrc": "verified"
     },
     {
       "id": "2043148",
@@ -8939,7 +8939,7 @@
       "settle": "hit",
       "result": "home",
       "resultScore": "83-82",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043149",
@@ -8990,10 +8990,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "home",
+      "resultScore": "99-83",
+      "resSrc": "verified"
     },
     {
       "id": "2043151",
@@ -9044,10 +9044,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "home",
+      "resultScore": "94-66",
+      "resSrc": "verified"
     },
     {
       "id": "2043152",
@@ -9098,10 +9098,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "hit",
+      "result": "away",
+      "resultScore": "87-88",
+      "resSrc": "verified"
     },
     {
       "id": "2043153",
@@ -9175,8 +9175,8 @@
       "strongTier": false,
       "settle": null,
       "result": "away",
-      "resultScore": "118-122",
-      "resSrc": "球探完场比分"
+      "resultScore": "119-124",
+      "resSrc": "verified"
     },
     {
       "id": "2043154",
@@ -9231,10 +9231,10 @@
       "hotFlag": true,
       "fadeSide": "home",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "away",
+      "resultScore": "95-103",
+      "resSrc": "verified"
     },
     {
       "id": "2043155",
@@ -9309,7 +9309,7 @@
       "settle": "miss",
       "result": "home",
       "resultScore": "126-105",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043156",
@@ -9380,7 +9380,7 @@
       "settle": "miss",
       "result": "home",
       "resultScore": "80-65",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043157",
@@ -9450,8 +9450,8 @@
       "strongTier": false,
       "settle": "hit",
       "result": "home",
-      "resultScore": "111-105",
-      "resSrc": "球探完场比分"
+      "resultScore": "112-105",
+      "resSrc": "verified"
     },
     {
       "id": "2043158",
@@ -9525,8 +9525,8 @@
       "strongTier": false,
       "settle": "hit",
       "result": "away",
-      "resultScore": "102-126",
-      "resSrc": "球探完场比分"
+      "resultScore": "108-132",
+      "resSrc": "verified"
     },
     {
       "id": "2043159",
@@ -9596,8 +9596,8 @@
       "strongTier": false,
       "settle": "hit",
       "result": "away",
-      "resultScore": "101-105",
-      "resSrc": "球探完场比分"
+      "resultScore": "101-108",
+      "resSrc": "verified"
     },
     {
       "id": "2043160",
@@ -9652,10 +9652,10 @@
       "hotFlag": true,
       "fadeSide": "home",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "hit",
+      "result": "home",
+      "resultScore": "118-105",
+      "resSrc": "verified"
     },
     {
       "id": "2043161",
@@ -9706,10 +9706,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "home",
+      "resultScore": "112-109",
+      "resSrc": "verified"
     },
     {
       "id": "2043162",
@@ -9780,7 +9780,7 @@
       "settle": "hit",
       "result": "away",
       "resultScore": "71-82",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043163",
@@ -9851,7 +9851,7 @@
       "settle": "hit",
       "result": "away",
       "resultScore": "65-66",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043164",
@@ -9922,7 +9922,7 @@
       "settle": "miss",
       "result": "home",
       "resultScore": "105-103",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043165",
@@ -9992,8 +9992,8 @@
       "strongTier": false,
       "settle": "miss",
       "result": "away",
-      "resultScore": "93-107",
-      "resSrc": "球探完场比分"
+      "resultScore": "98-116",
+      "resSrc": "verified"
     },
     {
       "id": "2043166",
@@ -10064,7 +10064,7 @@
       "settle": "hit",
       "result": "away",
       "resultScore": "63-87",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043167",
@@ -10135,7 +10135,7 @@
       "settle": "hit",
       "result": "away",
       "resultScore": "76-84",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043168",
@@ -10206,7 +10206,7 @@
       "settle": "hit",
       "result": "away",
       "resultScore": "92-94",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043172",
@@ -10257,10 +10257,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "home",
+      "resultScore": "85-69",
+      "resSrc": "verified"
     },
     {
       "id": "2043173",
@@ -10331,7 +10331,7 @@
       "settle": null,
       "result": "home",
       "resultScore": "112-99",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043174",
@@ -10402,7 +10402,7 @@
       "settle": null,
       "result": "home",
       "resultScore": "115-103",
-      "resSrc": "球探完场比分"
+      "resSrc": "verified"
     },
     {
       "id": "2043175",
@@ -10472,8 +10472,8 @@
       "strongTier": false,
       "settle": "miss",
       "result": "home",
-      "resultScore": "101-94",
-      "resSrc": "球探完场比分"
+      "resultScore": "110-105",
+      "resSrc": "verified"
     },
     {
       "id": "2043176",
@@ -10547,8 +10547,8 @@
       "strongTier": false,
       "settle": "miss",
       "result": "away",
-      "resultScore": "98-106",
-      "resSrc": "球探完场比分"
+      "resultScore": "101-109",
+      "resSrc": "verified"
     },
     {
       "id": "2043177",
@@ -10617,9 +10617,9 @@
       "fadeSide": "home",
       "strongTier": false,
       "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "result": "away",
+      "resultScore": "101-125",
+      "resSrc": "verified"
     },
     {
       "id": "2043180",
@@ -10689,8 +10689,8 @@
       "strongTier": false,
       "settle": "miss",
       "result": "away",
-      "resultScore": "102-109",
-      "resSrc": "球探完场比分"
+      "resultScore": "105-113",
+      "resSrc": "verified"
     },
     {
       "id": "2043203",
