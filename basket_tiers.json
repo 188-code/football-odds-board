@@ -1,16 +1,16 @@
 {
   "version": "basket_tier_heatthr_v12_20261202",
-  "updated": "2026-12-02T11:13:20.101Z",
+  "updated": "2026-12-02T12:16:08.143Z",
   "summary": {
-    "total": 137,
+    "total": 136,
     "byTier": {
       "强推": 80,
       "精选": 24,
-      "优选": 33
+      "优选": 32
     },
     "byDay": {
       "2026-11-23": 11,
-      "2026-12-03": 10,
+      "2026-12-03": 9,
       "2026-11-30": 15,
       "2026-11-24": 7,
       "2026-11-28": 16,
@@ -25,7 +25,7 @@
       "2026-11-20": 7,
       "2026-11-19": 1
     },
-    "withLine": 137,
+    "withLine": 136,
     "settledByLine": 107,
     "resultSource": "CVM权威 basket_result.json + basket_dir_ledger.json（本地只读拉回；ESPN/球探已核验比分，含 home-away 比分与胜方）",
     "mnlSettled": 104,
@@ -66,7 +66,7 @@
         }
       },
       "优选": {
-        "n": 33,
+        "n": 32,
         "mnl": {
           "n": 25,
           "hit": 12,
@@ -6014,9 +6014,9 @@
       "heatThr": 60,
       "heatSrc": "365独赢",
       "deep": true,
-      "lineSpread": 1.7,
+      "lineSpread": 0.8,
       "strongP": 84,
-      "blendP": 83.4,
+      "blendP": 83.7,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
@@ -6024,8 +6024,8 @@
       "odds": {
         "strong": 1.14,
         "jcMnl": {
-          "home": 1.03,
-          "away": 4.8
+          "home": 1.02,
+          "away": 5.05
         },
         "euMnl": {
           "home": 1.14,
@@ -6040,8 +6040,8 @@
       "lineGiver": "home",
       "lineReceiver": "away",
       "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.65,
+        "away": 1.75
       },
       "lineDirection": "客 多伦多猛龙(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T15:04:32+08:00",
@@ -6063,7 +6063,7 @@
         },
         {
           "src": "竞彩独赢",
-          "homeP": 82.3,
+          "homeP": 83.2,
           "hot": "home",
           "via": null
         }
@@ -6768,7 +6768,7 @@
         "away": 1.75
       },
       "lineDirection": "客 萨克拉门托国王(受让方(站让分线对面))",
-      "capturedAt": "2026-12-02T15:04:34+08:00",
+      "capturedAt": "2026-12-02T19:56:27+08:00",
       "locked": true,
       "settledByLine": null,
       "settleNote": null,
@@ -7016,10 +7016,10 @@
       "deep": true,
       "lineSpread": 1,
       "strongP": 83.3,
-      "blendP": 78,
+      "blendP": 78.4,
       "nSrc": 3,
-      "agree": 3,
-      "disagree": 0,
+      "agree": 2,
+      "disagree": 1,
       "mainSrc": "365独赢",
       "odds": {
         "strong": 1.15,
@@ -7032,8 +7032,8 @@
           "away": 5.75
         },
         "bd": {
-          "home": 1.88,
-          "away": 2.13,
+          "home": 2.24,
+          "away": 1.8,
           "line": "-11.5"
         }
       },
@@ -7073,8 +7073,8 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 53.1,
-          "hot": "home",
+          "homeP": 44.6,
+          "hot": "away",
           "via": null
         }
       ],
@@ -13788,107 +13788,6 @@
       "anchorHighRisk": false,
       "isAnchor": false,
       "plateLabel": "仅竞彩独赢",
-      "hotFlag": false,
-      "heatScore": 1,
-      "overheatFade": null,
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "热度<60·跟强队(安全侧·低热区站对面反而亏)"
-    },
-    {
-      "id": "2043215",
-      "day": "2026-12-03",
-      "league": "美国职业篮球联盟",
-      "home": "达拉斯独行侠",
-      "away": "奥兰多魔术",
-      "kickTs": 1796259600,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "达拉斯独行侠",
-      "pickSide": "home",
-      "directionRule": "热度<60·跟强队(安全侧)",
-      "markRule": "热度<60·跟强队(安全侧)",
-      "isMarked": true,
-      "heatHigh": false,
-      "lowHeatFollow": true,
-      "heatPct": 51.6,
-      "heatFade": false,
-      "heatThr": 60,
-      "heatSrc": "365独赢",
-      "deep": false,
-      "lineSpread": 3.1,
-      "strongP": 51.6,
-      "blendP": 55.6,
-      "nSrc": 3,
-      "agree": 2,
-      "disagree": 1,
-      "mainSrc": "365独赢",
-      "odds": {
-        "strong": 1.85,
-        "jcMnl": {
-          "home": 1.55,
-          "away": 1.87
-        },
-        "euMnl": {
-          "home": 1.85,
-          "away": 1.97
-        },
-        "bd": {
-          "home": 3.25,
-          "away": 1.44,
-          "line": "-1.5"
-        }
-      },
-      "line": -1.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "home",
-      "linePickKind": "让分方(追强队)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.65,
-        "away": 1.75
-      },
-      "lineDirection": "主 达拉斯独行侠(让分方(追强队))",
-      "capturedAt": "2026-12-02T16:35:18+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 51.6,
-          "hot": "home",
-          "via": "D盘快照"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 54.7,
-          "hot": "home",
-          "via": null
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 30.7,
-          "hot": "away",
-          "via": null
-        }
-      ],
-      "direction": "跟强队(主 达拉斯独行侠)·热度51.6%<60·热度<60·跟强队(安全侧)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.85,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
       "hotFlag": false,
       "heatScore": 1,
       "overheatFade": null,
