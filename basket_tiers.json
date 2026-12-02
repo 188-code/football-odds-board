@@ -1,12 +1,12 @@
 {
   "version": "basket_tier_heatthr_v12_20261202",
-  "updated": "2026-12-02T15:24:39.299Z",
+  "updated": "2026-12-02T16:26:46.068Z",
   "summary": {
-    "total": 136,
+    "total": 129,
     "byTier": {
-      "强推": 80,
-      "精选": 24,
-      "优选": 32
+      "强推": 76,
+      "精选": 23,
+      "优选": 30
     },
     "byDay": {
       "2026-12-03": 9,
@@ -22,84 +22,83 @@
       "2026-11-29": 5,
       "2026-11-22": 13,
       "2026-11-27": 6,
-      "2026-11-20": 7,
-      "2026-11-19": 1
+      "2026-11-20": 1
     },
-    "withLine": 136,
-    "settledByLine": 107,
+    "withLine": 128,
+    "settledByLine": 100,
     "resultSource": "CVM权威 basket_result.json + basket_dir_ledger.json（本地只读拉回；ESPN/球探已核验比分，含 home-away 比分与胜方）",
-    "mnlSettled": 104,
+    "mnlSettled": 98,
     "deepOddsGuard": 0,
-    "withOverheatFade": 124,
-    "overheatConflict": 22,
+    "withOverheatFade": 118,
+    "overheatConflict": 21,
     "tierStat": {
       "强推": {
-        "n": 80,
+        "n": 76,
         "mnl": {
-          "n": 59,
+          "n": 55,
           "hit": 24,
-          "rate": 40.7
+          "rate": 43.6
         },
         "byLine": {
-          "n": 61,
-          "hit": 38,
-          "rate": 62.3,
-          "roi": 7,
-          "se": 10.8,
-          "z": 0.66
+          "n": 57,
+          "hit": 37,
+          "rate": 64.9,
+          "roi": 11.5,
+          "se": 11,
+          "z": 1.05
         }
       },
       "精选": {
-        "n": 24,
+        "n": 23,
         "mnl": {
-          "n": 20,
-          "hit": 11,
-          "rate": 55
+          "n": 19,
+          "hit": 10,
+          "rate": 52.6
         },
         "byLine": {
-          "n": 20,
-          "hit": 10,
-          "rate": 50,
-          "roi": -15.7,
-          "se": 19.3,
-          "z": -0.81
+          "n": 19,
+          "hit": 9,
+          "rate": 47.4,
+          "roi": -20.5,
+          "se": 19.8,
+          "z": -1.04
         }
       },
       "优选": {
-        "n": 32,
+        "n": 30,
         "mnl": {
-          "n": 25,
-          "hit": 12,
-          "rate": 48
+          "n": 24,
+          "hit": 11,
+          "rate": 45.8
         },
         "byLine": {
-          "n": 26,
-          "hit": 10,
-          "rate": 38.5,
-          "roi": -35.4,
-          "se": 16.4,
-          "z": -2.16
+          "n": 24,
+          "hit": 8,
+          "rate": 33.3,
+          "roi": -44,
+          "se": 16.5,
+          "z": -2.66
         }
       }
     },
     "mnlMain": {
-      "n": 104,
-      "hit": 47,
-      "rate": 45.2,
-      "roi": 38,
-      "se": 18.1,
-      "z": 2.1,
+      "n": 98,
+      "hit": 45,
+      "rate": 45.9,
+      "roi": 42.2,
+      "se": 18.9,
+      "z": 2.23,
       "rule": "★v12 用户口径(独赢盘+热度阈值60)：热度<60%→跟强队(安全侧)；热度≥60%→站强队对面。档位(精选/优选)仅展示优先级、不决定方向。",
       "evidence": "★干净样本119场(_basket_rule_showdown_clean.cjs，不经v11引擎筛选)：T=60 全量55中46.2% ROI+28.4%、训练+32.8%、留出+18.2%(唯一三段全正)；v11精选跟/其余反 留-9.6%(翻负)、全场站对面留-4.4%、全场跟强队留-6.4%、T=67留-2.7%。热度区间：<55跟强队+12.1%、70-75站对面+69.6%、≥75站对面+63.7%，交叉点58~60取60。★盘口路线对决(_basket_road_showdown.cjs)：独赢+39~46% vs 让分+10%，P=96.9%胜。按铁律样本119场=观察档、不构成投注建议。",
       "why": "★用户口径「没热度跟强队、达热度站对面」数据上成立，只是阈值该是60不是67。v11把它架空成档位规则是错的(干净样本留出-9.6%)。低热区(<55)跟强队确实安全(+12.1%)、高热区(≥70)站对面是强正边(+60~70%)。命中率看着不高是站对面赔率高(3~10倍、3成回本)所致，看ROI不看命中率。赔率Δ仍只辅助展示。"
     },
     "lineAux": {
-      "n": 107,
-      "hit": 58,
-      "rate": 54.2,
-      "roi": -7.5,
-      "se": 8.3,
-      "z": -0.91,
+      "n": 100,
+      "hit": 54,
+      "rate": 54,
+      "roi": -7.9,
+      "se": 8.5,
+      "z": -0.92,
       "rule": "辅助展示：独赢方向落在让分盘的让分方/受让方，核对让分赢盘方；不主导方向。",
       "oddsSource": "D盘快照流水 hdc quote 临盘最后一笔水位(jc/eu二选一，>1.01有效)"
     },
@@ -131,9 +130,9 @@
         "verdict": "11-30 历史审计快照：纯本地D盘原始三盘口径 heat>=2且强方>1.25 只有 n=18、ROI+3.6%、z=0.2，未站住；产品口径含365备源，不能冒充纯D盘三盘实证。本次权威赛果回填后的产品口径以 heatCalibration.fundConfirm/heat1Ok 实时字段为准。"
       },
       "split": {
-        "total": 104,
-        "train": 72,
-        "test": 32,
+        "total": 98,
+        "train": 68,
+        "test": 30,
         "splitDay": "2026-11-30"
       },
       "fundConfirm": {
@@ -146,38 +145,38 @@
           "z": 0.93
         },
         "train": {
-          "n": 40,
-          "hit": 16,
-          "rate": 40,
-          "roi": 1.4,
-          "se": 21.6,
-          "z": 0.06
+          "n": 42,
+          "hit": 18,
+          "rate": 42.9,
+          "roi": 9.7,
+          "se": 21.4,
+          "z": 0.45
         },
         "test": {
-          "n": 24,
-          "hit": 13,
-          "rate": 54.2,
-          "roi": 40.3,
-          "se": 28.2,
-          "z": 1.43
+          "n": 22,
+          "hit": 11,
+          "rate": 50,
+          "roi": 27.8,
+          "se": 29.4,
+          "z": 0.95
         }
       },
       "heat1Ok": {
         "full": {
-          "n": 27,
-          "hit": 12,
-          "rate": 44.4,
-          "roi": 28,
-          "se": 30.4,
-          "z": 0.92
+          "n": 21,
+          "hit": 10,
+          "rate": 47.6,
+          "roi": 44.9,
+          "se": 36.5,
+          "z": 1.23
         },
         "train": {
-          "n": 20,
-          "hit": 10,
-          "rate": 50,
-          "roi": 50.4,
-          "se": 37.7,
-          "z": 1.34
+          "n": 14,
+          "hit": 8,
+          "rate": 57.1,
+          "roi": 85.5,
+          "se": 48,
+          "z": 1.78
         },
         "test": {
           "n": 7,
@@ -5279,10 +5278,10 @@
       "deep": true,
       "lineSpread": 0.2,
       "strongP": 82.5,
-      "blendP": 77.1,
+      "blendP": 77.2,
       "nSrc": 3,
-      "agree": 2,
-      "disagree": 1,
+      "agree": 3,
+      "disagree": 0,
       "mainSrc": "365独赢",
       "odds": {
         "strong": 1.17,
@@ -5295,8 +5294,8 @@
           "away": 5.5
         },
         "bd": {
-          "home": 2.02,
-          "away": 1.97,
+          "home": 1.96,
+          "away": 2.03,
           "line": "-11.5"
         }
       },
@@ -5336,8 +5335,8 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 49.4,
-          "hot": "away",
+          "homeP": 50.9,
+          "hot": "home",
           "via": null
         }
       ],
@@ -6844,95 +6843,6 @@
       "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
     },
     {
-      "id": "2042874",
-      "day": "2026-11-20",
-      "league": "欧洲篮球联赛",
-      "home": "巴伦西亚",
-      "away": "博洛尼亚",
-      "kickTs": 1795118400,
-      "tier": "强推",
-      "hot": "home",
-      "hotName": "巴伦西亚",
-      "pickSide": "away",
-      "directionRule": "热度≥60·站强队对面(独赢)",
-      "markRule": "热度≥60·站强队对面(独赢)",
-      "isMarked": false,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "heatPct": 80.7,
-      "heatFade": true,
-      "heatThr": 60,
-      "heatSrc": "竞彩独赢",
-      "deep": true,
-      "lineSpread": 0,
-      "strongP": 80.7,
-      "blendP": 80.7,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.05,
-        "jcMnl": {
-          "home": 1.05,
-          "away": 4.4
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": -11.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "away",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.65,
-        "away": 1.75
-      },
-      "lineDirection": "客 博洛尼亚(受让方(站让分线对面))",
-      "capturedAt": "2026-11-19T12:18:39+08:00",
-      "locked": true,
-      "settledByLine": "hitByLine",
-      "settleNote": "让分线-11.5 · 92-87 · EuroLeague J13 · 瓦伦西亚官网/Sportando/球迷屋(2046113273641) · 巴伦西亚92-87博洛尼亚 | calc:92-9.5=82.5 vs 87 → away | 线取自D盘快照流水首登帧(账本无条目回退)",
-      "mnlWin": "miss",
-      "mnlResult": "home",
-      "mnlScore": "92-87",
-      "mnlResultSrc": "EuroLeague J13 · 瓦伦西亚官网/Sportando/球迷屋(2046113273641) · 巴伦西亚92-87博洛尼亚 | calc:92-87 → home | 线取自D盘快照流水首登帧(账本无条目回退)",
-      "scoreOrder": "home-away",
-      "lineWinSide": "away",
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 80.7,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(客 博洛尼亚)·热度80.7%≥60·热度≥60·站强队对面(独赢)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.05,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "仅竞彩独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "博洛尼亚",
-        "text": "过热反向·站客 博洛尼亚",
-        "sameAsOurs": true,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
-    },
-    {
       "id": "2043161",
       "day": "2026-11-30",
       "league": "美国职业篮球联盟",
@@ -7014,95 +6924,6 @@
         "sameAsOurs": true,
         "heatScore": 1,
         "verdict": "一盘大热主·仅一盘→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
-    },
-    {
-      "id": "2042877",
-      "day": "2026-11-20",
-      "league": "美国职业篮球联盟",
-      "home": "密尔沃基雄鹿",
-      "away": "波特兰开拓者",
-      "kickTs": 1795136400,
-      "tier": "强推",
-      "hot": "away",
-      "hotName": "波特兰开拓者",
-      "pickSide": "home",
-      "directionRule": "热度≥60·站强队对面(独赢)",
-      "markRule": "热度≥60·站强队对面(独赢)",
-      "isMarked": false,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "heatPct": 79.2,
-      "heatFade": true,
-      "heatThr": 60,
-      "heatSrc": "竞彩独赢",
-      "deep": true,
-      "lineSpread": 0,
-      "strongP": 79.2,
-      "blendP": 79.2,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.07,
-        "jcMnl": {
-          "home": 4.08,
-          "away": 1.07
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": 11.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "home",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "away",
-      "lineReceiver": "home",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineDirection": "主 密尔沃基雄鹿(受让方(站让分线对面))",
-      "capturedAt": "2026-11-19T18:43:44+08:00",
-      "locked": true,
-      "settledByLine": "missByLine",
-      "settleNote": "让分线11.5 · 114-124 · ESPN NBA scoreboard event=401910020 date=2026-11-20T01:00Z 波特兰开拓者124@密尔沃基雄鹿114 | calc:114+9.5=123.5 vs 124 → away",
-      "mnlWin": "miss",
-      "mnlResult": "away",
-      "mnlScore": "114-124",
-      "mnlResultSrc": "ESPN NBA scoreboard event=401910020 date=2026-11-20T01:00Z 波特兰开拓者124@密尔沃基雄鹿114 | calc:114-124 → away",
-      "scoreOrder": "home-away",
-      "lineWinSide": "away",
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 20.8,
-          "hot": "away",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(主 密尔沃基雄鹿)·热度79.2%≥60·热度≥60·站强队对面(独赢)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.07,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "仅竞彩独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "密尔沃基雄鹿",
-        "text": "过热反向·站主 密尔沃基雄鹿",
-        "sameAsOurs": true,
-        "heatScore": 1,
-        "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
       "resonant": false,
@@ -7765,95 +7586,6 @@
       "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
     },
     {
-      "id": "2042872",
-      "day": "2026-11-20",
-      "league": "欧洲篮球联赛",
-      "home": "拜仁慕尼黑",
-      "away": "巴斯克尼亚",
-      "kickTs": 1795114800,
-      "tier": "强推",
-      "hot": "home",
-      "hotName": "拜仁慕尼黑",
-      "pickSide": "away",
-      "directionRule": "热度≥60·站强队对面(独赢)",
-      "markRule": "热度≥60·站强队对面(独赢)",
-      "isMarked": false,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "heatPct": 73.8,
-      "heatFade": true,
-      "heatThr": 60,
-      "heatSrc": "竞彩独赢",
-      "deep": true,
-      "lineSpread": 0,
-      "strongP": 73.8,
-      "blendP": 73.8,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.15,
-        "jcMnl": {
-          "home": 1.15,
-          "away": 3.24
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": -8.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "away",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineDirection": "客 巴斯克尼亚(受让方(站让分线对面))",
-      "capturedAt": "2026-11-19T20:37:57+08:00",
-      "locked": true,
-      "settledByLine": "missByLine",
-      "settleNote": "让分线-8.5 · 100-81 · EuroLeague J13 · Sportando/3StepsBasket(MUNBAS-261119) · 拜仁慕尼黑100-81巴斯克尼亚 | calc:100-5.5=94.5 vs 81 → home | 线取自D盘快照流水首登帧(账本无条目回退)",
-      "mnlWin": "miss",
-      "mnlResult": "home",
-      "mnlScore": "100-81",
-      "mnlResultSrc": "EuroLeague J13 · Sportando/3StepsBasket(MUNBAS-261119) · 拜仁慕尼黑100-81巴斯克尼亚 | calc:100-81 → home | 线取自D盘快照流水首登帧(账本无条目回退)",
-      "scoreOrder": "home-away",
-      "lineWinSide": "home",
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 73.8,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(客 巴斯克尼亚)·热度73.8%≥60·热度≥60·站强队对面(独赢)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.15,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "仅竞彩独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "巴斯克尼亚",
-        "text": "过热反向·站客 巴斯克尼亚",
-        "sameAsOurs": true,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
-    },
-    {
       "id": "2043052",
       "day": "2026-11-27",
       "league": "男篮世界杯预选赛",
@@ -8021,95 +7753,6 @@
         "side": "away",
         "team": "新西兰破坏者",
         "text": "过热反向·站客 新西兰破坏者",
-        "sameAsOurs": true,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
-    },
-    {
-      "id": "2042876",
-      "day": "2026-11-20",
-      "league": "美国职业篮球联盟",
-      "home": "孟菲斯灰熊",
-      "away": "金州勇士",
-      "kickTs": 1795136400,
-      "tier": "强推",
-      "hot": "home",
-      "hotName": "孟菲斯灰熊",
-      "pickSide": "away",
-      "directionRule": "热度≥60·站强队对面(独赢)",
-      "markRule": "热度≥60·站强队对面(独赢)",
-      "isMarked": false,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "heatPct": 73.1,
-      "heatFade": true,
-      "heatThr": 60,
-      "heatSrc": "竞彩独赢",
-      "deep": true,
-      "lineSpread": 0,
-      "strongP": 73.1,
-      "blendP": 73.1,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.16,
-        "jcMnl": {
-          "home": 1.16,
-          "away": 3.15
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": -8.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "away",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineDirection": "客 金州勇士(受让方(站让分线对面))",
-      "capturedAt": "2026-11-19T21:23:00+08:00",
-      "locked": true,
-      "settledByLine": "missByLine",
-      "settleNote": "让分线-8.5 · 126-98 · ESPN NBA scoreboard event=401910019 date=2026-11-20T01:00Z 金州勇士98@孟菲斯灰熊126 | calc:126-4.5=121.5 vs 98 → home",
-      "mnlWin": "miss",
-      "mnlResult": "home",
-      "mnlScore": "126-98",
-      "mnlResultSrc": "ESPN NBA scoreboard event=401910019 date=2026-11-20T01:00Z 金州勇士98@孟菲斯灰熊126 | calc:126-98 → home",
-      "scoreOrder": "home-away",
-      "lineWinSide": "home",
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 73.1,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(客 金州勇士)·热度73.1%≥60·热度≥60·站强队对面(独赢)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.16,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "仅竞彩独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "金州勇士",
-        "text": "过热反向·站客 金州勇士",
         "sameAsOurs": true,
         "heatScore": 1,
         "verdict": "一盘大热主·仅一盘→站对面(客)"
@@ -10184,95 +9827,6 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
-    },
-    {
-      "id": "2042873",
-      "day": "2026-11-20",
-      "league": "欧洲篮球联赛",
-      "home": "米兰",
-      "away": "费内巴切",
-      "kickTs": 1795116600,
-      "tier": "精选",
-      "hot": "away",
-      "hotName": "费内巴切",
-      "pickSide": "home",
-      "directionRule": "热度≥60·站强队对面(独赢)",
-      "markRule": "热度≥60·站强队对面(独赢)",
-      "isMarked": true,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "heatPct": 67.4,
-      "heatFade": true,
-      "heatThr": 60,
-      "heatSrc": "竞彩独赢",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 67.4,
-      "blendP": 67.4,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.26,
-        "jcMnl": {
-          "home": 2.6,
-          "away": 1.26
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": 4.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "home",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "away",
-      "lineReceiver": "home",
-      "lineOdds": {
-        "home": 1.75,
-        "away": 1.65
-      },
-      "lineDirection": "主 米兰(受让方(站让分线对面))",
-      "capturedAt": "2026-11-19T21:23:00+08:00",
-      "locked": true,
-      "settledByLine": "hitByLine",
-      "settleNote": "让分线4.5 · 78-70 · EuroLeague J13 · Sportando/Fanatik(2645125) · 米兰78-70费内巴切 | calc:78+4.5=82.5 vs 70 → home | 线取自D盘快照流水首登帧(账本无条目回退)",
-      "mnlWin": "hit",
-      "mnlResult": "home",
-      "mnlScore": "78-70",
-      "mnlResultSrc": "EuroLeague J13 · Sportando/Fanatik(2645125) · 米兰78-70费内巴切 | calc:78-70 → home | 线取自D盘快照流水首登帧(账本无条目回退)",
-      "scoreOrder": "home-away",
-      "lineWinSide": "home",
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 32.6,
-          "hot": "away",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(主 米兰)·热度67.4%≥60·热度≥60·站强队对面(独赢)",
-      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
-      "deepOddsRisk": false,
-      "strongOdds": 1.26,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "仅竞彩独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "米兰",
-        "text": "过热反向·站主 米兰",
-        "sameAsOurs": true,
-        "heatScore": 1,
-        "verdict": "一盘大热客·仅一盘→站对面(主)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": true,
       "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
     },
     {
@@ -13357,95 +12911,6 @@
       "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
     },
     {
-      "id": "2042871",
-      "day": "2026-11-19",
-      "league": "澳大利亚篮球联赛",
-      "home": "伊拉瓦拉老鹰",
-      "away": "阿德莱德36人",
-      "kickTs": 1795077000,
-      "tier": "优选",
-      "hot": "away",
-      "hotName": "阿德莱德36人",
-      "pickSide": "away",
-      "directionRule": "热度<60·跟强队(安全侧)",
-      "markRule": "热度<60·跟强队(安全侧)",
-      "isMarked": true,
-      "heatHigh": false,
-      "lowHeatFollow": true,
-      "heatPct": 59.8,
-      "heatFade": false,
-      "heatThr": 60,
-      "heatSrc": "竞彩独赢",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 59.8,
-      "blendP": 59.8,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.42,
-        "jcMnl": {
-          "home": 2.11,
-          "away": 1.42
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": 3.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "away",
-      "linePickKind": "让分方(追强队)",
-      "lineGiver": "away",
-      "lineReceiver": "home",
-      "lineOdds": {
-        "home": 1.81,
-        "away": 1.6
-      },
-      "lineDirection": "客 阿德莱德36人(让分方(追强队))",
-      "capturedAt": "2026-11-19T12:18:39+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 40.2,
-          "hot": "away",
-          "via": null
-        }
-      ],
-      "direction": "跟强队(客 阿德莱德36人)·热度59.8%<60·热度<60·跟强队(安全侧)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.42,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "仅竞彩独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "伊拉瓦拉老鹰",
-        "text": "过热反向·站主 伊拉瓦拉老鹰",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热客·仅一盘→站对面(主)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "热度<60·跟强队(安全侧·低热区站对面反而亏)"
-    },
-    {
       "id": "2043036",
       "day": "2026-11-26",
       "league": "欧洲篮球联赛",
@@ -13554,7 +13019,7 @@
       "heatFade": false,
       "heatThr": 60,
       "heatSrc": "北单sfgg",
-      "deep": true,
+      "deep": false,
       "lineSpread": 0,
       "strongP": 59,
       "blendP": 59,
@@ -13572,21 +13037,18 @@
           "line": "-16.5"
         }
       },
-      "line": -16.5,
-      "lineSrc": "jc/hdc",
+      "line": null,
+      "lineSrc": null,
       "linePick": "away",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.75,
-        "away": 1.65
-      },
-      "lineDirection": "客 洛杉矶快船(受让方(站让分线对面))",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": null,
+      "lineDirection": "客 洛杉矶快船(让分方(追强队))",
       "capturedAt": "2026-11-20T05:44:36+08:00",
       "locked": true,
-      "settledByLine": "hitByLine",
-      "settleNote": "让分线-16.5 · 124-112 · ESPN NBA scoreboard event=401910022 date=2026-11-20T01:00Z 洛杉矶快船112@圣安东尼奥马刺124 | calc:124-15.5=108.5 vs 112 → away",
+      "settledByLine": null,
+      "settleNote": null,
       "mnlWin": null,
       "mnlResult": null,
       "mnlScore": null,
@@ -13709,88 +13171,6 @@
         "heatScore": 1,
         "verdict": "一盘大热主·仅一盘→站对面(客)"
       },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "热度<60·跟强队(安全侧·低热区站对面反而亏)"
-    },
-    {
-      "id": "2042878",
-      "day": "2026-11-20",
-      "league": "美国职业篮球联盟",
-      "home": "明尼苏达森林狼",
-      "away": "纽约尼克斯",
-      "kickTs": 1795136400,
-      "tier": "优选",
-      "hot": "away",
-      "hotName": "纽约尼克斯",
-      "pickSide": "away",
-      "directionRule": "热度<60·跟强队(安全侧)",
-      "markRule": "热度<60·跟强队(安全侧)",
-      "isMarked": true,
-      "heatHigh": false,
-      "lowHeatFollow": true,
-      "heatPct": 55.8,
-      "heatFade": false,
-      "heatThr": 60,
-      "heatSrc": "竞彩独赢",
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 55.8,
-      "blendP": 55.8,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "odds": {
-        "strong": 1.52,
-        "jcMnl": {
-          "home": 1.92,
-          "away": 1.52
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": 2.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "away",
-      "linePickKind": "让分方(追强队)",
-      "lineGiver": "away",
-      "lineReceiver": "home",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineDirection": "客 纽约尼克斯(让分方(追强队))",
-      "capturedAt": "2026-11-19T21:38:03+08:00",
-      "locked": true,
-      "settledByLine": "hitByLine",
-      "settleNote": "让分线2.5 · 99-102 · ESPN NBA scoreboard event=401910021 date=2026-11-20T01:00Z 纽约尼克斯102@明尼苏达森林狼99 | calc:99-1.5=97.5 vs 102 → away",
-      "mnlWin": "hit",
-      "mnlResult": "away",
-      "mnlScore": "99-102",
-      "mnlResultSrc": "ESPN NBA scoreboard event=401910021 date=2026-11-20T01:00Z 纽约尼克斯102@明尼苏达森林狼99 | calc:99-102 → away",
-      "scoreOrder": "home-away",
-      "lineWinSide": "away",
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 44.2,
-          "hot": "away",
-          "via": null
-        }
-      ],
-      "direction": "跟强队(客 纽约尼克斯)·热度55.8%<60·热度<60·跟强队(安全侧)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.52,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "仅竞彩独赢",
-      "hotFlag": false,
-      "heatScore": 1,
-      "overheatFade": null,
       "heatDowngraded": false,
       "resonant": false,
       "fundConfirm": false,
