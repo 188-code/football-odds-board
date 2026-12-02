@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_heatthr_v12_20261202",
-  "updated": "2026-12-02T13:19:09.711Z",
+  "updated": "2026-12-02T14:22:03.376Z",
   "summary": {
     "total": 136,
     "byTier": {
@@ -9,8 +9,8 @@
       "优选": 32
     },
     "byDay": {
-      "2026-11-23": 11,
       "2026-12-03": 9,
+      "2026-11-23": 11,
       "2026-11-30": 15,
       "2026-11-24": 7,
       "2026-11-28": 16,
@@ -517,6 +517,104 @@
     "directionEvidence": "★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。★2026-12-02全量119场复盘已作废上述43场旧快照口径，以 fullReview 为准；站对面留出翻负维持不翻方向。"
   },
   "items": [
+    {
+      "id": "2043221",
+      "day": "2026-12-03",
+      "league": "美国职业篮球联盟",
+      "home": "菲尼克斯太阳",
+      "away": "萨克拉门托国王",
+      "kickTs": 1796263200,
+      "tier": "强推",
+      "hot": "home",
+      "hotName": "菲尼克斯太阳",
+      "pickSide": "away",
+      "directionRule": "热度≥60·站强队对面(独赢)",
+      "markRule": "热度≥60·站强队对面(独赢)",
+      "isMarked": false,
+      "heatHigh": true,
+      "lowHeatFollow": false,
+      "heatPct": 76.5,
+      "heatFade": true,
+      "heatThr": 60,
+      "heatSrc": "365独赢",
+      "deep": true,
+      "lineSpread": 5.1,
+      "strongP": 76.5,
+      "blendP": 78.5,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "odds": {
+        "strong": 1.26,
+        "jcMnl": {
+          "home": 1.04,
+          "away": 4.6
+        },
+        "euMnl": {
+          "home": 1.26,
+          "away": 4.1
+        },
+        "bd": null
+      },
+      "line": -10.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "客 萨克拉门托国王(受让方(站让分线对面))",
+      "capturedAt": "2026-12-02T21:43:08+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 76.5,
+          "hot": "home",
+          "via": "D盘快照"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 81.6,
+          "hot": "home",
+          "via": null
+        }
+      ],
+      "direction": "站热队对面(客 萨克拉门托国王)·热度76.5%≥60·热度≥60·站强队对面(独赢)",
+      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
+      "deepOddsRisk": false,
+      "strongOdds": 1.26,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢",
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "萨克拉门托国王",
+        "text": "过热反向·站客 萨克拉门托国王",
+        "sameAsOurs": true,
+        "heatScore": 2,
+        "verdict": "两端合流(竞彩+365)·站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
+    },
     {
       "id": "2042981",
       "day": "2026-11-23",
@@ -1027,7 +1125,7 @@
       "heatFade": true,
       "heatThr": 60,
       "heatSrc": "365独赢",
-      "deep": true,
+      "deep": false,
       "lineSpread": 2.5,
       "strongP": 73.3,
       "blendP": 74.3,
@@ -1047,15 +1145,15 @@
         },
         "bd": null
       },
-      "line": 8.5,
+      "line": 7.5,
       "lineSrc": "jc/hdc",
       "linePick": "home",
       "linePickKind": "受让方(站让分线对面)",
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.75,
+        "away": 1.65
       },
       "lineDirection": "主 密尔沃基雄鹿(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T16:05:02+08:00",
@@ -3450,6 +3548,104 @@
       "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
     },
     {
+      "id": "2043222",
+      "day": "2026-12-03",
+      "league": "美国职业篮球联盟",
+      "home": "洛杉矶快船",
+      "away": "明尼苏达森林狼",
+      "kickTs": 1796268600,
+      "tier": "强推",
+      "hot": "away",
+      "hotName": "明尼苏达森林狼",
+      "pickSide": "home",
+      "directionRule": "热度≥60·站强队对面(独赢)",
+      "markRule": "热度≥60·站强队对面(独赢)",
+      "isMarked": false,
+      "heatHigh": true,
+      "lowHeatFollow": false,
+      "heatPct": 65,
+      "heatFade": true,
+      "heatThr": 60,
+      "heatSrc": "365独赢",
+      "deep": false,
+      "lineSpread": 2.9,
+      "strongP": 65,
+      "blendP": 66.2,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "odds": {
+        "strong": 1.48,
+        "jcMnl": {
+          "home": 2.64,
+          "away": 1.25
+        },
+        "euMnl": {
+          "home": 2.75,
+          "away": 1.48
+        },
+        "bd": null
+      },
+      "line": 6.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineDirection": "主 洛杉矶快船(受让方(站让分线对面))",
+      "capturedAt": "2026-12-02T22:05:02+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 35,
+          "hot": "away",
+          "via": "CVM t7bb备源"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 32.1,
+          "hot": "away",
+          "via": null
+        }
+      ],
+      "direction": "站热队对面(主 洛杉矶快船)·热度65%≥60·热度≥60·站强队对面(独赢)",
+      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
+      "deepOddsRisk": false,
+      "strongOdds": 1.48,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢",
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "home",
+        "team": "洛杉矶快船",
+        "text": "过热反向·站主 洛杉矶快船",
+        "sameAsOurs": true,
+        "heatScore": 2,
+        "verdict": "两端合流(竞彩+365)·站对面(主)"
+      },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
+    },
+    {
       "id": "2043204",
       "day": "2026-12-02",
       "league": "美国职业篮球联盟",
@@ -3659,97 +3855,6 @@
         "heatScore": 2,
         "verdict": "两端合流(竞彩+365)·站对面(客)"
       },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": true,
-      "anchorDisplay": false,
-      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
-    },
-    {
-      "id": "2043212",
-      "day": "2026-12-03",
-      "league": "美国职业篮球联盟",
-      "home": "费城76人",
-      "away": "丹佛掘金",
-      "kickTs": 1796256000,
-      "tier": "强推",
-      "hot": "away",
-      "hotName": "丹佛掘金",
-      "pickSide": "home",
-      "directionRule": "热度≥60·站强队对面(独赢)",
-      "markRule": "热度≥60·站强队对面(独赢)",
-      "isMarked": false,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "heatPct": 67.5,
-      "heatFade": true,
-      "heatThr": 60,
-      "heatSrc": "365独赢",
-      "deep": false,
-      "lineSpread": 3.7,
-      "strongP": 67.5,
-      "blendP": 66,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "odds": {
-        "strong": 1.42,
-        "jcMnl": {
-          "home": 2.34,
-          "away": 1.33
-        },
-        "euMnl": {
-          "home": 2.95,
-          "away": 1.42
-        },
-        "bd": null
-      },
-      "line": 5.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "home",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "away",
-      "lineReceiver": "home",
-      "lineOdds": {
-        "home": 1.65,
-        "away": 1.75
-      },
-      "lineDirection": "主 费城76人(受让方(站让分线对面))",
-      "capturedAt": "2026-12-02T20:42:03+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 32.5,
-          "hot": "away",
-          "via": "D盘快照"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 36.2,
-          "hot": "away",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(主 费城76人)·热度67.5%≥60·热度≥60·站强队对面(独赢)",
-      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
-      "deepOddsRisk": false,
-      "strongOdds": 1.42,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢",
-      "hotFlag": false,
-      "heatScore": 2,
-      "overheatFade": null,
       "heatDowngraded": false,
       "resonant": true,
       "fundConfirm": true,
@@ -4152,6 +4257,97 @@
         "heatScore": 2,
         "verdict": "两端合流(竞彩+365)·站对面(主)"
       },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
+    },
+    {
+      "id": "2043212",
+      "day": "2026-12-03",
+      "league": "美国职业篮球联盟",
+      "home": "费城76人",
+      "away": "丹佛掘金",
+      "kickTs": 1796256000,
+      "tier": "强推",
+      "hot": "away",
+      "hotName": "丹佛掘金",
+      "pickSide": "home",
+      "directionRule": "热度≥60·站强队对面(独赢)",
+      "markRule": "热度≥60·站强队对面(独赢)",
+      "isMarked": false,
+      "heatHigh": true,
+      "lowHeatFollow": false,
+      "heatPct": 67.5,
+      "heatFade": true,
+      "heatThr": 60,
+      "heatSrc": "365独赢",
+      "deep": false,
+      "lineSpread": 5.2,
+      "strongP": 67.5,
+      "blendP": 65.4,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "odds": {
+        "strong": 1.42,
+        "jcMnl": {
+          "home": 2.25,
+          "away": 1.36
+        },
+        "euMnl": {
+          "home": 2.95,
+          "away": 1.42
+        },
+        "bd": null
+      },
+      "line": 5.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineDirection": "主 费城76人(受让方(站让分线对面))",
+      "capturedAt": "2026-12-02T20:42:03+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 32.5,
+          "hot": "away",
+          "via": "D盘快照"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 37.7,
+          "hot": "away",
+          "via": null
+        }
+      ],
+      "direction": "站热队对面(主 费城76人)·热度67.5%≥60·热度≥60·站强队对面(独赢)",
+      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
+      "deepOddsRisk": false,
+      "strongOdds": 1.42,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢",
+      "hotFlag": false,
+      "heatScore": 2,
+      "overheatFade": null,
       "heatDowngraded": false,
       "resonant": true,
       "fundConfirm": true,
@@ -4757,104 +4953,6 @@
       "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
     },
     {
-      "id": "2043221",
-      "day": "2026-12-03",
-      "league": "美国职业篮球联盟",
-      "home": "菲尼克斯太阳",
-      "away": "萨克拉门托国王",
-      "kickTs": 1796263200,
-      "tier": "强推",
-      "hot": "home",
-      "hotName": "菲尼克斯太阳",
-      "pickSide": "away",
-      "directionRule": "热度≥60·站强队对面(独赢)",
-      "markRule": "热度≥60·站强队对面(独赢)",
-      "isMarked": false,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "heatPct": 77.1,
-      "heatFade": true,
-      "heatThr": 60,
-      "heatSrc": "365独赢",
-      "deep": true,
-      "lineSpread": 4.5,
-      "strongP": 77.1,
-      "blendP": 78.9,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "odds": {
-        "strong": 1.25,
-        "jcMnl": {
-          "home": 1.04,
-          "away": 4.6
-        },
-        "euMnl": {
-          "home": 1.25,
-          "away": 4.2
-        },
-        "bd": null
-      },
-      "line": -10.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "away",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineDirection": "客 萨克拉门托国王(受让方(站让分线对面))",
-      "capturedAt": "2026-12-02T20:42:10+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 77.1,
-          "hot": "home",
-          "via": "D盘快照"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 81.6,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(客 萨克拉门托国王)·热度77.1%≥60·热度≥60·站强队对面(独赢)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.25,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢",
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "萨克拉门托国王",
-        "text": "过热反向·站客 萨克拉门托国王",
-        "sameAsOurs": true,
-        "heatScore": 2,
-        "verdict": "两端合流(竞彩+365)·站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
-    },
-    {
       "id": "2043043",
       "day": "2026-11-26",
       "league": "美国职业篮球联盟",
@@ -5083,7 +5181,7 @@
       "deep": true,
       "lineSpread": 0.2,
       "strongP": 82.5,
-      "blendP": 77.4,
+      "blendP": 77,
       "nSrc": 3,
       "agree": 2,
       "disagree": 1,
@@ -5099,8 +5197,8 @@
           "away": 5.5
         },
         "bd": {
-          "home": 2.08,
-          "away": 1.91,
+          "home": 2,
+          "away": 1.99,
           "line": "-11.5"
         }
       },
@@ -5140,7 +5238,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 47.9,
+          "homeP": 49.9,
           "hot": "away",
           "via": null
         }
@@ -8291,104 +8389,6 @@
         "sameAsOurs": true,
         "heatScore": 1,
         "verdict": "一盘大热主·仅一盘→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": true,
-      "heatGate": "热度≥60·站强队对面(独赢·干净样本留+18.2%)"
-    },
-    {
-      "id": "2043222",
-      "day": "2026-12-03",
-      "league": "美国职业篮球联盟",
-      "home": "洛杉矶快船",
-      "away": "明尼苏达森林狼",
-      "kickTs": 1796268600,
-      "tier": "强推",
-      "hot": "away",
-      "hotName": "明尼苏达森林狼",
-      "pickSide": "home",
-      "directionRule": "热度≥60·站强队对面(独赢)",
-      "markRule": "热度≥60·站强队对面(独赢)",
-      "isMarked": false,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "heatPct": 63.9,
-      "heatFade": true,
-      "heatThr": 60,
-      "heatSrc": "365独赢",
-      "deep": false,
-      "lineSpread": 4,
-      "strongP": 63.9,
-      "blendP": 65.5,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "odds": {
-        "strong": 1.5,
-        "jcMnl": {
-          "home": 2.64,
-          "away": 1.25
-        },
-        "euMnl": {
-          "home": 2.65,
-          "away": 1.5
-        },
-        "bd": null
-      },
-      "line": 6.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "home",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "away",
-      "lineReceiver": "home",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineDirection": "主 洛杉矶快船(受让方(站让分线对面))",
-      "capturedAt": "2026-12-02T15:04:34+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 36.1,
-          "hot": "away",
-          "via": "D盘快照"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 32.1,
-          "hot": "away",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(主 洛杉矶快船)·热度63.9%≥60·热度≥60·站强队对面(独赢)",
-      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
-      "deepOddsRisk": false,
-      "strongOdds": 1.5,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "洛杉矶快船",
-        "text": "过热反向·站主 洛杉矶快船",
-        "sameAsOurs": true,
-        "heatScore": 1,
-        "verdict": "一盘大热客·仅一盘→站对面(主)"
       },
       "heatDowngraded": false,
       "resonant": false,
