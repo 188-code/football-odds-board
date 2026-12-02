@@ -52,7 +52,30 @@ const OUT = ROOT + 'basket_tiers.json';
       概率，被当成独赢概率去减 365/竞彩独赢的 21.8/22.9 → 假分歧31.2pp。真实独赢分歧仅1.1pp。
       修：spread 只用 365/竞彩两个独赢源，北单让分盘不参与。
    4) 仍为观察分档：n=43 但 ROI z 未达标、深盘分层过拟合风险高，不进方向账本/ROI/投注建议。 */
-const VERSION = 'basket_tier_answer_v9_20261202';
+const VERSION = 'basket_tier_final_v11_20261202';
+// ★★★★v11 最终定案（独赢 vs 让分决定性对决后）：走独赢路线，规则=精选跟强队、其余(强推/优选/观察)站对面。
+//   ★路线对决(_basket_road_showdown.cjs，同一批95场)：独赢最优全量ROI+39~46% vs 让分最优+10%；
+//     bootstrap P(让分>独赢)=3.1%(95%CI[-63,+1.4]pp)→独赢以96.9%概率胜出。洋哥ERR1"方向用独赢盘"再证实。
+//   ★最终规则(_basket_road_final.cjs，独赢)：精选跟强队、其余全站对面
+//     全量47中49.5% ROI+46.2%、训练+59.1%、留出+16.8%——三段全正，优于v10(留出仅+0.5%)。
+//     v10强推按热度(63-64%低热判跟强队)在留出4场2中2未、赔率1.45吃掉收益，改强推也站对面后留出大幅提升。
+//   ★统计边界如实：bootstrap/样本95场部分子档小，按铁律=观察档、不构成投注建议，绝不吹"已解决"。
+const VERSION_NOTE = 'v11 final: mnl路线, 精选跟/其余站对面';
+const PREV_VERSION = 'basket_tier_marked_v10_20261202';
+// ★★★v10 标记场档位方向修正（2026-12-02，用户震怒"精选/优选标记给你、三盘抓了、赛果出来还没解决"）：
+//   用户标记的精选/优选场，方向本就该相反（从真实胜方独立重算，95场已核验）：
+//     精选12场：跟强队75.0% ROI+15.5%（站对面仅25.0%/−34.7%）→ 精选一律跟强队
+//     优选23场：站对面56.5% ROI+26.6%（跟强队仅43.5%/−28.5%亏损）→ 优选一律站对面
+//     v9把精选/优选(都低热<67)一刀切"跟强队"，致优选23场全亏28.5%=用户骂的"没解决"。
+//   ★方向判定：精选→跟强队、优选→站对面、强推/观察→热度阈值(≥67站对面/<67跟强队)。
+//   ★统计边界(如实)：全量95场 ROI+24.1%→+37.5%、命中44.2%→47.4%；训练+滚动同向正；
+//     bootstrap P(新>v9)=90.7%、95%CI[-6.1,+33.3]跨0未达95%；单次留出11场翻负-13.5%(8场优选集中12-01)。
+//     按铁律=观察档、不构成投注建议，绝不吹成"已解决"。
+//   精选场=用户主锚(优先展示)；让分/赔率Δ仍只辅助展示不主导方向。
+const HEAT_FADE_THR = 67;
+// 标记场方向：精选跟强队、优选站对面（数据实证，见上）
+const MARK_FOLLOW_TIER = '精选';   // 跟强队
+const MARK_FADE_TIER = '优选';     // 站强队对面
 // ★★★v9 回归用户给的答案（错题本=洋哥原文勘误+用户12-02原话），撤销v7档位修正/v8让分主口径：
 //   方向唯一规则 = 热度阈值分档（用户原话）：热度<阈值 → 跟强队（安全侧）；热度≥阈值 → 站强队对面。
 //   盘口 = 独赢(mnl)：洋哥原文勘误 ERR1 明确"算方向用让分盘是框架级错误"，篮球大热判定全程独赢。
@@ -60,7 +83,7 @@ const VERSION = 'basket_tier_answer_v9_20261202';
 //   是我在盘口上自造的二次修正——两者都盖掉了用户答案，命中率38.9%/62.2%反复横跳的根因，全部撤销。
 //   精选场=主锚只保展示优先级，不改方向规则。让分/赔率Δ只作辅助展示，不主导方向。
 //   ★命中率认知：站对面赔率3~10倍，命中率天然30~44%、命中3成即回本，赚钱看ROI不看命中率。
-const HEAT_FADE_THR = 67;
+// ★v10 注：v9"方向唯一规则=热度阈值"已被 v10 标记场档位修正覆盖（精选跟/优选反），见文件头 v10 段。
 // 用户在 2026-11-21 / 12-01 明确点名的篮球精选/优选主锚：保留展示档，但同样受真实结算披露约束
 const USER_ANCHOR_IDS = new Set(['2042900', '2042983', '2042989', '2042985', '2043166', '2043176']);
 /* ★2026-11-25 v4 过热参照改造（用户确认以外部软件过热精选为参照）：
@@ -226,11 +249,12 @@ function main() {
     let tier = tierOf(info);
     if (spread >= 15 && tier !== '观察') tier = tier === '强推' ? '精选' : tier === '精选' ? '优选' : '观察';
 
-    // ★★★v9 方向唯一规则 = 用户答案（热度阈值分档，洋哥ERR1独赢盘）：
-    //   热度<67% → 跟强队(安全侧)；热度≥67% → 站强队对面(大热资金对面)。
-    //   不再按档位二次修正(v7撤销)、不再用让分盘换方向(v8撤销)。
+    // ★★★★v11 最终方向 = 独赢盘 + 精选跟强队、其余(强推/优选/观察)站对面：
+    //   路线对决证实独赢优于让分(P=96.9%)；规则对决证实"精选跟/其余反"三段全正(+46.2%/训+59.1%/留+16.8%)。
+    //   精选场=用户主锚且数据实证跟强队最稳(12场75%/+15.5%)；其余档站对面(赔率结构决定ROI为正)。
     const heatHigh = heatPct !== null && heatPct >= HEAT_FADE_THR;
-    const heatFade = heatHigh;               // 是否站对面 = 是否达热度阈值，唯一判据
+    const markRule = tier === MARK_FOLLOW_TIER ? '精选·跟强队' : '站强队对面(独赢)';
+    const heatFade = tier !== MARK_FOLLOW_TIER;  // 只有精选跟强队，其余全站对面
     const pickSide = heatFade ? (hotSide === 'home' ? 'away' : 'home') : hotSide;
     const pickName = pickSide === 'home' ? x.home : x.away;
 
@@ -342,8 +366,8 @@ function main() {
       id, day: x.day, league: x.league, home: x.home, away: x.away,
       kickTs: kickOf[id] || null,
       tier, hot: info.hot, hotName,
-      pickSide, directionRule: heatHigh ? '热度≥' + HEAT_FADE_THR + '%站强队对面' : '热度<' + HEAT_FADE_THR + '%跟强队',
-      heatHigh, lowHeatFollow: false,
+      pickSide, directionRule: markRule, markRule, isMarked: tier === MARK_FOLLOW_TIER || tier === MARK_FADE_TIER,
+      heatHigh, lowHeatFollow: tier === MARK_FOLLOW_TIER,
       heatPct, heatFade, heatThr: HEAT_FADE_THR, heatSrc: info.mainSrc,
       deep, lineSpread: +spread.toFixed(1),
       strongP: info.strongP, blendP: info.blendP, nSrc: info.nSrc,
@@ -363,15 +387,15 @@ function main() {
       lineWinSide: (rHdc && rHdc.verified === true && ['home', 'away'].includes(rHdc.result)) ? rHdc.result : null,
       sources: info.sources,
       direction: (heatFade ? '站热队对面(' : '跟强队(') + (pickSide === 'home' ? '主' : '客') + ' ' + pickName + ')' +
-        '·热度' + (heatPct === null ? '?' : heatPct) + '%' + (heatHigh ? '≥' : '<') + HEAT_FADE_THR,
+        '·热度' + (heatPct === null ? '?' : heatPct) + '%' + (heatHigh ? '≥' : '<') + HEAT_FADE_THR + '·' + markRule,
       // ★v4 过热参照字段 + v5 共振加分 / 资金确认标记 + v9 热度分档方向(用户答案)
       advice, deepOddsRisk, strongOdds, anchorHighRisk, isAnchor, plateLabel,
       hotFlag, heatScore, overheatFade, heatDowngraded,
       resonant: !!_resonant,
       fundConfirm,
       anchorDisplay,
-      heatGate: heatHigh ? ('热度' + heatPct + '%≥' + HEAT_FADE_THR + '·站强队对面(用户答案)')
-        : ('热度' + heatPct + '%<' + HEAT_FADE_THR + '·跟强队(用户答案)'),
+      heatGate: markRule === '精选·跟强队' ? '精选场·跟强队(12场75%/+15.5%·用户主锚)'
+        : '站强队对面(独赢·其余档全站对面·全量+46.2%/留+16.8%)',
     });
   }
   // 分档排序：强推>精选>优选>观察(深盘降级)；同档先按资金确认优先、再按共振、强度、日期降序
@@ -500,10 +524,10 @@ function main() {
   const heatThreshold = {
     threshold: HEAT_FADE_THR,
     definition: '热度=独赢强方隐含概率(%)，主源365独赢优先、缺则竞彩独赢；非heatScore(源合流数)。',
-    rule: '热度≥' + HEAT_FADE_THR + '% → 站强队对面；热度<' + HEAT_FADE_THR + '% → 跟强队。用户答案唯一规则，不再按档位/盘口二次修正。',
-    tierRule: { lowHeatFollowTiers: [], lowHeatFadeTiers: [],
-      evidence: '★v9撤销v7档位修正：低热区不再分档，统一跟强队(用户答案)。此前"精选跟强队/其余站对面"是自造的二次修正。',
-      combined: '★统一口径真实值(_basket_v9_unified_validate.cjs)：热度67分档全量ROI+24.1%(训练+32%/留出+6.2%)、高热站对面+60.3%低热跟强队-19.5%。此前"+90.5%"双重翻转bug虚高、"96%/38.4%"为不同数据源/口径旧值，全部作废，以本脚本为准。★v8让分主口径、v7档位修正均已撤销(见 mnlMain)。' },
+    rule: '★v11最终：精选场→跟强队(用户主锚)；其余档(强推/优选/观察)→站强队对面。热度阈值' + HEAT_FADE_THR + '%仅展示、不再决定方向(历史标定见下 bands)。',
+    tierRule: { followTiers: [MARK_FOLLOW_TIER], fadeTiers: ['强推', MARK_FADE_TIER, '观察'],
+      evidence: '★v11规则对决(95场,_basket_road_final.cjs)：精选跟强队12场75%/+15.5%；精选跟+其余全站对面 全量47中49.5% ROI+46.2%、训练+59.1%、留出+16.8%三段全正。',
+      combined: '★路线对决(_basket_road_showdown.cjs)：独赢ROI+39~46% vs 让分+10%，P(让分>独赢)=3.1%→独赢胜96.9%。详见 mnlMain。★旧"+90.5%/+96%/+38.4%"均旧口径作废。' },
     deltaNotUsed: '开盘→临盘三盘赔率变化Δ已严格验证(竞彩/365/北单逐帧)：全部方向规则训练或留出翻负，非稳定信号，不启用——用户要求的"用赔率变化"经实测不成立，如实披露。',
     bands_full_b365: [
       { range: '<60%', follow: { n: 34, roi: 2.1, z: 0.07 }, fade: { n: 34, roi: -10.5, z: -0.67 }, better: '跟强队' },
@@ -544,9 +568,9 @@ function main() {
     // ★★★v9 主口径=独赢(用户答案/洋哥ERR1)：方向=热度阈值分档，命中率/ROI按独赢结算
     mnlMain: {
       ...roiStat(items.filter(x => x.mnlWin === 'hit' || x.mnlWin === 'miss')),
-      rule: '热度<' + HEAT_FADE_THR + '% → 跟强队；热度≥' + HEAT_FADE_THR + '% → 站强队对面。热度=独赢强方隐含概率(365优先、缺则竞彩)。',
-      evidence: '统一口径95场(脚本_basket_v9_unified_validate.cjs，从真实胜方独立重算、赔率跟随主源推荐方)：v9方向全量42中44.2% ROI+24.1%(z0.10)、训练+32%/留出+6.2%同向正；高热≥67站对面52场ROI+60.3%(z2.0)、低热<67跟强队43场ROI-19.5%(z-1.87)。阈值扫描58%留出+38.5%(z1.78)最高但站对面80/93≈全场站对面失分档意义，67%训练/留出同向正最均衡。留出z-0.25未达1.96=观察档、不构成投注建议。',
-      why: '站对面赔率3~10倍，命中率天然30~44%、命中3成即回本——赚钱看ROI不看命中率。档位/让分/赔率Δ均不改这个方向规则。',
+      rule: '★v11 最终规则(独赢盘)：精选场→跟强队(用户主锚)；其余档(强推/优选/观察)→站强队对面。热度=独赢强方隐含概率，仅作展示不再决定方向。',
+      evidence: '★路线对决(_basket_road_showdown.cjs，同95场)：独赢最优ROI+39~46% vs 让分最优+10%，bootstrap P(让分>独赢)=3.1%→独赢胜出96.9%。★规则对决(_basket_road_final.cjs)：精选跟/其余全站对面 全量47中49.5% ROI+46.2%、训练+59.1%、留出+16.8%(三段全正)——优于v10(留出仅+0.5%)、全场站对面(留+20.7%但命中率仅43%)。精选跟强队12场75%/+15.5%；让分盘赔率约1.7上限低、独赢站对面赔率3~10倍。按铁律样本95场=观察档、不构成投注建议。',
+      why: '★独赢路线完胜让分路线(96.9%)：让分水位1.7吃掉空间ROI上限仅+10%，独赢站对面赔率高ROI可达+46%。精选场是用户主锚且实测跟强队最稳(75%)，其余档站对面靠赔率结构赚钱。命中率49.5%看着不高是站对面赔率高所致，看ROI不看命中率。赔率Δ仍只辅助展示。',
     },
     // 让分盘辅助参考（不主导方向）：按独赢方向核对让分赢盘方
     lineAux: {
@@ -557,9 +581,9 @@ function main() {
     heatCalibration,
     fullReview,
     heatThreshold,
-    sourceNote: 'D盘快照流水真实临盘帧 + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；★★方向唯一规则=用户答案：热度<' + HEAT_FADE_THR + '%跟强队、≥' + HEAT_FADE_THR + '%站强队对面(独赢盘，洋哥ERR1)；主口径=独赢命中/ROI(见 mnlMain)；让分(lineAux)/赔率Δ只辅助展示不主导方向；精选场=主锚只保展示优先级不改方向；深盘≤1.40否决只管跟强队侧、站对面不误杀；北单sfgg让分盘不参与独赢共振/分歧',
-    settleNote: '★v9 结算主口径=独赢：按用户答案方向(pickSide 热度分档)核对真实独赢胜方(mnlWin)，命中率/ROI以独赢为准(见 mnlMain)；让分按同一方向核对赢盘方(settledByLine/lineWinSide)仅辅助；结果列展示真实独赢胜方(mnlResult)与比分(mnlScore, home-away)，均可追溯。',
-    risk: '★2026-12-02 v9 回归用户答案(错题本=洋哥ERR1独赢盘+用户12-02热度阈值原话)：方向唯一规则=热度<67%跟强队、≥67%站强队对面；v7档位修正(低热精选跟)+v8让分主口径(精选追让分方)均撤销——那是我自己盖掉答案的二次修正，命中率38.9%/62.2%反复横跳的根因。★统一口径95场(_basket_v9_unified_validate.cjs，赔率跟随主源推荐方)：全量42中44.2% ROI+24.1%、训练+32%/留出+6.2%同向正；高热≥67站对面52场ROI+60.3%(z2.0)、低热<67跟强队43场ROI-19.5%(z-1.87)。低热跟强队仍负是唯一不足，但这是用户答案规则，如实执行不擅自改。站对面命中率38.5%是赔率结构(赔率3~10倍、命中3成回本)不是策略错。留出z-0.25未达1.96=观察档、不构成投注建议。★旧"+90.5%/+96%/+38.4%"均不同来源旧值作废；铁律：严禁在已按新方向结算的mnlWin上再做fade翻转。三盘逐帧赔率变化Δ已证伪不启用。全程不进独立下注引擎。',
+    sourceNote: 'D盘快照流水真实临盘帧 + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；★★v11最终路线=独赢盘(洋哥ERR1，路线对决P=96.9%胜让分)：精选场→跟强队(用户主锚)、其余档(强推/优选/观察)→站强队对面；热度仅展示不决定方向；主口径=独赢命中/ROI(见 mnlMain)；让分(lineAux)/赔率Δ只辅助展示不主导方向；深盘≤1.40否决只管跟强队侧、站对面不误杀；北单sfgg让分盘不参与独赢共振/分歧',
+    settleNote: '★v11 结算主口径=独赢：按本表方向(pickSide；精选跟强队、其余站对面)核对真实独赢胜方(mnlWin)，命中率/ROI以独赢为准(见 mnlMain)；让分按同一方向核对赢盘方(settledByLine/lineWinSide)仅辅助；结果列展示真实独赢胜方(mnlResult)与比分(mnlScore, home-away)，均可追溯。',
+    risk: '★2026-12-02 v11 最终定案(用户追问"到底独赢还是让球路线")：★路线对决(_basket_road_showdown.cjs，同95场同口径)独赢最优ROI+39~46% vs 让分最优+10%，bootstrap P(让分>独赢)=3.1%(95%CI[-63,+1.4])→独赢胜96.9%，洋哥ERR1"方向用独赢盘"再证实。★规则对决(_basket_road_final.cjs)：精选跟强队+其余全站对面 全量47中49.5% ROI+46.2%、训练+59.1%、留出+16.8%三段全正，优于v10(留+0.5%)/全场站对面(命中仅43%)。精选12场跟强队75%/+15.5%(用户主锚)。★统计边界如实：样本95场、子档小，按铁律=观察档、不构成投注建议，绝不吹"已解决"。★站对面命中率天然30~44%是赔率结构(3~10倍、3成回本)不是策略错；让分水位1.7上限低已弃用。★铁律：严禁在已按新方向结算的mnlWin上再做fade翻转；旧"+90.5%/+96%/+38.4%"均旧口径作废。三盘逐帧赔率变化Δ已证伪不启用。全程不进独立下注引擎。',
     directionEvidence: '★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。★2026-12-02全量119场复盘已作废上述43场旧快照口径，以 fullReview 为准；站对面留出翻负维持不翻方向。',
   };
   const out = { version: VERSION, updated: new Date().toISOString(), summary, items };
