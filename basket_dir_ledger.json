@@ -25388,11 +25388,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-01T22:07:47+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "ESPN NBA scoreboard event=401910068 date=2026-12-02T00:00Z 印第安那步行者124@克利夫兰骑士107 | calc:107-124 → away",
+   "settledAt": 1796178615,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1796135270,
@@ -25407,7 +25407,8 @@
      "dB": -4.903075126508366,
      "obs": "2026-12-01T22:07:47+08:00"
     }
-   ]
+   ],
+   "finalScore": "107-124"
   },
   "2043203:hdc": {
    "id": "2043203",
@@ -25439,11 +25440,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-01T22:07:47+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "ESPN NBA scoreboard event=401910068 date=2026-12-02T00:00Z 印第安那步行者124@克利夫兰骑士107 | calc:107-3.5=103.5 vs 124 → away",
+   "settledAt": 1796178615,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1796135270,
@@ -25458,7 +25459,8 @@
      "dB": 0,
      "obs": "2026-12-01T22:07:47+08:00"
     }
-   ]
+   ],
+   "finalScore": "107-124"
   },
   "2043203:hilo": {
    "id": "2043203",
@@ -25485,11 +25487,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-01T22:07:47+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "ESPN NBA scoreboard event=401910068 date=2026-12-02T00:00Z 印第安那步行者124@克利夫兰骑士107 | calc:107+124=231 vs 238.5 → under",
+   "settledAt": 1796178615,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1796135270,
@@ -25504,7 +25506,8 @@
      "dB": null,
      "obs": "2026-12-01T22:07:47+08:00"
     }
-   ]
+   ],
+   "finalScore": "107-124"
   },
   "2043204:mnl": {
    "id": "2043204",
@@ -26250,7 +26253,7 @@
    "kickoff": "2026-12-02T11:00:00+08:00",
    "kickTs": 1796180400,
    "firstSeen": 1796135270,
-   "lastSeen": 1796176814,
+   "lastSeen": 1796178615,
    "pre": true,
    "home": "金州勇士",
    "away": "犹他爵士",
@@ -26301,7 +26304,7 @@
    "kickoff": "2026-12-02T11:00:00+08:00",
    "kickTs": 1796180400,
    "firstSeen": 1796135270,
-   "lastSeen": 1796176814,
+   "lastSeen": 1796178615,
    "pre": true,
    "home": "金州勇士",
    "away": "犹他爵士",
@@ -26347,7 +26350,7 @@
    "kickoff": "2026-12-02T11:00:00+08:00",
    "kickTs": 1796180400,
    "firstSeen": 1796135270,
-   "lastSeen": 1796176814,
+   "lastSeen": 1796178615,
    "pre": true,
    "home": "金州勇士",
    "away": "犹他爵士",
@@ -26393,7 +26396,7 @@
    "kickoff": "2026-12-02T12:00:00+08:00",
    "kickTs": 1796184000,
    "firstSeen": 1796135270,
-   "lastSeen": 1796176814,
+   "lastSeen": 1796178615,
    "pre": true,
    "home": "波特兰开拓者",
    "away": "明尼苏达森林狼",
@@ -26444,7 +26447,7 @@
    "kickoff": "2026-12-02T12:00:00+08:00",
    "kickTs": 1796184000,
    "firstSeen": 1796135270,
-   "lastSeen": 1796176814,
+   "lastSeen": 1796178615,
    "pre": true,
    "home": "波特兰开拓者",
    "away": "明尼苏达森林狼",
@@ -26490,7 +26493,7 @@
    "kickoff": "2026-12-02T12:00:00+08:00",
    "kickTs": 1796184000,
    "firstSeen": 1796135270,
-   "lastSeen": 1796176814,
+   "lastSeen": 1796178615,
    "pre": true,
    "home": "波特兰开拓者",
    "away": "明尼苏达森林狼",
@@ -48310,56 +48313,56 @@
   }
  },
  "summary": {
-  "updatedAt": 1796176814,
+  "updatedAt": 1796178615,
   "srcUsed": "cloud_app basket_heat.json(离线兜底)(竞彩真实报价·赛前冻结)",
   "ruleV": "basket_odds_lean_observe_1",
   "total": 550,
-  "settled": 447,
-  "pending": 103,
+  "settled": 450,
+  "pending": 100,
   "pre": 550,
   "post": 0,
   "all": {
-   "n": 447,
+   "n": 450,
    "win": 197,
-   "lose": 250,
+   "lose": 253,
    "push": 0,
-   "hit": 44.1,
-   "roi": -32.6,
+   "hit": 43.8,
+   "roi": -33.1,
    "se": 4.7,
    "significant": true,
    "crossZero": false
   },
   "byPick": {
    "主胜": {
-    "n": 86,
+    "n": 87,
     "win": 44,
-    "lose": 42,
+    "lose": 43,
     "push": 0,
-    "hit": 51.2,
-    "roi": -35.7,
-    "se": 10.8,
+    "hit": 50.6,
+    "roi": -36.4,
+    "se": 10.7,
     "significant": true,
     "crossZero": false
    },
    "让分主胜": {
-    "n": 121,
+    "n": 122,
     "win": 50,
-    "lose": 71,
+    "lose": 72,
     "push": 0,
-    "hit": 41.3,
-    "roi": -30.7,
+    "hit": 41,
+    "roi": -31.3,
     "se": 9.1,
     "significant": true,
     "crossZero": false
    },
    "大分": {
-    "n": 154,
+    "n": 155,
     "win": 55,
-    "lose": 99,
+    "lose": 100,
     "push": 0,
-    "hit": 35.7,
-    "roi": -40,
-    "se": 8.1,
+    "hit": 35.5,
+    "roi": -40.4,
+    "se": 8,
     "significant": true,
     "crossZero": false
    },
@@ -48399,34 +48402,34 @@
   },
   "byMarket": {
    "mnl": {
-    "n": 137,
+    "n": 138,
     "win": 73,
-    "lose": 64,
+    "lose": 65,
     "push": 0,
-    "hit": 53.3,
-    "roi": -31.6,
+    "hit": 52.9,
+    "roi": -32.1,
     "se": 8.5,
     "significant": true,
     "crossZero": false
    },
    "hdc": {
-    "n": 155,
+    "n": 156,
     "win": 68,
-    "lose": 87,
+    "lose": 88,
     "push": 0,
-    "hit": 43.9,
-    "roi": -26.8,
+    "hit": 43.6,
+    "roi": -27.3,
     "se": 8,
     "significant": true,
     "crossZero": false
    },
    "hilo": {
-    "n": 155,
+    "n": 156,
     "win": 56,
-    "lose": 99,
+    "lose": 100,
     "push": 0,
-    "hit": 36.1,
-    "roi": -39.4,
+    "hit": 35.9,
+    "roi": -39.7,
     "se": 8,
     "significant": true,
     "crossZero": false
@@ -48533,13 +48536,13 @@
     "crossZero": false
    },
    "2026-12-02": {
-    "n": 3,
+    "n": 6,
     "win": 0,
-    "lose": 3,
+    "lose": 6,
     "push": 0,
     "hit": 0,
     "roi": -100,
-    "se": 57.7,
+    "se": 40.8,
     "significant": false,
     "crossZero": false
    },
@@ -48601,12 +48604,12 @@
   },
   "byRuleV": {
    "basket_odds_lean_observe_1": {
-    "n": 447,
+    "n": 450,
     "win": 197,
-    "lose": 250,
+    "lose": 253,
     "push": 0,
-    "hit": 44.1,
-    "roi": -32.6,
+    "hit": 43.8,
+    "roi": -33.1,
     "se": 4.7,
     "significant": true,
     "crossZero": false
