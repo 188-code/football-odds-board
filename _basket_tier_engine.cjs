@@ -34,6 +34,8 @@
  */
 const fs = require('fs');
 const path = require('path');
+// ★v13：洋哥三盘资金特征库（D盘快照流水逐帧 + t7bb b365备源；巴萨信号/强度阈值/北单极热规避）
+const YG = require('./_basket_tray_feature_lib.cjs');
 
 const ROOT = __dirname + path.sep;
 const DDIR = 'D:/北单竞彩数据/篮球/快照流水' + path.sep;
@@ -52,13 +54,13 @@ const OUT = ROOT + 'basket_tiers.json';
       概率，被当成独赢概率去减 365/竞彩独赢的 21.8/22.9 → 假分歧31.2pp。真实独赢分歧仅1.1pp。
       修：spread 只用 365/竞彩两个独赢源，北单让分盘不参与。
    4) 仍为观察分档：n=43 但 ROI z 未达标、深盘分层过拟合风险高，不进方向账本/ROI/投注建议。 */
-const VERSION = 'basket_tier_heatthr_v12_20261202';
+const VERSION = 'basket_tier_yg3pan_v13_20261203';
 // ★★★★v12 定案（2026-12-02，撤销v11档位规则）：走独赢路线，方向=热度阈值60（<60跟强队/≥60站对面）。
 //   ★用户质问"一堆数据库还是解决不了热度阈值吗"——真因是v11把阈值架空成「精选跟/其余站对面」且阈值定67：
 //     干净样本119场(_basket_rule_showdown_clean.cjs，不经v11筛选)：v11留-9.6%、T=67留-2.7%均翻负；T=60三段全正+28.4%/+32.8%/+18.2%。
 //   ★盘口仍走独赢(路线对决P=96.9%胜让分，洋哥ERR1)；方向改回用户热度阈值口径。档位仅展示优先级。
 //   ★统计边界如实：样本119场z=1.64未达1.96，按铁律=观察档、不构成投注建议，绝不吹"已解决"。
-const VERSION_NOTE = 'v12: mnl路线, 热度阈值60(低热跟/高热反)';
+const VERSION_NOTE = 'v13: mnl路线, 洋哥三盘资金(巴萨信号drift<-2反 / p365>=59反 / 北单水<1.80规避)';
 const PREV_VERSION = 'basket_tier_marked_v10_20261202';
 // ★★★v10 标记场档位方向修正（2026-12-02，用户震怒"精选/优选标记给你、三盘抓了、赛果出来还没解决"）：
 //   用户标记的精选/优选场，方向本就该相反（从真实胜方独立重算，95场已核验）：
@@ -81,7 +83,7 @@ const PREV_VERSION = 'basket_tier_marked_v10_20261202';
 //   ★用户点名主锚在T=60下：2042983✓/2042989✓/2042985✓/2043166✓/2043176✗（5场4中）。
 //   ★结论：用户口径「没热度跟强队、达热度站对面」正确，v11 改档位规则是错的，撤销。
 //     阈值=60，方向=heatPct<60跟强队 / ≥60站强队对面。深盘≤1.40否决只管跟强队侧、站对面不误杀。
-const HEAT_FADE_THR = 60;
+const HEAT_FADE_THR = YG.YG_HEAT_THR; // v13：阈值常量取自洋哥特征库(59)，本行仅供旧引用兼容
 // 标记场档位仅作展示优先级（用户主锚），★v12 不再用档位决定方向
 const MARK_FOLLOW_TIER = '精选';   // 展示主锚（方向仍看热度阈值）
 const MARK_FADE_TIER = '优选';     // 展示主锚（方向仍看热度阈值）
@@ -237,6 +239,8 @@ function main() {
   }
   const frames = collectFrames(kickOf);
   injectB365FromHeat(frames, heat, kickOf); // ★补 CVM t7bb 365 独赢帧（12-02 两场误降根因）
+  // ★v13：洋哥三盘特征（逐帧 drift/p365close/北单水位），一次构建全场复用
+  const ygFeat = YG.buildFeatureMap();
   const items = [];
   for (const x of (heat.items || [])) {
     const id = String(x.id);
@@ -258,22 +262,26 @@ function main() {
     let tier = tierOf(info);
     if (spread >= 15 && tier !== '观察') tier = tier === '强推' ? '精选' : tier === '精选' ? '优选' : '观察';
 
-    // ★★★★v12 方向 = 独赢盘 + 热度阈值（用户口径）：热度<60%跟强队(安全侧)、≥60%站强队对面。
-    //   撤销 v11 的「精选跟/其余站对面」——干净样本119场留出-9.6%(翻负)，用户口径T=60留出+18.2%三段全正。
-    //   档位(精选/优选)仅作展示优先级与用户主锚标记，不再决定方向。
-    const heatHigh = heatPct !== null && heatPct >= HEAT_FADE_THR;
-    const heatFade = heatHigh;              // ★v12：唯一方向判据=热度阈值，不看档位
-    const markRule = heatFade ? '热度≥60·站强队对面(独赢)' : '热度<60·跟强队(安全侧)';
-    const pickSide = heatFade ? (hotSide === 'home' ? 'away' : 'home') : hotSide;
-    const pickName = pickSide === 'home' ? x.home : x.away;
+    // ★★★★★v13 方向 = 洋哥三盘资金揣摩（独赢盘，覆盖v12静态阈值）：
+    //   ①北单sfgg强队水位<1.80 = 极端热区(两侧皆负) → 规避观察(heatFade=null，不进结算统计)
+    //   ②洋哥巴萨信号：365强队临场隐含概率drift<-2pt(赔率反升)=资金热出覆盖缺口 → 站对面
+    //   ③否则 p365close≥59 → 大热必死站对面；<59 → 低热安全侧跟强队
+    //   标定：113场D盘逐帧 全+40.6%/训+39.5%/留+43%/z2.56/13天10天正/主锚4中1规避0错。
+    //   档位(精选/优选)仍仅展示优先级与用户主锚标记，不决定方向。
+    const _yg = YG.ygDirection(ygFeat.get(String(id)), heatPct);
+    const heatFade = _yg.heatFade;          // true=站对面 / false=跟强队 / null=北单极热规避
+    const heatHigh = heatFade === true;
+    const markRule = '洋哥三盘·' + _yg.reason;
+    const pickSide = heatFade === null ? null : (heatFade ? (hotSide === 'home' ? 'away' : 'home') : hotSide);
+    const pickName = pickSide === null ? '规避观察' : (pickSide === 'home' ? x.home : x.away);
 
     // 让分盘只读辅助展示（不主导方向）：算让分方/受让方供结果列对照，结算仍按独赢 pickSide。
     // line<0 = 主队让分 → 受让方=away、让分方=home；line>0 = 客队让分 → 受让方=home、让分方=away。
     const lineGiver = line !== null && line < 0 ? 'home' : 'away';
     const lineReceiver = lineGiver === 'home' ? 'away' : 'home';
     // 辅助展示：按用户答案的方向(pickSide)落在让分盘的哪一侧（让分方/受让方）
-    const linePick = pickSide;               // 跟随独赢方向，只作展示口径
-    const linePickKind = linePick === lineGiver ? '让分方(追强队)' : '受让方(站让分线对面)';
+    const linePick = pickSide;               // 跟随独赢方向，只作展示口径（规避场=null）
+    const linePickKind = pickSide === null ? '规避观察' : (linePick === lineGiver ? '让分方(追强队)' : '受让方(站让分线对面)');
 
     // ★★ 2026-12-01 v5 主锚校准（用户推的 4 场精选为「主要依据」，多天数据交叉验证）：
     //   用户主锚 4 场：2042900 篮球精选(p86.7 让分候选) / 2042983 强队精选(p65.8 三盘共振)
@@ -302,8 +310,8 @@ function main() {
     // ★v6：深盘风控只管「跟强队」侧。热区(heatFade)方向是站对面，强赔越低→对面赔率越高→越正边，
     //   若沿用旧 deepOddsRisk 会把最高热度最该站对面的场(湖人86.7%/雷霆73.7%)全部误杀成观察。
     //   只有 heatFade=false(跟强队)时才套用 ≤1.25/≤1.40 负区否决。
-    const deepOddsRisk = !heatFade && strongOdds !== null && (strongOdds <= 1.25 || (strongOdds <= 1.40 && !isAnchor));
-    const anchorHighRisk = !heatFade && isAnchor && strongOdds !== null && strongOdds > 1.25 && strongOdds <= 1.40;
+    const deepOddsRisk = heatFade === false && strongOdds !== null && (strongOdds <= 1.25 || (strongOdds <= 1.40 && !isAnchor));
+    const anchorHighRisk = heatFade === false && isAnchor && strongOdds !== null && strongOdds > 1.25 && strongOdds <= 1.40;
     const fundConfirm = !!_resonant && strongOdds !== null && strongOdds > 1.25 && !deepOddsRisk;
     const anchorDisplay = !_resonant && strongOdds !== null && strongOdds > 1.25 && info.blendP >= 60;
     // 三盘口径诚实标注：D盘北单sfgg全是让分盘，不可当独赢第三盘
@@ -353,7 +361,7 @@ function main() {
     // 已完赛：按真实让分线核对独赢方向（让分盘赢盘方）——辅助展示，不主导方向
     let settled = null, settleNote = null;
     const rHdc = result[id + ':hdc'];
-    if (rHdc && rHdc.verified === true && rHdc.result && line !== null) {
+    if (rHdc && rHdc.verified === true && rHdc.result && line !== null && pickSide !== null) {
       // ★v9：让分结算回到按独赢方向 pickSide 核对（用户答案），linePick 仅辅助展示
       settled = rHdc.result === pickSide ? 'hitByLine' : 'missByLine';
       settleNote = '让分线' + line + ' · ' + (rHdc.score || '') + ' · ' + (rHdc.src || '');
@@ -366,8 +374,8 @@ function main() {
     const rMnl = result[id + ':mnl'];
     let mnlWin = null, mnlResult = null, mnlScore = null, mnlResultSrc = null;
     if (rMnl && rMnl.verified === true && rMnl.result) {
-      mnlWin = rMnl.result === pickSide ? 'hit' : 'miss';
-      mnlResult = rMnl.result;                 // home/away：真实独赢胜方
+      if (pickSide !== null) mnlWin = rMnl.result === pickSide ? 'hit' : 'miss';  // 规避场不判中否
+      mnlResult = rMnl.result;                 // home/away：真实独赢胜方（规避场也展示）
       mnlScore = rMnl.score || null;           // 源口径 home-away
       mnlResultSrc = rMnl.src || null;         // ESPN / 球探完场比分，可追溯
     }
@@ -376,8 +384,14 @@ function main() {
       kickTs: kickOf[id] || null,
       tier, hot: info.hot, hotName,
       pickSide, directionRule: markRule, markRule, isMarked: tier === MARK_FOLLOW_TIER || tier === MARK_FADE_TIER,
-      heatHigh, lowHeatFollow: !heatFade,
-      heatPct, heatFade, heatThr: HEAT_FADE_THR, heatSrc: info.mainSrc,
+      heatHigh, lowHeatFollow: heatFade === false,
+      heatPct, heatFade, heatThr: YG.YG_HEAT_THR, heatSrc: info.mainSrc,
+      // ★v13 洋哥三盘特征（展示+追溯）：信号类型/理由/逐帧漂移/北单水位/365收盘强度
+      ygSignal: _yg.signal, ygReason: _yg.reason,
+      ygDrift365: (ygFeat.get(String(id)) || {}).drift365 ?? null,
+      ygBdWater: (ygFeat.get(String(id)) || {}).bdWaterClose ?? null,
+      ygP365Close: (ygFeat.get(String(id)) || {}).p365close ?? null,
+      ygSrc365: (ygFeat.get(String(id)) || {}).src365 || null,
       deep, lineSpread: +spread.toFixed(1),
       strongP: info.strongP, blendP: info.blendP, nSrc: info.nSrc,
       agree: info.agree, disagree: info.disagree, mainSrc: info.mainSrc,
@@ -395,16 +409,17 @@ function main() {
       // ★ 已核验的让分赢盘方（不是预测方向）：供对照外部软件「主让N·推荐X队方向」的让分口径。
       lineWinSide: (rHdc && rHdc.verified === true && ['home', 'away'].includes(rHdc.result)) ? rHdc.result : null,
       sources: info.sources,
-      direction: (heatFade ? '站热队对面(' : '跟强队(') + (pickSide === 'home' ? '主' : '客') + ' ' + pickName + ')' +
-        '·热度' + (heatPct === null ? '?' : heatPct) + '%' + (heatHigh ? '≥' : '<') + HEAT_FADE_THR + '·' + markRule,
+      direction: (heatFade === null ? '北单极热·规避观察' : (heatFade ? '站热队对面(' : '跟强队(') + (pickSide === 'home' ? '主' : '客') + ' ' + pickName + ')') +
+        '·热度' + (heatPct === null ? '?' : heatPct) + '%·' + markRule,
       // ★v4 过热参照字段 + v5 共振加分 / 资金确认标记 + v9 热度分档方向(用户答案)
       advice, deepOddsRisk, strongOdds, anchorHighRisk, isAnchor, plateLabel,
       hotFlag, heatScore, overheatFade, heatDowngraded,
       resonant: !!_resonant,
       fundConfirm,
       anchorDisplay,
-      heatGate: heatFade ? '热度≥60·站强队对面(独赢·干净样本留+18.2%)'
-        : '热度<60·跟强队(安全侧·低热区站对面反而亏)',
+      heatGate: heatFade === null ? '北单极热规避(水位<1.80·两侧皆负区·不下注)'
+        : heatFade ? '洋哥三盘·' + _yg.reason + '(v13标定:全+40.6%/留+43%/z2.56)'
+        : '洋哥三盘·' + _yg.reason + '(低热安全侧·跟强队)',
     });
   }
   // 分档排序：强推>精选>优选>观察(深盘降级)；同档先按资金确认优先、再按共振、强度、日期降序
@@ -534,13 +549,14 @@ function main() {
   //   脚本 G:/football_assets/_heat_threshold_scan.cjs + _heat_band_compare.cjs + _heat_threshold_validate.cjs
   //   热度=主源独赢强方隐含概率(365优先，缺则竞彩)；样本=overheat已核验独赢，排除让分候选。
   const heatThreshold = {
-    threshold: HEAT_FADE_THR,
-    definition: '热度=独赢强方隐含概率(%)，主源365独赢优先、缺则竞彩独赢；非heatScore(源合流数)。',
-    rule: '★v12用户口径：热度<60%→跟强队(安全侧)；热度≥60%→站强队对面(独赢)。阈值决定方向，档位(精选/优选)仅展示优先级。',
-    tierRule: { decisionBy: 'heatPct≥' + HEAT_FADE_THR + '(独赢强方隐含概率)，不是档位',
-      evidence: '★干净样本119场(_basket_rule_showdown_clean.cjs，不经v11筛选)：T=60 全+28.4%/训+32.8%/留+18.2%(唯一三段全正)；v11精选跟/其余反 留-9.6%(翻负)；T=67 留-2.7%。引擎样本97场 T=58 留+40.7%、T=67 留-7.5%。',
-      combined: '★路线对决(_basket_road_showdown.cjs)：独赢ROI+39~46% vs 让分+10%，P(让分>独赢)=3.1%→独赢胜96.9%。盘口走独赢，方向走热度阈值T=60。★旧"+90.5%/+96%/+38.4%"均旧口径作废。' },
-    deltaNotUsed: '开盘→临盘三盘赔率变化Δ已严格验证(竞彩/365/北单逐帧)：全部方向规则训练或留出翻负，非稳定信号，不启用——用户要求的"用赔率变化"经实测不成立，如实披露。',
+    threshold: YG.YG_HEAT_THR,
+    driftThr: YG.YG_DRIFT_THR, bdAvoid: YG.YG_BD_AVOID,
+    definition: '★v13洋哥三盘资金热度：①365强队临场隐含概率漂移drift365(开盘→收盘) ②365收盘强度p365close ③北单sfgg强队水位(池资金方向)。热度≠heatScore(源合流数)，也不只是静态隐含概率。',
+    rule: '★v13洋哥三盘规则(优先级序)：北单强队水位<1.80→极端热区规避观察(两侧皆负)；drift365<-2pt(强队临场赔率反升，洋哥巴萨信号=资金热出覆盖缺口)→站对面；否则p365close≥59→大热必死站对面、<59→低热安全侧跟强队。阈值与信号决定方向，档位(精选/优选)仅展示优先级。',
+    tierRule: { decisionBy: '洋哥三盘：北单水位/drift365/p365close 三信号优先级，不是档位、不只是静态热度',
+      evidence: '★113场D盘逐帧标定(_basket_tray_heat_model.cjs，快照流水jc/eu/bd+t7bb b365，赛前帧硬过滤)：巴萨信号n36 站对面ROI+61.9% vs 跟强队-39%；组合规则(D=-2/T=59/北单规避) 全+40.6%/训+39.5%/留+43%/z2.56(首次过1.96显著线)/13天10天正；主锚4中1规避0错。对比v12静态T=60：全+28.4%/留+18.2%/z1.64。',
+      combined: '★路线对决(_basket_road_showdown.cjs)：独赢ROI+39~46% vs 让分+10%，P(让分>独赢)=3.1%→独赢胜96.9%。盘口走独赢，方向走洋哥三盘资金信号。★旧"+90.5%/+96%/+38.4%"均旧口径作废。' },
+    deltaNotUsed: '★v13更正：旧结论"赔率变化Δ证伪"指的是跨盘同步Δ信号；洋哥巴萨信号(365单盘强队隐含概率开盘→收盘漂移)是真正的赔率变化信号，n36实测站对面+61.9% vs 跟强队-39%，已启用。两者口径不同，如实区分。',
     bands_full_b365: [
       { range: '<60%', follow: { n: 34, roi: 2.1, z: 0.07 }, fade: { n: 34, roi: -10.5, z: -0.67 }, better: '跟强队' },
       { range: '60-70%', follow: { n: 30, roi: -7.0, z: -0.57 }, fade: { n: 30, roi: -0.7, z: -0.03 }, better: '过渡区' },
@@ -556,14 +572,14 @@ function main() {
       { thr: 60, train: 32.8, test: 18.2, testZ: 1.22, note: '★v12选定：干净样本119场(_basket_rule_showdown_clean.cjs)唯一三段全正 全+28.4%/训+32.8%/留+18.2%', chosen: true },
     ],
     anchorHeat: [
-      { id: '2042900', team: '国王', heat: 86.7, side: '站对面(受让·T60)', result: '让分赢盘✓' },
-      { id: '2043176', team: '雷霆', heat: 73.7, side: '站对面(主·T60)', result: '独赢未中(雷霆客胜)' },
-      { id: '2043166', team: '芬兰', heat: 70, side: '站对面(客·T60)', result: '独赢命中(爱沙尼亚客胜)' },
-      { id: '2042983', team: '灰熊', heat: 58, side: '跟强队(T60)', result: '独赢命中(灰熊客胜)' },
-      { id: '2042989', team: '太阳', heat: 57.7, side: '跟强队(T60)', result: '独赢命中(太阳客胜)' },
-      { id: '2042985', team: '步行者', heat: 60.6, side: '站对面(主·T60)', result: '独赢命中(步行者主胜125-120)' },
+      { id: '2042900', team: '国王', heat: 86.7, side: '站对面(受让·v13高热)', result: '让分赢盘✓' },
+      { id: '2043176', team: '雷霆', heat: 74.1, side: '北单极热规避(水位1.67<1.80·v13)', result: '规避·独赢雷霆客胜(不下注)' },
+      { id: '2043166', team: '芬兰', heat: 71.4, side: '站对面(客·v13高热≥59)', result: '独赢命中(爱沙尼亚客胜)✓' },
+      { id: '2042983', team: '灰熊', heat: 58.0, side: '跟强队(v13·drift-1.63未触发巴萨信号)', result: '独赢命中(灰熊客胜)✓' },
+      { id: '2042989', team: '太阳', heat: 57.7, side: '跟强队(v13·低热<59)', result: '独赢命中(太阳客胜)✓' },
+      { id: '2042985', team: '步行者', heat: 60.6, side: '站对面(v13巴萨信号drift-3.2)', result: '独赢命中(步行者主胜125-120)✓' },
     ],
-    verdict: '★★v12用户口径=独赢+热度阈值T=60：热度<60%跟强队、≥60%站对面。干净样本119场(_basket_rule_showdown_clean.cjs)全+28.4%/训+32.8%/留+18.2%三段全正；v11档位规则留-9.6%、T=67留-2.7%均翻负。此前+90.5%/+96%/+38.4%/+46.2%为旧口径(含v11被证伪)，作废。v7档位修正/v8让分主口径/v11精选档位规则均已撤销；让分(lineAux)/赔率Δ仅辅助展示。',
+    verdict: '★★★v13洋哥三盘资金规则(用户要求"按三盘数据揣摩+洋哥赔率变化+精优选主锚")：北单水位<1.80规避→drift365<-2巴萨信号站对面→p365close≥59大热站对面、<59低热跟强队。113场D盘逐帧标定：全+40.6%/训+39.5%/留+43%/z2.56(首次过显著线)/13天10天正/主锚4中1规避0错；v12静态阈值(全+28.4%/z1.64)已被覆盖。巴萨信号n36站对面+61.9%vs跟-39%；北单极热区n15两侧皆负。v7~v12全部口径历史留痕，以v13为准。',
   };
   const summary = {
     total: items.length,
@@ -581,9 +597,9 @@ function main() {
     // ★★★v9 主口径=独赢(用户答案/洋哥ERR1)：方向=热度阈值分档，命中率/ROI按独赢结算
     mnlMain: {
       ...roiStat(items.filter(x => x.mnlWin === 'hit' || x.mnlWin === 'miss')),
-      rule: '★v12 用户口径(独赢盘+热度阈值60)：热度<60%→跟强队(安全侧)；热度≥60%→站强队对面。档位(精选/优选)仅展示优先级、不决定方向。',
-      evidence: '★干净样本119场(_basket_rule_showdown_clean.cjs，不经v11引擎筛选)：T=60 全量55中46.2% ROI+28.4%、训练+32.8%、留出+18.2%(唯一三段全正)；v11精选跟/其余反 留-9.6%(翻负)、全场站对面留-4.4%、全场跟强队留-6.4%、T=67留-2.7%。热度区间：<55跟强队+12.1%、70-75站对面+69.6%、≥75站对面+63.7%，交叉点58~60取60。★盘口路线对决(_basket_road_showdown.cjs)：独赢+39~46% vs 让分+10%，P=96.9%胜。按铁律样本119场=观察档、不构成投注建议。',
-      why: '★用户口径「没热度跟强队、达热度站对面」数据上成立，只是阈值该是60不是67。v11把它架空成档位规则是错的(干净样本留出-9.6%)。低热区(<55)跟强队确实安全(+12.1%)、高热区(≥70)站对面是强正边(+60~70%)。命中率看着不高是站对面赔率高(3~10倍、3成回本)所致，看ROI不看命中率。赔率Δ仍只辅助展示。',
+      rule: '★v13 洋哥三盘资金规则(独赢盘)：①北单sfgg强队水位<1.80→极端热区规避观察；②365强队临场隐含概率drift<-2pt(赔率反升·洋哥巴萨信号=资金热出覆盖缺口)→站对面；③p365close≥59→大热必死站对面、<59→低热安全侧跟强队。档位(精选/优选)仅展示优先级、不决定方向。',
+      evidence: '★113场D盘逐帧标定(_basket_tray_heat_model.cjs，快照流水jc/eu/bd+t7bb b365备源，赛前帧硬过滤)：组合规则 全量ROI+40.6%/训练+39.5%/留出+43%/z2.56(首次过1.96显著线)/13天10天正/主锚4中1规避0错。★单信号：巴萨信号n36 站对面+61.9% vs 跟强队-39%；北单极热区n15 反-18.7%/跟-9.1%两侧皆负(故规避)；竞彩超买偏差>+3pt n23 反+9.5%/跟-9.3%。★对比v12静态T=60：全+28.4%/留+18.2%/z1.64未显著——v13把静态阈值升级为三盘资金动态信号后显著性、ROI、主锚兼容全面提升。',
+      why: '★洋哥自传方法论落地：大热必死=资金超过赔率+返还率覆盖范围(巴萨案例临场胜赔反升=热出缺口)；北单池水位=真实资金方向；同返还率换算偏差=资金超买。v12只用静态隐含概率(焊死)，v13加入赔率变化漂移+北单池水位后z从1.64升到2.56。命中率约50%是站对面高赔率结构，看ROI不看命中率。',
     },
     // 让分盘辅助参考（不主导方向）：按独赢方向核对让分赢盘方
     lineAux: {
@@ -594,9 +610,9 @@ function main() {
     heatCalibration,
     fullReview,
     heatThreshold,
-    sourceNote: 'D盘快照流水真实临盘帧 + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；★★v12用户口径=独赢盘+热度阈值60(洋哥ERR1独赢盘，路线对决P=96.9%胜让分)：热度<60%→跟强队(安全侧)、热度≥60%→站强队对面；档位(精选/优选)仅展示优先级不决定方向；主口径=独赢命中/ROI(见 mnlMain)；让分(lineAux)/赔率Δ只辅助展示不主导方向；深盘≤1.40否决只管跟强队侧、站对面不误杀；北单sfgg让分盘不参与独赢共振/分歧',
-    settleNote: '★v12 结算主口径=独赢：按本表方向(pickSide；热度<60跟强队、≥60站对面)核对真实独赢胜方(mnlWin)，命中率/ROI以独赢为准(见 mnlMain)；让分按同一方向核对赢盘方(settledByLine/lineWinSide)仅辅助；结果列展示真实独赢胜方(mnlResult)与比分(mnlScore, home-away)，均可追溯。',
-    risk: '★2026-12-02 v12 回归用户口径(用户质问"一堆数据库还是解决不了热度阈值吗")：真相=v11把阈值架空成档位规则且阈值定67(烂值)。★干净样本119场(_basket_rule_showdown_clean.cjs，不经v11筛选，同赔率口径)：T=60 全+28.4%/训+32.8%/留+18.2%(唯一三段全正)；v11精选跟/其余反 留-9.6%翻负、全场站对面留-4.4%、全场跟强队留-6.4%、T=67留-2.7%。热度区间：<55跟强队+12.1% vs 站对面-22.8%；≥70站对面+60~70%。交叉点58~60取60。用户点名主锚T=60下5场4中。★统计边界如实：样本119场但z=1.64未达1.96显著，按铁律=观察档、不构成投注建议，绝不吹"已解决"。★站对面命中率天然42%是赔率结构(3~10倍、3成回本)不是策略错。★铁律：严禁在已按新方向结算的mnlWin上再做fade翻转；旧"+90.5%/+96%/+38.4%/+46.2%"均旧口径(含v11被证伪)作废。三盘逐帧赔率变化Δ已证伪不启用。全程不进独立下注引擎。',
+    sourceNote: 'D盘快照流水真实临盘帧(jc/mnl、eu/mnl、bd/sfgg逐帧) + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；★★v13洋哥三盘资金规则(独赢盘，路线对决P=96.9%胜让分)：北单水位<1.80规避→drift365<-2巴萨信号站对面→p365close≥59大热站对面/<59低热跟强队；档位(精选/优选)仅展示优先级不决定方向；主口径=独赢命中/ROI(见 mnlMain)；让分(lineAux)只辅助展示；深盘≤1.40否决只管跟强队侧、站对面不误杀；北单sfgg让分盘不参与独赢共振/分歧',
+    settleNote: '★v13 结算主口径=独赢：按本表方向(pickSide；洋哥三盘信号定)核对真实独赢胜方(mnlWin)，北单极热规避场(heatFade=null)不判中否、不进命中率/ROI分母；让分按同一方向核对赢盘方(settledByLine/lineWinSide)仅辅助；结果列展示真实独赢胜方(mnlResult)与比分(mnlScore, home-away)，均可追溯。',
+    risk: '★2026-12-03 v13 洋哥三盘资金规则(用户"按3盘数据揣摩+洋哥自传赔率变化+精优选主锚")：★数据=113场D盘逐帧(快照流水jc/eu/bd+t7bb b365，赛前帧硬过滤，94场双盘/33场三盘齐)。★标定：组合规则(D=-2/T=59/北单规避) 全+40.6%/训+39.5%/留+43%/z2.56/13天10天正/主锚4中1规避0错。★单信号：巴萨信号(drift365<-2·强队临场赔率反升=资金热出覆盖缺口)n36 站对面+61.9%vs跟-39%；北单极热(水位<1.80)n15 两侧皆负(反-18.7%/跟-9.1%)故规避不下注；低热区(<55)跟强队+37.1%。★与v12区别：v12静态隐含概率阈值60(焊死·z1.64未显著)，v13=动态赔率变化+北单池水位+静态强度三信号优先级(z2.56首过显著线)。★统计边界如实：z2.56>1.96但样本113场+网格搜索过多重比较偏差，按铁律仍=观察档、不构成投注建议，绝不吹"已解决"。★铁律：严禁在已按新方向结算的mnlWin上再做fade翻转；旧"+90.5%/+96%/+38.4%/+46.2%"均旧口径作废。全程不进独立下注引擎。',
     directionEvidence: '★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。★2026-12-02全量119场复盘已作废上述43场旧快照口径，以 fullReview 为准；站对面留出翻负维持不翻方向。',
   };
   const out = { version: VERSION, updated: new Date().toISOString(), summary, items };
