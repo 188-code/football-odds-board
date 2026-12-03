@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_book_v16b_20261203",
-  "updated": "2026-12-03T04:01:26.474Z",
+  "updated": "2026-12-03T04:52:45.206Z",
   "summary": {
     "total": 136,
     "byTier": {
@@ -26,9 +26,9 @@
       "2026-11-20": 1
     },
     "withLine": 135,
-    "settledByLine": 92,
+    "settledByLine": 93,
     "resultSource": "CVM权威 basket_result.json + basket_dir_ledger.json（本地只读拉回；ESPN/球探已核验比分，含 home-away 比分与胜方）",
-    "mnlSettled": 90,
+    "mnlSettled": 91,
     "deepOddsGuard": 0,
     "withOverheatFade": 124,
     "overheatConflict": 25,
@@ -36,20 +36,20 @@
       "强推": {
         "n": 79,
         "mnl": {
-          "n": 52,
+          "n": 53,
           "hit": 26,
-          "rate": 50,
-          "roi": 99.3,
-          "z": 3.1,
+          "rate": 49.1,
+          "roi": 95.5,
+          "z": 3.02,
           "avgOdds": 4.07
         },
         "byLine": {
-          "n": 54,
+          "n": 55,
           "hit": 39,
-          "rate": 72.2,
-          "roi": 24,
+          "rate": 70.9,
+          "roi": 21.7,
           "se": 10.6,
-          "z": 2.27
+          "z": 2.05
         }
       },
       "精选": {
@@ -92,23 +92,23 @@
       }
     },
     "mnlMain": {
-      "n": 90,
+      "n": 91,
       "hit": 51,
-      "rate": 56.7,
-      "roi": 75.1,
-      "se": 20,
-      "z": 3.75,
+      "rate": 56,
+      "roi": 73.2,
+      "se": 19.9,
+      "z": 3.68,
       "rule": "★v13 洋哥三盘资金规则(独赢盘)：①北单sfgg强队水位<1.80→极端热区规避观察；②365强队临场隐含概率drift<-2pt(赔率反升·洋哥巴萨信号=资金热出覆盖缺口)→站对面；③p365close≥59→大热必死站对面、<59→低热安全侧跟强队。档位(精选/优选)仅展示优先级、不决定方向。",
       "evidence": "★113场D盘逐帧标定(_basket_tray_heat_model.cjs，快照流水jc/eu/bd+t7bb b365备源，赛前帧硬过滤)：组合规则 全量ROI+40.6%/训练+39.5%/留出+43%/z2.56(首次过1.96显著线)/13天10天正/主锚4中1规避0错。★单信号：巴萨信号n36 站对面+61.9% vs 跟强队-39%；北单极热区n15 反-18.7%/跟-9.1%两侧皆负(故规避)；竞彩超买偏差>+3pt n23 反+9.5%/跟-9.3%。★对比v12静态T=60：全+28.4%/留+18.2%/z1.64未显著——v13把静态阈值升级为三盘资金动态信号后显著性、ROI、主锚兼容全面提升。",
       "why": "★洋哥自传方法论落地：大热必死=资金超过赔率+返还率覆盖范围(巴萨案例临场胜赔反升=热出缺口)；北单池水位=真实资金方向；同返还率换算偏差=资金超买。v12只用静态隐含概率(焊死)，v13加入赔率变化漂移+北单池水位后z从1.64升到2.56。命中率约50%是站对面高赔率结构，看ROI不看命中率。"
     },
     "lineAux": {
-      "n": 92,
+      "n": 93,
       "hit": 62,
-      "rate": 67.4,
-      "roi": 15.1,
+      "rate": 66.7,
+      "roi": 13.9,
       "se": 8.4,
-      "z": 1.8,
+      "z": 1.65,
       "rule": "辅助展示：独赢方向落在让分盘的让分方/受让方，核对让分赢盘方；不主导方向。",
       "oddsSource": "D盘快照流水 hdc quote 临盘最后一笔水位(jc/eu二选一，>1.01有效)"
     },
@@ -140,35 +140,35 @@
         "verdict": "11-30 历史审计快照：纯本地D盘原始三盘口径 heat>=2且强方>1.25 只有 n=18、ROI+3.6%、z=0.2，未站住；产品口径含365备源，不能冒充纯D盘三盘实证。本次权威赛果回填后的产品口径以 heatCalibration.fundConfirm/heat1Ok 实时字段为准。"
       },
       "split": {
-        "total": 90,
-        "train": 62,
+        "total": 91,
+        "train": 63,
         "test": 28,
         "splitDay": "2026-11-30"
       },
       "fundConfirm": {
         "full": {
-          "n": 57,
+          "n": 58,
           "hit": 34,
-          "rate": 59.6,
-          "roi": 53.8,
-          "se": 18.2,
-          "z": 2.95
+          "rate": 58.6,
+          "roi": 51.2,
+          "se": 18.1,
+          "z": 2.83
         },
         "train": {
-          "n": 34,
-          "hit": 19,
-          "rate": 55.9,
-          "roi": 44.6,
-          "se": 24.3,
-          "z": 1.84
+          "n": 35,
+          "hit": 20,
+          "rate": 57.1,
+          "roi": 48,
+          "se": 23.8,
+          "z": 2.02
         },
         "test": {
           "n": 23,
-          "hit": 15,
-          "rate": 65.2,
-          "roi": 67.6,
-          "se": 27.9,
-          "z": 2.43
+          "hit": 14,
+          "rate": 60.9,
+          "roi": 56,
+          "se": 28.4,
+          "z": 1.97
         }
       },
       "heat1Ok": {
@@ -800,14 +800,14 @@
       "lineDirection": "客 萨克拉门托国王(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T21:43:08+08:00",
       "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
+      "settledByLine": "missByLine",
+      "settleNote": "让分线-10.5 · 112-93 · 球探完场比分 results_t7 sid=729007 菲尼克斯太阳-萨克拉门托国王 112-93 | 队名严格配对(日期±2天/开赛±18h) | calc:112-10.5=101.5 vs 93 → home",
+      "mnlWin": "miss",
+      "mnlResult": "home",
+      "mnlScore": "112-93",
+      "mnlResultSrc": "球探完场比分 results_t7 sid=729007 菲尼克斯太阳-萨克拉门托国王 112-93 | 队名严格配对(日期±2天/开赛±18h) | calc:112-93 → home",
+      "scoreOrder": "home-away",
+      "lineWinSide": "home",
       "sources": [
         {
           "src": "365独赢",
@@ -8055,15 +8055,15 @@
         "euMnl": null,
         "bd": null
       },
-      "line": -9.5,
+      "line": -10.5,
       "lineSrc": "jc/hdc",
       "linePick": "away",
       "linePickKind": "受让方(站让分线对面)",
       "lineGiver": "home",
       "lineReceiver": "away",
       "lineOdds": {
-        "home": 1.65,
-        "away": 1.75
+        "home": 1.7,
+        "away": 1.7
       },
       "lineDirection": "客 犹他爵士(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T11:17:39+08:00",
@@ -8790,7 +8790,7 @@
       "deep": true,
       "lineSpread": 1.8,
       "strongP": 79.8,
-      "blendP": 76.7,
+      "blendP": 76.1,
       "nSrc": 3,
       "agree": 2,
       "disagree": 1,
@@ -8806,8 +8806,8 @@
           "away": 4.75
         },
         "bd": {
-          "home": 2.34,
-          "away": 1.74,
+          "home": 2.16,
+          "away": 1.86,
           "line": "-10.5"
         }
       },
@@ -8818,8 +8818,8 @@
       "lineGiver": "home",
       "lineReceiver": "away",
       "lineOdds": {
-        "home": 1.65,
-        "away": 1.75
+        "home": 1.6,
+        "away": 1.81
       },
       "lineDirection": "客 华盛顿奇才(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T11:17:43+08:00",
@@ -8847,7 +8847,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 42.6,
+          "homeP": 46.3,
           "hot": "away",
           "via": null
         }
