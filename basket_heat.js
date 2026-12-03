@@ -478,7 +478,16 @@
       const heatTag = x.heatGate
         ? '<br><small style="color:' + (x.anchorHighRisk ? '#fbbf24' : x.fundConfirm ? '#16a34a' : x.deepOddsRisk ? '#e11d48' : '#94a3b8') + '">' + esc(x.heatGate) + '</small>'
         : '';
-      return '<tr><td>' + badge(x.tier) + '</td><td>' + esc(x.day) + '</td><td>' + esc(x.home) + ' vs ' + esc(x.away) +
+      /* ★12-03 用户要求日期列给具体开赛时间（不能只有几月几日）：kickTs 是 Unix 秒，
+         转北京时间 +8h。129/129 场都有 kickTs；缺时诚实标「开赛时刻未取得」，不编时间。 */
+      const kickMs = num(x.kickTs);
+      const kickBJ = kickMs !== null && Number.isFinite(new Date(kickMs * 1000).getTime())
+        ? (() => { const hm = new Date(kickMs * 1000 + 8 * 3600 * 1000).toISOString().slice(11, 16);
+            /* ★源 kickoff 就是 T00:00:00+08:00 的场（如欧篮/国家队），源头没给精确时刻，
+               不把 00:00 冒充真实开赛点，诚实标「源未给时刻」。 */
+            return hm === '00:00' ? '源未给时刻' : hm + ' 开赛'; })()
+        : '开赛时刻未取得';
+      return '<tr><td>' + badge(x.tier) + '</td><td>' + esc(x.day) + '<br><small style="color:#38bdf8;font-weight:600">' + esc(kickBJ) + '</small></td><td>' + esc(x.home) + ' vs ' + esc(x.away) +
         '</td><td>' + dirCell + '</td><td>' + esc(x.blendP) + '%<br><small>' + esc(x.nSrc) + '源·共振' + esc(x.agree) + '</small>' + heatTag + '</td>' +
         '<td>' + (x.line !== null && x.line !== undefined ? '让 ' + esc(x.line) : '—') + '<br><small>' + esc(x.lineSrc || '') + '</small>' + lineTag + '</td>' +
         '<td>' + st + lockTag + '</td><td><small>' + srcs + '</small></td><td>' + fadeCell + '</td></tr>';
@@ -515,15 +524,23 @@
       ' 场（强推 ' + esc((s.byTier || {}).强推 || 0) + ' / 精选 ' + esc((s.byTier || {}).精选 || 0) +
       ' / 优选 ' + esc((s.byTier || {}).优选 || 0) + ' / 观察 ' + esc((s.byTier || {}).观察 || 0) +
       '，其中深盘高危降级 ' + esc(s.deepOddsGuard || 0) + ' 场、过热反向参考 ' + esc(s.withOverheatFade || 0) + ' 场）。★结算主口径=独赢（用户答案）：命中/ROI以独赢胜负为准；让分仅辅助对照列。</strong></p>' +
-      '<p style="color:#e11d48">分档区分度（★独赢命中率为主口径）：' +
+      '<p style="color:#e11d48">★★分档真实盈亏（★独赢命中率必须配 ROI 一起看，不能只看命中率）：' +
       ['强推', '精选', '优选'].map(k => {
         const m = object(ts[k]).mnl || {};
         const v = object(ts[k]).byLine || {};
+        const roi = (m.roi !== null && m.roi !== undefined) ? m.roi : null;
+        const roiCol = roi === null ? '#94a3b8' : (roi >= 0 ? '#e11d48' : '#16a34a');
+        const roiTxt = roi === null ? '—' : (roi >= 0 ? '+' : '') + esc(roi) + '%';
+        const byLineRoi = (v.roi !== null && v.roi !== undefined) ? v.roi : null;
         return esc(k) + ' 独赢' + esc(m.hit || 0) + '/' + esc(m.n || 0) + (m.rate !== null && m.rate !== undefined ? '=' + esc(m.rate) + '%' : '') +
-          ' <span style="color:#94a3b8">(让分辅助' + (v.rate !== null && v.rate !== undefined ? esc(v.rate) + '%' : '—') + ')</span>';
-      }).join('　') + '</p>' +
+          ' → <strong style="color:' + roiCol + '">ROI ' + roiTxt + '</strong>' +
+          (m.avgOdds !== null && m.avgOdds !== undefined ? '<small style="color:#94a3b8">(均赔' + esc(m.avgOdds) + '倍·3成回本)</small>' : '') +
+          ' <span style="color:#94a3b8">｜让分辅助' + (v.rate !== null && v.rate !== undefined ? esc(v.rate) + '%' : '—') +
+          (byLineRoi !== null ? ' ROI' + (byLineRoi >= 0 ? '+' : '') + esc(byLineRoi) + '%' : '') + '·仅参考</span>';
+      }).join('<br>') +
+      '<br><span style="color:#fbbf24">★读懂：独赢站对面赔率3~10倍、命中3成即回本 → 命中43%≠亏钱(强推实为ROI+73.6%)；让分辅助命中率虽高(64.9%)但赔率仅1.65、整体ROI-7.8% → 命中高≠赚钱。看ROI不看命中率。</span></p>' +
       '<div class="bh-scroll" tabindex="0" aria-label="篮球精选优选强推分档表"><table><thead><tr>' +
-      '<th>档位</th><th>日期</th><th>对阵</th><th>方向(v12·热度阈值60)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
+      '<th>档位</th><th>日期 / 开赛(北京时间)</th><th>对阵</th><th>方向(v12·热度阈值60)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div></details>';
     return head;
   }
