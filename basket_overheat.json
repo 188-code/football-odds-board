@@ -1,6 +1,6 @@
 {
   "version": "basket_overheat_seqchain_mnl_20261202t7bbbdguard",
-  "updated": "2026-12-03T03:15:45.377Z",
+  "updated": "2026-12-03T03:50:05.490Z",
   "note": "★★2026-11-19框架重构:洋哥三盘=顺序链。一盘=竞彩独赢mnl资金趋势→大热门方(隐含概率高方)→站对面给方向(篮球完全可得);三盘北单sfgg让分近似确认(共振/分歧,缺失则降档仅一盘,不吞方向)。★★2026-11-20二盘补位:365篮球此前被567封死长期缺位,自今日起用球探(titan007)滚动帧补位——ch_nbaGoal8.xml(365让分/总分/半场/独赢)+sbOddsDataBsk第3组(皇冠,双场实测与ch_nbaGoal3全字段一致),t7_bb.py每5分钟只为白名单场落帧,kick前硬护栏;365是滚动变更表,历史场无365=真实缺,不回补不编造。★强置信口径=三端合流:heatScore=1(竞彩)+北单同侧+365同侧,3/3才标【强置信·观察】,前瞻口径无历史回测(365篮球无历史源),引擎门槛见 summary.significant(n≥40 且相对盈亏平衡 z≥1.96),当前为观察档不进引擎。★统计修正(11-30):significant改真实z检验、crossZero改与盈亏平衡线比较、caveat动态带n。★符号约定(球探篮球让分线正=主让,与竞彩相反;独赢列[13]=主[14]=客,736161/740063双场验证)。★赛果兜底:球探完场比分(t7_bb results_t7.json,含欧篮联——修ESPN无赛果缺口)按比分推独赢胜方,resSrc标注。结算=站对面方向vs独赢赛果。★★2026-11-24修:①D盘快照eu帧按竞彩id读入,不再丢365;②竞彩mnl未开售但jc hdc+bd sfgg+365独赢齐、且竞彩/北单让分线一致的场单列_hdcCandidate观察候选,方向只取365独赢强方(≥55%/≤45%)对面并按真实让分线记settleByLine,hotFlag=false不进统计/引擎/账本/投注方向;③二次复核修正:无365独赢不得候选、主统计集严格排除候选、D盘快照按账本kickTs过滤赛后帧;④候选只复现外部精选错位线索,训练/留出未验证。展示集=统计集=版本集。",
   "summary": {
     "totalMatches": 191,
@@ -13,7 +13,7 @@
     "strongHit": 0,
     "strongHitRate": null,
     "strongSe": null,
-    "t7SettledN": 1,
+    "t7SettledN": 0,
     "hotFlagged": 156,
     "candidateN": 2,
     "candidateWith365": 2,
@@ -2732,8 +2732,10 @@
       },
       "eu": {
         "mnl": {
-          "home": 1.1,
-          "away": 7.5
+          "home": 1.11,
+          "away": 7.25,
+          "line": null,
+          "observed_at": "2026-11-21T02:15:21+08:00"
         },
         "hdc": {
           "line": 14.5,
@@ -2772,7 +2774,7 @@
       "metrics": {
         "hdcHomeProb": 51.5,
         "bdHomeProb": 48.8,
-        "p365MnlHome": 87.2,
+        "p365MnlHome": 86.7,
         "hot365": "home",
         "lineJc": -14.5,
         "lineBd": -14.5,
@@ -3633,8 +3635,10 @@
       },
       "eu": {
         "mnl": {
-          "home": 1.07,
-          "away": 9.75
+          "home": 1.05,
+          "away": 12,
+          "line": null,
+          "observed_at": "2026-11-22T08:45:26+08:00"
         },
         "hdc": {
           "line": 16.5,
@@ -3673,7 +3677,7 @@
       "metrics": {
         "hdcHomeProb": 50,
         "bdHomeProb": 54.6,
-        "p365MnlHome": 90.1,
+        "p365MnlHome": 92,
         "hot365": "home",
         "lineJc": -16.5,
         "lineBd": -16.5,
@@ -11955,8 +11959,8 @@
       "strongTier": false,
       "settle": "hit",
       "result": "away",
-      "resultScore": "113-124",
-      "resSrc": "球探完场比分"
+      "resultScore": "119-127",
+      "resSrc": "verified"
     },
     {
       "id": "2043219",
@@ -12252,7 +12256,7 @@
       "league": "澳大利亚篮球联赛",
       "home": "布里斯班子弹",
       "away": "珀斯野猫",
-      "capturedAt": "2026-12-03T11:15:22+08:00",
+      "capturedAt": "2026-12-03T11:47:50+08:00",
       "mnl": {
         "home": 1.7,
         "away": 1.7
@@ -12307,7 +12311,7 @@
       "league": "欧洲篮球联赛",
       "home": "伊斯坦布尔埃菲斯",
       "away": "巴伦西亚",
-      "capturedAt": "2026-12-03T11:15:22+08:00",
+      "capturedAt": "2026-12-03T11:47:50+08:00",
       "mnl": {
         "home": 1.86,
         "away": 1.56
@@ -12362,7 +12366,7 @@
       "league": "德国篮球联赛",
       "home": "法兰克福",
       "away": "维尔茨堡",
-      "capturedAt": "2026-12-03T11:15:22+08:00",
+      "capturedAt": "2026-12-03T11:47:50+08:00",
       "mnl": {
         "home": 1.39,
         "away": 2.18
@@ -12417,7 +12421,7 @@
       "league": "欧洲篮球联赛",
       "home": "费内巴切",
       "away": "贝尔格莱德红星",
-      "capturedAt": "2026-12-03T11:15:22+08:00",
+      "capturedAt": "2026-12-03T11:47:50+08:00",
       "mnl": {
         "home": 1.15,
         "away": 3.24
@@ -12472,7 +12476,7 @@
       "league": "欧洲篮球联赛",
       "home": "拜仁慕尼黑",
       "away": "巴黎",
-      "capturedAt": "2026-12-03T11:15:22+08:00",
+      "capturedAt": "2026-12-03T11:47:50+08:00",
       "mnl": {
         "home": 1.65,
         "away": 1.75
@@ -12527,7 +12531,7 @@
       "league": "欧洲篮球联赛",
       "home": "皇家马德里",
       "away": "巴塞罗那",
-      "capturedAt": "2026-12-03T11:15:22+08:00",
+      "capturedAt": "2026-12-03T11:47:50+08:00",
       "mnl": {
         "home": 1.1,
         "away": 3.7
@@ -12582,7 +12586,7 @@
       "league": "欧洲篮球联赛",
       "home": "博洛尼亚",
       "away": "贝尔格莱德游击",
-      "capturedAt": "2026-12-03T11:15:22+08:00",
+      "capturedAt": "2026-12-03T11:47:50+08:00",
       "mnl": {
         "home": 1.56,
         "away": 1.86
@@ -12637,7 +12641,7 @@
       "league": "美国职业篮球联盟",
       "home": "迈阿密热火",
       "away": "华盛顿奇才",
-      "capturedAt": "2026-12-03T11:15:22+08:00",
+      "capturedAt": "2026-12-03T11:47:50+08:00",
       "mnl": {
         "home": 1.04,
         "away": 4.6
@@ -12648,8 +12652,8 @@
         "line": -10.5
       },
       "bd": {
-        "home": 2.89,
-        "away": 1.52,
+        "home": 2.34,
+        "away": 1.74,
         "line": "-10.5"
       },
       "b365": null,
@@ -12669,13 +12673,13 @@
         "b365Agree": null,
         "bdAgree": null,
         "heatScore": 1,
-        "sumBd": 1.0039,
-        "shareHome": 34.5,
-        "shareAway": 65.5,
+        "sumBd": 1.0021,
+        "shareHome": 42.6,
+        "shareAway": 57.4,
         "hotBd": "away",
-        "devHome": -55.36,
-        "devAway": 55.82,
-        "upDev": 55.82,
+        "devHome": -45.77,
+        "devAway": 46.02,
+        "upDev": 46.02,
         "sameLine": true,
         "lineJc": -10.5,
         "lineBd": -10.5,
@@ -12696,14 +12700,14 @@
       "league": "美国职业篮球联盟",
       "home": "芝加哥公牛",
       "away": "克利夫兰骑士",
-      "capturedAt": "2026-12-03T11:15:22+08:00",
+      "capturedAt": "2026-12-03T11:47:50+08:00",
       "mnl": {
         "home": 2.06,
         "away": 1.44
       },
       "jc": {
-        "home": 1.7,
-        "away": 1.7,
+        "home": 1.75,
+        "away": 1.65,
         "line": 3.5
       },
       "bd": null,
@@ -12751,7 +12755,7 @@
       "league": "美国职业篮球联盟",
       "home": "波特兰开拓者",
       "away": "犹他爵士",
-      "capturedAt": "2026-12-03T11:15:22+08:00",
+      "capturedAt": "2026-12-03T11:47:50+08:00",
       "mnl": {
         "home": 1.06,
         "away": 4.25
