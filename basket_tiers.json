@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_book_v16b_20261203",
-  "updated": "2026-12-03T14:12:20.765Z",
+  "updated": "2026-12-03T15:31:30.056Z",
   "summary": {
     "total": 135,
     "byTier": {
@@ -539,8 +539,8 @@
         "note": "每张跨页=左白底正文+右彩色竖条纹底文字；章首页右半为纯色章名；右半为系统性低对比区"
       },
       "counts": {
-        "withAudit": 116,
-        "noise": 70,
+        "withAudit": 117,
+        "noise": 71,
         "trapRisk": 22,
         "standard": 22,
         "crossBuy": 44
@@ -5951,8 +5951,8 @@
       "hot": "home",
       "hotName": "波特兰开拓者",
       "pickSide": "away",
-      "directionRule": "洋哥三盘·高热77.6%≥60(无逐帧·静态回退)",
-      "markRule": "洋哥三盘·高热77.6%≥60(无逐帧·静态回退)",
+      "directionRule": "洋哥三盘·高热77.6%≥59·大热必死",
+      "markRule": "洋哥三盘·高热77.6%≥59·大热必死",
       "isMarked": false,
       "heatHigh": true,
       "lowHeatFollow": false,
@@ -5960,20 +5960,20 @@
       "heatFade": true,
       "heatThr": 59,
       "heatSrc": "365独赢",
-      "ygSignal": "fallback",
-      "ygReason": "高热77.6%≥60(无逐帧·静态回退)",
-      "ygDrift365": null,
+      "ygSignal": "hot",
+      "ygReason": "高热77.6%≥59·大热必死",
+      "ygDrift365": 0,
       "ygBdWater": null,
-      "ygP365Close": null,
-      "ygSrc365": null,
+      "ygP365Close": 77.61732851985559,
+      "ygSrc365": "t7bb",
       "bookAudit": {
-        "tag": "无逐帧·不判",
-        "trend": "无赛前逐帧，不做书册盘路判读",
-        "heat": "—",
-        "cross": "—",
-        "oddsDrift": null,
-        "refs": "p6/p7/p66",
-        "caution": "数据不足，绝不臆测"
+        "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 极热77.6%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差2.4pt·无异常",
+        "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
+        "heat": "极热77.6%：须核战意/首发，防真强队与诱盘混淆(p84)",
+        "cross": "跨源偏差2.4pt·无异常",
+        "oddsDrift": 0,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": true,
       "lineSpread": 2.4,
@@ -6030,7 +6030,7 @@
           "via": null
         }
       ],
-      "direction": "站热队对面(客 犹他爵士)·热度77.6%·洋哥三盘·高热77.6%≥60(无逐帧·静态回退)",
+      "direction": "站热队对面(客 犹他爵士)·热度77.6%·洋哥三盘·高热77.6%≥59·大热必死",
       "advice": null,
       "deepOddsRisk": false,
       "strongOdds": 1.24,
@@ -6051,7 +6051,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热77.6%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热77.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
     },
     {
       "id": "2043043",
@@ -6794,7 +6794,7 @@
       "ygSignal": "hot",
       "ygReason": "高热79.4%≥59·大热必死",
       "ygDrift365": -0.48,
-      "ygBdWater": 1.96,
+      "ygBdWater": 1.88,
       "ygP365Close": 79.35153583617748,
       "ygSrc365": "D盘eu",
       "bookAudit": {
@@ -6809,7 +6809,7 @@
       "deep": true,
       "lineSpread": 2.2,
       "strongP": 79.4,
-      "blendP": 75.3,
+      "blendP": 75.7,
       "nSrc": 3,
       "agree": 3,
       "disagree": 0,
@@ -6825,8 +6825,8 @@
           "away": 4.65
         },
         "bd": {
-          "home": 1.96,
-          "away": 2.03,
+          "home": 1.88,
+          "away": 2.12,
           "line": "-10.5"
         }
       },
@@ -6866,7 +6866,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 50.9,
+          "homeP": 53,
           "hot": "home",
           "via": null
         }
