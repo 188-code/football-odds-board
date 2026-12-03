@@ -511,6 +511,7 @@
     const la = s.lineAux || {};
     const bm = s.bookMethod || {};
     const em = bm.empirical || {};
+    const ra = bm.rightpageAudit || {};
     const head = '<details class="bh-reference" id="basketHeatTiers" open><summary>精选 / 优选 / 强推 分档（v13洋哥三盘资金·巴萨信号/热度59/北单极热规避·独赢盘）· ' +
       items.length + ' 场' + (state.day ? '（📅 ' + esc(state.day) + ' 当日）' : '') + '</summary>' +
       '<p style="color:#e11d48;font-weight:700">★★主口径=独赢（洋哥ERR1）：命中率 ' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% · ROI' + (mm.roi > 0 ? '+' : '') + esc(mm.roi || '—') + '%（z' + esc(mm.z || '—') + '）。方向=' + esc(mm.rule || '') + '</p>' +
@@ -528,7 +529,7 @@
       '用户点名主锚保留展示档但标「统计负区·不构成投注建议」。</strong> ' +
       '<strong style="color:#2563eb">★三盘口径纠正：D盘49场北单sfgg全部是让分盘（line -16.5~+11.5），没有 line=0 的独赢第三盘；页面「三盘」只标「竞彩独赢+365独赢+北单让分参考」，不得写成三盘独赢共振确认。</strong> ' +
       '<strong style="color:#e11d48">★v13 洋哥三盘资金标定（脚本_basket_tray_heat_model.cjs，113场D盘逐帧、赛前帧硬过滤、从真实胜方独立重算、赔率跟随下注方向）：' + esc(mm.evidence || '') + '<br>' + esc(mm.why || '') + '</strong> ' +
-      '<strong style="color:#7c3aed">★★v15 书册盘路校验（展示层，不改方向/不进ROI分母）：《篮球投资宝典双面模式》为纯扫描图、无文字层，132张双面跨页逐页图像识读（左页高置信／右半彩色条纹区约40页低对比，非「个别小字遮挡」）。' + esc(bm.scope || '') +
+      '<strong style="color:#7c3aed">★★v15 书册盘路校验（展示层，不改方向/不进ROI分母）：《篮球投资宝典双面模式》为纯扫描图、无文字层，132张双面跨页逐页图像识读（左页高置信／右半彩色条纹区 132 页全部系统性低对比，非「个别小字遮挡」；v16b 逐页量化见下）。' + esc(bm.scope || '') +
       ' 覆盖 ' + esc(((bm.counts || {}).withAudit) || 0) + ' 场（噪音 ' + esc(((bm.counts || {}).noise) || 0) + ' / 诱盘风险 ' + esc(((bm.counts || {}).trapRisk) || 0) + ' / 标准变化 ' + esc(((bm.counts || {}).standard) || 0) + ' / 跨源超买 ' + esc(((bm.counts || {}).crossBuy) || 0) + '）。' +
       '采纳边界：' + (bm.boundaries || []).map(v => esc(v)).join('；') + '。' +
       '关键条文：' + (bm.refs || []).map(v => esc(v)).join(' / ') + '。</strong><br>' +
@@ -542,6 +543,14 @@
       (em.verdicts || []).map(v => '· ' + esc(v)).join('<br>') +
       '<br><span style="color:#e11d48">结论：' + esc(em.conclusion || '') + '</span><br>' +
       '<span style="color:#64748b">' + esc(em.honest || '') + '</span></strong><br>' +
+      '<strong style="color:#0891b2">★★★★★v16b 右页逐页复核（Task#834 收尾，方向零漂移，只做展示层）：' + esc(ra.version || '') +
+      '。对 132 页 220DPI 反相增强图做可读性量化(ink/文字段/列周期) + 真图校准：' +
+      '<span style="color:#0f766e">A 群 ' + esc((ra.groupA || {}).pages || 0) + ' 页增强可读</span>（' + esc((ra.groupA || {}).rule || '') + '） / ' +
+      '<span style="color:#e11d48">B 群 ' + esc((ra.groupB || {}).pages || 0) + ' 页增强失效·条纹主导</span>（' + esc((ra.groupB || {}).rule || '') + '）。' +
+      esc(ra.correction || '') + '<br>' +
+      (ra.calibration || []).map(v => '· ' + esc(v)).join('<br>') +
+      '<br><span style="color:#e11d48">结论：' + esc(ra.conclusion || '') + '</span><br>' +
+      '<span style="color:#64748b">' + esc(ra.honest || '') + '</span> · 逐页档案 ' + esc(ra.archive || '') + '</strong><br>' +
       '<strong style="color:#fbbf24">★命中率认知：站对面赔率3~10倍、命中率天然30~44%，命中3成即回本——赚钱看ROI不看命中率。引擎口径' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% ROI' + esc(mm.roi || '—') + '%(z' + esc(mm.z || '—') + ')；干净样本119场 T=60 独立口径 +28.4%(差异=引擎样本经档位筛选，方向一致)。</strong> ' +
       '<strong style="color:#e11d48">★纠错：v7"档位修正"、v8"让分主口径"、v9"热度一刀切"、v10"留出不稳"、v11"精选档位规则"均作废——用户质问"一堆数据库还是解决不了热度阈值"点破真因：v11把阈值架空成档位规则且阈值定67(烂值)。这次回到用户口径T=60并用干净样本验证三段全正。旧"+90.5%/+96%/+38.4%/+46.2%"均旧口径作废。</strong> ' +
       '<strong style="color:#7c3aed">★三盘赔率变化Δ（开盘→临盘逐帧）全量验证不成立、不启用；让分盘(' + esc(la.rate || '—') + '%/' + esc(la.n || 0) + '场)仅辅助对照；样本n=' + esc(mm.n || 0) + '，按铁律=观察档、不构成投注建议。</strong> ' +
@@ -568,9 +577,17 @@
       '<p style="color:#0f766e"><strong>实证判词（42 组规则 / 115 场）：</strong><br>' + (em.verdicts || []).map(v => '· ' + esc(v)).join('<br>') + '</p>' +
       '<p style="color:#e11d48"><strong>结论：' + esc(em.conclusion || '') + '</strong></p>' +
       '<p class="bh-muted">报告 ' + esc(em.report || '') + ' · 探针 ' + esc(em.script || '') + '</p>' +
+      '<p style="color:#0891b2;font-weight:700">★★★★★v16b 右页逐页可读性量化（' + esc(ra.version || '') + '）：' + esc(ra.method || '') + '</p>' +
+      '<div class="bh-scroll" tabindex="0" aria-label="右页逐页复核分群表"><table><thead><tr><th>群</th><th>判据</th><th>页数</th><th>含义</th></tr></thead><tbody>' +
+      '<tr><td><strong>A 增强可读</strong></td><td>' + esc((ra.groupA || {}).rule || '') + '</td><td>' + esc((ra.groupA || {}).pages || 0) + '</td><td>' + esc((ra.groupA || {}).meaning || '') + '</td></tr>' +
+      '<tr><td><strong>B 增强失效</strong></td><td>' + esc((ra.groupB || {}).rule || '') + '</td><td>' + esc((ra.groupB || {}).pages || 0) + '</td><td>' + esc((ra.groupB || {}).meaning || '') + '</td></tr>' +
+      '</tbody></table></div>' +
+      '<p style="color:#0891b2"><strong>真图校准：</strong><br>' + (ra.calibration || []).map(v => '· ' + esc(v)).join('<br>') + '</p>' +
+      '<p style="color:#e11d48"><strong>修正与边界：</strong>' + esc(ra.correction || '') + '<br>' + esc(ra.honest || '') + '</p>' +
+      '<p class="bh-muted">逐页档案 ' + esc(ra.archive || '') + ' · 指标 ' + esc(ra.metrics || '') + ' · 脚本 ' + esc(ra.script || '') + ' · 增强图 ' + esc(ra.images || '') + '</p>' +
       '<p style="color:#ea580c"><strong>★未解 / 不可靠（不掩盖）：</strong><br>' + (bm.unresolved || []).map(v => '· ' + esc(v)).join('<br>') + '</p>' +
       '<p class="bh-muted">版式：' + esc((bm.coverage || {}).note || '') + '；书中数据均为 ' + esc((bm.coverage || {}).bookYear || 2019) +
-      ' 年快照，约 ' + esc((bm.coverage || {}).unreliablePages || 40) + ' 页右半条纹区低对比。逐页要点档案 book_pdf_notes_plain.md，逐页原图 pages/。</p>' +
+      ' 年快照，' + esc((bm.coverage || {}).unreliableScope || '') + '。逐页要点档案 book_pdf_notes_plain.md，逐页原图 pages/，v16b 逐页复核档案 book_right_pages_v2.md。</p>' +
       '</details>' +
       '<p class="bh-muted">版本 ' + esc(t.version) + ' · 更新 ' + moment(t.updated) + ' · 全库 ' + esc(s.total) +
       ' 场（强推 ' + esc((s.byTier || {}).强推 || 0) + ' / 精选 ' + esc((s.byTier || {}).精选 || 0) +
