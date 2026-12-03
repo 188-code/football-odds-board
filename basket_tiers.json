@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_sreplay_v19_20261204",
-  "updated": "2026-12-03T18:39:49.074Z",
+  "updated": "2026-12-03T19:41:59.511Z",
   "summary": {
     "total": 131,
     "byTier": {
@@ -25,9 +25,9 @@
       "2026-11-27": 6
     },
     "withLine": 131,
-    "settledByLine": 93,
+    "settledByLine": 95,
     "resultSource": "CVM权威 basket_result.json + basket_dir_ledger.json（本地只读拉回；ESPN/球探已核验比分，含 home-away 比分与胜方）",
-    "mnlSettled": 91,
+    "mnlSettled": 93,
     "deepOddsGuard": 0,
     "withOverheatFade": 121,
     "overheatConflict": 25,
@@ -35,20 +35,20 @@
       "强推": {
         "n": 79,
         "mnl": {
-          "n": 53,
+          "n": 54,
           "hit": 26,
-          "rate": 49.1,
-          "roi": 95.5,
-          "z": 3.02,
-          "avgOdds": 4.06
+          "rate": 48.1,
+          "roi": 91.9,
+          "z": 2.94,
+          "avgOdds": 4.04
         },
         "byLine": {
-          "n": 51,
+          "n": 52,
           "hit": 36,
-          "rate": 70.6,
-          "roi": 21,
+          "rate": 69.2,
+          "roi": 18.7,
           "se": 11.1,
-          "z": 1.9
+          "z": 1.68
         }
       },
       "精选": {
@@ -73,20 +73,20 @@
       "优选": {
         "n": 30,
         "mnl": {
-          "n": 22,
+          "n": 23,
           "hit": 16,
-          "rate": 72.7,
-          "roi": 52,
-          "z": 2.46,
+          "rate": 69.6,
+          "roi": 45.4,
+          "z": 2.14,
           "avgOdds": 2.1
         },
         "byLine": {
-          "n": 21,
-          "hit": 15,
-          "rate": 71.4,
-          "roi": 21.7,
-          "se": 17.2,
-          "z": 1.26
+          "n": 22,
+          "hit": 16,
+          "rate": 72.7,
+          "roi": 23.9,
+          "se": 16.6,
+          "z": 1.44
         }
       }
     },
@@ -125,44 +125,44 @@
         "n": 56,
         "avoid": 0,
         "mnl": {
-          "n": 50,
+          "n": 51,
           "hit": 29,
-          "rate": 58,
-          "roi": 61.8,
-          "se": 26.3,
-          "z": 2.35,
+          "rate": 56.9,
+          "roi": 58.6,
+          "se": 26,
+          "z": 2.25,
           "avgOdds": 3.09,
           "breakEven": 32.4
         },
         "train": {
-          "n": 29,
-          "hit": 16,
-          "rate": 55.2,
-          "roi": 66.4,
-          "se": 40.6,
-          "z": 1.63
+          "n": 31,
+          "hit": 18,
+          "rate": 58.1,
+          "roi": 68.4,
+          "se": 38,
+          "z": 1.8
         },
         "holdout": {
-          "n": 21,
-          "hit": 13,
-          "rate": 61.9,
-          "roi": 55.5,
-          "se": 29.3,
-          "z": 1.9
+          "n": 20,
+          "hit": 11,
+          "rate": 55,
+          "roi": 43.5,
+          "se": 31.4,
+          "z": 1.39
         }
       },
       "N": {
         "n": 41,
         "avoid": 0,
         "mnl": {
-          "n": 24,
+          "n": 25,
           "hit": 12,
-          "rate": 50,
-          "roi": 68.8,
-          "se": 39.6,
-          "z": 1.74,
-          "avgOdds": 3.32,
-          "breakEven": 30.1
+          "rate": 48,
+          "roi": 62.1,
+          "se": 38.6,
+          "z": 1.61,
+          "avgOdds": 3.27,
+          "breakEven": 30.6
         },
         "train": {
           "n": 20,
@@ -173,12 +173,12 @@
           "z": 1.68
         },
         "holdout": {
-          "n": 4,
+          "n": 5,
           "hit": 2,
-          "rate": 50,
-          "roi": 31.3,
-          "se": 78.2,
-          "z": 0.4
+          "rate": 40,
+          "roi": 5,
+          "se": 66,
+          "z": 0.08
         }
       },
       "N规避": {
@@ -772,18 +772,18 @@
           "breakEven": 28
         },
         "allSettled": {
-          "n": 91,
+          "n": 93,
           "hit": 51,
-          "rate": 56,
+          "rate": 54.8,
           "hitCI": {
-            "lo": 45.8,
-            "hi": 65.8
+            "lo": 44.7,
+            "hi": 64.6
           },
-          "roi": 73.6,
-          "se": 19.9,
-          "z": 3.69,
-          "avgOdds": 3.29,
-          "breakEven": 30.4
+          "roi": 69.8,
+          "se": 19.7,
+          "z": 3.55,
+          "avgOdds": 3.28,
+          "breakEven": 30.5
         }
       },
       "rows": [
@@ -1692,7 +1692,7 @@
           "frames": {
             "jc": 1,
             "eu": 3,
-            "bd": 52,
+            "bd": 56,
             "t7": 2
           },
           "raw": {
@@ -1711,11 +1711,11 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-04T02:29:49+08:00",
-              "home": 1.92,
-              "away": 2.07,
+              "iso": "2026-12-04T03:30:47+08:00",
+              "home": 1.95,
+              "away": 2.05,
               "line": -10.5,
-              "strongWater": 1.92,
+              "strongWater": 1.95,
               "eligible": false
             },
             "t7Last": {
@@ -1733,7 +1733,7 @@
           "product": {
             "p365close": 79.35153583617748,
             "drift365": -0.48,
-            "bdWater": 1.92,
+            "bdWater": 1.95,
             "pick": "away",
             "heatFade": true,
             "odds": 4.65,
@@ -2440,23 +2440,23 @@
       ]
     },
     "mnlMain": {
-      "n": 91,
+      "n": 93,
       "hit": 51,
-      "rate": 56,
-      "roi": 73.6,
-      "se": 19.9,
-      "z": 3.69,
+      "rate": 54.8,
+      "roi": 69.8,
+      "se": 19.7,
+      "z": 3.55,
       "rule": "★v13 洋哥三盘资金规则(独赢盘)：①北单sfgg强队水位<1.80→极端热区规避观察；②365强队临场隐含概率drift<-2pt(赔率反升·洋哥巴萨信号=资金热出覆盖缺口)→站对面；③p365close≥59→大热必死站对面、<59→低热安全侧跟强队。档位(精选/优选)仅展示优先级、不决定方向。",
       "evidence": "★113场D盘逐帧标定(_basket_tray_heat_model.cjs，快照流水jc/eu/bd+t7bb b365备源，赛前帧硬过滤)：组合规则 全量ROI+40.6%/训练+39.5%/留出+43%/z2.56(首次过1.96显著线)/13天10天正/主锚4中1规避0错。★单信号：巴萨信号n36 站对面+61.9% vs 跟强队-39%；北单极热区n15 反-18.7%/跟-9.1%两侧皆负(故规避)；竞彩超买偏差>+3pt n23 反+9.5%/跟-9.3%。★对比v12静态T=60：全+28.4%/留+18.2%/z1.64未显著——v13把静态阈值升级为三盘资金动态信号后显著性、ROI、主锚兼容全面提升。",
       "why": "★洋哥自传方法论落地：大热必死=资金超过赔率+返还率覆盖范围(巴萨案例临场胜赔反升=热出缺口)；北单池水位=真实资金方向；同返还率换算偏差=资金超买。v12只用静态隐含概率(焊死)，v13加入赔率变化漂移+北单池水位后z从1.64升到2.56。命中率约50%是站对面高赔率结构，看ROI不看命中率。"
     },
     "lineAux": {
-      "n": 88,
-      "hit": 59,
-      "rate": 67,
-      "roi": 14.4,
-      "se": 8.6,
-      "z": 1.67,
+      "n": 90,
+      "hit": 60,
+      "rate": 66.7,
+      "roi": 13.7,
+      "se": 8.5,
+      "z": 1.61,
       "rule": "辅助展示：独赢方向落在让分盘的让分方/受让方，核对让分赢盘方；不主导方向。",
       "oddsSource": "D盘快照流水 hdc quote 临盘最后一笔水位(jc/eu二选一，>1.01有效)"
     },
@@ -2488,8 +2488,8 @@
         "verdict": "11-30 历史审计快照：纯本地D盘原始三盘口径 heat>=2且强方>1.25 只有 n=18、ROI+3.6%、z=0.2，未站住；产品口径含365备源，不能冒充纯D盘三盘实证。本次权威赛果回填后的产品口径以 heatCalibration.fundConfirm/heat1Ok 实时字段为准。"
       },
       "split": {
-        "total": 91,
-        "train": 63,
+        "total": 93,
+        "train": 65,
         "test": 28,
         "splitDay": "2026-11-30"
       },
@@ -2503,30 +2503,30 @@
           "z": 2.95
         },
         "train": {
-          "n": 36,
-          "hit": 20,
-          "rate": 55.6,
-          "roi": 43.9,
-          "se": 23.5,
-          "z": 1.87
+          "n": 38,
+          "hit": 22,
+          "rate": 57.9,
+          "roi": 46.7,
+          "se": 22.4,
+          "z": 2.09
         },
         "test": {
-          "n": 23,
-          "hit": 15,
-          "rate": 65.2,
-          "roi": 66.4,
-          "se": 27.7,
-          "z": 2.4
+          "n": 21,
+          "hit": 13,
+          "rate": 61.9,
+          "roi": 63.4,
+          "se": 30.2,
+          "z": 2.1
         }
       },
       "heat1Ok": {
         "full": {
-          "n": 17,
+          "n": 19,
           "hit": 9,
-          "rate": 52.9,
-          "roi": 65.4,
-          "se": 42.1,
-          "z": 1.55
+          "rate": 47.4,
+          "roi": 48,
+          "se": 39.4,
+          "z": 1.22
         },
         "train": {
           "n": 15,
@@ -2537,12 +2537,12 @@
           "z": 1.58
         },
         "test": {
-          "n": 2,
+          "n": 4,
           "hit": 1,
-          "rate": 50,
-          "roi": 7.5,
-          "se": 107.5,
-          "z": 0.07
+          "rate": 25,
+          "roi": -46.3,
+          "se": 53.8,
+          "z": -0.86
         }
       },
       "oddsRisk": {
@@ -9503,12 +9503,12 @@
       "ygSignal": "hot",
       "ygReason": "高热79.4%≥59·大热必死",
       "ygDrift365": -0.48,
-      "ygBdWater": 1.92,
+      "ygBdWater": 1.95,
       "ygP365Close": 79.35153583617748,
       "ygSrc365": "D盘eu",
       "ygN365": 3,
       "ygNJc": 1,
-      "ygNBd": 52,
+      "ygNBd": 56,
       "ygDevJc365": 2.21,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 极热79.4%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差2.2pt·无异常",
@@ -9522,7 +9522,7 @@
       "deep": true,
       "lineSpread": 2.2,
       "strongP": 79.4,
-      "blendP": 75.5,
+      "blendP": 75.4,
       "nSrc": 3,
       "agree": 3,
       "disagree": 0,
@@ -9538,8 +9538,8 @@
           "away": 4.65
         },
         "bd": {
-          "home": 1.92,
-          "away": 2.07,
+          "home": 1.95,
+          "away": 2.05,
           "line": "-10.5"
         }
       },
@@ -9579,7 +9579,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 51.9,
+          "homeP": 51.2,
           "hot": "home",
           "via": null
         }
@@ -12336,14 +12336,14 @@
       "lineDirection": "客 贝尔格莱德红星(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T18:29:26+08:00",
       "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
+      "settledByLine": "missByLine",
+      "settleNote": "让分线-7.5 · 77-68 · 球探完场比分 results_t7 sid=723049 费内巴切-贝尔格莱德红星 77-68 | 队名严格配对(日期±2天/开赛±18h) | calc:77-7.5=69.5 vs 68 → home",
+      "mnlWin": "miss",
+      "mnlResult": "home",
+      "mnlScore": "77-68",
+      "mnlResultSrc": "球探完场比分 results_t7 sid=723049 费内巴切-贝尔格莱德红星 77-68 | 队名严格配对(日期±2天/开赛±18h) | calc:77-68 → home",
+      "scoreOrder": "home-away",
+      "lineWinSide": "home",
       "sources": [
         {
           "src": "365独赢",
@@ -18480,14 +18480,14 @@
       "lineDirection": "客 维尔茨堡(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T20:01:31+08:00",
       "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
+      "settledByLine": "hitByLine",
+      "settleNote": "让分线-2.5 · 71-69 · 球探完场比分 results_t7 sid=757532 法兰克福-维尔茨堡 71-69 | 队名严格配对(日期±2天/开赛±18h) | calc:71-3.5=67.5 vs 69 → away",
+      "mnlWin": "miss",
+      "mnlResult": "home",
+      "mnlScore": "71-69",
+      "mnlResultSrc": "球探完场比分 results_t7 sid=757532 法兰克福-维尔茨堡 71-69 | 队名严格配对(日期±2天/开赛±18h) | calc:71-69 → home",
+      "scoreOrder": "home-away",
+      "lineWinSide": "away",
       "sources": [
         {
           "src": "竞彩独赢",
