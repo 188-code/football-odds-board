@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_sreplay_v19_20261204",
-  "updated": "2026-12-03T17:36:39.817Z",
+  "updated": "2026-12-03T18:39:49.074Z",
   "summary": {
     "total": 131,
     "byTier": {
@@ -1692,7 +1692,7 @@
           "frames": {
             "jc": 1,
             "eu": 3,
-            "bd": 49,
+            "bd": 52,
             "t7": 2
           },
           "raw": {
@@ -1711,11 +1711,11 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-04T01:28:52+08:00",
-              "home": 1.99,
-              "away": 2,
+              "iso": "2026-12-04T02:29:49+08:00",
+              "home": 1.92,
+              "away": 2.07,
               "line": -10.5,
-              "strongWater": 1.99,
+              "strongWater": 1.92,
               "eligible": false
             },
             "t7Last": {
@@ -1733,7 +1733,7 @@
           "product": {
             "p365close": 79.35153583617748,
             "drift365": -0.48,
-            "bdWater": 1.99,
+            "bdWater": 1.92,
             "pick": "away",
             "heatFade": true,
             "odds": 4.65,
@@ -8509,8 +8509,8 @@
       "hot": "home",
       "hotName": "波特兰开拓者",
       "pickSide": "away",
-      "directionRule": "洋哥三盘·高热77.6%≥59·大热必死",
-      "markRule": "洋哥三盘·高热77.6%≥59·大热必死",
+      "directionRule": "洋哥三盘·高热78.2%≥59·大热必死",
+      "markRule": "洋哥三盘·高热78.2%≥59·大热必死",
       "isMarked": false,
       "heatHigh": true,
       "lowHeatFollow": false,
@@ -8521,21 +8521,21 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "hot",
-      "ygReason": "高热77.6%≥59·大热必死",
-      "ygDrift365": 0,
+      "ygReason": "高热78.2%≥59·大热必死",
+      "ygDrift365": 0.54,
       "ygBdWater": null,
-      "ygP365Close": 77.61732851985559,
+      "ygP365Close": 78.15275310834814,
       "ygSrc365": "t7bb",
-      "ygN365": 3,
+      "ygN365": 4,
       "ygNJc": 1,
       "ygNBd": 0,
-      "ygDevJc365": 2.42,
+      "ygDevJc365": 1.88,
       "bookAudit": {
-        "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 极热77.6%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差2.4pt·无异常",
-        "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
-        "heat": "极热77.6%：须核战意/首发，防真强队与诱盘混淆(p84)",
-        "cross": "跨源偏差2.4pt·无异常",
-        "oddsDrift": 0,
+        "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 极热78.2%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差1.9pt·无异常",
+        "trend": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6)",
+        "heat": "极热78.2%：须核战意/首发，防真强队与诱盘混淆(p84)",
+        "cross": "跨源偏差1.9pt·无异常",
+        "oddsDrift": -0.009,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
@@ -8594,7 +8594,7 @@
           "via": null
         }
       ],
-      "direction": "站热队对面(客 犹他爵士)·热度77.6%·洋哥三盘·高热77.6%≥59·大热必死",
+      "direction": "站热队对面(客 犹他爵士)·热度77.6%·洋哥三盘·高热78.2%≥59·大热必死",
       "advice": null,
       "deepOddsRisk": false,
       "strongOdds": 1.24,
@@ -8615,7 +8615,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热77.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热78.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
     },
     {
       "id": "2043043",
@@ -9503,12 +9503,12 @@
       "ygSignal": "hot",
       "ygReason": "高热79.4%≥59·大热必死",
       "ygDrift365": -0.48,
-      "ygBdWater": 1.99,
+      "ygBdWater": 1.92,
       "ygP365Close": 79.35153583617748,
       "ygSrc365": "D盘eu",
       "ygN365": 3,
       "ygNJc": 1,
-      "ygNBd": 49,
+      "ygNBd": 52,
       "ygDevJc365": 2.21,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 极热79.4%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差2.2pt·无异常",
@@ -9522,7 +9522,7 @@
       "deep": true,
       "lineSpread": 2.2,
       "strongP": 79.4,
-      "blendP": 75.2,
+      "blendP": 75.5,
       "nSrc": 3,
       "agree": 3,
       "disagree": 0,
@@ -9538,8 +9538,8 @@
           "away": 4.65
         },
         "bd": {
-          "home": 1.99,
-          "away": 2,
+          "home": 1.92,
+          "away": 2.07,
           "line": "-10.5"
         }
       },
@@ -9579,7 +9579,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 50.1,
+          "homeP": 51.9,
           "hot": "home",
           "via": null
         }
