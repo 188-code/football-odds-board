@@ -427,6 +427,26 @@
     const badge = tier => '<span style="display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-weight:800;background:' +
       (rankBadge[tier] || '#64748b') + '">' + esc(tier) + '</span>';
     const ts = object(s.tierStat);
+    // ★v17 三盘资金分级：S/A/N 证据等级，只展示不进分母；字段来自 basket_tiers.json 的 triGradeStat
+    const tgs = object(s.triGradeStat);
+    const gradeColor = { S: '#f59e0b', A: '#2563eb', N: '#64748b', 'N规避': '#f97316' };
+    const gradeBadge = g => '<span data-tri-grade="' + esc(g || '') + '" style="display:inline-block;padding:1px 6px;border-radius:9px;color:#fff;font-weight:800;background:' +
+      (gradeColor[g] || '#64748b') + '">' + esc(g || '—') + '</span>';
+    const gradeFmt = o => {
+      if (!o || !o.n) return '—';
+      if (!o.mnl || !o.mnl.n) return '规避 ' + o.avoid + '/' + o.n + ' 场 · 不进分母';
+      const m = o.mnl, tr = o.train || {}, ho = o.holdout || {};
+      return o.n + ' 场 · 已结算 ' + m.n + ' · ' + m.hit + '/' + m.n + '=' + m.rate + '% · ROI' +
+        (m.roi > 0 ? '+' : '') + m.roi + '%±' + m.se + ' (z' + m.z + ') · 均赔 ' + m.avgOdds + ' · 回本线 ' + m.breakEven + '%' +
+        '<br><small style="opacity:.75">训练 ' + (tr.roi == null ? '—' : (tr.roi > 0 ? '+' : '') + tr.roi + '%(n' + tr.n + ')') +
+        ' / 留出 ' + (ho.roi == null ? '—' : (ho.roi > 0 ? '+' : '') + ho.roi + '%(n' + ho.n + ')') + '</small>';
+    };
+    const gradePanel = '<div style="margin:10px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.35);border-radius:10px;background:rgba(245,158,11,.06)">' +
+      '<div style="font-weight:800;color:#fbbf24;margin-bottom:6px">★v17 三盘资金分级（学习足球 S/A/N 骨架，映射篮球独赢三信号；方向零漂移）</div>' +
+      '<table><thead><tr><th>分级</th><th>场次 / 命中率 / ROI / 均赔 / 回本线</th></tr></thead><tbody>' +
+      ['S', 'A', 'N', 'N规避'].map(g => '<tr><td>' + gradeBadge(g) + '</td><td>' + gradeFmt(tgs[g]) + '</td></tr>').join('') +
+      '</tbody></table><p class="bh-muted" style="margin-top:6px">' + esc(s.triGradeRule || '') +
+      ' 分级只表示证据强弱，不改变 v13 方向、不进 mnlMain 分母；S 级留出样本极小，不构成投注建议。</p></div>';
     const rows = items.map(x => {
       const srcs = list(x.sources).map(v => esc(v.src) + (v.via ? '<small style="color:#94a3b8">(' + esc(v.via) + ')</small>' : '') + ' ' + esc(v.homeP) + '%→' + (v.hot === 'home' ? '主' : '客')).join(' · ')
         + (x.plateLabel ? '<br><small style="color:#fbbf24">' + esc(x.plateLabel) + '</small>' : '');
@@ -501,7 +521,8 @@
                不把 00:00 冒充真实开赛点，诚实标「源未给时刻」。 */
             return hm === '00:00' ? '源未给时刻' : hm + ' 开赛'; })()
         : '开赛时刻未取得';
-      return '<tr><td>' + badge(x.tier) + '</td><td>' + esc(x.day) + '<br><small style="color:#38bdf8;font-weight:600">' + esc(kickBJ) + '</small></td><td>' + esc(x.home) + ' vs ' + esc(x.away) +
+      const tgBadge = x.triGrade ? '<br><span title="' + esc(x.triGradeReason || '') + '">' + gradeBadge(x.triGrade) + '</span>' : '';
+      return '<tr><td>' + badge(x.tier) + tgBadge + '</td><td>' + esc(x.day) + '<br><small style="color:#38bdf8;font-weight:600">' + esc(kickBJ) + '</small></td><td>' + esc(x.home) + ' vs ' + esc(x.away) +
         '</td><td>' + dirCell + '</td><td>' + esc(x.blendP) + '%<br><small>' + esc(x.nSrc) + '源·共振' + esc(x.agree) + '</small>' + heatTag + '</td>' +
         '<td>' + (x.line !== null && x.line !== undefined ? '让 ' + esc(x.line) : '—') + '<br><small>' + esc(x.lineSrc || '') + '</small>' + lineTag + '</td>' +
         '<td>' + st + lockTag + '</td><td><small>' + srcs + '</small></td><td>' + fadeCell + '</td></tr>';
@@ -512,11 +533,12 @@
     const bm = s.bookMethod || {};
     const em = bm.empirical || {};
     const ra = bm.rightpageAudit || {};
-    const head = '<details class="bh-reference" id="basketHeatTiers" open><summary>精选 / 优选 / 强推 分档（v13洋哥三盘资金·巴萨信号/热度59/北单极热规避·独赢盘）· ' +
+    const head = '<details class="bh-reference" id="basketHeatTiers" open><summary>精选 / 优选 / 强推 + v17三盘S/A/N分级（v13洋哥三盘资金·巴萨信号/热度59/北单极热规避·独赢盘）· ' +
       items.length + ' 场' + (state.day ? '（📅 ' + esc(state.day) + ' 当日）' : '') + '</summary>' +
       '<div class="bh-scroll" tabindex="0" aria-label="篮球精选优选强推分档表"><table><thead><tr>' +
       '<th>档位</th><th>日期 / 开赛(北京时间)</th><th>对阵</th><th>方向(v13·洋哥三盘 / v16书册实证)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      gradePanel +
       '<p style="color:#e11d48;font-weight:700">★★主口径=独赢（洋哥ERR1）：命中率 ' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% · ROI' + (mm.roi > 0 ? '+' : '') + esc(mm.roi || '—') + '%（z' + esc(mm.z || '—') + '）。方向=' + esc(mm.rule || '') + '</p>' +
       '<p class="bh-missing">档位=信号强度分级：强推（强队隐含≥70%或≥65%且≥2源共振）/ 精选（≥60%且≥2源）/ 优选（≥55%且≥2源）；' +
       '<strong style="color:#e11d48">两独赢源强度分歧≥15pp 降一档</strong>（只用365/竞彩独赢算，北单sfgg是让分盘不参与，避免假分歧）。' +
