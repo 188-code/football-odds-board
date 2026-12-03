@@ -527,10 +527,12 @@
       '用户点名主锚保留展示档但标「统计负区·不构成投注建议」。</strong> ' +
       '<strong style="color:#2563eb">★三盘口径纠正：D盘49场北单sfgg全部是让分盘（line -16.5~+11.5），没有 line=0 的独赢第三盘；页面「三盘」只标「竞彩独赢+365独赢+北单让分参考」，不得写成三盘独赢共振确认。</strong> ' +
       '<strong style="color:#e11d48">★v13 洋哥三盘资金标定（脚本_basket_tray_heat_model.cjs，113场D盘逐帧、赛前帧硬过滤、从真实胜方独立重算、赔率跟随下注方向）：' + esc(mm.evidence || '') + '<br>' + esc(mm.why || '') + '</strong> ' +
-      '<strong style="color:#7c3aed">★★v14 书册盘路校验（展示层，不改方向/不进ROI分母）：已逐页读完《篮球投资宝典双面模式》' + esc(bm.source ? bm.source.replace(/^.*（/, '').replace(/）$/, '') : '') + '。' + esc(bm.scope || '') +
+      '<strong style="color:#7c3aed">★★v15 书册盘路校验（展示层，不改方向/不进ROI分母）：《篮球投资宝典双面模式》为纯扫描图、无文字层，132张双面跨页逐页图像识读（左页高置信／右半彩色条纹区约40页低对比，非「个别小字遮挡」）。' + esc(bm.scope || '') +
       ' 覆盖 ' + esc(((bm.counts || {}).withAudit) || 0) + ' 场（噪音 ' + esc(((bm.counts || {}).noise) || 0) + ' / 诱盘风险 ' + esc(((bm.counts || {}).trapRisk) || 0) + ' / 标准变化 ' + esc(((bm.counts || {}).standard) || 0) + ' / 跨源超买 ' + esc(((bm.counts || {}).crossBuy) || 0) + '）。' +
       '采纳边界：' + (bm.boundaries || []).map(v => esc(v)).join('；') + '。' +
       '关键条文：' + (bm.refs || []).map(v => esc(v)).join(' / ') + '。</strong><br>' +
+      '<strong style="color:#ea580c">★★★v15 补报：书中有 4 条与 v13 方向【直接冲突】，v14 完全没提示（方向不动，如实展示）：<br>' +
+      (bm.conflicts || []).map(v => '· ' + esc(v)).join('<br>') + '</strong><br>' +
       '<strong style="color:#fbbf24">★命中率认知：站对面赔率3~10倍、命中率天然30~44%，命中3成即回本——赚钱看ROI不看命中率。引擎口径' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% ROI' + esc(mm.roi || '—') + '%(z' + esc(mm.z || '—') + ')；干净样本119场 T=60 独立口径 +28.4%(差异=引擎样本经档位筛选，方向一致)。</strong> ' +
       '<strong style="color:#e11d48">★纠错：v7"档位修正"、v8"让分主口径"、v9"热度一刀切"、v10"留出不稳"、v11"精选档位规则"均作废——用户质问"一堆数据库还是解决不了热度阈值"点破真因：v11把阈值架空成档位规则且阈值定67(烂值)。这次回到用户口径T=60并用干净样本验证三段全正。旧"+90.5%/+96%/+38.4%/+46.2%"均旧口径作废。</strong> ' +
       '<strong style="color:#7c3aed">★三盘赔率变化Δ（开盘→临盘逐帧）全量验证不成立、不启用；让分盘(' + esc(la.rate || '—') + '%/' + esc(la.n || 0) + '场)仅辅助对照；样本n=' + esc(mm.n || 0) + '，按铁律=观察档、不构成投注建议。</strong> ' +
@@ -539,6 +541,20 @@
       '★结果列已接 CVM 权威 basket_result.json（ESPN/球探已核验比分），' + esc(s.mnlSettled || 0) + ' 场已填真实胜方与 home-away 比分；' +
       'ROI edge 样本未达 n≥40 铁律，' +
       '<strong>本表仅复现参考软件分档能力，不进方向账本/ROI/引擎，不构成投注建议</strong>。</p>' +
+      '<details class="bh-reference" id="basketBookPanorama"><summary>📖 全书规则全景（v15 补齐，v14 只挂了 8 条）：' +
+      esc((bm.coverage || {}).pages || 132) + ' 张双面跨页 / ' + esc((bm.coverage || {}).parts || 4) + ' 部分 ' +
+      esc((bm.coverage || {}).chapters || 15) + ' 章 / 总表 ' + esc((bm.coverage || {}).rules || 60) + '+ 条规则（下表精选 ' +
+      esc((bm.coverage || {}).rulesShown || 38) + ' 条） · 可追溯总表 ' + esc(bm.masterIndex || '') + '</summary>' +
+      '<p style="color:#ea580c;font-weight:700">★与 v13 的 4 条直接冲突（方向仍以 113 场 D 盘逐帧标定为准，不因书中定性论述推翻）：</p>' +
+      '<ol>' + (bm.conflicts || []).map(v => '<li style="margin:6px 0">' + esc(v) + '</li>').join('') + '</ol>' +
+      '<div class="bh-scroll" tabindex="0" aria-label="书册规则全景表"><table><thead><tr><th>规则组</th><th>书页</th><th>条文（原文数字保留）</th></tr></thead><tbody>' +
+      (bm.ruleGroups || []).map(g => '<tr><td><strong>' + esc(g.name) + '</strong></td><td>' + esc(g.pages) + '</td><td>' +
+        (g.rules || []).map(r => esc(r)).join('<br>') + '</td></tr>').join('') +
+      '</tbody></table></div>' +
+      '<p style="color:#ea580c"><strong>★未解 / 不可靠（不掩盖）：</strong><br>' + (bm.unresolved || []).map(v => '· ' + esc(v)).join('<br>') + '</p>' +
+      '<p class="bh-muted">版式：' + esc((bm.coverage || {}).note || '') + '；书中数据均为 ' + esc((bm.coverage || {}).bookYear || 2019) +
+      ' 年快照，约 ' + esc((bm.coverage || {}).unreliablePages || 40) + ' 页右半条纹区低对比。逐页要点档案 book_pdf_notes_plain.md，逐页原图 pages/。</p>' +
+      '</details>' +
       '<p class="bh-muted">版本 ' + esc(t.version) + ' · 更新 ' + moment(t.updated) + ' · 全库 ' + esc(s.total) +
       ' 场（强推 ' + esc((s.byTier || {}).强推 || 0) + ' / 精选 ' + esc((s.byTier || {}).精选 || 0) +
       ' / 优选 ' + esc((s.byTier || {}).优选 || 0) + ' / 观察 ' + esc((s.byTier || {}).观察 || 0) +
@@ -559,7 +575,7 @@
       }).join('<br>') +
       '<br><span style="color:#fbbf24">★读懂：独赢站对面赔率3~10倍、命中3成即回本 → 命中43%≠亏钱(强推实为ROI+73.6%)；让分辅助命中率虽高(64.9%)但赔率仅1.65、整体ROI-7.8% → 命中高≠赚钱。看ROI不看命中率。</span></p>' +
       '<div class="bh-scroll" tabindex="0" aria-label="篮球精选优选强推分档表"><table><thead><tr>' +
-      '<th>档位</th><th>日期 / 开赛(北京时间)</th><th>对阵</th><th>方向(v13·洋哥三盘 / v14书册校验)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
+      '<th>档位</th><th>日期 / 开赛(北京时间)</th><th>对阵</th><th>方向(v13·洋哥三盘 / v15书册校验)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div></details>';
     return head;
   }
