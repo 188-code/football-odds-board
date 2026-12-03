@@ -430,7 +430,7 @@
     // ★v17 三盘资金分级：S/A/N 证据等级，只展示不进分母；字段来自 basket_tiers.json 的 triGradeStat
     const tgs = object(s.triGradeStat);
     const gradeColor = { S: '#f59e0b', A: '#2563eb', N: '#64748b', 'N规避': '#f97316' };
-    const gradeBadge = g => '<span data-tri-grade="' + esc(g || '') + '" style="display:inline-block;padding:1px 6px;border-radius:9px;color:#fff;font-weight:800;background:' +
+    const gradeBadge = (g, tip) => '<span data-tri-grade="' + esc(g || '') + '" title="' + esc(tip || '') + '" style="display:inline-block;padding:1px 6px;border-radius:9px;color:#fff;font-weight:800;background:' +
       (gradeColor[g] || '#64748b') + '">' + esc(g || '—') + '</span>';
     const gradeFmt = o => {
       if (!o || !o.n) return '—';
@@ -441,6 +441,53 @@
         '<br><small style="opacity:.75">训练 ' + (tr.roi == null ? '—' : (tr.roi > 0 ? '+' : '') + tr.roi + '%(n' + tr.n + ')') +
         ' / 留出 ' + (ho.roi == null ? '—' : (ho.roi > 0 ? '+' : '') + ho.roi + '%(n' + ho.n + ')') + '</small>';
     };
+    // ★v18：S级深挖只读面板。数据全部来自 summary.triGradeProbe；不新增方向阈值、不改结算分母。
+    const sp = object(s.triGradeProbe);
+    const spBase = object(sp.base), spInt = object(sp.integrity), spBoot = object(sp.bootROI);
+    const spLev = object(sp.leverage), spPath = object(sp.path);
+    const spSlices = object(sp.slices);
+    const sliceFmt = arr => list(arr).map(o => o.key + ' ' + o.n + '场 ' + o.hit + '/' + o.n + '=' + o.rate +
+      '% · ROI' + (o.roi > 0 ? '+' : '') + o.roi + '%(z' + o.z + ')').join('；') || '—';
+    const spPct = v => v == null ? '—' : ((v > 0 ? '+' : '') + v + '%');
+    const sProbePanel = spBase.n ? '<details class="bh-reference" id="basketSGradeProbe" data-probe-version="' + esc(sp.version || '') +
+      '" data-s-n="' + esc(spBase.n) + '" data-s-roi="' + esc(spBase.roi) + '" data-s-hit-ci="' + esc(spBase.hitCI ? spBase.hitCI.lo + '~' + spBase.hitCI.hi : '') +
+      '" data-boot-ci="' + esc(spBoot.lo95 + '~' + spBoot.hi95) + '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(37,99,235,.35);border-radius:10px;background:rgba(37,99,235,.05)">' +
+      '<summary style="font-weight:800;color:#93c5fd">★v18 S级深挖：' + esc(spBase.n) + ' 场已结算 · 命中 ' + esc(spBase.hit) + '/' + esc(spBase.n) + '=' + esc(spBase.rate) +
+      '%（Wilson95% ' + esc(spBase.hitCI ? spBase.hitCI.lo + '~' + spBase.hitCI.hi + '%' : '—') + '） · ROI ' + esc(spPct(spBase.roi)) +
+      '（按日bootstrap95% ' + esc(spBoot.lo95) + '~' + esc(spBoot.hi95) + '%）· 展开看稳定性</summary>' +
+      '<table><tbody>' +
+      '<tr><th>证据完整性</th><td>S总 ' + esc(spInt.sTotal) + ' / 已结算 ' + esc(spInt.settled) + ' / 待结算 ' + esc(spInt.pending) +
+      '；全站对面=' + esc(spInt.allFadeTrue ? '是' : '否') + '；jcOnly=' + esc(spInt.noJcOnlySource ? '0' : '有') + '；三端帧缺失=' + esc(spInt.missingThreeFrameCount) + '</td></tr>' +
+      '<tr><th>抗单点</th><td>留一日ROI最低 ' + esc(spPct(list(sp.looDay).length ? list(sp.looDay)[0].roi : null)) +
+      '；去最高单场 ' + esc(spPct(spLev.dropTop1Roi)) + '；去最差单场 ' + esc(spPct(spLev.dropWorst1Roi)) +
+      '；最大回撤 ' + esc(spPath.maxDrawdownUnits) + ' 单位；最长连错 ' + esc(spPath.longestMissStreak) + ' 场</td></tr>' +
+      '<tr><th>信号切片</th><td>' + esc(sliceFmt(spSlices.signal)) + '</td></tr>' +
+      '<tr><th>365来源</th><td>' + esc(sliceFmt(spSlices.src365)) + '</td></tr>' +
+      '<tr><th>训练/留出</th><td>训练 ' + esc(spInt.train ? spInt.train.n + '场 ROI' + spPct(spInt.train.roi) + '(z' + spInt.train.z + ')' : '—') +
+      ' / 留出 ' + esc(spInt.holdout ? spInt.holdout.n + '场 ROI' + spPct(spInt.holdout.roi) + '(z' + spInt.holdout.z + ')' : '—') +
+      '（切分日 ' + esc(spInt.splitDay || '—') + '）</td></tr>' +
+      '<tr><th>诚实边界</th><td>' + esc(sp.honest || '') + '</td></tr>' +
+      '</tbody></table></details>' : '';
+    // ★v19：S级结合赛果+D盘三盘原始帧复盘（只读诊断，不改方向/阈值/结算）
+    const rp = object(s.sReplay), rpSum = object(rp.summary);
+    const replayById = {};
+    for (const r of list(rp.rows)) replayById[String(r.id)] = r;
+    const mechFmt = o => Object.keys(o).map(k => k + ' ' + o[k] + '场').join('；') || '—';
+    const sReplayPanel = rpSum.sTotal ? '<details class="bh-reference" id="basketSReplayPanel" data-hard-issues="' + esc(rpSum.hardIssueRows) +
+      '" data-warning-rows="' + esc(rpSum.warningRows) + '" data-hit="' + esc(rpSum.hit) + '" data-miss="' + esc(rpSum.miss) +
+      '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(16,185,129,.35);border-radius:10px;background:rgba(16,185,129,.05)">' +
+      '<summary style="font-weight:800;color:#6ee7b7">★v19 S级复盘：' + esc(rpSum.sTotal) + ' 场回到D盘三盘原始帧+权威赛果 · 硬数据错误 ' + esc(rpSum.hardIssueRows) +
+      ' · 临盘帧缺口 ' + esc(rpSum.warningRows) + ' · 命中 ' + esc(rpSum.hit) + ' / 未中 ' + esc(rpSum.miss) + ' · 展开看发扬与修正边界</summary>' +
+      '<table><tbody>' +
+      '<tr><th>数据核对</th><td>365源/p365/drift/北单水位/赛果逐场比对：硬错误 ' + esc(rpSum.hardIssueRows) +
+      '；帧覆盖 竞彩 ' + esc((rpSum.frameCoverage || {}).jc) + ' / 365 ' + esc((rpSum.frameCoverage || {}).eu) +
+      ' / 北单让分 ' + esc((rpSum.frameCoverage || {}).bd) + ' / t7bb备源 ' + esc((rpSum.frameCoverage || {}).t7) + '</td></tr>' +
+      '<tr><th>发扬</th><td>' + esc(mechFmt(rpSum.hitMech)) + '</td></tr>' +
+      '<tr><th>修正边界</th><td>' + esc(mechFmt(rpSum.missMech)) +
+      '；北单水位 1.80~1.90 是 2中2，扩阈值会误杀，不焊新阈值；方向判错不得回刷历史命中率</td></tr>' +
+      '<tr><th>数据质量</th><td>' + esc(mechFmt(rpSum.warningCodes) || '无') + '；只标「临盘帧缺口」，不改方向、不调S归属</td></tr>' +
+      '<tr><th>诚实边界</th><td>' + esc(rpSum.honest || '') + '</td></tr>' +
+      '</tbody></table></details>' : '';
     const gradePanel = '<div style="margin:10px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.35);border-radius:10px;background:rgba(245,158,11,.06)">' +
       '<div style="font-weight:800;color:#fbbf24;margin-bottom:6px">★v17 三盘资金分级（学习足球 S/A/N 骨架，映射篮球独赢三信号；方向零漂移）</div>' +
       '<table><thead><tr><th>分级</th><th>场次 / 命中率 / ROI / 均赔 / 回本线</th></tr></thead><tbody>' +
@@ -521,8 +568,20 @@
                不把 00:00 冒充真实开赛点，诚实标「源未给时刻」。 */
             return hm === '00:00' ? '源未给时刻' : hm + ' 开赛'; })()
         : '开赛时刻未取得';
-      const tgBadge = x.triGrade ? '<br><span title="' + esc(x.triGradeReason || '') + '">' + gradeBadge(x.triGrade) + '</span>' : '';
-      return '<tr><td>' + badge(x.tier) + tgBadge + '</td><td>' + esc(x.day) + '<br><small style="color:#38bdf8;font-weight:600">' + esc(kickBJ) + '</small></td><td>' + esc(x.home) + ' vs ' + esc(x.away) +
+      const sTip = x.triGrade === 'S' ? [x.triGradeReason, '信号=' + x.ygSignal, 'drift=' + x.ygDrift365,
+        'p365=' + (x.ygP365Close == null ? '—' : x.ygP365Close.toFixed(1)),
+        '北单水位=' + x.ygBdWater, '三端帧=' + (x.ygN365 || 0) + '/' + (x.ygNJc || 0) + '/' + (x.ygNBd || 0)].join('；') : x.triGradeReason;
+      const tgBadge = x.triGrade ? '<br>' + gradeBadge(x.triGrade, sTip) : '';
+      const rr = replayById[String(x.id)];
+      const rrTip = rr ? [rr.mech, ...list(rr.warnings), '365源=' + rr.src365,
+        'p' + rr.raw.pOpen + '->' + rr.raw.pClose, 'drift=' + rr.raw.drift,
+        '北单水=' + (rr.raw.bdLast ? rr.raw.bdLast.strongWater : '—'),
+        '权威赛果=' + (rr.authority.result || '—'), '赔率=' + rr.product.odds].join('；') : '';
+      const replayBadge = rr ? '<br><span data-s-replay="' + esc(rr.mech) + '" title="' + esc(rrTip) +
+        '" style="display:inline-block;padding:1px 6px;border-radius:9px;color:#fff;font-weight:700;background:' +
+        (rr.product.mnlWin === 'hit' ? '#0f766e' : rr.product.mnlWin === 'miss' ? '#b45309' : '#64748b') + '">复盘 ' +
+        esc(rr.product.mnlWin === 'hit' ? '中' : rr.product.mnlWin === 'miss' ? '错' : '待') + '</span>' : '';
+      return '<tr><td>' + badge(x.tier) + tgBadge + replayBadge + '</td><td>' + esc(x.day) + '<br><small style="color:#38bdf8;font-weight:600">' + esc(kickBJ) + '</small></td><td>' + esc(x.home) + ' vs ' + esc(x.away) +
         '</td><td>' + dirCell + '</td><td>' + esc(x.blendP) + '%<br><small>' + esc(x.nSrc) + '源·共振' + esc(x.agree) + '</small>' + heatTag + '</td>' +
         '<td>' + (x.line !== null && x.line !== undefined ? '让 ' + esc(x.line) : '—') + '<br><small>' + esc(x.lineSrc || '') + '</small>' + lineTag + '</td>' +
         '<td>' + st + lockTag + '</td><td><small>' + srcs + '</small></td><td>' + fadeCell + '</td></tr>';
@@ -533,12 +592,14 @@
     const bm = s.bookMethod || {};
     const em = bm.empirical || {};
     const ra = bm.rightpageAudit || {};
-    const head = '<details class="bh-reference" id="basketHeatTiers" open><summary>精选 / 优选 / 强推 + v17三盘S/A/N分级（v13洋哥三盘资金·巴萨信号/热度59/北单极热规避·独赢盘）· ' +
+    const head = '<details class="bh-reference" id="basketHeatTiers" open><summary>精选 / 优选 / 强推 + v19三盘S/A/N分级·S级深挖·S级赛果复盘（v13洋哥三盘资金·巴萨信号/热度59/北单极热规避·独赢盘）· ' +
       items.length + ' 场' + (state.day ? '（📅 ' + esc(state.day) + ' 当日）' : '') + '</summary>' +
       '<div class="bh-scroll" tabindex="0" aria-label="篮球精选优选强推分档表"><table><thead><tr>' +
       '<th>档位</th><th>日期 / 开赛(北京时间)</th><th>对阵</th><th>方向(v13·洋哥三盘 / v16书册实证)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       gradePanel +
+      sProbePanel +
+      sReplayPanel +
       '<p style="color:#e11d48;font-weight:700">★★主口径=独赢（洋哥ERR1）：命中率 ' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% · ROI' + (mm.roi > 0 ? '+' : '') + esc(mm.roi || '—') + '%（z' + esc(mm.z || '—') + '）。方向=' + esc(mm.rule || '') + '</p>' +
       '<p class="bh-missing">档位=信号强度分级：强推（强队隐含≥70%或≥65%且≥2源共振）/ 精选（≥60%且≥2源）/ 优选（≥55%且≥2源）；' +
       '<strong style="color:#e11d48">两独赢源强度分歧≥15pp 降一档</strong>（只用365/竞彩独赢算，北单sfgg是让分盘不参与，避免假分歧）。' +

@@ -1,6 +1,6 @@
 {
-  "version": "basket_tier_trigrade_v17_20261204",
-  "updated": "2026-12-03T17:13:08.360Z",
+  "version": "basket_tier_sreplay_v19_20261204",
+  "updated": "2026-12-03T17:36:39.817Z",
   "summary": {
     "total": 131,
     "byTier": {
@@ -213,6 +213,2232 @@
       }
     },
     "triGradeRule": "★v17 学习三盘资金过热分级骨架（只展示，不改v13方向）：S=真365独赢+竞彩独赢+北单让分参考三端齐+两独赢源同侧+v13强信号(barca/hot)；A=双独赢端齐+同侧，未达S；N=单端/跨源不同侧/无真365，观察；N规避=北单强队水位<1.80，两侧皆负区，永不进命中率/ROI分母。北单sfgg是让分盘，不当第三独赢源。",
+    "triGradeProbe": {
+      "version": "basket_s_grade_probe_v1_20261204",
+      "base": {
+        "n": 17,
+        "hit": 10,
+        "rate": 58.8,
+        "hitCI": {
+          "lo": 36,
+          "hi": 78.4
+        },
+        "roi": 114.8,
+        "se": 48.7,
+        "z": 2.36,
+        "avgOdds": 3.85,
+        "breakEven": 26
+      },
+      "integrity": {
+        "sTotal": 19,
+        "settled": 17,
+        "pending": 2,
+        "allFadeTrue": true,
+        "noJcOnlySource": true,
+        "missingThreeFrameCount": 0,
+        "train": {
+          "n": 14,
+          "hit": 7,
+          "rate": 50,
+          "hitCI": {
+            "lo": 26.8,
+            "hi": 73.2
+          },
+          "roi": 80.7,
+          "se": 53.7,
+          "z": 1.5,
+          "avgOdds": 3.88,
+          "breakEven": 25.8
+        },
+        "holdout": {
+          "n": 3,
+          "hit": 3,
+          "rate": 100,
+          "hitCI": {
+            "lo": 43.8,
+            "hi": 100
+          },
+          "roi": 273.7,
+          "se": 69.3,
+          "z": 3.95,
+          "avgOdds": 3.74,
+          "breakEven": 26.7
+        },
+        "splitDay": "2026-11-30"
+      },
+      "bootROI": {
+        "method": "按日整簇 bootstrap 4000 次",
+        "lo95": 40.6,
+        "hi95": 203.3,
+        "positiveShare": 99.9
+      },
+      "looDay": [
+        {
+          "excludedDay": "2026-11-29",
+          "roi": 95.4,
+          "n": 16
+        },
+        {
+          "excludedDay": "2026-12-03",
+          "roi": 96.9,
+          "n": 16
+        },
+        {
+          "excludedDay": "2026-12-02",
+          "roi": 102,
+          "n": 15
+        },
+        {
+          "excludedDay": "2026-11-24",
+          "roi": 112.7,
+          "n": 15
+        },
+        {
+          "excludedDay": "2026-11-28",
+          "roi": 115.4,
+          "n": 14
+        },
+        {
+          "excludedDay": "2026-11-25",
+          "roi": 120.1,
+          "n": 15
+        },
+        {
+          "excludedDay": "2026-11-30",
+          "roi": 123.7,
+          "n": 15
+        },
+        {
+          "excludedDay": "2026-11-23",
+          "roi": 125.8,
+          "n": 15
+        },
+        {
+          "excludedDay": "2026-11-22",
+          "roi": 143.4,
+          "n": 15
+        }
+      ],
+      "leverage": {
+        "topContribution": {
+          "id": "2043142",
+          "day": "2026-11-29",
+          "name": "密尔沃基雄鹿 vs 俄克拉荷马城雷霆",
+          "odds": 5.25,
+          "ret": 4.25
+        },
+        "worstContribution": {
+          "id": "2043155",
+          "day": "2026-11-30",
+          "name": "圣安东尼奥马刺 vs 波士顿凯尔特人",
+          "odds": 2.65,
+          "ret": -1
+        },
+        "dropTop1Roi": 95.4,
+        "dropWorst1Roi": 128.2,
+        "top1RoiPoints": 25
+      },
+      "path": {
+        "maxDrawdownUnits": -2,
+        "longestMissStreak": 2,
+        "endingUnits": 19.51
+      },
+      "slices": {
+        "signal": [
+          {
+            "key": "hot",
+            "n": 13,
+            "hit": 8,
+            "rate": 61.5,
+            "hitCI": {
+              "lo": 35.5,
+              "hi": 82.3
+            },
+            "roi": 133.6,
+            "se": 58.2,
+            "z": 2.3,
+            "avgOdds": 3.86,
+            "breakEven": 25.9
+          },
+          {
+            "key": "barca",
+            "n": 4,
+            "hit": 2,
+            "rate": 50,
+            "hitCI": {
+              "lo": 15,
+              "hi": 85
+            },
+            "roi": 53.5,
+            "se": 90.3,
+            "z": 0.59,
+            "avgOdds": 3.85,
+            "breakEven": 26
+          }
+        ],
+        "src365": [
+          {
+            "key": "D盘eu",
+            "n": 12,
+            "hit": 6,
+            "rate": 50,
+            "hitCI": {
+              "lo": 25.4,
+              "hi": 74.6
+            },
+            "roi": 84.2,
+            "se": 59.2,
+            "z": 1.42,
+            "avgOdds": 4.04,
+            "breakEven": 24.8
+          },
+          {
+            "key": "t7bb",
+            "n": 5,
+            "hit": 4,
+            "rate": 80,
+            "hitCI": {
+              "lo": 37.6,
+              "hi": 96.4
+            },
+            "roi": 188.2,
+            "se": 85.2,
+            "z": 2.21,
+            "avgOdds": 3.41,
+            "breakEven": 29.3
+          }
+        ],
+        "tier": [
+          {
+            "key": "强推",
+            "n": 12,
+            "hit": 7,
+            "rate": 58.3,
+            "hitCI": {
+              "lo": 32,
+              "hi": 80.7
+            },
+            "roi": 140.8,
+            "se": 64,
+            "z": 2.2,
+            "avgOdds": 4.36,
+            "breakEven": 22.9
+          },
+          {
+            "key": "精选",
+            "n": 4,
+            "hit": 2,
+            "rate": 50,
+            "hitCI": {
+              "lo": 15,
+              "hi": 85
+            },
+            "roi": 31.3,
+            "se": 75.8,
+            "z": 0.41,
+            "avgOdds": 2.7,
+            "breakEven": 37
+          },
+          {
+            "key": "优选",
+            "n": 1,
+            "hit": 1,
+            "rate": 100,
+            "hitCI": {
+              "lo": 20.7,
+              "hi": 100
+            },
+            "roi": 136,
+            "se": 0,
+            "z": null,
+            "avgOdds": 2.36,
+            "breakEven": 42.4
+          }
+        ],
+        "oddsBucket": [
+          {
+            "key": "4.00-4.99",
+            "n": 5,
+            "hit": 2,
+            "rate": 40,
+            "hitCI": {
+              "lo": 11.8,
+              "hi": 76.9
+            },
+            "roi": 72,
+            "se": 105.8,
+            "z": 0.68,
+            "avgOdds": 4.31,
+            "breakEven": 23.2
+          },
+          {
+            "key": "3.00-3.99",
+            "n": 2,
+            "hit": 2,
+            "rate": 100,
+            "hitCI": {
+              "lo": 34.2,
+              "hi": 100
+            },
+            "roi": 255,
+            "se": 5,
+            "z": 51,
+            "avgOdds": 3.55,
+            "breakEven": 28.2
+          },
+          {
+            "key": "低于3.00",
+            "n": 6,
+            "hit": 4,
+            "rate": 66.7,
+            "hitCI": {
+              "lo": 30,
+              "hi": 90.3
+            },
+            "roi": 76,
+            "se": 56.2,
+            "z": 1.35,
+            "avgOdds": 2.69,
+            "breakEven": 37.2
+          },
+          {
+            "key": "5.00以上",
+            "n": 4,
+            "hit": 2,
+            "rate": 50,
+            "hitCI": {
+              "lo": 15,
+              "hi": 85
+            },
+            "roi": 156.3,
+            "se": 148,
+            "z": 1.06,
+            "avgOdds": 5.19,
+            "breakEven": 19.3
+          }
+        ],
+        "p365Bucket": [
+          {
+            "key": "70-79",
+            "n": 7,
+            "hit": 4,
+            "rate": 57.1,
+            "hitCI": {
+              "lo": 25,
+              "hi": 84.2
+            },
+            "roi": 124.3,
+            "se": 80.4,
+            "z": 1.55,
+            "avgOdds": 4.09,
+            "breakEven": 24.4
+          },
+          {
+            "key": "60-69",
+            "n": 6,
+            "hit": 4,
+            "rate": 66.7,
+            "hitCI": {
+              "lo": 30,
+              "hi": 90.3
+            },
+            "roi": 76,
+            "se": 56.2,
+            "z": 1.35,
+            "avgOdds": 2.69,
+            "breakEven": 37.2
+          },
+          {
+            "key": "80以上",
+            "n": 4,
+            "hit": 2,
+            "rate": 50,
+            "hitCI": {
+              "lo": 15,
+              "hi": 85
+            },
+            "roi": 156.3,
+            "se": 148,
+            "z": 1.06,
+            "avgOdds": 5.19,
+            "breakEven": 19.3
+          }
+        ],
+        "driftBucket": [
+          {
+            "key": "-2~0",
+            "n": 8,
+            "hit": 5,
+            "rate": 62.5,
+            "hitCI": {
+              "lo": 30.6,
+              "hi": 86.3
+            },
+            "roi": 136.4,
+            "se": 75.3,
+            "z": 1.81,
+            "avgOdds": 3.93,
+            "breakEven": 25.4
+          },
+          {
+            "key": "drift<-2",
+            "n": 4,
+            "hit": 2,
+            "rate": 50,
+            "hitCI": {
+              "lo": 15,
+              "hi": 85
+            },
+            "roi": 53.5,
+            "se": 90.3,
+            "z": 0.59,
+            "avgOdds": 3.85,
+            "breakEven": 26
+          },
+          {
+            "key": ">=0",
+            "n": 5,
+            "hit": 3,
+            "rate": 60,
+            "hitCI": {
+              "lo": 23.1,
+              "hi": 88.2
+            },
+            "roi": 129.2,
+            "se": 102.6,
+            "z": 1.26,
+            "avgOdds": 3.73,
+            "breakEven": 26.8
+          }
+        ]
+      },
+      "scenarios": [
+        {
+          "key": "当前生产S",
+          "shadow": false,
+          "n": 17,
+          "hit": 10,
+          "rate": 58.8,
+          "hitCI": {
+            "lo": 36,
+            "hi": 78.4
+          },
+          "roi": 114.8,
+          "se": 48.7,
+          "z": 2.36,
+          "avgOdds": 3.85,
+          "breakEven": 26
+        },
+        {
+          "key": "仅barca信号",
+          "shadow": true,
+          "n": 4,
+          "hit": 2,
+          "rate": 50,
+          "hitCI": {
+            "lo": 15,
+            "hi": 85
+          },
+          "roi": 53.5,
+          "se": 90.3,
+          "z": 0.59,
+          "avgOdds": 3.85,
+          "breakEven": 26
+        },
+        {
+          "key": "仅hot信号",
+          "shadow": true,
+          "n": 13,
+          "hit": 8,
+          "rate": 61.5,
+          "hitCI": {
+            "lo": 35.5,
+            "hi": 82.3
+          },
+          "roi": 133.6,
+          "se": 58.2,
+          "z": 2.3,
+          "avgOdds": 3.86,
+          "breakEven": 25.9
+        },
+        {
+          "key": "仅D盘eu源",
+          "shadow": true,
+          "n": 12,
+          "hit": 6,
+          "rate": 50,
+          "hitCI": {
+            "lo": 25.4,
+            "hi": 74.6
+          },
+          "roi": 84.2,
+          "se": 59.2,
+          "z": 1.42,
+          "avgOdds": 4.04,
+          "breakEven": 24.8
+        },
+        {
+          "key": "仅t7bb备源",
+          "shadow": true,
+          "n": 5,
+          "hit": 4,
+          "rate": 80,
+          "hitCI": {
+            "lo": 37.6,
+            "hi": 96.4
+          },
+          "roi": 188.2,
+          "se": 85.2,
+          "z": 2.21,
+          "avgOdds": 3.41,
+          "breakEven": 29.3
+        },
+        {
+          "key": "剔除5倍以上赔",
+          "shadow": true,
+          "n": 13,
+          "hit": 8,
+          "rate": 61.5,
+          "hitCI": {
+            "lo": 35.5,
+            "hi": 82.3
+          },
+          "roi": 102,
+          "se": 48.9,
+          "z": 2.08,
+          "avgOdds": 3.44,
+          "breakEven": 29.1
+        },
+        {
+          "key": "北单帧>=2",
+          "shadow": true,
+          "n": 17,
+          "hit": 10,
+          "rate": 58.8,
+          "hitCI": {
+            "lo": 36,
+            "hi": 78.4
+          },
+          "roi": 114.8,
+          "se": 48.7,
+          "z": 2.36,
+          "avgOdds": 3.85,
+          "breakEven": 26
+        },
+        {
+          "key": "p365>=70",
+          "shadow": true,
+          "n": 11,
+          "hit": 6,
+          "rate": 54.5,
+          "hitCI": {
+            "lo": 28,
+            "hi": 78.7
+          },
+          "roi": 135.9,
+          "se": 69.9,
+          "z": 1.94,
+          "avgOdds": 4.49,
+          "breakEven": 22.3
+        }
+      ],
+      "context": {
+        "Aonly": {
+          "n": 56,
+          "hit": 29,
+          "rate": 51.8,
+          "hitCI": {
+            "lo": 39,
+            "hi": 64.3
+          },
+          "roi": 44.5,
+          "se": 24.4,
+          "z": 1.82,
+          "avgOdds": 3.13,
+          "breakEven": 31.9
+        },
+        "N": {
+          "n": 41,
+          "hit": 12,
+          "rate": 29.3,
+          "hitCI": {
+            "lo": 17.6,
+            "hi": 44.5
+          },
+          "roi": -1.2,
+          "se": 26.5,
+          "z": -0.04,
+          "avgOdds": 3.57,
+          "breakEven": 28
+        },
+        "allSettled": {
+          "n": 91,
+          "hit": 51,
+          "rate": 56,
+          "hitCI": {
+            "lo": 45.8,
+            "hi": 65.8
+          },
+          "roi": 73.6,
+          "se": 19.9,
+          "z": 3.69,
+          "avgOdds": 3.29,
+          "breakEven": 30.4
+        }
+      },
+      "rows": [
+        {
+          "id": "2043079",
+          "day": "2026-11-28",
+          "name": "波士顿凯尔特人 vs 亚特兰大老鹰",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "drift": -1.57,
+          "p365": 76,
+          "bdWater": 2.18,
+          "n365": 3,
+          "nJc": 3,
+          "nBd": 42,
+          "pick": "away",
+          "odds": 4,
+          "result": "hit",
+          "ret": 3
+        },
+        {
+          "id": "2043034",
+          "day": "2026-11-25",
+          "name": "丹佛掘金 vs 达拉斯独行侠",
+          "tier": "强推",
+          "signal": "barca",
+          "src365": "D盘eu",
+          "drift": -2.19,
+          "p365": 72.6,
+          "bdWater": 1.85,
+          "n365": 11,
+          "nJc": 2,
+          "nBd": 59,
+          "pick": "away",
+          "odds": 3.5,
+          "result": "hit",
+          "ret": 2.5
+        },
+        {
+          "id": "2043206",
+          "day": "2026-12-02",
+          "name": "芝加哥公牛 vs 纽约尼克斯",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "t7bb",
+          "drift": 0.71,
+          "p365": 73.3,
+          "bdWater": 1.98,
+          "n365": 12,
+          "nJc": 4,
+          "nBd": 57,
+          "pick": "home",
+          "odds": 3.6,
+          "result": "hit",
+          "ret": 2.6
+        },
+        {
+          "id": "2043158",
+          "day": "2026-11-30",
+          "name": "纽约尼克斯 vs 亚特兰大老鹰",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "t7bb",
+          "drift": -1.62,
+          "p365": 65.9,
+          "bdWater": 2.2,
+          "n365": 2,
+          "nJc": 1,
+          "nBd": 45,
+          "pick": "away",
+          "odds": 2.95,
+          "result": "hit",
+          "ret": 1.95
+        },
+        {
+          "id": "2042955",
+          "day": "2026-11-22",
+          "name": "费城76人 vs 密尔沃基雄鹿",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "drift": -0.87,
+          "p365": 82.5,
+          "bdWater": 1.9,
+          "n365": 3,
+          "nJc": 3,
+          "nBd": 24,
+          "pick": "away",
+          "odds": 5.5,
+          "result": "miss",
+          "ret": -1
+        },
+        {
+          "id": "2043217",
+          "day": "2026-12-03",
+          "name": "俄克拉荷马城雷霆 vs 布鲁克林篮网",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "drift": -0.87,
+          "p365": 80.9,
+          "bdWater": 2.16,
+          "n365": 5,
+          "nJc": 1,
+          "nBd": 57,
+          "pick": "away",
+          "odds": 5,
+          "result": "hit",
+          "ret": 4
+        },
+        {
+          "id": "2043142",
+          "day": "2026-11-29",
+          "name": "密尔沃基雄鹿 vs 俄克拉荷马城雷霆",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "t7bb",
+          "drift": 2.26,
+          "p365": 84,
+          "bdWater": 1.89,
+          "n365": 6,
+          "nJc": 3,
+          "nBd": 60,
+          "pick": "home",
+          "odds": 5.25,
+          "result": "hit",
+          "ret": 4.25
+        },
+        {
+          "id": "2042987",
+          "day": "2026-11-24",
+          "name": "明尼苏达森林狼 vs 布鲁克林篮网",
+          "tier": "强推",
+          "signal": "barca",
+          "src365": "D盘eu",
+          "drift": -3.13,
+          "p365": 80.9,
+          "bdWater": 2.04,
+          "n365": 10,
+          "nJc": 1,
+          "nBd": 45,
+          "pick": "away",
+          "odds": 5,
+          "result": "miss",
+          "ret": -1
+        },
+        {
+          "id": "2042986",
+          "day": "2026-11-24",
+          "name": "多伦多猛龙 vs 密尔沃基雄鹿",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "drift": -0.66,
+          "p365": 79.2,
+          "bdWater": 2.17,
+          "n365": 16,
+          "nJc": 1,
+          "nBd": 39,
+          "pick": "away",
+          "odds": 4.6,
+          "result": "hit",
+          "ret": 3.6
+        },
+        {
+          "id": "2042980",
+          "day": "2026-11-23",
+          "name": "芝加哥公牛 vs 丹佛掘金",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "drift": 2.18,
+          "p365": 77.6,
+          "bdWater": 1.8,
+          "n365": 6,
+          "nJc": 3,
+          "nBd": 50,
+          "pick": "home",
+          "odds": 4.3,
+          "result": "miss",
+          "ret": -1
+        },
+        {
+          "id": "2043084",
+          "day": "2026-11-28",
+          "name": "犹他爵士 vs 丹佛掘金",
+          "tier": "强推",
+          "signal": "barca",
+          "src365": "D盘eu",
+          "drift": -2.25,
+          "p365": 77.4,
+          "bdWater": 2.12,
+          "n365": 8,
+          "nJc": 2,
+          "nBd": 41,
+          "pick": "home",
+          "odds": 4.25,
+          "result": "miss",
+          "ret": -1
+        },
+        {
+          "id": "2043033",
+          "day": "2026-11-25",
+          "name": "华盛顿奇才 vs 波士顿凯尔特人",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "drift": -0.7,
+          "p365": 78.2,
+          "bdWater": 2.12,
+          "n365": 5,
+          "nJc": 2,
+          "nBd": 57,
+          "pick": "home",
+          "odds": 4.4,
+          "result": "miss",
+          "ret": -1
+        },
+        {
+          "id": "2042963",
+          "day": "2026-11-22",
+          "name": "明尼苏达森林狼 vs 孟菲斯灰熊",
+          "tier": "精选",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "drift": 1.09,
+          "p365": 67,
+          "bdWater": 1.85,
+          "n365": 4,
+          "nJc": 3,
+          "nBd": 36,
+          "pick": "away",
+          "odds": 2.9,
+          "result": "miss",
+          "ret": -1
+        },
+        {
+          "id": "2043155",
+          "day": "2026-11-30",
+          "name": "圣安东尼奥马刺 vs 波士顿凯尔特人",
+          "tier": "精选",
+          "signal": "hot",
+          "src365": "t7bb",
+          "drift": -0.33,
+          "p365": 63.5,
+          "bdWater": 1.93,
+          "n365": 3,
+          "nJc": 2,
+          "nBd": 45,
+          "pick": "away",
+          "odds": 2.65,
+          "result": "miss",
+          "ret": -1
+        },
+        {
+          "id": "2043209",
+          "day": "2026-12-02",
+          "name": "金州勇士 vs 犹他爵士",
+          "tier": "精选",
+          "signal": "hot",
+          "src365": "t7bb",
+          "drift": 2.65,
+          "p365": 63.2,
+          "bdWater": 2.14,
+          "n365": 5,
+          "nJc": 2,
+          "nBd": 61,
+          "pick": "away",
+          "odds": 2.61,
+          "result": "hit",
+          "ret": 1.61
+        },
+        {
+          "id": "2042978",
+          "day": "2026-11-23",
+          "name": "华盛顿奇才 vs 奥兰多魔术",
+          "tier": "精选",
+          "signal": "barca",
+          "src365": "D盘eu",
+          "drift": -2.97,
+          "p365": 63.6,
+          "bdWater": 2.07,
+          "n365": 6,
+          "nJc": 2,
+          "nBd": 44,
+          "pick": "home",
+          "odds": 2.64,
+          "result": "hit",
+          "ret": 1.64
+        },
+        {
+          "id": "2043075",
+          "day": "2026-11-28",
+          "name": "纽约尼克斯 vs 迈阿密热火",
+          "tier": "优选",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "drift": -1.59,
+          "p365": 59.3,
+          "bdWater": 2.1,
+          "n365": 5,
+          "nJc": 1,
+          "nBd": 48,
+          "pick": "away",
+          "odds": 2.36,
+          "result": "hit",
+          "ret": 1.36
+        }
+      ],
+      "honest": "S级 n=17，命中率 Wilson 95%CI 36~78.4%；ROI 按日整簇95%CI 40.6~203.3%。t7bb为备源、北单sfgg为让分参考，全部切片均为样本内描述，不构成新阈值或投注建议；方向仍由v13决定，零漂移。"
+    },
+    "sReplay": {
+      "version": "basket_s_replay_v1_20261204",
+      "summary": {
+        "sTotal": 19,
+        "settled": 17,
+        "hit": 10,
+        "miss": 7,
+        "hardIssueRows": 0,
+        "hardIssueCodes": {},
+        "warningRows": 7,
+        "warningCodes": {
+          "临盘帧缺口162分钟": 1,
+          "临盘帧缺口290分钟": 1,
+          "临盘帧缺口135分钟": 1,
+          "临盘帧缺口1054分钟": 1,
+          "临盘帧缺口170分钟": 1,
+          "临盘帧缺口235分钟": 2
+        },
+        "hitMech": {
+          "高热站对面兑现": 8,
+          "巴萨信号兑现": 2
+        },
+        "missMech": {
+          "未中·高热站对面失效(强队真赢)": 3,
+          "未中·巴萨信号失效(强队真赢)": 2,
+          "未中·北单水位临界1.80~1.90": 2
+        },
+        "pending": [
+          "2043230",
+          "2043039"
+        ],
+        "frameCoverage": {
+          "jc": 19,
+          "eu": 15,
+          "bd": 19,
+          "t7": 19
+        },
+        "honest": "复盘只诊断：①数据/配对错可修正；②方向判错不得回刷历史命中率，也不能事后改阈值。D盘eu/bd逐帧在采集器标 analysisEligible=false，属近似参考；北单sfgg为让分盘，不冒充第三独赢源。"
+      },
+      "rows": [
+        {
+          "id": "2043079",
+          "day": "2026-11-28",
+          "name": "波士顿凯尔特人 vs 亚特兰大老鹰",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 3,
+            "eu": 3,
+            "bd": 42,
+            "t7": 5
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-27T16:04:59+08:00",
+              "home": 1.16,
+              "away": 3.15,
+              "strongP": 73.09,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-28T06:17:44+08:00",
+              "home": 1.26,
+              "away": 4,
+              "strongP": 76.05,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-28T05:16:55+08:00",
+              "home": 2.18,
+              "away": 1.84,
+              "line": -9.5,
+              "strongWater": 2.18,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-28T08:30:01+08:00",
+              "home": 1.26,
+              "away": 4,
+              "strongP": 76.05
+            },
+            "pOpen": 77.62,
+            "pClose": 76.05,
+            "drift": -1.57,
+            "devJc": -2.96,
+            "gapMin": 162
+          },
+          "product": {
+            "p365close": 76.04562737642586,
+            "drift365": -1.57,
+            "bdWater": 2.18,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 4,
+            "mnlWin": "hit",
+            "mnlResult": "away",
+            "score": "86-87"
+          },
+          "authority": {
+            "verified": true,
+            "result": "away",
+            "score": "86-87",
+            "src": "ESPN NBA scoreboard event=401909330 date=2026-11-28T01:00Z 亚特兰大老鹰87@波士顿凯尔特人86 | calc:86-87 → away"
+          },
+          "hardIssues": [],
+          "warnings": [
+            "临盘帧缺口162分钟"
+          ],
+          "mech": "高热站对面兑现"
+        },
+        {
+          "id": "2043034",
+          "day": "2026-11-25",
+          "name": "丹佛掘金 vs 达拉斯独行侠",
+          "tier": "强推",
+          "signal": "barca",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 2,
+            "eu": 11,
+            "bd": 59,
+            "t7": 3
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-24T20:34:20+08:00",
+              "home": 1.12,
+              "away": 3.5,
+              "strongP": 75.76,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-25T06:10:12+08:00",
+              "home": 1.32,
+              "away": 3.5,
+              "strongP": 72.61,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-25T10:48:33+08:00",
+              "home": 1.85,
+              "away": 2.17,
+              "line": -8.5,
+              "strongWater": 1.85,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-25T00:05:02+08:00",
+              "home": 1.32,
+              "away": 3.5,
+              "strongP": 72.61
+            },
+            "pOpen": 74.8,
+            "pClose": 72.61,
+            "drift": -2.19,
+            "devJc": 3.15,
+            "gapMin": 290
+          },
+          "product": {
+            "p365close": 72.61410788381743,
+            "drift365": -2.19,
+            "bdWater": 1.85,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 3.5,
+            "mnlWin": "hit",
+            "mnlResult": "away",
+            "score": "101-120"
+          },
+          "authority": {
+            "verified": true,
+            "result": "away",
+            "score": "101-120",
+            "src": "ESPN NBA scoreboard event=401909316 date=2026-11-25T03:00Z 达拉斯独行侠120@丹佛掘金101 | calc:101-120 → away"
+          },
+          "hardIssues": [],
+          "warnings": [
+            "临盘帧缺口290分钟"
+          ],
+          "mech": "巴萨信号兑现"
+        },
+        {
+          "id": "2043206",
+          "day": "2026-12-02",
+          "name": "芝加哥公牛 vs 纽约尼克斯",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "t7bb",
+          "frames": {
+            "jc": 4,
+            "eu": 1,
+            "bd": 57,
+            "t7": 12
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-12-01T21:37:11+08:00",
+              "home": 3.5,
+              "away": 1.12,
+              "strongP": 75.76,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-12-02T08:25:03+08:00",
+              "home": 3.6,
+              "away": 1.31,
+              "strongP": 73.32,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-12-02T05:43:48+08:00",
+              "home": 2.01,
+              "away": 1.98,
+              "line": 7.5,
+              "strongWater": 1.98,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-12-02T06:45:02+08:00",
+              "home": 3.6,
+              "away": 1.31,
+              "strongP": 73.32
+            },
+            "pOpen": 72.61,
+            "pClose": 73.32,
+            "drift": 0.71,
+            "devJc": 2.44,
+            "gapMin": 135
+          },
+          "product": {
+            "p365close": 73.31975560081467,
+            "drift365": 0.71,
+            "bdWater": 1.98,
+            "pick": "home",
+            "heatFade": true,
+            "odds": 3.6,
+            "mnlWin": "hit",
+            "mnlResult": "home",
+            "score": "121-117"
+          },
+          "authority": {
+            "verified": true,
+            "result": "home",
+            "score": "121-117",
+            "src": "球探完场比分 results_t7 sid=728399 芝加哥公牛-纽约尼克斯 121-117 | 队名严格配对(日期±2天/开赛±18h) | calc:121-117 → home"
+          },
+          "hardIssues": [],
+          "warnings": [
+            "临盘帧缺口135分钟"
+          ],
+          "mech": "高热站对面兑现"
+        },
+        {
+          "id": "2043158",
+          "day": "2026-11-30",
+          "name": "纽约尼克斯 vs 亚特兰大老鹰",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "t7bb",
+          "frames": {
+            "jc": 1,
+            "eu": 0,
+            "bd": 45,
+            "t7": 2
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-29T16:40:21+08:00",
+              "home": 1.22,
+              "away": 2.78,
+              "strongP": 69.5,
+              "eligible": true
+            },
+            "euLast": null,
+            "bdLast": {
+              "iso": "2026-11-30T05:36:06+08:00",
+              "home": 2.2,
+              "away": 1.83,
+              "line": -6.5,
+              "strongWater": 2.2,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-30T06:55:01+08:00",
+              "home": 1.45,
+              "away": 2.8,
+              "strongP": 65.88
+            },
+            "pOpen": 67.51,
+            "pClose": 65.88,
+            "drift": -1.63,
+            "devJc": 3.62,
+            "gapMin": 5
+          },
+          "product": {
+            "p365close": 65.88235294117646,
+            "drift365": -1.62,
+            "bdWater": 2.2,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 2.95,
+            "mnlWin": "hit",
+            "mnlResult": "away",
+            "score": "108-132"
+          },
+          "authority": {
+            "verified": true,
+            "result": "away",
+            "score": "108-132",
+            "src": "ESPN NBA scoreboard event=401910056 date=2026-11-29T23:00Z 亚特兰大老鹰132@纽约尼克斯108 | calc:108-132 → away"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "高热站对面兑现"
+        },
+        {
+          "id": "2042955",
+          "day": "2026-11-22",
+          "name": "费城76人 vs 密尔沃基雄鹿",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 3,
+            "eu": 3,
+            "bd": 24,
+            "t7": 3
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-21T19:29:18+08:00",
+              "home": 1.02,
+              "away": 5.05,
+              "strongP": 83.2,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-22T01:48:56+08:00",
+              "home": 1.17,
+              "away": 5.5,
+              "strongP": 82.46,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-22T01:33:49+08:00",
+              "home": 1.9,
+              "away": 2.1,
+              "line": -11.5,
+              "strongWater": 1.9,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-22T01:40:02+08:00",
+              "home": 1.15,
+              "away": 5.75,
+              "strongP": 83.33
+            },
+            "pOpen": 83.33,
+            "pClose": 82.46,
+            "drift": -0.87,
+            "devJc": 0.74,
+            "gapMin": 11
+          },
+          "product": {
+            "p365close": 82.45877061469264,
+            "drift365": -0.87,
+            "bdWater": 1.9,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 5.5,
+            "mnlWin": "miss",
+            "mnlResult": "home",
+            "score": "132-129"
+          },
+          "authority": {
+            "verified": true,
+            "result": "home",
+            "score": "132-129",
+            "src": "ESPN NBA scoreboard event=401910023 date=2026-11-21T18:00Z 密尔沃基雄鹿129@费城76人132 | calc:132-129 → home"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "未中·高热站对面失效(强队真赢)"
+        },
+        {
+          "id": "2043217",
+          "day": "2026-12-03",
+          "name": "俄克拉荷马城雷霆 vs 布鲁克林篮网",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 1,
+            "eu": 5,
+            "bd": 57,
+            "t7": 5
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-12-02T11:13:20+08:00",
+              "home": 1.03,
+              "away": 4.8,
+              "strongP": 82.33,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-12-03T08:47:01+08:00",
+              "home": 1.18,
+              "away": 5,
+              "strongP": 80.91,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-12-03T05:55:31+08:00",
+              "home": 2.16,
+              "away": 1.85,
+              "line": -11.5,
+              "strongWater": 2.16,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-12-03T08:40:01+08:00",
+              "home": 1.18,
+              "away": 5,
+              "strongP": 80.91
+            },
+            "pOpen": 81.78,
+            "pClose": 80.91,
+            "drift": -0.87,
+            "devJc": 1.42,
+            "gapMin": 13
+          },
+          "product": {
+            "p365close": 80.9061488673139,
+            "drift365": -0.87,
+            "bdWater": 2.16,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 5,
+            "mnlWin": "hit",
+            "mnlResult": "away",
+            "score": "97-103"
+          },
+          "authority": {
+            "verified": true,
+            "result": "away",
+            "score": "97-103",
+            "src": "球探完场比分 results_t7 sid=729006 俄克拉荷马城雷霆-布鲁克林篮网 97-103 | 队名严格配对(日期±2天/开赛±18h) | calc:97-103 → away"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "高热站对面兑现"
+        },
+        {
+          "id": "2043142",
+          "day": "2026-11-29",
+          "name": "密尔沃基雄鹿 vs 俄克拉荷马城雷霆",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "t7bb",
+          "frames": {
+            "jc": 3,
+            "eu": 0,
+            "bd": 60,
+            "t7": 6
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-28T19:26:40+08:00",
+              "home": 4.6,
+              "away": 1.04,
+              "strongP": 81.56,
+              "eligible": true
+            },
+            "euLast": null,
+            "bdLast": {
+              "iso": "2026-11-29T05:46:56+08:00",
+              "home": 2.12,
+              "away": 1.89,
+              "line": 11.5,
+              "strongWater": 1.89,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-29T08:55:02+08:00",
+              "home": 6,
+              "away": 1.14,
+              "strongP": 84.03
+            },
+            "pOpen": 81.78,
+            "pClose": 84.03,
+            "drift": 2.25,
+            "devJc": -2.47,
+            "gapMin": 5
+          },
+          "product": {
+            "p365close": 84.03361344537814,
+            "drift365": 2.26,
+            "bdWater": 1.89,
+            "pick": "home",
+            "heatFade": true,
+            "odds": 5.25,
+            "mnlWin": "hit",
+            "mnlResult": "home",
+            "score": "119-111"
+          },
+          "authority": {
+            "verified": true,
+            "result": "home",
+            "score": "119-111",
+            "src": "ESPN NBA scoreboard event=401910049 date=2026-11-29T01:00Z 俄克拉荷马城雷霆111@密尔沃基雄鹿119 | calc:119-111 → home"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "高热站对面兑现"
+        },
+        {
+          "id": "2042987",
+          "day": "2026-11-24",
+          "name": "明尼苏达森林狼 vs 布鲁克林篮网",
+          "tier": "强推",
+          "signal": "barca",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 1,
+            "eu": 10,
+            "bd": 45,
+            "t7": 1
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-23T11:03:19+08:00",
+              "home": 1.02,
+              "away": 5.05,
+              "strongP": 83.2,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-24T08:07:39+08:00",
+              "home": 1.18,
+              "away": 5,
+              "strongP": 80.91,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-24T05:46:07+08:00",
+              "home": 2.04,
+              "away": 1.96,
+              "line": -11.5,
+              "strongWater": 2.04,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-24T08:05:01+08:00",
+              "home": 1.18,
+              "away": 5,
+              "strongP": 80.91
+            },
+            "pOpen": 84.03,
+            "pClose": 80.91,
+            "drift": -3.12,
+            "devJc": 2.29,
+            "gapMin": 22
+          },
+          "product": {
+            "p365close": 80.9061488673139,
+            "drift365": -3.13,
+            "bdWater": 2.04,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 5,
+            "mnlWin": "miss",
+            "mnlResult": "home",
+            "score": "142-116"
+          },
+          "authority": {
+            "verified": true,
+            "result": "home",
+            "score": "142-116",
+            "src": "ESPN NBA scoreboard event=401910040 date=2026-11-24T00:30Z 布鲁克林篮网116@明尼苏达森林狼142 | calc:142-116 → home"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "未中·巴萨信号失效(强队真赢)"
+        },
+        {
+          "id": "2043230",
+          "day": "2026-12-04",
+          "name": "迈阿密热火 vs 华盛顿奇才",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 1,
+            "eu": 3,
+            "bd": 49,
+            "t7": 2
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-12-03T11:17:39+08:00",
+              "home": 1.04,
+              "away": 4.6,
+              "strongP": 81.56,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-12-03T14:55:31+08:00",
+              "home": 1.21,
+              "away": 4.65,
+              "strongP": 79.35,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-12-04T01:28:52+08:00",
+              "home": 1.99,
+              "away": 2,
+              "line": -10.5,
+              "strongWater": 1.99,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-12-03T20:50:02+08:00",
+              "home": 1.21,
+              "away": 4.65,
+              "strongP": 79.35
+            },
+            "pOpen": 79.83,
+            "pClose": 79.35,
+            "drift": -0.48,
+            "devJc": 2.21,
+            "gapMin": 1054
+          },
+          "product": {
+            "p365close": 79.35153583617748,
+            "drift365": -0.48,
+            "bdWater": 1.99,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 4.65,
+            "mnlWin": null,
+            "mnlResult": null,
+            "score": null
+          },
+          "authority": {
+            "verified": false,
+            "result": null,
+            "score": null,
+            "src": null
+          },
+          "hardIssues": [],
+          "warnings": [
+            "临盘帧缺口1054分钟"
+          ],
+          "mech": "待结算"
+        },
+        {
+          "id": "2042986",
+          "day": "2026-11-24",
+          "name": "多伦多猛龙 vs 密尔沃基雄鹿",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 1,
+            "eu": 16,
+            "bd": 39,
+            "t7": 4
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-23T11:03:19+08:00",
+              "home": 1.08,
+              "away": 3.95,
+              "strongP": 78.53,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-24T08:07:38+08:00",
+              "home": 1.21,
+              "away": 4.6,
+              "strongP": 79.17,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-24T05:31:03+08:00",
+              "home": 2.17,
+              "away": 1.84,
+              "line": -10.5,
+              "strongWater": 2.17,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-24T08:25:01+08:00",
+              "home": 1.21,
+              "away": 4.6,
+              "strongP": 79.17
+            },
+            "pOpen": 79.83,
+            "pClose": 79.17,
+            "drift": -0.66,
+            "devJc": -0.64,
+            "gapMin": 22
+          },
+          "product": {
+            "p365close": 79.17383820998279,
+            "drift365": -0.66,
+            "bdWater": 2.17,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 4.6,
+            "mnlWin": "hit",
+            "mnlResult": "away",
+            "score": "111-116"
+          },
+          "authority": {
+            "verified": true,
+            "result": "away",
+            "score": "111-116",
+            "src": "ESPN NBA scoreboard event=401910039 date=2026-11-24T00:30Z 密尔沃基雄鹿116@多伦多猛龙111 | calc:111-116 → away"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "高热站对面兑现"
+        },
+        {
+          "id": "2042980",
+          "day": "2026-11-23",
+          "name": "芝加哥公牛 vs 丹佛掘金",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 3,
+            "eu": 6,
+            "bd": 50,
+            "t7": 7
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-22T19:53:00+08:00",
+              "home": 3.95,
+              "away": 1.08,
+              "strongP": 78.53,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-23T06:30:02+08:00",
+              "home": 4.3,
+              "away": 1.24,
+              "strongP": 77.62,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-23T05:59:36+08:00",
+              "home": 2.23,
+              "away": 1.8,
+              "line": 8.5,
+              "strongWater": 1.8,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-23T06:25:01+08:00",
+              "home": 4.4,
+              "away": 1.23,
+              "strongP": 78.15
+            },
+            "pOpen": 75.44,
+            "pClose": 77.62,
+            "drift": 2.18,
+            "devJc": 0.91,
+            "gapMin": 90
+          },
+          "product": {
+            "p365close": 77.61732851985559,
+            "drift365": 2.18,
+            "bdWater": 1.8,
+            "pick": "home",
+            "heatFade": true,
+            "odds": 4.3,
+            "mnlWin": "miss",
+            "mnlResult": "away",
+            "score": "145-151"
+          },
+          "authority": {
+            "verified": true,
+            "result": "away",
+            "score": "145-151",
+            "src": "ESPN NBA scoreboard event=401910032 date=2026-11-23T00:00Z 丹佛掘金151@芝加哥公牛145 | calc:145-151 → away"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "未中·北单水位临界1.80~1.90"
+        },
+        {
+          "id": "2043084",
+          "day": "2026-11-28",
+          "name": "犹他爵士 vs 丹佛掘金",
+          "tier": "强推",
+          "signal": "barca",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 2,
+            "eu": 8,
+            "bd": 41,
+            "t7": 3
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-27T21:25:58+08:00",
+              "home": 4.1,
+              "away": 1.07,
+              "strongP": 79.3,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-28T09:34:31+08:00",
+              "home": 4.25,
+              "away": 1.24,
+              "strongP": 77.41,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-28T10:19:47+08:00",
+              "home": 1.88,
+              "away": 2.12,
+              "line": 9.5,
+              "strongWater": 2.12,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-28T10:05:01+08:00",
+              "home": 4.25,
+              "away": 1.24,
+              "strongP": 77.41
+            },
+            "pOpen": 79.66,
+            "pClose": 77.41,
+            "drift": -2.25,
+            "devJc": 1.89,
+            "gapMin": 55
+          },
+          "product": {
+            "p365close": 77.41347905282332,
+            "drift365": -2.25,
+            "bdWater": 2.12,
+            "pick": "home",
+            "heatFade": true,
+            "odds": 4.25,
+            "mnlWin": "miss",
+            "mnlResult": "away",
+            "score": "107-120"
+          },
+          "authority": {
+            "verified": true,
+            "result": "away",
+            "score": "107-120",
+            "src": "ESPN NBA scoreboard event=401909334 date=2026-11-28T02:30Z 丹佛掘金120@犹他爵士107 | calc:107-120 → away"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "未中·巴萨信号失效(强队真赢)"
+        },
+        {
+          "id": "2043033",
+          "day": "2026-11-25",
+          "name": "华盛顿奇才 vs 波士顿凯尔特人",
+          "tier": "强推",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 2,
+            "eu": 5,
+            "bd": 57,
+            "t7": 4
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-24T14:38:46+08:00",
+              "home": 3.7,
+              "away": 1.1,
+              "strongP": 77.08,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-25T06:10:11+08:00",
+              "home": 4.4,
+              "away": 1.23,
+              "strongP": 78.15,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-25T05:55:07+08:00",
+              "home": 1.88,
+              "away": 2.12,
+              "line": 10.5,
+              "strongWater": 2.12,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-25T07:35:01+08:00",
+              "home": 4.5,
+              "away": 1.22,
+              "strongP": 78.67
+            },
+            "pOpen": 78.86,
+            "pClose": 78.15,
+            "drift": -0.71,
+            "devJc": -1.07,
+            "gapMin": 170
+          },
+          "product": {
+            "p365close": 78.15275310834814,
+            "drift365": -0.7,
+            "bdWater": 2.12,
+            "pick": "home",
+            "heatFade": true,
+            "odds": 4.4,
+            "mnlWin": "miss",
+            "mnlResult": "away",
+            "score": "116-131"
+          },
+          "authority": {
+            "verified": true,
+            "result": "away",
+            "score": "116-131",
+            "src": "ESPN NBA scoreboard event=401909315 date=2026-11-25T01:00Z 波士顿凯尔特人131@华盛顿奇才116 | calc:116-131 → away"
+          },
+          "hardIssues": [],
+          "warnings": [
+            "临盘帧缺口170分钟"
+          ],
+          "mech": "未中·高热站对面失效(强队真赢)"
+        },
+        {
+          "id": "2042963",
+          "day": "2026-11-22",
+          "name": "明尼苏达森林狼 vs 孟菲斯灰熊",
+          "tier": "精选",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 3,
+            "eu": 4,
+            "bd": 36,
+            "t7": 5
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-21T17:43:38+08:00",
+              "home": 1.33,
+              "away": 2.34,
+              "strongP": 63.76,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-22T05:05:30+08:00",
+              "home": 1.43,
+              "away": 2.9,
+              "strongP": 66.97,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-22T05:35:43+08:00",
+              "home": 1.85,
+              "away": 2.17,
+              "line": -5.5,
+              "strongWater": 1.85,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-22T08:35:02+08:00",
+              "home": 1.43,
+              "away": 2.85,
+              "strongP": 66.59
+            },
+            "pOpen": 65.88,
+            "pClose": 66.97,
+            "drift": 1.09,
+            "devJc": -3.21,
+            "gapMin": 235
+          },
+          "product": {
+            "p365close": 66.97459584295612,
+            "drift365": 1.09,
+            "bdWater": 1.85,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 2.9,
+            "mnlWin": "miss",
+            "mnlResult": "home",
+            "score": "104-95"
+          },
+          "authority": {
+            "verified": true,
+            "result": "home",
+            "score": "104-95",
+            "src": "ESPN NBA scoreboard event=401910026 date=2026-11-22T01:00Z 孟菲斯灰熊95@明尼苏达森林狼104 | calc:104-95 → home"
+          },
+          "hardIssues": [],
+          "warnings": [
+            "临盘帧缺口235分钟"
+          ],
+          "mech": "未中·北单水位临界1.80~1.90"
+        },
+        {
+          "id": "2043155",
+          "day": "2026-11-30",
+          "name": "圣安东尼奥马刺 vs 波士顿凯尔特人",
+          "tier": "精选",
+          "signal": "hot",
+          "src365": "t7bb",
+          "frames": {
+            "jc": 2,
+            "eu": 0,
+            "bd": 45,
+            "t7": 3
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-29T17:25:54+08:00",
+              "home": 1.32,
+              "away": 2.37,
+              "strongP": 64.23,
+              "eligible": true
+            },
+            "euLast": null,
+            "bdLast": {
+              "iso": "2026-11-30T04:50:33+08:00",
+              "home": 1.93,
+              "away": 2.07,
+              "line": -5.5,
+              "strongWater": 1.93,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-30T01:05:01+08:00",
+              "home": 1.51,
+              "away": 2.63,
+              "strongP": 63.53
+            },
+            "pOpen": 63.86,
+            "pClose": 63.53,
+            "drift": -0.33,
+            "devJc": 0.7,
+            "gapMin": 235
+          },
+          "product": {
+            "p365close": 63.52657004830918,
+            "drift365": -0.33,
+            "bdWater": 1.93,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 2.65,
+            "mnlWin": "miss",
+            "mnlResult": "home",
+            "score": "126-105"
+          },
+          "authority": {
+            "verified": true,
+            "result": "home",
+            "score": "126-105",
+            "src": "ESPN NBA scoreboard event=401910052 date=2026-11-29T21:00Z 波士顿凯尔特人105@圣安东尼奥马刺126 | calc:126-105 → home"
+          },
+          "hardIssues": [],
+          "warnings": [
+            "临盘帧缺口235分钟"
+          ],
+          "mech": "未中·高热站对面失效(强队真赢)"
+        },
+        {
+          "id": "2043209",
+          "day": "2026-12-02",
+          "name": "金州勇士 vs 犹他爵士",
+          "tier": "精选",
+          "signal": "hot",
+          "src365": "t7bb",
+          "frames": {
+            "jc": 2,
+            "eu": 1,
+            "bd": 61,
+            "t7": 5
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-12-01T20:20:49+08:00",
+              "home": 1.4,
+              "away": 2.15,
+              "strongP": 60.56,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-12-02T08:25:04+08:00",
+              "home": 1.52,
+              "away": 2.61,
+              "strongP": 63.2,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-12-02T10:42:56+08:00",
+              "home": 2.14,
+              "away": 1.87,
+              "line": -4.5,
+              "strongWater": 2.14,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-12-02T10:55:01+08:00",
+              "home": 1.52,
+              "away": 2.61,
+              "strongP": 63.2
+            },
+            "pOpen": 60.55,
+            "pClose": 63.2,
+            "drift": 2.65,
+            "devJc": -2.64,
+            "gapMin": 5
+          },
+          "product": {
+            "p365close": 63.19612590799031,
+            "drift365": 2.65,
+            "bdWater": 2.14,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 2.61,
+            "mnlWin": "hit",
+            "mnlResult": "away",
+            "score": "78-84"
+          },
+          "authority": {
+            "verified": true,
+            "result": "away",
+            "score": "78-84",
+            "src": "球探完场比分 results_t7 sid=729003 金州勇士-犹他爵士 78-84 | 队名严格配对(日期±2天/开赛±18h) | calc:78-84 → away"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "高热站对面兑现"
+        },
+        {
+          "id": "2042978",
+          "day": "2026-11-23",
+          "name": "华盛顿奇才 vs 奥兰多魔术",
+          "tier": "精选",
+          "signal": "barca",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 2,
+            "eu": 6,
+            "bd": 44,
+            "t7": 3
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-22T18:20:54+08:00",
+              "home": 2.13,
+              "away": 1.41,
+              "strongP": 60.17,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-23T06:30:01+08:00",
+              "home": 2.64,
+              "away": 1.51,
+              "strongP": 63.61,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-23T05:59:36+08:00",
+              "home": 1.93,
+              "away": 2.07,
+              "line": 5.5,
+              "strongWater": 2.07,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-23T07:50:01+08:00",
+              "home": 2.65,
+              "away": 1.5,
+              "strongP": 63.86
+            },
+            "pOpen": 66.59,
+            "pClose": 63.61,
+            "drift": -2.98,
+            "devJc": -3.44,
+            "gapMin": 90
+          },
+          "product": {
+            "p365close": 63.61445783132531,
+            "drift365": -2.97,
+            "bdWater": 2.07,
+            "pick": "home",
+            "heatFade": true,
+            "odds": 2.64,
+            "mnlWin": "hit",
+            "mnlResult": "home",
+            "score": "116-96"
+          },
+          "authority": {
+            "verified": true,
+            "result": "home",
+            "score": "116-96",
+            "src": "ESPN NBA scoreboard event=401910031 date=2026-11-23T00:00Z 奥兰多魔术96@华盛顿奇才116 | calc:116-96 → home"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "巴萨信号兑现"
+        },
+        {
+          "id": "2043075",
+          "day": "2026-11-28",
+          "name": "纽约尼克斯 vs 迈阿密热火",
+          "tier": "优选",
+          "signal": "hot",
+          "src365": "D盘eu",
+          "frames": {
+            "jc": 1,
+            "eu": 5,
+            "bd": 48,
+            "t7": 3
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-27T11:16:48+08:00",
+              "home": 1.4,
+              "away": 2.15,
+              "strongP": 60.56,
+              "eligible": true
+            },
+            "euLast": {
+              "iso": "2026-11-28T07:33:16+08:00",
+              "home": 1.62,
+              "away": 2.36,
+              "strongP": 59.3,
+              "eligible": false
+            },
+            "bdLast": {
+              "iso": "2026-11-28T05:47:14+08:00",
+              "home": 2.1,
+              "away": 1.9,
+              "line": -3.5,
+              "strongWater": 2.1,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-28T07:20:01+08:00",
+              "home": 1.67,
+              "away": 2.25,
+              "strongP": 57.4
+            },
+            "pOpen": 60.89,
+            "pClose": 59.3,
+            "drift": -1.59,
+            "devJc": 1.26,
+            "gapMin": 27
+          },
+          "product": {
+            "p365close": 59.29648241206029,
+            "drift365": -1.59,
+            "bdWater": 2.1,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 2.36,
+            "mnlWin": "hit",
+            "mnlResult": "away",
+            "score": "105-108"
+          },
+          "authority": {
+            "verified": true,
+            "result": "away",
+            "score": "105-108",
+            "src": "ESPN NBA scoreboard event=401909326 date=2026-11-28T00:00Z 迈阿密热火108@纽约尼克斯105 | calc:105-108 → away"
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "高热站对面兑现"
+        },
+        {
+          "id": "2043039",
+          "day": "2026-11-26",
+          "name": "纽约尼克斯 vs 克利夫兰骑士",
+          "tier": "优选",
+          "signal": "hot",
+          "src365": "t7bb",
+          "frames": {
+            "jc": 2,
+            "eu": 0,
+            "bd": 43,
+            "t7": 9
+          },
+          "raw": {
+            "jcLast": {
+              "iso": "2026-11-25T14:21:30+08:00",
+              "home": 1.48,
+              "away": 1.99,
+              "strongP": 57.35,
+              "eligible": true
+            },
+            "euLast": null,
+            "bdLast": {
+              "iso": "2026-11-26T02:54:45+08:00",
+              "home": 1.92,
+              "away": 2.07,
+              "line": -3.5,
+              "strongWater": 1.92,
+              "eligible": false
+            },
+            "t7Last": {
+              "iso": "2026-11-26T08:20:01+08:00",
+              "home": 1.54,
+              "away": 2.54,
+              "strongP": 62.25
+            },
+            "pOpen": 58.12,
+            "pClose": 62.25,
+            "drift": 4.13,
+            "devJc": -4.9,
+            "gapMin": 10
+          },
+          "product": {
+            "p365close": 62.254901960784316,
+            "drift365": 4.13,
+            "bdWater": 1.92,
+            "pick": "away",
+            "heatFade": true,
+            "odds": 2.29,
+            "mnlWin": null,
+            "mnlResult": null,
+            "score": null
+          },
+          "authority": {
+            "verified": false,
+            "result": null,
+            "score": null,
+            "src": null
+          },
+          "hardIssues": [],
+          "warnings": [],
+          "mech": "待结算"
+        }
+      ]
+    },
     "mnlMain": {
       "n": 91,
       "hit": 51,
@@ -882,6 +3108,10 @@
       "ygBdWater": null,
       "ygP365Close": 76.49253731343283,
       "ygSrc365": "D盘eu",
+      "ygN365": 6,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 5.07,
       "bookAudit": {
         "tag": "等效赔率Δ0.03≤0.05·噪音区不解读(p6) / 极热76.5%：须核战意/首发，防真强队与诱盘混淆(p84) / 竞彩较365超买强队+5.1pt(p5)",
         "trend": "等效赔率Δ0.03≤0.05·噪音区不解读(p6)",
@@ -997,6 +3227,10 @@
       "ygBdWater": null,
       "ygP365Close": 72.61410788381743,
       "ygSrc365": "t7bb",
+      "ygN365": 7,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 5.91,
       "bookAudit": {
         "tag": "等效赔率升0.06/强方概率跌-3.4pt·降盘升水诱盘风险(p108) / 极热72.6%：须核战意/首发，防真强队与诱盘混淆(p84) / 竞彩较365超买强队+5.9pt(p5)",
         "trend": "等效赔率升0.06/强方概率跌-3.4pt·降盘升水诱盘风险(p108)",
@@ -1112,6 +3346,10 @@
       "ygBdWater": null,
       "ygP365Close": 73.73737373737373,
       "ygSrc365": "D盘eu",
+      "ygN365": 9,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 4.79,
       "bookAudit": {
         "tag": "等效赔率升0.06/强方概率跌-3.3pt·降盘升水诱盘风险(p108) / 极热73.7%：须核战意/首发，防真强队与诱盘混淆(p84) / 竞彩较365超买强队+4.8pt(p5)",
         "trend": "等效赔率升0.06/强方概率跌-3.3pt·降盘升水诱盘风险(p108)",
@@ -1227,6 +3465,10 @@
       "ygBdWater": null,
       "ygP365Close": 76.49253731343283,
       "ygSrc365": "t7bb",
+      "ygN365": 3,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 0.59,
       "bookAudit": {
         "tag": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6) / 极热76.5%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.6pt·无异常",
         "trend": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6)",
@@ -1342,6 +3584,10 @@
       "ygBdWater": null,
       "ygP365Close": 73.73737373737373,
       "ygSrc365": "D盘eu",
+      "ygN365": 4,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 2.7,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 极热73.7%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差2.7pt·无异常",
         "trend": "等效赔率Δ0.04≤0.05·噪音区不解读(p6)",
@@ -1457,6 +3703,10 @@
       "ygBdWater": null,
       "ygP365Close": 74.80314960629921,
       "ygSrc365": "t7bb",
+      "ygN365": 4,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 0.95,
       "bookAudit": {
         "tag": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6) / 极热74.8%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.9pt·无异常",
         "trend": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6)",
@@ -1572,6 +3822,10 @@
       "ygBdWater": 1.59,
       "ygP365Close": 74.14829659318637,
       "ygSrc365": "D盘eu",
+      "ygN365": 10,
+      "ygNJc": 2,
+      "ygNBd": 45,
+      "ygDevJc365": 5.08,
       "bookAudit": {
         "tag": "等效赔率Δ0.03≤0.05·噪音区不解读(p6) / 极热74.1%：须核战意/首发，防真强队与诱盘混淆(p84) / 竞彩较365超买强队+5.1pt(p5)",
         "trend": "等效赔率Δ0.03≤0.05·噪音区不解读(p6)",
@@ -1697,6 +3951,10 @@
       "ygBdWater": null,
       "ygP365Close": 74.85029940119759,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": -2.95,
       "bookAudit": {
         "tag": "等效赔率降-0.10/强方概率升5.3pt·标准变化(p76) / 极热74.9%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-3.0pt·无异常",
         "trend": "等效赔率降-0.10/强方概率升5.3pt·标准变化(p76)",
@@ -1812,6 +4070,10 @@
       "ygBdWater": 1.68,
       "ygP365Close": 76.04562737642586,
       "ygSrc365": "D盘eu",
+      "ygN365": 4,
+      "ygNJc": 2,
+      "ygNBd": 41,
+      "ygDevJc365": -0.29,
       "bookAudit": {
         "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 极热76.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-0.3pt·无异常",
         "trend": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6)",
@@ -1937,6 +4199,10 @@
       "ygBdWater": null,
       "ygP365Close": 71.42857142857143,
       "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 3.63,
       "bookAudit": {
         "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 极热71.4%：须核战意/首发，防真强队与诱盘混淆(p84) / 竞彩较365超买强队+3.6pt(p5)",
         "trend": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6)",
@@ -2052,6 +4318,10 @@
       "ygBdWater": 1.67,
       "ygP365Close": 74.14829659318637,
       "ygSrc365": "t7bb",
+      "ygN365": 3,
+      "ygNJc": 1,
+      "ygNBd": 61,
+      "ygDevJc365": 0.29,
       "bookAudit": {
         "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 极热74.1%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.3pt·无异常",
         "trend": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6)",
@@ -2177,6 +4447,10 @@
       "ygBdWater": 2.18,
       "ygP365Close": 76.04562737642586,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 42,
+      "ygDevJc365": -2.96,
       "bookAudit": {
         "tag": "等效赔率Δ0.03≤0.05·噪音区不解读(p6) / 极热76.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-3.0pt·无异常",
         "trend": "等效赔率Δ0.03≤0.05·噪音区不解读(p6)",
@@ -2302,6 +4576,10 @@
       "ygBdWater": null,
       "ygP365Close": 66.97459584295612,
       "ygSrc365": "t7bb",
+      "ygN365": 4,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": 7.46,
       "bookAudit": {
         "tag": "等效赔率升0.09/强方概率跌-4.5pt·降盘升水诱盘风险(p108) / 高热67.0%：资金超覆盖疑点(p20) / 竞彩较365超买强队+7.5pt(p5)",
         "trend": "等效赔率升0.09/强方概率跌-4.5pt·降盘升水诱盘风险(p108)",
@@ -2405,6 +4683,10 @@
       "ygBdWater": 1.85,
       "ygP365Close": 72.61410788381743,
       "ygSrc365": "D盘eu",
+      "ygN365": 11,
+      "ygNJc": 2,
+      "ygNBd": 59,
+      "ygDevJc365": 3.14,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 极热72.6%：须核战意/首发，防真强队与诱盘混淆(p84) / 竞彩较365超买强队+3.1pt(p5)",
         "trend": "等效赔率Δ0.04≤0.05·噪音区不解读(p6)",
@@ -2530,6 +4812,10 @@
       "ygBdWater": null,
       "ygP365Close": 70.02188183807439,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 1.23,
       "bookAudit": {
         "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 极热70.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差1.2pt·无异常",
         "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
@@ -2645,6 +4931,10 @@
       "ygBdWater": null,
       "ygP365Close": 70.49891540130152,
       "ygSrc365": "D盘eu",
+      "ygN365": 4,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 5.26,
       "bookAudit": {
         "tag": "等效赔率Δ0.02≤0.05·噪音区不解读(p6) / 极热70.5%：须核战意/首发，防真强队与诱盘混淆(p84) / 竞彩较365超买强队+5.3pt(p5)",
         "trend": "等效赔率Δ0.02≤0.05·噪音区不解读(p6)",
@@ -2748,6 +5038,10 @@
       "ygBdWater": 1.98,
       "ygP365Close": 73.31975560081467,
       "ygSrc365": "t7bb",
+      "ygN365": 12,
+      "ygNJc": 4,
+      "ygNBd": 57,
+      "ygDevJc365": 2.44,
       "bookAudit": {
         "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 极热73.3%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差2.4pt·无异常",
         "trend": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6)",
@@ -2873,6 +5167,10 @@
       "ygBdWater": null,
       "ygP365Close": 65.88235294117646,
       "ygSrc365": "t7bb",
+      "ygN365": 6,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 7.2,
       "bookAudit": {
         "tag": "等效赔率Δ0.05≤0.05·噪音区不解读(p6) / 高热65.9%：资金超覆盖疑点(p20) / 竞彩较365超买强队+7.2pt(p5)",
         "trend": "等效赔率Δ0.05≤0.05·噪音区不解读(p6)",
@@ -2988,6 +5286,10 @@
       "ygBdWater": null,
       "ygP365Close": 71.25603864734299,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6) / 极热71.3%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6)",
@@ -3103,6 +5405,10 @@
       "ygBdWater": null,
       "ygP365Close": 73.73737373737373,
       "ygSrc365": "D盘eu",
+      "ygN365": 4,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": -9.98,
       "bookAudit": {
         "tag": "等效赔率降-0.13/强方概率升6.2pt·标准变化(p76) / 极热73.7%：须核战意/首发，防真强队与诱盘混淆(p84) / 365较竞彩超买强队+10.0pt(p5)",
         "trend": "等效赔率降-0.13/强方概率升6.2pt·标准变化(p76)",
@@ -3218,6 +5524,10 @@
       "ygBdWater": null,
       "ygP365Close": 65.88235294117646,
       "ygSrc365": "t7bb",
+      "ygN365": 4,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 1.98,
       "bookAudit": {
         "tag": "等效赔率升0.11/强方概率跌-4.9pt·降盘升水诱盘风险(p108) / 高热65.9%：资金超覆盖疑点(p20) / 跨源偏差2.0pt·无异常",
         "trend": "等效赔率升0.11/强方概率跌-4.9pt·降盘升水诱盘风险(p108)",
@@ -3333,6 +5643,10 @@
       "ygBdWater": null,
       "ygP365Close": 65.01182033096927,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 10.75,
       "bookAudit": {
         "tag": "等效赔率升0.16/强方概率跌-7.6pt·降盘升水诱盘风险(p108) / 高热65.0%：资金超覆盖疑点(p20) / 竞彩较365超买强队+10.8pt(p5)",
         "trend": "等效赔率升0.16/强方概率跌-7.6pt·降盘升水诱盘风险(p108)",
@@ -3448,6 +5762,10 @@
       "ygBdWater": null,
       "ygP365Close": 65.01182033096927,
       "ygSrc365": "t7bb",
+      "ygN365": 6,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 6.24,
       "bookAudit": {
         "tag": "等效赔率升0.07/强方概率跌-3.0pt·降盘升水诱盘风险(p108) / 高热65.0%：资金超覆盖疑点(p20) / 竞彩较365超买强队+6.2pt(p5)",
         "trend": "等效赔率升0.07/强方概率跌-3.0pt·降盘升水诱盘风险(p108)",
@@ -3563,6 +5881,10 @@
       "ygBdWater": null,
       "ygP365Close": 69.5364238410596,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": -0.04,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 高热69.5%：资金超覆盖疑点(p20) / 跨源偏差-0.0pt·无异常",
         "trend": "等效赔率Δ0.04≤0.05·噪音区不解读(p6)",
@@ -3678,6 +6000,10 @@
       "ygBdWater": null,
       "ygP365Close": 70.04950495049506,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6) / 极热70.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6)",
@@ -3793,6 +6119,10 @@
       "ygBdWater": 1.59,
       "ygP365Close": 69.5364238410596,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 5,
+      "ygNBd": 34,
+      "ygDevJc365": 1.72,
       "bookAudit": {
         "tag": "等效赔率降-0.06/强方概率升2.6pt·标准变化(p76) / 高热69.5%：资金超覆盖疑点(p20) / 跨源偏差1.7pt·无异常",
         "trend": "等效赔率降-0.06/强方概率升2.6pt·标准变化(p76)",
@@ -3906,6 +6236,10 @@
       "ygBdWater": 1.58,
       "ygP365Close": 69.19642857142858,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 5,
+      "ygNBd": 35,
+      "ygDevJc365": 3.89,
       "bookAudit": {
         "tag": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6) / 高热69.2%：资金超覆盖疑点(p20) / 竞彩较365超买强队+3.9pt(p5)",
         "trend": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6)",
@@ -4019,6 +6353,10 @@
       "ygBdWater": null,
       "ygP365Close": 67.12962962962963,
       "ygSrc365": "t7bb",
+      "ygN365": 3,
+      "ygNJc": 7,
+      "ygNBd": 0,
+      "ygDevJc365": -0.38,
       "bookAudit": {
         "tag": "等效赔率Δ0.02≤0.05·噪音区不解读(p6) / 高热67.1%：资金超覆盖疑点(p20) / 跨源偏差-0.4pt·无异常",
         "trend": "等效赔率Δ0.02≤0.05·噪音区不解读(p6)",
@@ -4134,6 +6472,10 @@
       "ygBdWater": null,
       "ygP365Close": 63.275434243176164,
       "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 6.22,
       "bookAudit": {
         "tag": "等效赔率升0.07/强方概率跌-3.0pt·降盘升水诱盘风险(p108) / 高热63.3%：资金超覆盖疑点(p20) / 竞彩较365超买强队+6.2pt(p5)",
         "trend": "等效赔率升0.07/强方概率跌-3.0pt·降盘升水诱盘风险(p108)",
@@ -4249,6 +6591,10 @@
       "ygBdWater": null,
       "ygP365Close": 70.73170731707317,
       "ygSrc365": "jcOnly",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率降-0.07/强方概率升3.4pt·标准变化(p76) / 极热70.7%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率降-0.07/强方概率升3.4pt·标准变化(p76)",
@@ -4364,6 +6710,10 @@
       "ygBdWater": 1.67,
       "ygP365Close": 70.49891540130152,
       "ygSrc365": "t7bb",
+      "ygN365": 7,
+      "ygNJc": 4,
+      "ygNBd": 59,
+      "ygDevJc365": -4.27,
       "bookAudit": {
         "tag": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6) / 极热70.5%：须核战意/首发，防真强队与诱盘混淆(p84) / 365较竞彩超买强队+4.3pt(p5)",
         "trend": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6)",
@@ -4489,6 +6839,10 @@
       "ygBdWater": 1.75,
       "ygP365Close": 61.13861386138614,
       "ygSrc365": "t7bb",
+      "ygN365": 4,
+      "ygNJc": 4,
+      "ygNBd": 67,
+      "ygDevJc365": 10.12,
       "bookAudit": {
         "tag": "等效赔率升0.12/强方概率跌-4.7pt·降盘升水诱盘风险(p108) / 高热61.1%：资金超覆盖疑点(p20) / 竞彩较365超买强队+10.1pt(p5)",
         "trend": "等效赔率升0.12/强方概率跌-4.7pt·降盘升水诱盘风险(p108)",
@@ -4614,6 +6968,10 @@
       "ygBdWater": 1.65,
       "ygP365Close": 66.97459584295612,
       "ygSrc365": "D盘eu",
+      "ygN365": 6,
+      "ygNJc": 1,
+      "ygNBd": 47,
+      "ygDevJc365": 0.89,
       "bookAudit": {
         "tag": "等效赔率降-0.07/强方概率升3.1pt·标准变化(p76) / 高热67.0%：资金超覆盖疑点(p20) / 跨源偏差0.9pt·无异常",
         "trend": "等效赔率降-0.07/强方概率升3.1pt·标准变化(p76)",
@@ -4739,6 +7097,10 @@
       "ygBdWater": 2.2,
       "ygP365Close": 65.88235294117646,
       "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 1,
+      "ygNBd": 45,
+      "ygDevJc365": 3.62,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 高热65.9%：资金超覆盖疑点(p20) / 竞彩较365超买强队+3.6pt(p5)",
         "trend": "等效赔率Δ0.04≤0.05·噪音区不解读(p6)",
@@ -4864,6 +7226,10 @@
       "ygBdWater": null,
       "ygP365Close": 69.5,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 高热69.5%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ0.04≤0.05·噪音区不解读(p6)",
@@ -4979,6 +7345,10 @@
       "ygBdWater": null,
       "ygP365Close": 68.07511737089203,
       "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 0.86,
       "bookAudit": {
         "tag": "等效赔率降-0.11/强方概率升4.8pt·标准变化(p76) / 高热68.1%：资金超覆盖疑点(p20) / 跨源偏差0.9pt·无异常",
         "trend": "等效赔率降-0.11/强方概率升4.8pt·标准变化(p76)",
@@ -5094,6 +7464,10 @@
       "ygBdWater": null,
       "ygP365Close": 62.86407766990292,
       "ygSrc365": "t7bb",
+      "ygN365": 3,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 5,
       "bookAudit": {
         "tag": "等效赔率Δ0.03≤0.05·噪音区不解读(p6) / 高热62.9%：资金超覆盖疑点(p20) / 竞彩较365超买强队+5.0pt(p5)",
         "trend": "等效赔率Δ0.03≤0.05·噪音区不解读(p6)",
@@ -5209,6 +7583,10 @@
       "ygBdWater": null,
       "ygP365Close": 67.50572082379863,
       "ygSrc365": "D盘eu",
+      "ygN365": 4,
+      "ygNJc": 9,
+      "ygNBd": 0,
+      "ygDevJc365": -5.18,
       "bookAudit": {
         "tag": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6) / 高热67.5%：资金超覆盖疑点(p20) / 365较竞彩超买强队+5.2pt(p5)",
         "trend": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6)",
@@ -5317,6 +7695,10 @@
       "ygBdWater": 1.66,
       "ygP365Close": 63.85542168674698,
       "ygSrc365": "D盘eu",
+      "ygN365": 4,
+      "ygNJc": 3,
+      "ygNBd": 39,
+      "ygDevJc365": 5.64,
       "bookAudit": {
         "tag": "等效赔率Δ0.03≤0.05·噪音区不解读(p6) / 高热63.9%：资金超覆盖疑点(p20) / 竞彩较365超买强队+5.6pt(p5)",
         "trend": "等效赔率Δ0.03≤0.05·噪音区不解读(p6)",
@@ -5442,6 +7824,10 @@
       "ygBdWater": null,
       "ygP365Close": 88.72651356993737,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": -5.53,
       "bookAudit": {
         "tag": "等效赔率降-0.09/强方概率升6.3pt·标准变化(p76) / 极热88.7%：须核战意/首发，防真强队与诱盘混淆(p84) / 365较竞彩超买强队+5.5pt(p5)",
         "trend": "等效赔率降-0.09/强方概率升6.3pt·标准变化(p76)",
@@ -5557,6 +7943,10 @@
       "ygBdWater": null,
       "ygP365Close": 87.03481392557022,
       "ygSrc365": "t7bb",
+      "ygN365": 4,
+      "ygNJc": 10,
+      "ygNBd": 0,
+      "ygDevJc365": -8.51,
       "bookAudit": {
         "tag": "等效赔率升0.05/强方概率跌-4.0pt·降盘升水诱盘风险(p108) / 极热87.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 365较竞彩超买强队+8.5pt(p5)",
         "trend": "等效赔率升0.05/强方概率跌-4.0pt·降盘升水诱盘风险(p108)",
@@ -5672,6 +8062,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -5787,6 +8181,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -5902,6 +8300,10 @@
       "ygBdWater": null,
       "ygP365Close": 83.33333333333333,
       "ygSrc365": "D盘eu",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": -0.14,
       "bookAudit": {
         "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 极热83.3%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-0.1pt·无异常",
         "trend": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6)",
@@ -6005,6 +8407,10 @@
       "ygBdWater": null,
       "ygP365Close": 83.33333333333333,
       "ygSrc365": "t7bb",
+      "ygN365": 4,
+      "ygNJc": 5,
+      "ygNBd": 0,
+      "ygDevJc365": -1.84,
       "bookAudit": {
         "tag": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6) / 极热83.3%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-1.8pt·无异常",
         "trend": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6)",
@@ -6120,6 +8526,10 @@
       "ygBdWater": null,
       "ygP365Close": 77.61732851985559,
       "ygSrc365": "t7bb",
+      "ygN365": 3,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 2.42,
       "bookAudit": {
         "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 极热77.6%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差2.4pt·无异常",
         "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
@@ -6235,6 +8645,10 @@
       "ygBdWater": null,
       "ygP365Close": 77.06422018348623,
       "ygSrc365": "t7bb",
+      "ygN365": 4,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 1.46,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 极热77.1%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差1.5pt·无异常",
         "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
@@ -6350,6 +8764,10 @@
       "ygBdWater": 1.9,
       "ygP365Close": 82.45877061469264,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 24,
+      "ygDevJc365": 0.74,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 极热82.5%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.7pt·无异常",
         "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
@@ -6475,6 +8893,10 @@
       "ygBdWater": null,
       "ygP365Close": 75.75757575757576,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 极热75.8%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6)",
@@ -6590,6 +9012,10 @@
       "ygBdWater": 2.16,
       "ygP365Close": 80.9061488673139,
       "ygSrc365": "D盘eu",
+      "ygN365": 5,
+      "ygNJc": 1,
+      "ygNBd": 57,
+      "ygDevJc365": 1.43,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 极热80.9%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差1.4pt·无异常",
         "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
@@ -6715,6 +9141,10 @@
       "ygBdWater": 1.89,
       "ygP365Close": 84.03361344537814,
       "ygSrc365": "t7bb",
+      "ygN365": 6,
+      "ygNJc": 3,
+      "ygNBd": 60,
+      "ygDevJc365": -2.47,
       "bookAudit": {
         "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 极热84.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-2.5pt·无异常",
         "trend": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6)",
@@ -6840,6 +9270,10 @@
       "ygBdWater": 2.04,
       "ygP365Close": 80.9061488673139,
       "ygSrc365": "D盘eu",
+      "ygN365": 10,
+      "ygNJc": 1,
+      "ygNBd": 45,
+      "ygDevJc365": 2.29,
       "bookAudit": {
         "tag": "等效赔率Δ0.05≤0.05·噪音区不解读(p6) / 极热80.9%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差2.3pt·无异常",
         "trend": "等效赔率Δ0.05≤0.05·噪音区不解读(p6)",
@@ -6965,6 +9399,10 @@
       "ygBdWater": null,
       "ygP365Close": 76.33587786259541,
       "ygSrc365": "D盘eu",
+      "ygN365": 4,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": -2.53,
       "bookAudit": {
         "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 极热76.3%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-2.5pt·无异常",
         "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
@@ -7065,9 +9503,13 @@
       "ygSignal": "hot",
       "ygReason": "高热79.4%≥59·大热必死",
       "ygDrift365": -0.48,
-      "ygBdWater": 1.98,
+      "ygBdWater": 1.99,
       "ygP365Close": 79.35153583617748,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 1,
+      "ygNBd": 49,
+      "ygDevJc365": 2.21,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 极热79.4%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差2.2pt·无异常",
         "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
@@ -7080,7 +9522,7 @@
       "deep": true,
       "lineSpread": 2.2,
       "strongP": 79.4,
-      "blendP": 75.3,
+      "blendP": 75.2,
       "nSrc": 3,
       "agree": 3,
       "disagree": 0,
@@ -7096,8 +9538,8 @@
           "away": 4.65
         },
         "bd": {
-          "home": 1.98,
-          "away": 2.01,
+          "home": 1.99,
+          "away": 2,
           "line": "-10.5"
         }
       },
@@ -7137,7 +9579,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 50.4,
+          "homeP": 50.1,
           "hot": "home",
           "via": null
         }
@@ -7193,6 +9635,10 @@
       "ygBdWater": 2.17,
       "ygP365Close": 79.17383820998279,
       "ygSrc365": "D盘eu",
+      "ygN365": 16,
+      "ygNJc": 1,
+      "ygNBd": 39,
+      "ygDevJc365": -0.65,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 极热79.2%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-0.7pt·无异常",
         "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
@@ -7318,6 +9764,10 @@
       "ygBdWater": 1.8,
       "ygP365Close": 77.61732851985559,
       "ygSrc365": "D盘eu",
+      "ygN365": 6,
+      "ygNJc": 3,
+      "ygNBd": 50,
+      "ygDevJc365": 0.91,
       "bookAudit": {
         "tag": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6) / 极热77.6%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.9pt·无异常",
         "trend": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6)",
@@ -7443,6 +9893,10 @@
       "ygBdWater": null,
       "ygP365Close": 66.98564593301435,
       "ygSrc365": "t7bb",
+      "ygN365": 4,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 6.1,
       "bookAudit": {
         "tag": "等效赔率升0.15/强方概率跌-7.8pt·降盘升水诱盘风险(p108) / 高热67.0%：资金超覆盖疑点(p20) / 竞彩较365超买强队+6.1pt(p5)",
         "trend": "等效赔率升0.15/强方概率跌-7.8pt·降盘升水诱盘风险(p108)",
@@ -7558,6 +10012,10 @@
       "ygBdWater": 2.12,
       "ygP365Close": 77.41347905282332,
       "ygSrc365": "D盘eu",
+      "ygN365": 8,
+      "ygNJc": 2,
+      "ygNBd": 41,
+      "ygDevJc365": 1.89,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 极热77.4%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差1.9pt·无异常",
         "trend": "等效赔率Δ0.04≤0.05·噪音区不解读(p6)",
@@ -7683,6 +10141,10 @@
       "ygBdWater": 2.12,
       "ygP365Close": 78.15275310834814,
       "ygSrc365": "D盘eu",
+      "ygN365": 5,
+      "ygNJc": 2,
+      "ygNBd": 57,
+      "ygDevJc365": -1.07,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 极热78.2%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-1.1pt·无异常",
         "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
@@ -7808,6 +10270,10 @@
       "ygBdWater": null,
       "ygP365Close": 83.99366085578447,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 极热84.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6)",
@@ -7914,6 +10380,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -8020,6 +10490,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -8126,6 +10600,10 @@
       "ygBdWater": 1.83,
       "ygP365Close": 91.95402298850576,
       "ygSrc365": "D盘eu",
+      "ygN365": 6,
+      "ygNJc": 0,
+      "ygNBd": 34,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6) / 极热92.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差不可算",
         "trend": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6)",
@@ -8235,6 +10713,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -8341,6 +10823,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -8447,6 +10933,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -8553,6 +11043,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -8659,6 +11153,10 @@
       "ygBdWater": 2.05,
       "ygP365Close": 86.7224880382775,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 0,
+      "ygNBd": 33,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 极热86.7%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差不可算",
         "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
@@ -8765,6 +11263,10 @@
       "ygBdWater": null,
       "ygP365Close": 77.08333333333334,
       "ygSrc365": "jcOnly",
+      "ygN365": 4,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率降-0.07/强方概率升4.0pt·标准变化(p76) / 极热77.1%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率降-0.07/强方概率升4.0pt·标准变化(p76)",
@@ -8871,6 +11373,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -8986,6 +11492,10 @@
       "ygBdWater": null,
       "ygP365Close": 76.33587786259541,
       "ygSrc365": "D盘eu",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 1.46,
       "bookAudit": {
         "tag": "等效赔率Δ0.02≤0.05·噪音区不解读(p6) / 极热76.3%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差1.5pt·无异常",
         "trend": "等效赔率Δ0.02≤0.05·噪音区不解读(p6)",
@@ -9101,6 +11611,10 @@
       "ygBdWater": 1.74,
       "ygP365Close": 78.67132867132867,
       "ygSrc365": "D盘eu",
+      "ygN365": 5,
+      "ygNJc": 2,
+      "ygNBd": 47,
+      "ygDevJc365": -0.14,
       "bookAudit": {
         "tag": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6) / 极热78.7%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-0.1pt·无异常",
         "trend": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6)",
@@ -9226,6 +11740,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -9332,6 +11850,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -9438,6 +11960,10 @@
       "ygBdWater": null,
       "ygP365Close": 73.08584686774942,
       "ygSrc365": "jcOnly",
+      "ygN365": 6,
+      "ygNJc": 6,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率降-0.25/强方概率升11.1pt·标准变化(p76) / 极热73.1%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率降-0.25/强方概率升11.1pt·标准变化(p76)",
@@ -9544,6 +12070,10 @@
       "ygBdWater": null,
       "ygP365Close": 73.08584686774942,
       "ygSrc365": "jcOnly",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率降-0.07/强方概率升3.6pt·标准变化(p76) / 极热73.1%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率降-0.07/强方概率升3.6pt·标准变化(p76)",
@@ -9650,6 +12180,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -9756,6 +12290,10 @@
       "ygBdWater": null,
       "ygP365Close": 70.48458149779735,
       "ygSrc365": "D盘eu",
+      "ygN365": 2,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 3.32,
       "bookAudit": {
         "tag": "等效赔率Δ0.05≤0.05·噪音区不解读(p6) / 极热70.5%：须核战意/首发，防真强队与诱盘混淆(p84) / 竞彩较365超买强队+3.3pt(p5)",
         "trend": "等效赔率Δ0.05≤0.05·噪音区不解读(p6)",
@@ -9871,6 +12409,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -9977,6 +12519,10 @@
       "ygBdWater": null,
       "ygP365Close": 60.19900497512438,
       "ygSrc365": "t7bb",
+      "ygN365": 6,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 5.58,
       "bookAudit": {
         "tag": "等效赔率升0.10/强方概率跌-3.7pt·降盘升水诱盘风险(p108) / 高热60.2%：资金超覆盖疑点(p20) / 竞彩较365超买强队+5.6pt(p5)",
         "trend": "等效赔率升0.10/强方概率跌-3.7pt·降盘升水诱盘风险(p108)",
@@ -10092,6 +12638,10 @@
       "ygBdWater": null,
       "ygP365Close": 65.47619047619047,
       "ygSrc365": "t7bb",
+      "ygN365": 3,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": -1.72,
       "bookAudit": {
         "tag": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6) / 高热65.5%：资金超覆盖疑点(p20) / 跨源偏差-1.7pt·无异常",
         "trend": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6)",
@@ -10207,6 +12757,10 @@
       "ygBdWater": 1.53,
       "ygP365Close": 63.28502415458937,
       "ygSrc365": "D盘eu",
+      "ygN365": 15,
+      "ygNJc": 5,
+      "ygNBd": 48,
+      "ygDevJc365": 0.48,
       "bookAudit": {
         "tag": "等效赔率降-0.19/强方概率升6.8pt·标准变化(p76) / 高热63.3%：资金超覆盖疑点(p20) / 跨源偏差0.5pt·无异常",
         "trend": "等效赔率降-0.19/强方概率升6.8pt·标准变化(p76)",
@@ -10332,6 +12886,10 @@
       "ygBdWater": 1.85,
       "ygP365Close": 66.97459584295612,
       "ygSrc365": "D盘eu",
+      "ygN365": 4,
+      "ygNJc": 3,
+      "ygNBd": 36,
+      "ygDevJc365": -3.21,
       "bookAudit": {
         "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 高热67.0%：资金超覆盖疑点(p20) / 365较竞彩超买强队+3.2pt(p5)",
         "trend": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6)",
@@ -10457,6 +13015,10 @@
       "ygBdWater": null,
       "ygP365Close": 66.22691292875989,
       "ygSrc365": "jcOnly",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率降-0.09/强方概率升3.9pt·标准变化(p76) / 高热66.2%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率降-0.09/强方概率升3.9pt·标准变化(p76)",
@@ -10572,6 +13134,10 @@
       "ygBdWater": null,
       "ygP365Close": 64.19753086419753,
       "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 7,
+      "ygNBd": 0,
+      "ygDevJc365": -5.34,
       "bookAudit": {
         "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 高热64.2%：资金超覆盖疑点(p20) / 365较竞彩超买强队+5.3pt(p5)",
         "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
@@ -10687,6 +13253,10 @@
       "ygBdWater": 1.93,
       "ygP365Close": 63.52657004830918,
       "ygSrc365": "t7bb",
+      "ygN365": 3,
+      "ygNJc": 2,
+      "ygNBd": 45,
+      "ygDevJc365": 0.7,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 高热63.5%：资金超覆盖疑点(p20) / 跨源偏差0.7pt·无异常",
         "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
@@ -10812,6 +13382,10 @@
       "ygBdWater": null,
       "ygP365Close": 62.254901960784316,
       "ygSrc365": "t7bb",
+      "ygN365": 4,
+      "ygNJc": 5,
+      "ygNBd": 0,
+      "ygDevJc365": 2.99,
       "bookAudit": {
         "tag": "等效赔率降-0.09/强方概率升3.4pt·标准变化(p76) / 高热62.3%：资金超覆盖疑点(p20) / 跨源偏差3.0pt·无异常",
         "trend": "等效赔率降-0.09/强方概率升3.4pt·标准变化(p76)",
@@ -10927,6 +13501,10 @@
       "ygBdWater": null,
       "ygP365Close": 57.34870317002883,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率降-0.14/强方概率升4.3pt·标准变化(p76) / 低热57.3%：安全侧(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率降-0.14/强方概率升4.3pt·标准变化(p76)",
@@ -11035,6 +13613,10 @@
       "ygBdWater": null,
       "ygP365Close": 57.65306122448979,
       "ygSrc365": "D盘eu",
+      "ygN365": 17,
+      "ygNJc": 7,
+      "ygNBd": 0,
+      "ygDevJc365": 8.13,
       "bookAudit": {
         "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 低热57.7%：安全侧(p20) / 竞彩较365超买强队+8.1pt(p5)",
         "trend": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6)",
@@ -11150,6 +13732,10 @@
       "ygBdWater": 2.14,
       "ygP365Close": 63.19612590799031,
       "ygSrc365": "t7bb",
+      "ygN365": 5,
+      "ygNJc": 2,
+      "ygNBd": 61,
+      "ygDevJc365": -2.63,
       "bookAudit": {
         "tag": "等效赔率降-0.07/强方概率升2.6pt·标准变化(p76) / 高热63.2%：资金超覆盖疑点(p20) / 跨源偏差-2.6pt·无异常",
         "trend": "等效赔率降-0.07/强方概率升2.6pt·标准变化(p76)",
@@ -11275,6 +13861,10 @@
       "ygBdWater": null,
       "ygP365Close": 59.64912280701754,
       "ygSrc365": "D盘eu",
+      "ygN365": 6,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 2.3,
       "bookAudit": {
         "tag": "等效赔率升0.14/强方概率跌-5.4pt·降盘升水诱盘风险(p108) / 高热59.6%：资金超覆盖疑点(p20) / 跨源偏差2.3pt·无异常",
         "trend": "等效赔率升0.14/强方概率跌-5.4pt·降盘升水诱盘风险(p108)",
@@ -11390,6 +13980,10 @@
       "ygBdWater": 2.07,
       "ygP365Close": 63.61445783132531,
       "ygSrc365": "D盘eu",
+      "ygN365": 6,
+      "ygNJc": 2,
+      "ygNBd": 44,
+      "ygDevJc365": -3.44,
       "bookAudit": {
         "tag": "等效赔率升0.07/强方概率跌-3.0pt·降盘升水诱盘风险(p108) / 高热63.6%：资金超覆盖疑点(p20) / 365较竞彩超买强队+3.4pt(p5)",
         "trend": "等效赔率升0.07/强方概率跌-3.0pt·降盘升水诱盘风险(p108)",
@@ -11515,6 +14109,10 @@
       "ygBdWater": null,
       "ygP365Close": 52.60416666666667,
       "ygSrc365": "t7bb",
+      "ygN365": 8,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": 11.16,
       "bookAudit": {
         "tag": "等效赔率升0.18/强方概率跌-5.4pt·降盘升水诱盘风险(p108) / 低热52.6%：安全侧(p20) / 竞彩较365超买强队+11.2pt(p5)",
         "trend": "等效赔率升0.18/强方概率跌-5.4pt·降盘升水诱盘风险(p108)",
@@ -11630,6 +14228,10 @@
       "ygBdWater": 1.8,
       "ygP365Close": 58.015267175572525,
       "ygSrc365": "D盘eu",
+      "ygN365": 15,
+      "ygNJc": 5,
+      "ygNBd": 48,
+      "ygDevJc365": 7.77,
       "bookAudit": {
         "tag": "等效赔率Δ0.05≤0.05·噪音区不解读(p6) / 低热58.0%：安全侧(p20) / 竞彩较365超买强队+7.8pt(p5)",
         "trend": "等效赔率Δ0.05≤0.05·噪音区不解读(p6)",
@@ -11755,6 +14357,10 @@
       "ygBdWater": null,
       "ygP365Close": 69.5,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6) / 高热69.5%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6)",
@@ -11861,6 +14467,10 @@
       "ygBdWater": null,
       "ygP365Close": 68.93939393939394,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 高热68.9%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6)",
@@ -11967,6 +14577,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -12073,6 +14687,10 @@
       "ygBdWater": null,
       "ygP365Close": 66.22691292875989,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 高热66.2%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6)",
@@ -12179,6 +14797,10 @@
       "ygBdWater": null,
       "ygP365Close": 65.78249336870027,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6) / 高热65.8%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6)",
@@ -12285,6 +14907,10 @@
       "ygBdWater": 1.68,
       "ygP365Close": 62.32686980609419,
       "ygSrc365": "jcOnly",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 41,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率降-0.10/强方概率升3.5pt·标准变化(p76) / 高热62.3%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率降-0.10/强方概率升3.5pt·标准变化(p76)",
@@ -12401,6 +15027,10 @@
       "ygBdWater": 1.78,
       "ygP365Close": 63.287671232876704,
       "ygSrc365": "jcOnly",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 52,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率降-0.07/强方概率升2.7pt·标准变化(p76) / 高热63.3%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率降-0.07/强方概率升2.7pt·标准变化(p76)",
@@ -12517,6 +15147,10 @@
       "ygBdWater": null,
       "ygP365Close": 61.91646191646192,
       "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": 3.87,
       "bookAudit": {
         "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 高热61.9%：资金超覆盖疑点(p20) / 竞彩较365超买强队+3.9pt(p5)",
         "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
@@ -12620,6 +15254,10 @@
       "ygBdWater": null,
       "ygP365Close": 61.23456790123457,
       "ygSrc365": "D盘eu",
+      "ygN365": 2,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": -3.89,
       "bookAudit": {
         "tag": "等效赔率降-0.14/强方概率升4.7pt·标准变化(p76) / 高热61.2%：资金超覆盖疑点(p20) / 365较竞彩超买强队+3.9pt(p5)",
         "trend": "等效赔率降-0.14/强方概率升4.7pt·标准变化(p76)",
@@ -12735,6 +15373,10 @@
       "ygBdWater": null,
       "ygP365Close": 58.22784810126582,
       "ygSrc365": "D盘eu",
+      "ygN365": 5,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 2.34,
       "bookAudit": {
         "tag": "等效赔率升0.07/强方概率跌-2.4pt·降盘升水诱盘风险(p108) / 低热58.2%：安全侧(p20) / 跨源偏差2.3pt·无异常",
         "trend": "等效赔率升0.07/强方概率跌-2.4pt·降盘升水诱盘风险(p108)",
@@ -12850,6 +15492,10 @@
       "ygBdWater": null,
       "ygP365Close": 58.015267175572525,
       "ygSrc365": "D盘eu",
+      "ygN365": 5,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 2.55,
       "bookAudit": {
         "tag": "等效赔率升0.06/强方概率跌-2.2pt·降盘升水诱盘风险(p108) / 低热58.0%：安全侧(p20) / 跨源偏差2.5pt·无异常",
         "trend": "等效赔率升0.06/强方概率跌-2.2pt·降盘升水诱盘风险(p108)",
@@ -12965,6 +15611,10 @@
       "ygBdWater": null,
       "ygP365Close": 58.823529411764696,
       "ygSrc365": "D盘eu",
+      "ygN365": 4,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 0.55,
       "bookAudit": {
         "tag": "等效赔率Δ0.05≤0.05·噪音区不解读(p6) / 低热58.8%：安全侧(p20) / 跨源偏差0.6pt·无异常",
         "trend": "等效赔率Δ0.05≤0.05·噪音区不解读(p6)",
@@ -13080,6 +15730,10 @@
       "ygBdWater": 2.1,
       "ygP365Close": 59.29648241206029,
       "ygSrc365": "D盘eu",
+      "ygN365": 5,
+      "ygNJc": 1,
+      "ygNBd": 48,
+      "ygDevJc365": 1.27,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 高热59.3%：资金超覆盖疑点(p20) / 跨源偏差1.3pt·无异常",
         "trend": "等效赔率Δ0.04≤0.05·噪音区不解读(p6)",
@@ -13205,6 +15859,10 @@
       "ygBdWater": null,
       "ygP365Close": 59.585492227979266,
       "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": -3.06,
       "bookAudit": {
         "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 高热59.6%：资金超覆盖疑点(p20) / 365较竞彩超买强队+3.1pt(p5)",
         "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
@@ -13320,6 +15978,10 @@
       "ygBdWater": 1.57,
       "ygP365Close": 51.69712793733681,
       "ygSrc365": "D盘eu",
+      "ygN365": 28,
+      "ygNJc": 7,
+      "ygNBd": 50,
+      "ygDevJc365": 14.09,
       "bookAudit": {
         "tag": "等效赔率升0.23/强方概率跌-6.9pt·降盘升水诱盘风险(p108) / 低热51.7%：安全侧(p20) / 竞彩较365超买强队+14.1pt(p5)",
         "trend": "等效赔率升0.23/强方概率跌-6.9pt·降盘升水诱盘风险(p108)",
@@ -13445,6 +16107,10 @@
       "ygBdWater": null,
       "ygP365Close": 59.75,
       "ygSrc365": "D盘eu",
+      "ygN365": 6,
+      "ygNJc": 8,
+      "ygNBd": 0,
+      "ygDevJc365": -3.94,
       "bookAudit": {
         "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 高热59.8%：资金超覆盖疑点(p20) / 365较竞彩超买强队+3.9pt(p5)",
         "trend": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6)",
@@ -13553,6 +16219,10 @@
       "ygBdWater": null,
       "ygP365Close": 58.58585858585859,
       "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": -1.24,
       "bookAudit": {
         "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 低热58.6%：安全侧(p20) / 跨源偏差-1.2pt·无异常",
         "trend": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6)",
@@ -13668,6 +16338,10 @@
       "ygBdWater": null,
       "ygP365Close": 61.23456790123457,
       "ygSrc365": "D盘eu",
+      "ygN365": 10,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": -9.76,
       "bookAudit": {
         "tag": "等效赔率降-0.16/强方概率升5.3pt·标准变化(p76) / 高热61.2%：资金超覆盖疑点(p20) / 365较竞彩超买强队+9.8pt(p5)",
         "trend": "等效赔率降-0.16/强方概率升5.3pt·标准变化(p76)",
@@ -13776,6 +16450,10 @@
       "ygBdWater": null,
       "ygP365Close": 58.015267175572525,
       "ygSrc365": "t7bb",
+      "ygN365": 7,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": -2.2,
       "bookAudit": {
         "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 低热58.0%：安全侧(p20) / 跨源偏差-2.2pt·无异常",
         "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
@@ -13891,6 +16569,10 @@
       "ygBdWater": 1.77,
       "ygP365Close": 55.8974358974359,
       "ygSrc365": "D盘eu",
+      "ygN365": 10,
+      "ygNJc": 1,
+      "ygNBd": 42,
+      "ygDevJc365": 2.96,
       "bookAudit": {
         "tag": "等效赔率升0.12/强方概率跌-3.9pt·降盘升水诱盘风险(p108) / 低热55.9%：安全侧(p20) / 跨源偏差3.0pt·无异常",
         "trend": "等效赔率升0.12/强方概率跌-3.9pt·降盘升水诱盘风险(p108)",
@@ -14016,6 +16698,10 @@
       "ygBdWater": 2.02,
       "ygP365Close": 57.65306122448979,
       "ygSrc365": "t7bb",
+      "ygN365": 4,
+      "ygNJc": 3,
+      "ygNBd": 63,
+      "ygDevJc365": 1.2,
       "bookAudit": {
         "tag": "等效赔率降-0.18/强方概率升5.4pt·标准变化(p76) / 低热57.7%：安全侧(p20) / 跨源偏差1.2pt·无异常",
         "trend": "等效赔率降-0.18/强方概率升5.4pt·标准变化(p76)",
@@ -14141,6 +16827,10 @@
       "ygBdWater": 1.92,
       "ygP365Close": 62.254901960784316,
       "ygSrc365": "t7bb",
+      "ygN365": 9,
+      "ygNJc": 2,
+      "ygNBd": 43,
+      "ygDevJc365": -4.91,
       "bookAudit": {
         "tag": "等效赔率降-0.11/强方概率升4.1pt·标准变化(p76) / 高热62.3%：资金超覆盖疑点(p20) / 365较竞彩超买强队+4.9pt(p5)",
         "trend": "等效赔率降-0.11/强方概率升4.1pt·标准变化(p76)",
@@ -14266,6 +16956,10 @@
       "ygBdWater": null,
       "ygP365Close": 44.73007712082263,
       "ygSrc365": "t7bb",
+      "ygN365": 10,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 11.08,
       "bookAudit": {
         "tag": "等效赔率升0.47/强方概率跌-12.1pt·降盘升水诱盘风险(p108) / 低热44.7%：安全侧(p20) / 竞彩较365超买强队+11.1pt(p5)",
         "trend": "等效赔率升0.47/强方概率跌-12.1pt·降盘升水诱盘风险(p108)",
@@ -14374,6 +17068,10 @@
       "ygBdWater": null,
       "ygP365Close": 52.84552845528455,
       "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 5,
+      "ygNBd": 0,
+      "ygDevJc365": -1.37,
       "bookAudit": {
         "tag": "等效赔率升0.21/强方概率跌-6.7pt·降盘升水诱盘风险(p108) / 低热52.8%：安全侧(p20) / 跨源偏差-1.4pt·无异常",
         "trend": "等效赔率升0.21/强方概率跌-6.7pt·降盘升水诱盘风险(p108)",
@@ -14489,6 +17187,10 @@
       "ygBdWater": null,
       "ygP365Close": null,
       "ygSrc365": null,
+      "ygN365": 0,
+      "ygNJc": 0,
+      "ygNBd": 0,
+      "ygDevJc365": null,
       "bookAudit": {
         "tag": "无逐帧·不判",
         "trend": "无赛前逐帧，不做书册盘路判读",
@@ -14592,6 +17294,10 @@
       "ygBdWater": null,
       "ygP365Close": 59.64912280701754,
       "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": -9.65,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 高热59.6%：资金超覆盖疑点(p20) / 365较竞彩超买强队+9.7pt(p5)",
         "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
@@ -14700,6 +17406,10 @@
       "ygBdWater": null,
       "ygP365Close": 54.67836257309943,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "临盘近初盘·沿初盘思路(p7) / 低热54.7%：安全侧(p20) / 跨源偏差0.0pt·无异常",
         "trend": "临盘近初盘·沿初盘思路(p7)",
@@ -14808,6 +17518,10 @@
       "ygBdWater": null,
       "ygP365Close": 53.24675324675325,
       "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 5.61,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 低热53.2%：安全侧(p20) / 竞彩较365超买强队+5.6pt(p5)",
         "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
@@ -14923,6 +17637,10 @@
       "ygBdWater": null,
       "ygP365Close": 56.52173913043478,
       "ygSrc365": "t7bb",
+      "ygN365": 10,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": -3.44,
       "bookAudit": {
         "tag": "等效赔率Δ0.02≤0.05·噪音区不解读(p6) / 低热56.5%：安全侧(p20) / 365较竞彩超买强队+3.4pt(p5)",
         "trend": "等效赔率Δ0.02≤0.05·噪音区不解读(p6)",
@@ -15031,6 +17749,10 @@
       "ygBdWater": 1.8,
       "ygP365Close": 54.263565891472865,
       "ygSrc365": "D盘eu",
+      "ygN365": 9,
+      "ygNJc": 4,
+      "ygNBd": 49,
+      "ygDevJc365": 3.09,
       "bookAudit": {
         "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 低热54.3%：安全侧(p20) / 竞彩较365超买强队+3.1pt(p5)",
         "trend": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6)",
@@ -15156,6 +17878,10 @@
       "ygBdWater": null,
       "ygP365Close": 54.639175257731964,
       "ygSrc365": "D盘eu",
+      "ygN365": 9,
+      "ygNJc": 5,
+      "ygNBd": 0,
+      "ygDevJc365": 1.17,
       "bookAudit": {
         "tag": "临盘近初盘·沿初盘思路(p7) / 低热54.6%：安全侧(p20) / 跨源偏差1.2pt·无异常",
         "trend": "临盘近初盘·沿初盘思路(p7)",
@@ -15271,6 +17997,10 @@
       "ygBdWater": null,
       "ygP365Close": 62.32686980609419,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 高热62.3%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6)",
@@ -15377,6 +18107,10 @@
       "ygBdWater": null,
       "ygP365Close": 61.94444444444444,
       "ygSrc365": "jcOnly",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率降-0.09/强方概率升3.1pt·标准变化(p76) / 高热61.9%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率降-0.09/强方概率升3.1pt·标准变化(p76)",
@@ -15483,6 +18217,10 @@
       "ygBdWater": null,
       "ygP365Close": 60.56338028169014,
       "ygSrc365": "jcOnly",
+      "ygN365": 8,
+      "ygNJc": 8,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 高热60.6%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ0.04≤0.05·噪音区不解读(p6)",
@@ -15589,6 +18327,10 @@
       "ygBdWater": null,
       "ygP365Close": 60.56338028169014,
       "ygSrc365": "jcOnly",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率升0.08/强方概率跌-3.2pt·降盘升水诱盘风险(p108) / 高热60.6%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率升0.08/强方概率跌-3.2pt·降盘升水诱盘风险(p108)",
@@ -15695,6 +18437,10 @@
       "ygBdWater": null,
       "ygP365Close": 59.77337110481587,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 高热59.8%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ0.04≤0.05·噪音区不解读(p6)",
@@ -15801,6 +18547,10 @@
       "ygBdWater": null,
       "ygP365Close": 59.375,
       "ygSrc365": "jcOnly",
+      "ygN365": 2,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 高热59.4%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
         "trend": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6)",
