@@ -72,6 +72,9 @@ function buildFeatureMap() {
     const P = (r, s) => norm2(r.h, r.a)[s === 'home' ? 0 : 1] * 100;
     const fo = plate[0], fc = plate[plate.length - 1];
     const pOpen = fo ? P(fo, strong) : null, pClose = fc ? P(fc, strong) : null;
+    // ★v14 书册校验：同口径归一化后，竞彩与365临盘强方隐含概率偏差（书 p4~p5：统一返奖率换算看态度）
+    const jcC = jcM[jcM.length - 1];
+    const devJc365 = (jcC && fc) ? +(P(jcC, strong) - P(fc, strong)).toFixed(2) : null;
     const bdc = bdS[bdS.length - 1];
     const bdWaterClose = bdc ? (strong === 'home' ? +bdc.h : +bdc.a) : null;
     map.set(id, {
@@ -79,6 +82,7 @@ function buildFeatureMap() {
       n365: plate.length, nJc: jcM.length, nBd: bdS.length,
       p365open: pOpen, p365close: pClose,
       drift365: (pOpen != null && pClose != null) ? +(pClose - pOpen).toFixed(2) : null,
+      devJc365,
       bdWaterClose,
       oddStrongClose: fc ? (strong === 'home' ? fc.h : fc.a) : null,
       oddFadeClose: fc ? (strong === 'home' ? fc.a : fc.h) : null,
@@ -113,4 +117,40 @@ function ygDirection(f, fallbackHeatPct) {
   return { heatFade: null, reason: '无三盘特征·观察', signal: 'none' };
 }
 
-module.exports = { buildFeatureMap, ygDirection, YG_DRIFT_THR, YG_HEAT_THR, YG_BD_AVOID };
+/* ★v14 书册盘路校验（展示层，不改方向、不进 ROI 分母）
+   来源：《篮球投资宝典双面模式》
+   - p6：赔率变化 <=0.05 多为不同站点误差/正常波动，不应过度解读
+   - p7：初赔≈临赔 → 研判沿初盘思路；p76：升盘+降水趋同=标准变化
+   - p66：1.75/37.5% 返奖率基准内的小幅调整属正常，80% 变化不代表庄家态度
+   - p20/p84：人气拉力/优势越大越不碰；大热须区分真强队战意与诱盘
+   - p108：降盘升水、浅上加浅=便宜陷阱；临场 1~2h 水位失控常开下盘
+   - p5：跨公司同返还率换算偏差看资金态度；>=3pt 仅作展示提示，不反向
+*/
+function bookAudit(f) {
+  const none = { tag: '无逐帧·不判', trend: '无赛前逐帧，不做书册盘路判读', heat: '—', cross: '—', oddsDrift: null, refs: 'p6/p7/p66', caution: '数据不足，绝不臆测' };
+  if (!f || f.p365open == null || f.p365close == null || f.drift365 == null) return none;
+  // p365open/close 是归一化强方概率；100/p 反推等效独赢赔率（展示用近似，非原始盘口价）
+  const oddOpen = 100 / f.p365open, oddClose = 100 / f.p365close;
+  const oddsDrift = +(oddClose - oddOpen).toFixed(3);
+  let trend;
+  if (Math.abs(oddsDrift) <= 0.05) trend = '等效赔率Δ' + oddsDrift.toFixed(2) + '≤0.05·噪音区不解读(p6)';
+  else if (f.drift365 < YG_DRIFT_THR) trend = '等效赔率升' + oddsDrift.toFixed(2) + '/强方概率跌' + f.drift365.toFixed(1) + 'pt·降盘升水诱盘风险(p108)';
+  else if (f.drift365 >= 2) trend = '等效赔率降' + oddsDrift.toFixed(2) + '/强方概率升' + f.drift365.toFixed(1) + 'pt·标准变化(p76)';
+  else trend = '临盘近初盘·沿初盘思路(p7)';
+  const p = f.p365close;
+  const heat = p >= 70 ? '极热' + p.toFixed(1) + '%：须核战意/首发，防真强队与诱盘混淆(p84)'
+    : p >= 59 ? '高热' + p.toFixed(1) + '%：资金超覆盖疑点(p20)'
+    : '低热' + p.toFixed(1) + '%：安全侧(p20)';
+  const d = f.devJc365;
+  const cross = d == null ? '跨源偏差不可算' : d >= 3 ? '竞彩较365超买强队+' + d.toFixed(1) + 'pt(p5)'
+    : d <= -3 ? '365较竞彩超买强队+' + Math.abs(d).toFixed(1) + 'pt(p5)'
+    : '跨源偏差' + d.toFixed(1) + 'pt·无异常';
+  return {
+    tag: trend + ' / ' + heat + ' / ' + cross,
+    trend, heat, cross, oddsDrift,
+    refs: 'p5/p6/p7/p20/p66/p76/p84/p108',
+    caution: '书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议',
+  };
+}
+
+module.exports = { buildFeatureMap, ygDirection, bookAudit, YG_DRIFT_THR, YG_HEAT_THR, YG_BD_AVOID };

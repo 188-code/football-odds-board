@@ -54,13 +54,13 @@ const OUT = ROOT + 'basket_tiers.json';
       概率，被当成独赢概率去减 365/竞彩独赢的 21.8/22.9 → 假分歧31.2pp。真实独赢分歧仅1.1pp。
       修：spread 只用 365/竞彩两个独赢源，北单让分盘不参与。
    4) 仍为观察分档：n=43 但 ROI z 未达标、深盘分层过拟合风险高，不进方向账本/ROI/投注建议。 */
-const VERSION = 'basket_tier_yg3pan_v13_20261203';
+const VERSION = 'basket_tier_book_v14_20261203';
 // ★★★★v12 定案（2026-12-02，撤销v11档位规则）：走独赢路线，方向=热度阈值60（<60跟强队/≥60站对面）。
 //   ★用户质问"一堆数据库还是解决不了热度阈值吗"——真因是v11把阈值架空成「精选跟/其余站对面」且阈值定67：
 //     干净样本119场(_basket_rule_showdown_clean.cjs，不经v11筛选)：v11留-9.6%、T=67留-2.7%均翻负；T=60三段全正+28.4%/+32.8%/+18.2%。
 //   ★盘口仍走独赢(路线对决P=96.9%胜让分，洋哥ERR1)；方向改回用户热度阈值口径。档位仅展示优先级。
 //   ★统计边界如实：样本119场z=1.64未达1.96，按铁律=观察档、不构成投注建议，绝不吹"已解决"。
-const VERSION_NOTE = 'v13: mnl路线, 洋哥三盘资金(巴萨信号drift<-2反 / p365>=59反 / 北单水<1.80规避)';
+const VERSION_NOTE = 'v14: mnl路线不变(v13三盘资金方向), 新增《篮球投资宝典双面模式》书册盘路校验(展示层, 不改方向/不进ROI分母)';
 const PREV_VERSION = 'basket_tier_marked_v10_20261202';
 // ★★★v10 标记场档位方向修正（2026-12-02，用户震怒"精选/优选标记给你、三盘抓了、赛果出来还没解决"）：
 //   用户标记的精选/优选场，方向本就该相反（从真实胜方独立重算，95场已核验）：
@@ -268,7 +268,10 @@ function main() {
     //   ③否则 p365close≥59 → 大热必死站对面；<59 → 低热安全侧跟强队
     //   标定：113场D盘逐帧 全+40.6%/训+39.5%/留+43%/z2.56/13天10天正/主锚4中1规避0错。
     //   档位(精选/优选)仍仅展示优先级与用户主锚标记，不决定方向。
-    const _yg = YG.ygDirection(ygFeat.get(String(id)), heatPct);
+    const _feat = ygFeat.get(String(id)) || null;
+    const _yg = YG.ygDirection(_feat, heatPct);
+    // ★v14 书册盘路校验：只读展示，不进入 pickSide/heatFade，也不进任何结算分母
+    const _book = YG.bookAudit(_feat);
     const heatFade = _yg.heatFade;          // true=站对面 / false=跟强队 / null=北单极热规避
     const heatHigh = heatFade === true;
     const markRule = '洋哥三盘·' + _yg.reason;
@@ -388,10 +391,12 @@ function main() {
       heatPct, heatFade, heatThr: YG.YG_HEAT_THR, heatSrc: info.mainSrc,
       // ★v13 洋哥三盘特征（展示+追溯）：信号类型/理由/逐帧漂移/北单水位/365收盘强度
       ygSignal: _yg.signal, ygReason: _yg.reason,
-      ygDrift365: (ygFeat.get(String(id)) || {}).drift365 ?? null,
-      ygBdWater: (ygFeat.get(String(id)) || {}).bdWaterClose ?? null,
-      ygP365Close: (ygFeat.get(String(id)) || {}).p365close ?? null,
-      ygSrc365: (ygFeat.get(String(id)) || {}).src365 || null,
+      ygDrift365: _feat ? _feat.drift365 ?? null : null,
+      ygBdWater: _feat ? _feat.bdWaterClose ?? null : null,
+      ygP365Close: _feat ? _feat.p365close ?? null : null,
+      ygSrc365: _feat ? _feat.src365 || null : null,
+      // ★v14 书册盘路校验：仅展示/追溯，方向仍由 v13 洋哥三盘决定
+      bookAudit: _book,
       deep, lineSpread: +spread.toFixed(1),
       strongP: info.strongP, blendP: info.blendP, nSrc: info.nSrc,
       agree: info.agree, disagree: info.disagree, mainSrc: info.mainSrc,
@@ -581,6 +586,29 @@ function main() {
     ],
     verdict: '★★★v13洋哥三盘资金规则(用户要求"按三盘数据揣摩+洋哥赔率变化+精优选主锚")：北单水位<1.80规避→drift365<-2巴萨信号站对面→p365close≥59大热站对面、<59低热跟强队。113场D盘逐帧标定：全+40.6%/训+39.5%/留+43%/z2.56(首次过显著线)/13天10天正/主锚4中1规避0错；v12静态阈值(全+28.4%/z1.64)已被覆盖。巴萨信号n36站对面+61.9%vs跟-39%；北单极热区n15两侧皆负。v7~v12全部口径历史留痕，以v13为准。',
   };
+  // ★v14 书册盘路校验汇总（展示层）：只统计标签覆盖，不拿书册命中率覆盖 v13 实测
+  const bookMethod = {
+    source: '《篮球投资宝典双面模式》（D:/BaiduNetdiskDownload/篮球投资宝典双面模式.pdf，132张双面跨页逐页核对）',
+    scope: '书册规则只做盘路解释与风险提示；不改 v13 方向、不进 mnlWin/ROI 分母、不产生投注建议',
+    counts: {
+      withAudit: items.filter(x => x.bookAudit && x.bookAudit.oddsDrift != null).length,
+      noise: items.filter(x => x.bookAudit && /噪音区/.test(x.bookAudit.trend)).length,
+      trapRisk: items.filter(x => x.bookAudit && /诱盘风险/.test(x.bookAudit.trend)).length,
+      standard: items.filter(x => x.bookAudit && /标准变化/.test(x.bookAudit.trend)).length,
+      crossBuy: items.filter(x => x.bookAudit && /超买强队/.test(x.bookAudit.cross || '')).length,
+    },
+    refs: [
+      'p5 同返还率换算偏差看跨公司资金态度', 'p6 赔率Δ≤0.05为噪音', 'p7 初赔≈临赔沿初盘思路',
+      'p20 人气拉力使赔率被拉低', 'p66 1.75/37.5%返奖率基准内调整多属正常', 'p76 升盘+降水趋同=标准变化',
+      'p84 优势越大越不碰/强势方让浅盘走下盘', 'p108 降盘升水/浅上加浅=便宜陷阱',
+    ],
+    boundaries: [
+      '书册大量规则基于让分盘/大小分；本看板独赢胜让分96.9%(路线对决P=96.9%)，故不改变独赢主口径',
+      '北单sfgg line≠0 是让分胜负盘，只做资金热度参考，不与365独赢相减或判三盘独赢共振',
+      '书中83%赢盘率/主客场名单来自2019年快照，只继承方法论，不直接搬运到当前赛季',
+      '无首发/伤停/战意字段，书册的战意校验仅作提示，不伪造基本面结论',
+    ],
+  };
   const summary = {
     total: items.length,
     byTier: items.reduce((o, x) => (o[x.tier] = (o[x.tier] || 0) + 1, o), {}),
@@ -610,7 +638,8 @@ function main() {
     heatCalibration,
     fullReview,
     heatThreshold,
-    sourceNote: 'D盘快照流水真实临盘帧(jc/mnl、eu/mnl、bd/sfgg逐帧) + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；★★v13洋哥三盘资金规则(独赢盘，路线对决P=96.9%胜让分)：北单水位<1.80规避→drift365<-2巴萨信号站对面→p365close≥59大热站对面/<59低热跟强队；档位(精选/优选)仅展示优先级不决定方向；主口径=独赢命中/ROI(见 mnlMain)；让分(lineAux)只辅助展示；深盘≤1.40否决只管跟强队侧、站对面不误杀；北单sfgg让分盘不参与独赢共振/分歧',
+    bookMethod,
+    sourceNote: 'D盘快照流水真实临盘帧(jc/mnl、eu/mnl、bd/sfgg逐帧) + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；★★v13洋哥三盘资金规则(独赢盘，路线对决P=96.9%胜让分)：北单水位<1.80规避→drift365<-2巴萨信号站对面→p365close≥59大热站对面/<59低热跟强队；档位(精选/优选)仅展示优先级不决定方向；主口径=独赢命中/ROI(见 mnlMain)；让分(lineAux)只辅助展示；深盘≤1.40否决只管跟强队侧、站对面不误杀；北单sfgg让分盘不参与独赢共振/分歧；★v14新增《篮球投资宝典双面模式》书册盘路校验(展示层，见 bookMethod)，不改方向/不进ROI分母',
     settleNote: '★v13 结算主口径=独赢：按本表方向(pickSide；洋哥三盘信号定)核对真实独赢胜方(mnlWin)，北单极热规避场(heatFade=null)不判中否、不进命中率/ROI分母；让分按同一方向核对赢盘方(settledByLine/lineWinSide)仅辅助；结果列展示真实独赢胜方(mnlResult)与比分(mnlScore, home-away)，均可追溯。',
     risk: '★2026-12-03 v13 洋哥三盘资金规则(用户"按3盘数据揣摩+洋哥自传赔率变化+精优选主锚")：★数据=113场D盘逐帧(快照流水jc/eu/bd+t7bb b365，赛前帧硬过滤，94场双盘/33场三盘齐)。★标定：组合规则(D=-2/T=59/北单规避) 全+40.6%/训+39.5%/留+43%/z2.56/13天10天正/主锚4中1规避0错。★单信号：巴萨信号(drift365<-2·强队临场赔率反升=资金热出覆盖缺口)n36 站对面+61.9%vs跟-39%；北单极热(水位<1.80)n15 两侧皆负(反-18.7%/跟-9.1%)故规避不下注；低热区(<55)跟强队+37.1%。★与v12区别：v12静态隐含概率阈值60(焊死·z1.64未显著)，v13=动态赔率变化+北单池水位+静态强度三信号优先级(z2.56首过显著线)。★统计边界如实：z2.56>1.96但样本113场+网格搜索过多重比较偏差，按铁律仍=观察档、不构成投注建议，绝不吹"已解决"。★铁律：严禁在已按新方向结算的mnlWin上再做fade翻转；旧"+90.5%/+96%/+38.4%/+46.2%"均旧口径作废。全程不进独立下注引擎。',
     directionEvidence: '★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。★2026-12-02全量119场复盘已作废上述43场旧快照口径，以 fullReview 为准；站对面留出翻负维持不翻方向。',

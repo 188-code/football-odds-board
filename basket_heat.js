@@ -476,7 +476,13 @@
       const lineBadge = x.linePickKind
         ? '<br><small style="color:#0ea5e9">让分辅助:' + esc(x.linePickKind) + '</small>'
         : '';
-      const dirCell = heatBadge + lineBadge + dirTag;
+      // ★v14 书册盘路校验：只解释盘路，不覆盖 v13 方向。长文案放 title，行内只留短标签。
+      const ba = x.bookAudit || null;
+      const bookCell = ba && ba.oddsDrift !== null && ba.oddsDrift !== undefined
+        ? '<br><small data-book-audit style="color:#7c3aed;cursor:help" title="' + esc(ba.trend + '｜' + ba.heat + '｜' + ba.cross + '｜' + (ba.caution || '')) + '">' +
+          '书册校验:' + esc(ba.trend.replace(/\(p\d+(?:,\d+)*\)/g, '')) + ' · ' + esc(ba.cross) + '</small>'
+        : '';
+      const dirCell = heatBadge + lineBadge + dirTag + bookCell;
       // ★v4：过热反向参考列（外部软件逻辑，仅对照，不进我方方向/账本）
       const of = x.overheatFade || null;
       const fadeCell = of
@@ -503,6 +509,7 @@
     const ht = s.heatThreshold || {};
     const mm = s.mnlMain || {};
     const la = s.lineAux || {};
+    const bm = s.bookMethod || {};
     const head = '<details class="bh-reference" id="basketHeatTiers" open><summary>精选 / 优选 / 强推 分档（v13洋哥三盘资金·巴萨信号/热度59/北单极热规避·独赢盘）· ' +
       items.length + ' 场' + (state.day ? '（📅 ' + esc(state.day) + ' 当日）' : '') + '</summary>' +
       '<p style="color:#e11d48;font-weight:700">★★主口径=独赢（洋哥ERR1）：命中率 ' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% · ROI' + (mm.roi > 0 ? '+' : '') + esc(mm.roi || '—') + '%（z' + esc(mm.z || '—') + '）。方向=' + esc(mm.rule || '') + '</p>' +
@@ -520,6 +527,10 @@
       '用户点名主锚保留展示档但标「统计负区·不构成投注建议」。</strong> ' +
       '<strong style="color:#2563eb">★三盘口径纠正：D盘49场北单sfgg全部是让分盘（line -16.5~+11.5），没有 line=0 的独赢第三盘；页面「三盘」只标「竞彩独赢+365独赢+北单让分参考」，不得写成三盘独赢共振确认。</strong> ' +
       '<strong style="color:#e11d48">★v13 洋哥三盘资金标定（脚本_basket_tray_heat_model.cjs，113场D盘逐帧、赛前帧硬过滤、从真实胜方独立重算、赔率跟随下注方向）：' + esc(mm.evidence || '') + '<br>' + esc(mm.why || '') + '</strong> ' +
+      '<strong style="color:#7c3aed">★★v14 书册盘路校验（展示层，不改方向/不进ROI分母）：已逐页读完《篮球投资宝典双面模式》' + esc(bm.source ? bm.source.replace(/^.*（/, '').replace(/）$/, '') : '') + '。' + esc(bm.scope || '') +
+      ' 覆盖 ' + esc(((bm.counts || {}).withAudit) || 0) + ' 场（噪音 ' + esc(((bm.counts || {}).noise) || 0) + ' / 诱盘风险 ' + esc(((bm.counts || {}).trapRisk) || 0) + ' / 标准变化 ' + esc(((bm.counts || {}).standard) || 0) + ' / 跨源超买 ' + esc(((bm.counts || {}).crossBuy) || 0) + '）。' +
+      '采纳边界：' + (bm.boundaries || []).map(v => esc(v)).join('；') + '。' +
+      '关键条文：' + (bm.refs || []).map(v => esc(v)).join(' / ') + '。</strong><br>' +
       '<strong style="color:#fbbf24">★命中率认知：站对面赔率3~10倍、命中率天然30~44%，命中3成即回本——赚钱看ROI不看命中率。引擎口径' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% ROI' + esc(mm.roi || '—') + '%(z' + esc(mm.z || '—') + ')；干净样本119场 T=60 独立口径 +28.4%(差异=引擎样本经档位筛选，方向一致)。</strong> ' +
       '<strong style="color:#e11d48">★纠错：v7"档位修正"、v8"让分主口径"、v9"热度一刀切"、v10"留出不稳"、v11"精选档位规则"均作废——用户质问"一堆数据库还是解决不了热度阈值"点破真因：v11把阈值架空成档位规则且阈值定67(烂值)。这次回到用户口径T=60并用干净样本验证三段全正。旧"+90.5%/+96%/+38.4%/+46.2%"均旧口径作废。</strong> ' +
       '<strong style="color:#7c3aed">★三盘赔率变化Δ（开盘→临盘逐帧）全量验证不成立、不启用；让分盘(' + esc(la.rate || '—') + '%/' + esc(la.n || 0) + '场)仅辅助对照；样本n=' + esc(mm.n || 0) + '，按铁律=观察档、不构成投注建议。</strong> ' +
@@ -548,7 +559,7 @@
       }).join('<br>') +
       '<br><span style="color:#fbbf24">★读懂：独赢站对面赔率3~10倍、命中3成即回本 → 命中43%≠亏钱(强推实为ROI+73.6%)；让分辅助命中率虽高(64.9%)但赔率仅1.65、整体ROI-7.8% → 命中高≠赚钱。看ROI不看命中率。</span></p>' +
       '<div class="bh-scroll" tabindex="0" aria-label="篮球精选优选强推分档表"><table><thead><tr>' +
-      '<th>档位</th><th>日期 / 开赛(北京时间)</th><th>对阵</th><th>方向(v13·洋哥三盘)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
+      '<th>档位</th><th>日期 / 开赛(北京时间)</th><th>对阵</th><th>方向(v13·洋哥三盘 / v14书册校验)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div></details>';
     return head;
   }
