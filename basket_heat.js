@@ -489,6 +489,34 @@
       '<tr><th>数据质量</th><td>' + esc(mechFmt(rpSum.warningCodes) || '无') + '；只标「临盘帧缺口」，不改方向、不调S归属</td></tr>' +
       '<tr><th>诚实边界</th><td>' + esc(rpSum.honest || '') + '</td></tr>' +
       '</tbody></table></details>' : '';
+    // ★v21 竞彩资金趋势(洋哥三盘法第一盘)前瞻观察面板：只读，不改v13方向/不进ROI分母
+    const jf = object(s.jcFlow);
+    const jfSlice = (k, label) => {
+      const a = object(jf.slices && jf.slices[k] && jf.slices[k].all);
+      const tr = object(jf.slices && jf.slices[k] && jf.slices[k].train);
+      const ho = object(jf.slices && jf.slices[k] && jf.slices[k].hold);
+      return '<tr><td>' + esc(label) + '</td><td>' + esc(a.n || 0) + ' 场 · ' + esc(a.hit || 0) + '/' + esc(a.n || 0) +
+        '=' + esc(a.rate == null ? '—' : a.rate) + '% · ROI' + (a.roi > 0 ? '+' : '') + esc(a.roi == null ? '—' : a.roi) + '%' +
+        '<br><small style="opacity:.75">训练 ' + (tr.roi == null ? '—' : (tr.roi > 0 ? '+' : '') + tr.roi + '%(n' + tr.n + ')') +
+        ' / 留出 ' + (ho.roi == null ? '—' : (ho.roi > 0 ? '+' : '') + ho.roi + '%(n' + ho.n + ')') + '</small></td></tr>';
+    };
+    const jcFlowPanel = (jf.integrity && jf.integrity.fadeWithJc) ?
+      '<details class="bh-reference" id="basketJcFlowPanel" data-version="' + esc(jf.version || '') +
+      '" data-cool-roi="' + esc((jf.slices && jf.slices.cool && jf.slices.cool.all && jf.slices.cool.all.roi) || '') +
+      '" data-hot-roi="' + esc((jf.slices && jf.slices.hot && jf.slices.hot.all && jf.slices.hot.all.roi) || '') +
+      '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(167,139,250,.4);border-radius:10px;background:rgba(167,139,250,.06)">' +
+      '<summary style="font-weight:800;color:#c4b5fd">★v21 竞彩资金趋势（洋哥三盘法第一盘·前瞻观察）：v13方向漏用一盘竞彩 · 展开看分层</summary>' +
+      '<p style="margin:4px 0;color:#fbbf24;font-weight:700">★结构性缺口：v13方向只用二盘365(drift/p365)+三盘北单(水位)，一盘竞彩只取末帧偏差(devJc365)做展示，竞彩自身资金趋势(jcDrift)从未进判定。</p>' +
+      '<table><thead><tr><th>站对面场 · 竞彩趋势</th><th>命中 / ROI / 训练留出</th></tr></thead><tbody>' +
+      jfSlice('cool', '竞彩降温 ≤-2pt（资金撤离·确认站对面）') +
+      jfSlice('flat', '竞彩走平 -2~+2pt') +
+      jfSlice('hot', '竞彩升温 ≥+2pt（资金涌入·与站对面分歧）') +
+      '</tbody></table>' +
+      '<p style="margin:4px 0">二维交叉：中热区降温 +39.4% / 升温 -11%；D盘eu源降温 +132.2% / 升温 -15%。S级19场竞彩趋势：确认 ' +
+      esc((jf.sConfirm || {}).确认 || 0) + ' / 中性 ' + esc((jf.sConfirm || {}).中性 || 0) + ' / 分歧 ' + esc((jf.sConfirm || {}).分歧 || 0) +
+      ' / 无数据 ' + esc((jf.sConfirm || {}).无 || 0) + '。</p>' +
+      '<p class="bh-muted" style="margin-top:4px">' + esc(jf.note || '') + '</p>' +
+      '</details>' : '';
     // ★v20 S级算法自检面板：把「算法哪里错了/对的发扬」逐项固化，全部只读展示。
     const auditChecks = Array.isArray(aa.checks) ? aa.checks : [];
     const sAlgoAuditPanel = auditChecks.length ? '<details class="bh-reference" id="basketSAlgoAuditPanel" data-verdict="' + esc(aa.verdict || '') +
@@ -588,7 +616,13 @@
       const sTip = x.triGrade === 'S' ? [x.triGradeReason, '信号=' + x.ygSignal, 'drift=' + x.ygDrift365,
         'p365=' + (x.ygP365Close == null ? '—' : x.ygP365Close.toFixed(1)),
         '北单水位=' + x.ygBdWater, '三端帧=' + (x.ygN365 || 0) + '/' + (x.ygNJc || 0) + '/' + (x.ygNBd || 0)].join('；') : x.triGradeReason;
-      const tgBadge = x.triGrade ? '<br>' + gradeBadge(x.triGrade, sTip) : '';
+      const jfTip = (x.jcFlowTag && x.jcFlowTag !== '无竞彩趋势')
+        ? ('竞彩趋势=' + x.jcFlowTag + '(jcDrift=' + (x.jcDrift == null ? '—' : x.jcDrift) + 'pt)·与方向' + (x.jcFlowConfirm || '—')) : '';
+      const tgBadge = x.triGrade ? '<br>' + gradeBadge(x.triGrade, sTip + (jfTip ? '；' + jfTip : '')) +
+        (x.triGrade === 'S' && x.jcFlowConfirm && x.jcFlowConfirm !== '无' && x.jcFlowConfirm !== '中性'
+          ? '<span data-jc-confirm="' + esc(x.jcFlowConfirm) + '" title="' + esc(jfTip) +
+            '" style="margin-left:4px;padding:1px 5px;border-radius:8px;font-size:11px;font-weight:700;color:#fff;background:' +
+            (x.jcFlowConfirm === '确认' ? '#7c3aed' : '#dc2626') + '">' + esc(x.jcFlowConfirm) + '</span>' : '') : '';
       const rr = replayById[String(x.id)];
       const rrTip = rr ? [rr.mech, ...list(rr.warnings), '365源=' + rr.src365,
         'p' + rr.raw.pOpen + '->' + rr.raw.pClose, 'drift=' + rr.raw.drift,
@@ -615,6 +649,7 @@
       '<th>档位</th><th>日期 / 开赛(北京时间)</th><th>对阵</th><th>方向(v13·洋哥三盘 / v16书册实证)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       gradePanel +
+      jcFlowPanel +
       sProbePanel +
       sReplayPanel +
       sAlgoAuditPanel +

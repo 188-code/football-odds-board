@@ -41,6 +41,7 @@ const PROBE = require('./_basket_s_grade_probe.cjs');
 // ★v19：S级结合赛果+D盘三盘原始帧复盘（只读诊断，方向零漂移）
 const REPLAY = require('./_basket_s_replay_lib.cjs');
 const AUDIT = require('./_basket_s_algo_audit.cjs');
+const JCFLOW = require('./_basket_jc_flow.cjs');
 
 const ROOT = __dirname + path.sep;
 const DDIR = 'D:/北单竞彩数据/篮球/快照流水' + path.sep;
@@ -59,13 +60,13 @@ const OUT = ROOT + 'basket_tiers.json';
       概率，被当成独赢概率去减 365/竞彩独赢的 21.8/22.9 → 假分歧31.2pp。真实独赢分歧仅1.1pp。
       修：spread 只用 365/竞彩两个独赢源，北单让分盘不参与。
    4) 仍为观察分档：n=43 但 ROI z 未达标、深盘分层过拟合风险高，不进方向账本/ROI/投注建议。 */
-const VERSION = 'basket_tier_algoaudit_v20_20261204';
+const VERSION = 'basket_tier_jcflow_v21_20261204';
 // ★★★★v12 定案（2026-12-02，撤销v11档位规则）：走独赢路线，方向=热度阈值60（<60跟强队/≥60站对面）。
 //   ★用户质问"一堆数据库还是解决不了热度阈值吗"——真因是v11把阈值架空成「精选跟/其余站对面」且阈值定67：
 //     干净样本119场(_basket_rule_showdown_clean.cjs，不经v11筛选)：v11留-9.6%、T=67留-2.7%均翻负；T=60三段全正+28.4%/+32.8%/+18.2%。
 //   ★盘口仍走独赢(路线对决P=96.9%胜让分，洋哥ERR1)；方向改回用户热度阈值口径。档位仅展示优先级。
 //   ★统计边界如实：样本119场z=1.64未达1.96，按铁律=观察档、不构成投注建议，绝不吹"已解决"。
-const VERSION_NOTE = 'v20: S级算法自检（用户「错的改正，对的发扬」）——用赛果+D盘三盘原始帧逐项核对判定链：强队侧一致性116场0错、站对面执行101场0错、同侧判定75场0错、北单1.80阈值有效、帧新鲜度非稳定因子（防过拟合不改方向）；改正看板「2中2」错误文案→S级1.80~1.90实为2中4；发扬高热站对面(n13 ROI+133.6%)。全部只读展示，不改v13方向/阈值/ROI分母。v19: S级结合CVM权威赛果+D盘三盘原始帧逐场复盘（硬数据错误/临盘帧缺口/命中与未中机制），只展示诊断，不改方向/阈值/结算；v18: S级深挖（Wilson命中CI / 按日整簇bootstrap ROI CI / 留一日 / 单场杠杆 / 来源与信号切片 / 影子口径）——全部只读展示，v13方向、pickSide、mnlWin、ROI分母零漂移，不新增阈值。v17: 学习足球三盘资金过热 S/A/N 分级骨架，映射到篮球独赢三信号（S=三端齐+同侧+barca/hot；A=双独赢端齐同侧；N=单端/跨源不同侧；N规避=北单极热不进分母）。逐场 triGrade 与 summary.triGradeStat 只做展示层，v13 方向、pickSide、mnlWin、ROI 分母零漂移；仍不得声称完全掌握书册。v16b: 方向零漂移(v13三盘资金)。v16 新增「书×D盘三阶段实证层」——220DPI重渲染+反相增强补读右页、D盘115场逐帧按书的三阶段/返奖率/人气剥离实证42组规则，结论：书册定量框架被证伪(净热度/临场三阶段/关注度分层全部显著劣于v13)。v16b 收尾 Task#834：对132页右页增强图做可读性量化+真图校准，得 A群52页增强可读 / B群80页增强失效(条纹主导)，修正 v1「约40页低对比」旧估计，新增逐页复核档案 rightpageAudit；仍只进展示层、不改方向/不进ROI分母; 不得声称完全掌握全书';
+const VERSION_NOTE = 'v21: 竞彩资金趋势(洋哥三盘法第一盘)前瞻观察——从D盘逐帧重建jcDrift(竞彩独赢强队侧概率末帧-首帧)，发现v13方向只用了二盘365+三盘北单、漏用一盘竞彩趋势。前瞻观察:站对面场竞彩降温(≤-2pt)n10 ROI+165.6%(训+218.8/留+85.8) vs 竞彩升温(≥+2pt)n27 ROI+37.3%;二维(中热区/D盘eu源)同向。按铁律此为看过结果后挖出候选(n10)，不得焊方向/回刷命中率/进ROI分母，仅展示等新完场验证。不改v13方向/阈值/结算。v20: S级算法自检（用户「错的改正，对的发扬」）——用赛果+D盘三盘原始帧逐项核对判定链：强队侧一致性116场0错、站对面执行101场0错、同侧判定75场0错、北单1.80阈值有效、帧新鲜度非稳定因子（防过拟合不改方向）；改正看板「2中2」错误文案→S级1.80~1.90实为2中4；发扬高热站对面(n13 ROI+133.6%)。全部只读展示，不改v13方向/阈值/ROI分母。v19: S级结合CVM权威赛果+D盘三盘原始帧逐场复盘（硬数据错误/临盘帧缺口/命中与未中机制），只展示诊断，不改方向/阈值/结算；v18: S级深挖（Wilson命中CI / 按日整簇bootstrap ROI CI / 留一日 / 单场杠杆 / 来源与信号切片 / 影子口径）——全部只读展示，v13方向、pickSide、mnlWin、ROI分母零漂移，不新增阈值。v17: 学习足球三盘资金过热 S/A/N 分级骨架，映射到篮球独赢三信号（S=三端齐+同侧+barca/hot；A=双独赢端齐同侧；N=单端/跨源不同侧；N规避=北单极热不进分母）。逐场 triGrade 与 summary.triGradeStat 只做展示层，v13 方向、pickSide、mnlWin、ROI 分母零漂移；仍不得声称完全掌握书册。v16b: 方向零漂移(v13三盘资金)。v16 新增「书×D盘三阶段实证层」——220DPI重渲染+反相增强补读右页、D盘115场逐帧按书的三阶段/返奖率/人气剥离实证42组规则，结论：书册定量框架被证伪(净热度/临场三阶段/关注度分层全部显著劣于v13)。v16b 收尾 Task#834：对132页右页增强图做可读性量化+真图校准，得 A群52页增强可读 / B群80页增强失效(条纹主导)，修正 v1「约40页低对比」旧估计，新增逐页复核档案 rightpageAudit；仍只进展示层、不改方向/不进ROI分母; 不得声称完全掌握全书';
 const PREV_VERSION = 'basket_tier_marked_v10_20261202';
 // ★★★v10 标记场档位方向修正（2026-12-02，用户震怒"精选/优选标记给你、三盘抓了、赛果出来还没解决"）：
 //   用户标记的精选/优选场，方向本就该相反（从真实胜方独立重算，95场已核验）：
@@ -564,6 +565,14 @@ function main() {
   // ★v19：S级逐场回到D盘三盘原始帧 + CVM赛果复盘（只读诊断，不改方向/阈值/结算）
   const sReplay = REPLAY.build(items, { result, feat: ygFeat });
   const sAlgoAudit = AUDIT.build(items, { feat: ygFeat, replay: sReplay });
+  // ★v21：竞彩资金趋势(一盘)前瞻观察——只读，不改v13方向/不进ROI分母
+  const jcFlow = JCFLOW.build(items);
+  const jcBy = {}; for (const r of jcFlow.rows || []) jcBy[String(r.id)] = r;
+  // 逐场挂竞彩趋势标记（只读展示，不参与方向）
+  for (const it of items) {
+    const jr = jcBy[String(it.id)];
+    if (jr) { it.jcDrift = jr.jcDrift; it.jcFlowTag = jr.tag; it.jcFlowConfirm = jr.confirm; }
+  }
   const isFund = x => x.fundConfirm === true;
   const isHeat1Ok = x => x.heatScore === 1 && x.deepOddsRisk === false;
   // ★2026-12-02 权威赛果回填后重新判定：不得沿用旧 43 场快照的“训练/留出同向正”结论。
@@ -811,6 +820,7 @@ function main() {
     triGradeProbe,
     sReplay,
     sAlgoAudit,
+    jcFlow,
     // ★★★v9 主口径=独赢(用户答案/洋哥ERR1)：方向=热度阈值分档，命中率/ROI按独赢结算
     mnlMain: {
       ...roiStat(items.filter(x => x.mnlWin === 'hit' || x.mnlWin === 'miss')),

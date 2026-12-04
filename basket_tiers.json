@@ -1,6 +1,6 @@
 {
-  "version": "basket_tier_algoaudit_v20_20261204",
-  "updated": "2026-12-04T00:53:41.758Z",
+  "version": "basket_tier_jcflow_v21_20261204",
+  "updated": "2026-12-04T01:15:10.086Z",
   "summary": {
     "total": 131,
     "byTier": {
@@ -2535,6 +2535,1822 @@
       },
       "honest": "以上仅为展示层自检：不改 v13 方向、pickSide、mnlWin、ROI 主分母，也不调任何阈值。barca n=4、帧新鲜度分层训练/留出打架，均不得外推为固定阈值；命中率约50%是站对面高赔结构，看 ROI 不看命中率。"
     },
+    "jcFlow": {
+      "version": "jcfc_v21_20261204",
+      "note": "★前瞻观察（非前瞻证实）：竞彩资金趋势是洋哥三盘法第一盘的固有信号，v13方向漏用。降温组n=10，看过结果后挖出，按铁律不得焊成方向阈值、不回刷命中率、不进ROI主分母；仅展示，等新完场验证后由用户拍板。",
+      "rule": "jcDrift=竞彩独赢强队侧概率(末帧-首帧)，强队侧以v13的hot为准；<=-2pt竞彩降温(站对面=确认/跟强队=分歧)，>=+2pt竞彩升温(反向)。只用赛前帧。",
+      "thr": 2,
+      "split": "2026-11-28",
+      "slices": {
+        "cool": {
+          "all": {
+            "n": 10,
+            "hit": 7,
+            "rate": 70,
+            "roi": 165.6
+          },
+          "train": {
+            "n": 6,
+            "hit": 4,
+            "rate": 66.7,
+            "roi": 218.8
+          },
+          "hold": {
+            "n": 4,
+            "hit": 3,
+            "rate": 75,
+            "roi": 85.8
+          }
+        },
+        "flat": {
+          "all": {
+            "n": 23,
+            "hit": 13,
+            "rate": 56.5,
+            "roi": 70
+          },
+          "train": {
+            "n": 11,
+            "hit": 7,
+            "rate": 63.6,
+            "roi": 80
+          },
+          "hold": {
+            "n": 12,
+            "hit": 6,
+            "rate": 50,
+            "roi": 60.8
+          }
+        },
+        "hot": {
+          "all": {
+            "n": 27,
+            "hit": 12,
+            "rate": 44.4,
+            "roi": 37.3
+          },
+          "train": {
+            "n": 14,
+            "hit": 5,
+            "rate": 35.7,
+            "roi": 18.6
+          },
+          "hold": {
+            "n": 13,
+            "hit": 7,
+            "rate": 53.8,
+            "roi": 57.5
+          }
+        }
+      },
+      "bySrc": {
+        "D盘eu": {
+          "cool": {
+            "n": 5,
+            "hit": 4,
+            "rate": 80,
+            "roi": 132.2
+          },
+          "hot": {
+            "n": 10,
+            "hit": 3,
+            "rate": 30,
+            "roi": -15
+          }
+        },
+        "t7bb": {
+          "cool": {
+            "n": 4,
+            "hit": 2,
+            "rate": 50,
+            "roi": 220
+          },
+          "hot": {
+            "n": 11,
+            "hit": 5,
+            "rate": 45.5,
+            "roi": 35.7
+          }
+        }
+      },
+      "sConfirm": {
+        "确认": 2,
+        "中性": 8,
+        "分歧": 3,
+        "无": 6
+      },
+      "rows": [
+        {
+          "id": "2043221",
+          "day": "2026-12-03",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 76.5,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042981",
+          "day": "2026-11-23",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 72.6,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042982",
+          "day": "2026-11-23",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 73.7,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043165",
+          "day": "2026-11-30",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 76.5,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043220",
+          "day": "2026-12-03",
+          "jcDrift": 3.35,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 73.7,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042988",
+          "day": "2026-11-24",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 74.8,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043086",
+          "day": "2026-11-28",
+          "jcDrift": 0.69,
+          "tag": "竞彩走平",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 74.1,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043035",
+          "day": "2026-11-26",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 74.9,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043077",
+          "day": "2026-11-28",
+          "jcDrift": 1.32,
+          "tag": "竞彩走平",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 76,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043166",
+          "day": "2026-12-01",
+          "jcDrift": 3.15,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 71.4,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043176",
+          "day": "2026-12-01",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 74.1,
+          "src365": "t7bb",
+          "mnlWin": null
+        },
+        {
+          "id": "2043079",
+          "day": "2026-11-28",
+          "jcDrift": -2.67,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 76,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042895",
+          "day": "2026-11-21",
+          "jcDrift": 4.94,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 67,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043034",
+          "day": "2026-11-25",
+          "jcDrift": 1.32,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "S",
+          "p365": 72.6,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043042",
+          "day": "2026-11-26",
+          "jcDrift": 3.39,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 70,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042894",
+          "day": "2026-11-21",
+          "jcDrift": 2.67,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 70.5,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043206",
+          "day": "2026-12-02",
+          "jcDrift": 4.5,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 73.3,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043207",
+          "day": "2026-12-02",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 65.9,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043208",
+          "day": "2026-12-02",
+          "jcDrift": 1.76,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 71.3,
+          "src365": "jcOnly",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043044",
+          "day": "2026-11-26",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 73.7,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043218",
+          "day": "2026-12-03",
+          "jcDrift": 2.08,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 65.9,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043219",
+          "day": "2026-12-03",
+          "jcDrift": -2.77,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 65,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043175",
+          "day": "2026-12-01",
+          "jcDrift": 1.76,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 65,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043213",
+          "day": "2026-12-03",
+          "jcDrift": 12.15,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 69.5,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042973",
+          "day": "2026-11-23",
+          "jcDrift": 1.11,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 70,
+          "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
+          "id": "2042896",
+          "day": "2026-11-21",
+          "jcDrift": 7.5,
+          "tag": "竞彩升温",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 69.5,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2042893",
+          "day": "2026-11-21",
+          "jcDrift": 3.59,
+          "tag": "竞彩升温",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 69.2,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043211",
+          "day": "2026-12-02",
+          "jcDrift": 6.98,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 67.1,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043069",
+          "day": "2026-11-28",
+          "jcDrift": 4.72,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 63.3,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043148",
+          "day": "2026-11-30",
+          "jcDrift": 3.37,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 70.7,
+          "src365": "jcOnly",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043140",
+          "day": "2026-11-29",
+          "jcDrift": 3.9,
+          "tag": "竞彩升温",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 70.5,
+          "src365": "t7bb",
+          "mnlWin": null
+        },
+        {
+          "id": "2043204",
+          "day": "2026-12-02",
+          "jcDrift": 5.47,
+          "tag": "竞彩升温",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 61.1,
+          "src365": "t7bb",
+          "mnlWin": null
+        },
+        {
+          "id": "2043083",
+          "day": "2026-11-28",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 67,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043158",
+          "day": "2026-11-30",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 65.9,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042954",
+          "day": "2026-11-22",
+          "jcDrift": -1.76,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 69.5,
+          "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
+          "id": "2043156",
+          "day": "2026-11-30",
+          "jcDrift": -2.97,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 68.1,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043157",
+          "day": "2026-11-30",
+          "jcDrift": 2.08,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 62.9,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043212",
+          "day": "2026-12-03",
+          "jcDrift": 9.25,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 67.5,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042961",
+          "day": "2026-11-22",
+          "jcDrift": 3.72,
+          "tag": "竞彩升温",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 63.9,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043216",
+          "day": "2026-12-03",
+          "jcDrift": 4.67,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 88.7,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043046",
+          "day": "2026-11-26",
+          "jcDrift": -3.03,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 87,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042971",
+          "day": "2026-11-23",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": null
+        },
+        {
+          "id": "2042975",
+          "day": "2026-11-23",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042898",
+          "day": "2026-11-21",
+          "jcDrift": 0.86,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 83.3,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043143",
+          "day": "2026-11-29",
+          "jcDrift": 8.41,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 83.3,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043232",
+          "day": "2026-12-04",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 78.7,
+          "src365": "t7bb",
+          "mnlWin": null
+        },
+        {
+          "id": "2043043",
+          "day": "2026-11-26",
+          "jcDrift": 1.45,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 77.1,
+          "src365": "t7bb",
+          "mnlWin": null
+        },
+        {
+          "id": "2042955",
+          "day": "2026-11-22",
+          "jcDrift": 1.64,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 82.5,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043073",
+          "day": "2026-11-28",
+          "jcDrift": 2.67,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 75.8,
+          "src365": "jcOnly",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043217",
+          "day": "2026-12-03",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 80.9,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043142",
+          "day": "2026-11-29",
+          "jcDrift": 0,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 84,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042987",
+          "day": "2026-11-24",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "S",
+          "p365": 80.9,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042888",
+          "day": "2026-11-21",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 76.3,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043230",
+          "day": "2026-12-04",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 79.4,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2042986",
+          "day": "2026-11-24",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 79.2,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042980",
+          "day": "2026-11-23",
+          "jcDrift": 2.77,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 77.6,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043168",
+          "day": "2026-12-01",
+          "jcDrift": 1.18,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 67,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043084",
+          "day": "2026-11-28",
+          "jcDrift": 2.22,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "S",
+          "p365": 77.4,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043033",
+          "day": "2026-11-25",
+          "jcDrift": -1.45,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 78.2,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043172",
+          "day": "2026-12-01",
+          "jcDrift": 0.46,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 84,
+          "src365": "jcOnly",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043068",
+          "day": "2026-11-28",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042957",
+          "day": "2026-11-22",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042962",
+          "day": "2026-11-22",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 92,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043053",
+          "day": "2026-11-27",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": null
+        },
+        {
+          "id": "2043149",
+          "day": "2026-11-30",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043161",
+          "day": "2026-11-30",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043151",
+          "day": "2026-11-30",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042900",
+          "day": "2026-11-21",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 86.7,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043048",
+          "day": "2026-11-27",
+          "jcDrift": 4,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 77.1,
+          "src365": "jcOnly",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043228",
+          "day": "2026-12-04",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043028",
+          "day": "2026-11-25",
+          "jcDrift": 0.72,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 76.3,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043078",
+          "day": "2026-11-28",
+          "jcDrift": 1.45,
+          "tag": "竞彩走平",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 78.7,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2042952",
+          "day": "2026-11-21",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": null
+        },
+        {
+          "id": "2042974",
+          "day": "2026-11-23",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": null
+        },
+        {
+          "id": "2043052",
+          "day": "2026-11-27",
+          "jcDrift": 11.14,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 73.1,
+          "src365": "jcOnly",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042951",
+          "day": "2026-11-21",
+          "jcDrift": 3.59,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 73.1,
+          "src365": "jcOnly",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042959",
+          "day": "2026-11-22",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043226",
+          "day": "2026-12-04",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 70.5,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042956",
+          "day": "2026-11-22",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": null
+        },
+        {
+          "id": "2043159",
+          "day": "2026-11-30",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 60.2,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042950",
+          "day": "2026-11-21",
+          "jcDrift": -1.48,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 65.5,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042977",
+          "day": "2026-11-23",
+          "jcDrift": 4.9,
+          "tag": "竞彩升温",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 63.3,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2042963",
+          "day": "2026-11-22",
+          "jcDrift": -4.11,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 67,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042968",
+          "day": "2026-11-22",
+          "jcDrift": 3.9,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 66.2,
+          "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
+          "id": "2043054",
+          "day": "2026-11-27",
+          "jcDrift": -10.08,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 64.2,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043155",
+          "day": "2026-11-30",
+          "jcDrift": 1.9,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 63.5,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043076",
+          "day": "2026-11-28",
+          "jcDrift": 7.89,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 62.3,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043072",
+          "day": "2026-11-28",
+          "jcDrift": 4.27,
+          "tag": "竞彩升温",
+          "confirm": "确认",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "N",
+          "p365": 57.3,
+          "src365": "jcOnly",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042989",
+          "day": "2026-11-24",
+          "jcDrift": 6.93,
+          "tag": "竞彩升温",
+          "confirm": "确认",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "A",
+          "p365": 57.7,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043209",
+          "day": "2026-12-02",
+          "jcDrift": 1.71,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 63.2,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043222",
+          "day": "2026-12-03",
+          "jcDrift": -5.92,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 59.6,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042978",
+          "day": "2026-11-23",
+          "jcDrift": -1.28,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "S",
+          "p365": 63.6,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043203",
+          "day": "2026-12-02",
+          "jcDrift": 4.9,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 52.6,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042983",
+          "day": "2026-11-24",
+          "jcDrift": 3.46,
+          "tag": "竞彩升温",
+          "confirm": "确认",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "A",
+          "p365": 58,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042953",
+          "day": "2026-11-22",
+          "jcDrift": 1.63,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 69.5,
+          "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
+          "id": "2043147",
+          "day": "2026-11-29",
+          "jcDrift": 1.58,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 68.9,
+          "src365": "jcOnly",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042970",
+          "day": "2026-11-22",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": null
+        },
+        {
+          "id": "2043051",
+          "day": "2026-11-27",
+          "jcDrift": 1.44,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 66.2,
+          "src365": "jcOnly",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043071",
+          "day": "2026-11-28",
+          "jcDrift": 1,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 65.8,
+          "src365": "jcOnly",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043154",
+          "day": "2026-11-30",
+          "jcDrift": 3.47,
+          "tag": "竞彩升温",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 62.3,
+          "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
+          "id": "2043160",
+          "day": "2026-11-30",
+          "jcDrift": 2.72,
+          "tag": "竞彩升温",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 63.3,
+          "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
+          "id": "2042899",
+          "day": "2026-11-21",
+          "jcDrift": 5.22,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 61.9,
+          "src365": "D盘eu",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043210",
+          "day": "2026-12-02",
+          "jcDrift": 1.53,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 61.2,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043045",
+          "day": "2026-11-26",
+          "jcDrift": 3.21,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 58.2,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043081",
+          "day": "2026-11-28",
+          "jcDrift": 1.71,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 58,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043031",
+          "day": "2026-11-25",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "A",
+          "p365": 58.8,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043075",
+          "day": "2026-11-28",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 59.3,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043163",
+          "day": "2026-11-30",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 59.6,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042984",
+          "day": "2026-11-24",
+          "jcDrift": 6.93,
+          "tag": "竞彩升温",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 51.7,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043038",
+          "day": "2026-11-26",
+          "jcDrift": 1.14,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 59.8,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043231",
+          "day": "2026-12-04",
+          "jcDrift": -1.51,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 62.9,
+          "src365": "t7bb",
+          "mnlWin": null
+        },
+        {
+          "id": "2043082",
+          "day": "2026-11-28",
+          "jcDrift": -3.21,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 61.2,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043164",
+          "day": "2026-11-30",
+          "jcDrift": -1.53,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "A",
+          "p365": 58,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043085",
+          "day": "2026-11-28",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 55.9,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
+          "id": "2043205",
+          "day": "2026-12-02",
+          "jcDrift": 3.04,
+          "tag": "竞彩升温",
+          "confirm": "确认",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "A",
+          "p365": 57.7,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043039",
+          "day": "2026-11-26",
+          "jcDrift": 1.53,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "S",
+          "p365": 62.3,
+          "src365": "t7bb",
+          "mnlWin": null
+        },
+        {
+          "id": "2043141",
+          "day": "2026-11-29",
+          "jcDrift": 2.73,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "N",
+          "p365": 44.7,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043167",
+          "day": "2026-12-01",
+          "jcDrift": -7.39,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 52.8,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042965",
+          "day": "2026-11-22",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": false,
+          "signal": "fallback",
+          "triGrade": "N",
+          "p365": null,
+          "src365": null,
+          "mnlWin": null
+        },
+        {
+          "id": "2043174",
+          "day": "2026-12-01",
+          "jcDrift": -1.47,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 59.6,
+          "src365": "t7bb",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2042972",
+          "day": "2026-11-23",
+          "jcDrift": 1.6,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "N",
+          "p365": 54.7,
+          "src365": "jcOnly",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043180",
+          "day": "2026-12-01",
+          "jcDrift": 3.04,
+          "tag": "竞彩升温",
+          "confirm": "确认",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "A",
+          "p365": 53.2,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043177",
+          "day": "2026-12-01",
+          "jcDrift": 1.61,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "A",
+          "p365": 56.5,
+          "src365": "t7bb",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043032",
+          "day": "2026-11-25",
+          "jcDrift": 4.27,
+          "tag": "竞彩升温",
+          "confirm": "确认",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "A",
+          "p365": 54.3,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042979",
+          "day": "2026-11-23",
+          "jcDrift": 2.73,
+          "tag": "竞彩升温",
+          "confirm": "确认",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "A",
+          "p365": 54.6,
+          "src365": "D盘eu",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042967",
+          "day": "2026-11-22",
+          "jcDrift": 1.76,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 62.3,
+          "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
+          "id": "2043050",
+          "day": "2026-11-27",
+          "jcDrift": 3.09,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 61.9,
+          "src365": "jcOnly",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043152",
+          "day": "2026-11-30",
+          "jcDrift": -1.38,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 60.6,
+          "src365": "jcOnly",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2042985",
+          "day": "2026-11-24",
+          "jcDrift": -3.2,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "N",
+          "p365": 60.6,
+          "src365": "jcOnly",
+          "mnlWin": "hit"
+        },
+        {
+          "id": "2043225",
+          "day": "2026-12-04",
+          "jcDrift": -1.29,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 59.8,
+          "src365": "jcOnly",
+          "mnlWin": "miss"
+        },
+        {
+          "id": "2043036",
+          "day": "2026-11-26",
+          "jcDrift": 1.62,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 59.4,
+          "src365": "jcOnly",
+          "mnlWin": null
+        }
+      ],
+      "integrity": {
+        "rows": 131,
+        "settled": 94,
+        "fadeWithJc": 60,
+        "sRows": 19
+      }
+    },
     "mnlMain": {
       "n": 94,
       "hit": 51,
@@ -3293,7 +5109,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热76.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热76.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042981",
@@ -3412,7 +5231,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042982",
@@ -3531,7 +5353,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.3pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.3pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043165",
@@ -3650,7 +5475,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热76.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热76.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043220",
@@ -3769,7 +5597,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.3pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.3pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 3.35,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2042988",
@@ -3888,7 +5719,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热74.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热74.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043086",
@@ -4017,7 +5851,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 0.69,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043035",
@@ -4136,7 +5973,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热74.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热74.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043077",
@@ -4265,7 +6105,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 1.32,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043166",
@@ -4384,7 +6227,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热71.4%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热71.4%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 3.15,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043176",
@@ -4513,7 +6359,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043079",
@@ -4642,7 +6491,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热76.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热76.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -2.67,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042895",
@@ -4749,7 +6601,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-4.5pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-4.5pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 4.94,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043034",
@@ -4878,7 +6733,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.2pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.2pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.32,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043042",
@@ -4997,7 +6855,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热70.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热70.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 3.39,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2042894",
@@ -5104,7 +6965,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热70.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热70.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 2.67,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043206",
@@ -5233,7 +7097,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热73.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热73.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 4.5,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043207",
@@ -5352,7 +7219,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.1pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.1pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043208",
@@ -5471,7 +7341,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热71.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热71.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.76,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043044",
@@ -5590,7 +7463,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热73.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热73.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043218",
@@ -5709,7 +7585,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-4.9pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-4.9pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 2.08,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043219",
@@ -5828,7 +7707,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-7.6pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-7.6pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -2.77,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2043175",
@@ -5947,7 +7829,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.0pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.0pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.76,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043213",
@@ -6066,7 +7951,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热69.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热69.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 12.15,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2042973",
@@ -6185,7 +8073,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热70.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热70.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.11,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2042896",
@@ -6302,7 +8193,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 7.5,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042893",
@@ -6419,7 +8313,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 3.59,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043211",
@@ -6538,7 +8435,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热67.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热67.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 6.98,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043069",
@@ -6657,7 +8557,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.0pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.0pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 4.72,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043148",
@@ -6776,7 +8679,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热70.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热70.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 3.37,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043140",
@@ -6905,7 +8811,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 3.9,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043204",
@@ -7034,7 +8943,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 5.47,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043083",
@@ -7163,7 +9075,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043158",
@@ -7292,7 +9207,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热65.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热65.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042954",
@@ -7411,7 +9329,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热69.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热69.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -1.76,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043156",
@@ -7530,7 +9451,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热68.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热68.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -2.97,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2043157",
@@ -7649,7 +9573,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热62.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热62.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 2.08,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043212",
@@ -7761,7 +9688,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热67.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热67.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 9.25,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2042961",
@@ -7890,7 +9820,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 3.72,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043216",
@@ -8009,7 +9942,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热88.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热88.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 4.67,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043046",
@@ -8128,7 +10064,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-4.0pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-4.0pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -3.03,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042971",
@@ -8247,7 +10186,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热87.4%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热87.4%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042975",
@@ -8366,7 +10308,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热85.4%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热85.4%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042898",
@@ -8473,7 +10418,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热83.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热83.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 0.86,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043143",
@@ -8592,7 +10540,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热83.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热83.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 8.41,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043232",
@@ -8711,7 +10662,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热78.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热78.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043043",
@@ -8830,7 +10784,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热77.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热77.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.45,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2042955",
@@ -8959,7 +10916,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热82.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热82.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.64,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043073",
@@ -9078,7 +11038,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热75.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热75.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 2.67,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043217",
@@ -9207,7 +11170,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热80.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热80.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043142",
@@ -9336,7 +11302,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热84.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热84.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 0,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2042987",
@@ -9465,7 +11434,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.1pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.1pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042888",
@@ -9572,7 +11544,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热76.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热76.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043230",
@@ -9701,7 +11676,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热79.4%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热79.4%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042986",
@@ -9830,7 +11808,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热79.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热79.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042980",
@@ -9959,7 +11940,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热77.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热77.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 2.77,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043168",
@@ -10078,7 +12062,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-7.8pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-7.8pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.18,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043084",
@@ -10207,7 +12194,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.3pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.3pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 2.22,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043033",
@@ -10336,7 +12326,10 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热78.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热78.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -1.45,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043172",
@@ -10446,7 +12439,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热84.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热84.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 0.46,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043068",
@@ -10556,7 +12552,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热83.2%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热83.2%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042957",
@@ -10666,7 +12665,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热82.7%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热82.7%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042962",
@@ -10779,7 +12781,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热92.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热92.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043053",
@@ -10889,7 +12894,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热82.3%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热82.3%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043149",
@@ -10999,7 +13007,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热81.6%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热81.6%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043161",
@@ -11109,7 +13120,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热80%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热80%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043151",
@@ -11219,7 +13233,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热78.5%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热78.5%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042900",
@@ -11329,7 +13346,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热86.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热86.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043048",
@@ -11439,7 +13459,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热77.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热77.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 4,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043228",
@@ -11558,7 +13581,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热76.9%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热76.9%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043028",
@@ -11677,7 +13703,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热76.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热76.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 0.72,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043078",
@@ -11806,7 +13835,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 1.45,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042952",
@@ -11916,7 +13948,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热75.1%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热75.1%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042974",
@@ -12026,7 +14061,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热73.8%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热73.8%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043052",
@@ -12136,7 +14174,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热73.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热73.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 11.14,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2042951",
@@ -12246,7 +14287,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热73.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热73.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 3.59,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2042959",
@@ -12356,7 +14400,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热72.5%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热72.5%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043226",
@@ -12475,7 +14522,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.6pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.6pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042956",
@@ -12585,7 +14635,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热70.1%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热70.1%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043159",
@@ -12704,7 +14757,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.7pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.7pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042950",
@@ -12823,7 +14879,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热65.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热65.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -1.48,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2042977",
@@ -12952,7 +15011,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 4.9,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042963",
@@ -13081,7 +15143,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热67.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热67.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -4.11,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042968",
@@ -13200,7 +15265,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热66.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热66.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 3.9,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043054",
@@ -13319,7 +15387,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热64.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热64.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -10.08,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2043155",
@@ -13448,7 +15519,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热63.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热63.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.9,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043076",
@@ -13567,7 +15641,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热62.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热62.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 7.89,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043072",
@@ -13679,7 +15756,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热57.3%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热57.3%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": 4.27,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042989",
@@ -13798,7 +15878,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热57.7%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热57.7%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": 6.93,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2043209",
@@ -13927,7 +16010,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热63.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热63.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.71,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043222",
@@ -14046,7 +16132,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-5.4pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-5.4pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -5.92,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042978",
@@ -14175,7 +16264,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.0pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.0pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -1.28,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043203",
@@ -14294,7 +16386,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-5.4pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-5.4pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 4.9,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2042983",
@@ -14423,7 +16518,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热58.0%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热58.0%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": 3.46,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042953",
@@ -14533,7 +16631,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热69.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热69.5%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.63,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043147",
@@ -14643,7 +16744,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热68.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热68.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.58,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2042970",
@@ -14753,7 +16857,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热68.9%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热68.9%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043051",
@@ -14863,7 +16970,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "洋哥三盘·高热66.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热66.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.44,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043071",
@@ -14973,7 +17083,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "洋哥三盘·高热65.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热65.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043154",
@@ -15093,7 +17206,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 3.47,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043160",
@@ -15213,7 +17329,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 2.72,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042899",
@@ -15320,7 +17439,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热61.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热61.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 5.22,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043210",
@@ -15439,7 +17561,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热61.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热61.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.53,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043045",
@@ -15558,7 +17683,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.4pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.4pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 3.21,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043081",
@@ -15677,7 +17805,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.2pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-2.2pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.71,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043031",
@@ -15796,7 +17927,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热58.8%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热58.8%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043075",
@@ -15925,7 +18059,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热59.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热59.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043163",
@@ -16044,7 +18181,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热59.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热59.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2042984",
@@ -16173,7 +18313,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 6.93,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043038",
@@ -16285,7 +18428,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热59.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热59.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.14,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043231",
@@ -16404,7 +18550,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热62.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热62.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -1.51,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043082",
@@ -16516,7 +18665,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热61.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热61.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -3.21,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2043164",
@@ -16635,7 +18787,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热58.0%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热58.0%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": -1.53,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043085",
@@ -16764,7 +18919,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)"
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043205",
@@ -16893,7 +19051,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热57.7%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热57.7%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": 3.04,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2043039",
@@ -17022,7 +19183,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热62.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热62.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.53,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043141",
@@ -17134,7 +19298,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-12.1pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-12.1pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 2.73,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043167",
@@ -17253,7 +19420,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-6.7pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-6.7pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -7.39,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042965",
@@ -17360,7 +19530,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热56.2%<60(无逐帧·静态回退)(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热56.2%<60(无逐帧·静态回退)(低热安全侧·跟强队)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043174",
@@ -17472,7 +19645,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热59.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热59.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -1.47,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2042972",
@@ -17584,7 +19760,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热54.7%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热54.7%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": 1.6,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043180",
@@ -17703,7 +19882,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热53.2%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热53.2%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": 3.04,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2043177",
@@ -17815,7 +19997,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热56.5%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热56.5%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": 1.61,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043032",
@@ -17944,7 +20129,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热54.3%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热54.3%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": 4.27,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042979",
@@ -18063,7 +20251,10 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热54.6%<59·安全侧(低热安全侧·跟强队)"
+      "heatGate": "洋哥三盘·低热54.6%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": 2.73,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042967",
@@ -18173,7 +20364,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "洋哥三盘·高热62.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热62.3%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.76,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043050",
@@ -18283,7 +20477,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "洋哥三盘·高热61.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热61.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 3.09,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043152",
@@ -18393,7 +20590,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "洋哥三盘·高热60.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热60.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -1.38,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2042985",
@@ -18503,7 +20703,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.2pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.2pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -3.2,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2043225",
@@ -18613,7 +20816,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热59.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热59.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -1.29,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     },
     {
       "id": "2043036",
@@ -18723,7 +20929,10 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热59.4%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)"
+      "heatGate": "洋哥三盘·高热59.4%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 1.62,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
     }
   ]
 }
