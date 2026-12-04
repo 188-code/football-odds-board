@@ -6,7 +6,7 @@
 'use strict';
 /* UI 版本戳（供线上验收 grep 用；engine.js 有 ENGINE_V，前端这一侧原本没有版本标记，
    「改动到底上线没有」只能靠源码特征串猜，这里补一个明确的）。 */
-const UI_V = '2026-11-30-浅主让观察标-v31';   // ★ v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
+const UI_V = '2026-12-04-观察档折叠-v32';   // ★ v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
 /* ★ 2026-11-27 v19~v21：精选/优选标签的 tid 索引。__TRI_ELITE__ 是异步 gzip 注入，
    到达后建索引并触发一次卡片增量刷新（只更新标签，不重建整页）。
    v21 增 upS/upA/upN：赛前候选（未来场未结算），只在资金板展示，不进命中/ROI 分母。 */
@@ -9622,17 +9622,20 @@ function fundplateHistoryHTML(){
         + '<td style="padding:4px 6px;white-space:nowrap;font-size:10px;opacity:.55">' + (r.bdHit ? '北单✓' : '无北单') + '</td>'
         + '</tr>';
     }).join('');
-    return '<div style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.3)">'
-      + '<div style="font-size:12px;font-weight:700;color:#fbbf24;margin-bottom:4px">⚡ 实时观察档·未入账 '
+    /* ★ 2026-12-04 用户「这个能不能折叠起来」：仅把外层容器改成 details/summary（默认收起），
+       与下方「三盘资金实时诊断」折叠样式保持一致。行数据/排序/LIMIT/意见口径/分母全部不动。 */
+    return '<details style="margin:0 0 10px;border:1px solid rgba(251,191,36,.3);border-radius:8px;background:rgba(251,191,36,.06)">'
+      + '<summary style="padding:8px 10px;cursor:pointer;font-size:12px;font-weight:700;color:#fbbf24">⚡ 实时观察档·未入账 '
       + '<span style="font-weight:400;opacity:.8">（本次筛选 ' + rows.length + ' 场，其中有方向 ' + nBuy + ' 场'
-      + (rows.length > LIMIT ? '；先列最早 ' + LIMIT + ' 场' : '') + '）</span></div>'
-      + '<div style="font-size:10.5px;opacity:.75;line-height:1.6;margin-bottom:6px">'
+      + (rows.length > LIMIT ? '；先列最早 ' + LIMIT + ' 场' : '') + '）— 点开查看 / 再点收起</span></summary>'
+      + '<div style="padding:0 10px 10px">'
+      + '<div style="font-size:10.5px;opacity:.75;line-height:1.6;margin:6px 0 8px">'
       + '三盘序列/北单资金<b>已抓到</b>、但未进正式账本的场次（根因：gqj2 567 封禁 → bake 冻结在 11-15，新场次无法登记入账）。'
       + '每场都列：日期 / 联赛 / 对阵 / 盘口 / 三盘帧数 / 北单−365 资金偏差 / 意见。'
       + '<b>只作观察，不进业绩/命中率分母</b>；意见口径：三盘同向 &gt; 北单隐含−365隐含超买≥3pp &gt; 观察。</div>'
       + '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px">'
       + '<thead><tr style="opacity:.55;font-size:10px;text-align:left"><th>日期</th><th>联赛</th><th>对阵</th><th>盘口</th><th>三盘</th><th>北单−365</th><th>意见</th><th>源</th></tr></thead>'
-      + '<tbody>' + body + '</tbody></table></div></div>';
+      + '<tbody>' + body + '</tbody></table></div></div></details>';
   };
 
   /* ★ 2026-11-24 用户怒斥"死观察区/放养/数据齐却不入围"。
