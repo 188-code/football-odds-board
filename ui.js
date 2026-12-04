@@ -6,7 +6,7 @@
 'use strict';
 /* UI 版本戳（供线上验收 grep 用；engine.js 有 ENGINE_V，前端这一侧原本没有版本标记，
    「改动到底上线没有」只能靠源码特征串猜，这里补一个明确的）。 */
-const UI_V = '2026-12-04-资金板准精选次标-v34';   // ★ v34（用户授权）：准精选 ⊂ A级优选，资金板主标签 S>A>N 会把 15 场 near 全部吃成 A；行内追加独立「准精选·两盘」次标(data-fp-near-tag)，主标签/S/A/N判定/排序/方向/账本/ROI零改动。v33：全量清单队名回退；v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
+const UI_V = '2026-12-05-帝哥复盘严格三端对齐补样本-v35';   // ★ v35：帝哥板块原复盘恒「已完场0场」空壳（实时列表完场场无官方SP被挡）。纯展示层新增 _dgReviewHistoryHTML() 读 __DG_REVIEW_HISTORY__（同tid官方SP末帧+外围欧赔+完场比分三端齐全的6场离线样本），n小只报读数不算命中率。不改 _dgBuildRows 主表/判档/方向/阈值/账本/ROI。v34=资金板准精选次标。   // ★ v34（用户授权）：准精选 ⊂ A级优选，资金板主标签 S>A>N 会把 15 场 near 全部吃成 A；行内追加独立「准精选·两盘」次标(data-fp-near-tag)，主标签/S/A/N判定/排序/方向/账本/ROI零改动。v33：全量清单队名回退；v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
 /* ★ 2026-11-27 v19~v21：精选/优选标签的 tid 索引。__TRI_ELITE__ 是异步 gzip 注入，
    到达后建索引并触发一次卡片增量刷新（只更新标签，不重建整页）。
    v21 增 upS/upA/upN：赛前候选（未来场未结算），只在资金板展示，不进命中/ROI 分母。 */
@@ -21079,6 +21079,47 @@ function _dgReadFilters(){
   st.day=g('dgDay')||'all'; st.state=g('dgState')||'live'; st.sort=g('dgSort')||'risk';
 }
 function _dgReRender(){ _dgReadFilters(); _dgRender(); }
+/* ★ 2026-12-05 历史回测复盘（严格三端对齐·离线补样本）
+   主表 _dgBuildRows 实时列表里完场场没有官方SP → 原复盘恒「已完场0场」空壳。
+   本段读 window.__DG_REVIEW_HISTORY__（同tid官方SP末帧+外围欧赔+完场比分三端齐全的离线样本），
+   纯展示层补充历史回测证据：n小只报读数、不算命中率、不进主表判定/方向/阈值/账本/ROI。 */
+function _dgReviewHistoryHTML(){
+  try{
+    const D=window.__DG_REVIEW_HISTORY__;
+    if(!D||!D.items||!D.items.length) return '';
+    const it=D.items, n=it.length, esc=_dgEsc;
+    const favHit=it.filter(x=>x.favHit).length;
+    const offFavHit=it.filter(x=>x.side===x.favOfficial).length;
+    let h='<details style="margin-bottom:9px;border:1px solid rgba(13,148,136,.55);border-radius:8px;padding:8px 11px;background:rgba(13,148,136,.07)">'
+      +'<summary style="cursor:pointer;font-size:11.5px;font-weight:800;color:#0d9488">📅 历史回测 · 严格三端对齐（'+n+' 场 · 官方SP末帧×外围欧赔×完场比分）</summary>'
+      +'<div style="font-size:10.5px;line-height:1.75;color:var(--txt);margin-top:6px">'
+      +'<b>口径</b>：同一 tid 同时具备 ①官方SP赛前末帧（D盘快照流水，竞彩/北单单一源不混）②外围1X2赛前末帧 ③完场比分，三者齐全才入样本；缺任一端不进复盘，<b>不用队名模糊硬凑</b>（防跨场错配）。这是<b>离线历史回测</b>，官方/外围赔率取完场后仍可见的快照，<b>无赛前冻结登记样本，不称业绩、不构成投注建议</b>。<br>'
+      +'<b>样本</b>：n=<b>'+n+'</b>（'+esc(String(D.built||'').slice(0,16).replace('T',' '))+' 构建）→ <b style="color:#f59e0b">n&lt;5 量级之外但仍属小样本，只报读数、不算命中率、不给 ROI</b>。'
+      +'官方最低赔率侧（市场热门）与赛果同向 '+offFavHit+'/'+n+'；外围最低赔率侧同向 '+favHit+'/'+n+'（读数仅供核对，不作 alpha）。<br>'
+      +'<table style="width:100%;border-collapse:collapse;font-size:10px;margin-top:6px"><thead><tr style="background:var(--card2)">'
+      +'<th style="text-align:left;padding:3px 5px">日期·开赛</th><th style="text-align:left;padding:3px 5px">对阵</th>'
+      +'<th style="text-align:left;padding:3px 5px">官方SP(主/平/客)</th><th style="text-align:left;padding:3px 5px">外围SP</th>'
+      +'<th style="text-align:left;padding:3px 5px">抽水差Δ</th><th style="text-align:left;padding:3px 5px">完场</th><th style="text-align:left;padding:3px 5px">官方热门侧</th></tr></thead><tbody>';
+    for(const x of it){
+      const sideTxt=['主胜','平局','客胜'][x.side]||'—';
+      const favTxt=['主','平','客'][x.favOfficial]||'—';
+      const hitCol=x.favHit?'#16a34a':'#e54545';
+      h+='<tr style="border-top:1px solid var(--line)">'
+        +'<td style="padding:3px 5px;white-space:nowrap">'+esc(x.day)+' '+esc(x.kickoff)+'</td>'
+        +'<td style="padding:3px 5px"><b>'+esc(x.home)+'</b> vs <b>'+esc(x.away)+'</b></td>'
+        +'<td style="padding:3px 5px">'+esc((x.officialSP||[]).join(' / '))+'<br><span style="color:var(--mut);font-size:9px">'+esc(x.officialSrc||'')+'·'+esc(x.officialFrames||0)+'帧·末'+esc(x.officialLast||'')+'</span></td>'
+        +'<td style="padding:3px 5px">'+esc((x.outerSP||[]).join(' / '))+'<br><span style="color:var(--mut);font-size:9px">公司'+esc(x.outerCompany||'')+'·'+esc(x.outerN||0)+'行</span></td>'
+        +'<td style="padding:3px 5px;color:'+(x.delta<0?'#0d9488':'#e54545')+'">'+(x.delta>0?'+':'')+esc(x.delta)+'pt</td>'
+        +'<td style="padding:3px 5px"><b>'+esc(x.score)+'</b> '+sideTxt+'</td>'
+        +'<td style="padding:3px 5px;color:'+hitCol+'">'+favTxt+(x.favHit?' 中':' 未中')+'</td>'
+        +'</tr>';
+    }
+    h+='</tbody></table>'
+      +'<div style="color:var(--mut);margin-top:5px">抽水差Δ=官方返还率−外围返还率；北单官方相对外围存在约 −9~−10pt 结构性基差（同源铁律：一个序列不混源）。「官方热门侧」=官方SP最低赔率侧；「中/未中」按其是否与完场胜平负同向读数，样本极小不作统计结论。</div>'
+      +'</div></details>';
+    return h;
+  }catch(e){ return '<div style="font-size:10.5px;color:var(--mut);margin-bottom:8px">历史回测复盘加载失败：'+_dgEsc(String(e&&e.message||e))+'</div>'; }
+}
 function _dgReviewHTML(st){
   const rows=st.rows||[];
   const esc=_dgEsc;
@@ -21125,7 +21166,8 @@ function _dgReviewHTML(st){
     {re:/观察/,label:'◦ 仅观察',col:'var(--mut)',note:'无官方判据·不出手'},
     {re:/不足/,label:'数据不足',col:'var(--mut)',note:'缺外围赔率'}
   ];
-  let html='<details style="margin-top:9px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--card2)">'
+  let html=_dgReviewHistoryHTML()
+    +'<details style="margin-top:9px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--card2)">'
     +'<summary style="cursor:pointer;font-size:11px;font-weight:700">📅 历史回测 · 综合意见（已完场 '+done.length+' 场 · 竞彩北单区）</summary>'
     +'<div style="font-size:10.5px;line-height:1.8;color:var(--txt);margin-top:5px">';
   /* 一 · 总览 */
