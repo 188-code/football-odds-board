@@ -1,6 +1,6 @@
 {
-  "version": "basket_tier_sgrade_fix_v22_20261204",
-  "updated": "2026-12-04T11:24:18.209Z",
+  "version": "basket_tier_linestat_v23_20261204",
+  "updated": "2026-12-04T11:46:21.779Z",
   "summary": {
     "total": 135,
     "byTier": {
@@ -120,6 +120,14 @@
           "roi": 180.2,
           "se": 105.5,
           "z": 1.71
+        },
+        "byLine": {
+          "n": 18,
+          "hit": 13,
+          "rate": 72.2,
+          "roi": 23.3,
+          "se": 18.6,
+          "z": 1.26
         }
       },
       "A": {
@@ -150,6 +158,14 @@
           "roi": 18.5,
           "se": 29.6,
           "z": 0.63
+        },
+        "byLine": {
+          "n": 51,
+          "hit": 32,
+          "rate": 62.7,
+          "roi": 7,
+          "se": 11.7,
+          "z": 0.6
         }
       },
       "N": {
@@ -180,6 +196,14 @@
           "roi": -38,
           "se": 62,
           "z": -0.61
+        },
+        "byLine": {
+          "n": 26,
+          "hit": 15,
+          "rate": 57.7,
+          "roi": -1.5,
+          "se": 16.9,
+          "z": -0.09
         }
       },
       "N规避": {
@@ -209,6 +233,13 @@
           "rate": null,
           "roi": null,
           "se": null,
+          "z": null
+        },
+        "byLine": {
+          "n": 0,
+          "hit": 0,
+          "rate": null,
+          "roi": null,
           "z": null
         }
       }
@@ -4497,13 +4528,13 @@
         {
           "id": "2043246",
           "day": "2026-12-05",
-          "jcDrift": 1.6,
-          "tag": "竞彩走平",
+          "jcDrift": 2.73,
+          "tag": "竞彩升温",
           "confirm": null,
           "heatFade": null,
           "signal": "bdAvoid",
           "triGrade": "N规避",
-          "p365": 54.7,
+          "p365": 55.8,
           "src365": "jcOnly",
           "mnlWin": null
         }
@@ -4966,7 +4997,7 @@
         "withAudit": 119,
         "noise": 72,
         "trapRisk": 21,
-        "standard": 23,
+        "standard": 24,
         "crossBuy": 44
       },
       "conflicts": [
@@ -14128,8 +14159,8 @@
       "hot": "away",
       "hotName": "圣安东尼奥马刺",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.46<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.46<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.49<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.49<1.80·两侧皆负区)",
       "isMarked": false,
       "heatHigh": false,
       "lowHeatFollow": false,
@@ -14140,14 +14171,14 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.46<1.80·两侧皆负区)",
+      "ygReason": "北单极热规避(水1.49<1.80·两侧皆负区)",
       "ygDrift365": 2.73,
-      "ygBdWater": 1.46,
+      "ygBdWater": 1.49,
       "ygP365Close": 78.48605577689244,
       "ygSrc365": "jcOnly",
       "ygN365": 3,
       "ygNJc": 3,
-      "ygNBd": 21,
+      "ygNBd": 23,
       "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 极热78.5%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
@@ -14161,7 +14192,7 @@
       "deep": true,
       "lineSpread": 4.1,
       "strongP": 74.4,
-      "blendP": 74.7,
+      "blendP": 74.5,
       "nSrc": 3,
       "agree": 3,
       "disagree": 0,
@@ -14177,8 +14208,8 @@
           "away": 1.29
         },
         "bd": {
-          "home": 3.13,
-          "away": 1.46,
+          "home": 3.02,
+          "away": 1.49,
           "line": "8.5"
         }
       },
@@ -14218,12 +14249,12 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 31.8,
+          "homeP": 33,
           "hot": "away",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度74.4%·洋哥三盘·北单极热规避(水1.46<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度74.4%·洋哥三盘·北单极热规避(水1.49<1.80·两侧皆负区)",
       "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.29,
@@ -21476,8 +21507,8 @@
       "hot": "away",
       "hotName": "费城76人",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.52<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.52<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.56<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.56<1.80·两侧皆负区)",
       "isMarked": true,
       "heatHigh": false,
       "lowHeatFollow": false,
@@ -21488,28 +21519,28 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.52<1.80·两侧皆负区)",
-      "ygDrift365": 1.6,
-      "ygBdWater": 1.52,
-      "ygP365Close": 54.67836257309943,
+      "ygReason": "北单极热规避(水1.56<1.80·两侧皆负区)",
+      "ygDrift365": 2.73,
+      "ygBdWater": 1.56,
+      "ygP365Close": 55.81395348837209,
       "ygSrc365": "jcOnly",
-      "ygN365": 4,
-      "ygNJc": 4,
-      "ygNBd": 20,
+      "ygN365": 5,
+      "ygNJc": 5,
+      "ygNBd": 22,
       "ygDevJc365": 0,
       "bookAudit": {
-        "tag": "临盘近初盘·沿初盘思路(p7) / 低热54.7%：安全侧(p20) / 跨源偏差0.0pt·无异常",
-        "trend": "临盘近初盘·沿初盘思路(p7)",
-        "heat": "低热54.7%：安全侧(p20)",
+        "tag": "等效赔率降-0.09/强方概率升2.7pt·标准变化(p76) / 低热55.8%：安全侧(p20) / 跨源偏差0.0pt·无异常",
+        "trend": "等效赔率降-0.09/强方概率升2.7pt·标准变化(p76)",
+        "heat": "低热55.8%：安全侧(p20)",
         "cross": "跨源偏差0.0pt·无异常",
-        "oddsDrift": -0.055,
+        "oddsDrift": -0.092,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": false,
-      "lineSpread": 3,
+      "lineSpread": 4.1,
       "strongP": 51.7,
-      "blendP": 55,
+      "blendP": 55.1,
       "nSrc": 3,
       "agree": 3,
       "disagree": 0,
@@ -21517,16 +21548,16 @@
       "odds": {
         "strong": 1.85,
         "jcMnl": {
-          "home": 1.87,
-          "away": 1.55
+          "home": 1.92,
+          "away": 1.52
         },
         "euMnl": {
           "home": 1.98,
           "away": 1.85
         },
         "bd": {
-          "home": 2.89,
-          "away": 1.52,
+          "home": 2.75,
+          "away": 1.56,
           "line": "1.5"
         }
       },
@@ -21537,8 +21568,8 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.65,
+        "away": 1.75
       },
       "lineDirection": "客 费城76人(规避观察)",
       "capturedAt": "2026-12-04T18:29:51+08:00",
@@ -21560,18 +21591,18 @@
         },
         {
           "src": "竞彩独赢",
-          "homeP": 45.3,
+          "homeP": 44.2,
           "hot": "away",
           "via": null
         },
         {
           "src": "北单sfgg",
-          "homeP": 34.5,
+          "homeP": 36.2,
           "hot": "away",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度51.7%·洋哥三盘·北单极热规避(水1.52<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度51.7%·洋哥三盘·北单极热规避(水1.56<1.80·两侧皆负区)",
       "advice": null,
       "deepOddsRisk": false,
       "strongOdds": 1.85,
@@ -21586,8 +21617,8 @@
       "fundConfirm": false,
       "anchorDisplay": false,
       "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
-      "jcDrift": 1.6,
-      "jcFlowTag": "竞彩走平",
+      "jcDrift": 2.73,
+      "jcFlowTag": "竞彩升温",
       "jcFlowConfirm": null
     }
   ]

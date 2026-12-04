@@ -434,10 +434,14 @@
       (gradeColor[g] || '#64748b') + '">' + esc(g || '—') + '</span>';
     const gradeFmt = o => {
       if (!o || !o.n) return '—';
-      if (!o.mnl || !o.mnl.n) return '规避 ' + o.avoid + '/' + o.n + ' 场 · 不进分母';
+      // ★v23：让分方向命中率只做辅助核对（lineStatOf 口径：有让分赔率+已核验赢盘方+赛前让分方向），不进 mnlMain 分母。
+      const bl = o.byLine || {}, blTxt = bl.n ? (bl.hit + '/' + bl.n + '=' + bl.rate + '%') : '—（无推荐方向）';
+      const lineTip = '<br><small style="color:#93c5fd;opacity:.9">让分方向 ' + blTxt + ' · 仅辅助核对，非盈利口径</small>';
+      if (!o.mnl || !o.mnl.n) return '规避 ' + o.avoid + '/' + o.n + ' 场 · 不进分母' + lineTip;
       const m = o.mnl, tr = o.train || {}, ho = o.holdout || {};
       return o.n + ' 场 · 已结算 ' + m.n + ' · ' + m.hit + '/' + m.n + '=' + m.rate + '% · ROI' +
         (m.roi > 0 ? '+' : '') + m.roi + '%±' + m.se + ' (z' + m.z + ') · 均赔 ' + m.avgOdds + ' · 回本线 ' + m.breakEven + '%' +
+        lineTip +
         '<br><small style="opacity:.75">训练 ' + (tr.roi == null ? '—' : (tr.roi > 0 ? '+' : '') + tr.roi + '%(n' + tr.n + ')') +
         ' / 留出 ' + (ho.roi == null ? '—' : (ho.roi > 0 ? '+' : '') + ho.roi + '%(n' + ho.n + ')') + '</small>';
     };
@@ -554,8 +558,8 @@
       '<p class="bh-muted" style="margin-top:4px">' + esc(aa.honest || '') + '</p>' +
       '</details>' : '';
     const gradePanel = '<div style="margin:10px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.35);border-radius:10px;background:rgba(245,158,11,.06)">' +
-      '<div style="font-weight:800;color:#fbbf24;margin-bottom:6px">★v17 三盘资金分级（学习足球 S/A/N 骨架，映射篮球独赢三信号；方向零漂移）</div>' +
-      '<table><thead><tr><th>分级</th><th>场次 / 命中率 / ROI / 均赔 / 回本线</th></tr></thead><tbody>' +
+      '<div style="font-weight:800;color:#fbbf24;margin-bottom:6px">★v17 三盘资金分级（学习足球 S/A/N 骨架，映射篮球独赢三信号；方向零漂移）· v23 补让分方向命中率</div>' +
+      '<table><thead><tr><th>分级</th><th>场次 / 独赢命中率 / ROI / 均赔 / 回本线 / 让分方向命中率</th></tr></thead><tbody>' +
       ['S', 'A', 'N', 'N规避'].map(g => '<tr><td>' + gradeBadge(g) + '</td><td>' + gradeFmt(tgs[g]) + '</td></tr>').join('') +
       '</tbody></table><p class="bh-muted" style="margin-top:6px">' + esc(s.triGradeRule || '') +
       ' 分级只表示证据强弱，不改变 v13 方向、不进 mnlMain 分母；S 级留出样本极小，不构成投注建议。</p></div>';
