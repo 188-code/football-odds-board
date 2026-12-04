@@ -573,8 +573,17 @@
           (hit ? '独赢命中 ✓' : '独赢未中 ✗') + '</span>' +
           (winSide || score ? '<br><small style="color:#cbd5e1">' + esc(winSide) + score + '</small>' : '');
       }
-      // 辅助：让分赢盘方（同独赢方向核对，仅参考）
-      if (x.settledByLine === 'hitByLine' || x.settledByLine === 'missByLine') {
+      // ★2026-12-04 补：让分方向单独判中否（用户要求"独赢中不中有，让分方向有没有中"）。
+      //   linePick=赛前展示的让分方向(跟随独赢方向)，lineWinSide=已核验的让分赢盘方；
+      //   两者同侧=让分方向命中，异侧=未中。只展示核对结果，不改 v13 方向/不下注口径。
+      if ((x.linePick === 'home' || x.linePick === 'away') && (x.lineWinSide === 'home' || x.lineWinSide === 'away')) {
+        const lineHit = x.linePick === x.lineWinSide;
+        const lineTip = x.settleNote ? ' title="' + esc(x.settleNote) + '"' : '';
+        st += '<br><small style="color:' + (lineHit ? '#16a34a' : '#e54545') + ';font-weight:700"' + lineTip + '>让分方向・' +
+          (lineHit ? '命中 ✓' : '未中 ✗') + '</small>' +
+          '<br><small style="color:#94a3b8">' + esc(x.linePickKind || '') + ' · 实际赢盘方 ' +
+          (x.lineWinSide === 'home' ? '主' : '客') + '</small>';
+      } else if (x.settledByLine === 'hitByLine' || x.settledByLine === 'missByLine') {
         st += '<br><small style="color:#94a3b8">让分' + (x.settledByLine === 'hitByLine' ? '赢盘✓' : '未赢盘') + '</small>';
       }
       let lineTag = '';
