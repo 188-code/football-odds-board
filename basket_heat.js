@@ -436,7 +436,8 @@
       if (!o || !o.n) return '—';
       // ★v23：让分方向命中率只做辅助核对（lineStatOf 口径：有让分赔率+已核验赢盘方+赛前让分方向），不进 mnlMain 分母。
       const bl = o.byLine || {}, blTxt = bl.n ? (bl.hit + '/' + bl.n + '=' + bl.rate + '%') : '—（无推荐方向）';
-      const lineTip = '<br><small style="color:#93c5fd;opacity:.9">让分方向 ' + blTxt + ' · 仅辅助核对，非盈利口径</small>';
+      const blRoi = (bl.roi !== null && bl.roi !== undefined) ? (' · 竞彩SP ROI' + (bl.roi > 0 ? '+' : '') + bl.roi + '%(n' + (bl.roiN || 0) + ')') : '';
+      const lineTip = '<br><small style="color:#93c5fd;opacity:.9">让分方向 ' + blTxt + blRoi + ' · 仅辅助核对，非盈利口径</small>';
       if (!o.mnl || !o.mnl.n) return '规避 ' + o.avoid + '/' + o.n + ' 场 · 不进分母' + lineTip;
       const m = o.mnl, tr = o.train || {}, ho = o.holdout || {};
       return o.n + ' 场 · 已结算 ' + m.n + ' · ' + m.hit + '/' + m.n + '=' + m.rate + '% · ROI' +
@@ -541,6 +542,24 @@
       '% / 留出 ' + esc((gf.promote && gf.promote.hot && gf.promote.hot.hold && gf.promote.hot.hold.roi) || '—') + '%）——已验证主赚钱模式，继续发扬。</p>' +
       '<p class="bh-muted" style="margin-top:4px">' + esc(gf.note || '') + '</p>' +
       '</details>' : '';
+    // ★v24 让分方向专项：竞彩SP口径 + 受让方结构风险标签（只读，不改主方向/ROI分母）
+    const lst = object((s.lineAux || {}).structural);
+    const lsFmt = o => { const v = object(o); return v.n ? (v.hit + '/' + v.n + '=' + v.rate + '% · ROI' +
+      (v.roi > 0 ? '+' : '') + (v.roi == null ? '—' : v.roi) + '%(竞彩SP n' + (v.roiN || 0) + ')') : '—'; };
+    const lsCur = object(lst.current), lsRecv = object(lst.receiver);
+    const lineStructPanel = lst.version ? '<details class="bh-reference" id="basketLineStructPanel" data-version="' + esc(lst.version) +
+      '" data-current-rate="' + esc((lsCur.all || {}).rate || '') + '" data-receiver-rate="' + esc((lsRecv.all || {}).rate || '') +
+      '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(14,165,233,.4);border-radius:10px;background:rgba(14,165,233,.06)">' +
+      '<summary style="font-weight:800;color:#7dd3fc">★★v24 让分方向专项（竞彩SP清洗 + 受让方结构）：当前 ' + esc(lsFmt(lsCur.all)) +
+      ' · 受让方 ' + esc(lsFmt(lsRecv.all)) + ' · 展开看训练/留出与诚实边界</summary>' +
+      '<table><thead><tr><th>赛前方向侧（只读）</th><th>全量</th><th>训练</th><th>留出</th></tr></thead><tbody>' +
+      '<tr><td>当前跟随独赢 linePick</td><td>' + esc(lsFmt(lsCur.all)) + '</td><td>' + esc(lsFmt(lsCur.train)) + '</td><td>' + esc(lsFmt(lsCur.hold)) + '</td></tr>' +
+      '<tr><td>受让方结构 lineReceiver</td><td>' + esc(lsFmt(lsRecv.all)) + '</td><td>' + esc(lsFmt(lsRecv.train)) + '</td><td>' + esc(lsFmt(lsRecv.hold)) + '</td></tr>' +
+      '</tbody></table>' +
+      '<p style="margin:4px 0;color:#7dd3fc">发扬：S级让分方向 13/18=72.2%（竞彩SP ROI+23.3%）仍是最高质量辅助信号；受让方全量 64.2%/+9.8%，但 70/30 留出转负，不升级为独立下注信号。</p>' +
+      '<p style="margin:4px 0;color:#fca5a5">纠错：此前「受让方训练/留出双正」用了 80%按日切分且把 eu 0.9x 贴水配到 jc 盘口方向，造成假低估；产品 lineOdds 实为竞彩SP 1.65~1.75，本面板统一以竞彩SP重算。</p>' +
+      '<p class="bh-muted" style="margin-top:4px">' + esc(lst.note || '') + '</p>' +
+      '</details>' : '';
     // ★v20 S级算法自检面板：把「算法哪里错了/对的发扬」逐项固化，全部只读展示。
     const auditChecks = Array.isArray(aa.checks) ? aa.checks : [];
     const sAlgoAuditPanel = auditChecks.length ? '<details class="bh-reference" id="basketSAlgoAuditPanel" data-verdict="' + esc(aa.verdict || '') +
@@ -558,7 +577,7 @@
       '<p class="bh-muted" style="margin-top:4px">' + esc(aa.honest || '') + '</p>' +
       '</details>' : '';
     const gradePanel = '<div style="margin:10px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.35);border-radius:10px;background:rgba(245,158,11,.06)">' +
-      '<div style="font-weight:800;color:#fbbf24;margin-bottom:6px">★v17 三盘资金分级（学习足球 S/A/N 骨架，映射篮球独赢三信号；方向零漂移）· v23 补让分方向命中率</div>' +
+      '<div style="font-weight:800;color:#fbbf24;margin-bottom:6px">★v17 三盘资金分级（学习足球 S/A/N 骨架，映射篮球独赢三信号；方向零漂移）· v24 让分方向竞彩SP清洗</div>' +
       '<table><thead><tr><th>分级</th><th>场次 / 独赢命中率 / ROI / 均赔 / 回本线 / 让分方向命中率</th></tr></thead><tbody>' +
       ['S', 'A', 'N', 'N规避'].map(g => '<tr><td>' + gradeBadge(g) + '</td><td>' + gradeFmt(tgs[g]) + '</td></tr>').join('') +
       '</tbody></table><p class="bh-muted" style="margin-top:6px">' + esc(s.triGradeRule || '') +
@@ -592,6 +611,7 @@
       }
       let lineTag = '';
       if (x.linePickKind) lineTag = '<br><small style="color:#0ea5e9">让分方向 ' + esc(x.linePickKind) + '</small>';
+      if (x.lineRiskTag) lineTag += '<br><small style="color:' + (/高风险/.test(x.lineRiskTag) ? '#fca5a5' : '#7dd3fc') + '">' + esc(x.lineRiskTag) + '</small>';
       if (x.lineWinSide === 'home' || x.lineWinSide === 'away')
         lineTag += '<br><small style="color:#a78bfa">实际赢盘方 ' + (x.lineWinSide === 'home' ? '主' : '客') + '</small>';
       // ★ 2026-11-25 锁死状态：赛前随新帧更新结论；过开赛时刻后赛后帧被硬挡、结论锁死。
@@ -682,6 +702,7 @@
       '<th>档位</th><th>日期 / 开赛(北京时间)</th><th>对阵</th><th>方向(v13·洋哥三盘 / v16书册实证)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       gradePanel +
+      lineStructPanel +
       sGradeFixPanel +
       jcFlowPanel +
       sProbePanel +
@@ -726,7 +747,7 @@
       '<span style="color:#64748b">' + esc(ra.honest || '') + '</span> · 逐页档案 ' + esc(ra.archive || '') + '</strong><br>' +
       '<strong style="color:#fbbf24">★命中率认知：站对面赔率3~10倍、命中率天然30~44%，命中3成即回本——赚钱看ROI不看命中率。引擎口径' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% ROI' + esc(mm.roi || '—') + '%(z' + esc(mm.z || '—') + ')；干净样本119场 T=60 独立口径 +28.4%(差异=引擎样本经档位筛选，方向一致)。</strong> ' +
       '<strong style="color:#e11d48">★纠错：v7"档位修正"、v8"让分主口径"、v9"热度一刀切"、v10"留出不稳"、v11"精选档位规则"均作废——用户质问"一堆数据库还是解决不了热度阈值"点破真因：v11把阈值架空成档位规则且阈值定67(烂值)。这次回到用户口径T=60并用干净样本验证三段全正。旧"+90.5%/+96%/+38.4%/+46.2%"均旧口径作废。</strong> ' +
-      '<strong style="color:#7c3aed">★三盘赔率变化Δ（开盘→临盘逐帧）全量验证不成立、不启用；让分盘(' + esc(la.rate || '—') + '%/' + esc(la.n || 0) + '场)仅辅助对照；样本n=' + esc(mm.n || 0) + '，按铁律=观察档、不构成投注建议。</strong> ' +
+      '<strong style="color:#7c3aed">★三盘赔率变化Δ（开盘→临盘逐帧）全量验证不成立、不启用；★v24 让分方向（竞彩SP清洗，' + esc(la.n || 0) + ' 场）：当前跟随独赢 ' + esc((lsCur.all || {}).rate || '—') + '% / ROI' + esc((lsCur.all || {}).roi == null ? '—' : (lsCur.all.roi > 0 ? '+' : '') + lsCur.all.roi) + '%，受让方 ' + esc((lsRecv.all || {}).rate || '—') + '% / ROI' + esc((lsRecv.all || {}).roi == null ? '—' : (lsRecv.all.roi > 0 ? '+' : '') + lsRecv.all.roi) + '%（留出转负，只作风险标签），让分方历史 ROI-39.5%；S级让分 13/18=72.2% 仍是最高质量辅助。样本n=' + esc(mm.n || 0) + '，按铁律=观察档、不构成投注建议。</strong> ' +
       '<strong style="color:#16a34a">★热度阈值 v5（权威赛果回填后按当前已结算场实时重算）：资金确认=heatScore≥2 且强方赔率&gt;1.25；全量 ' + esc(fmtRoi(fcFull)) + '，训练 ' + esc(fmtRoi(fcTrain)) + '，留出 ' + esc(fmtRoi(fcTest)) + '；heatScore=1 且强方赔率&gt;1.25 全量 ' + esc(fmtRoi(h1Full)) + '，只作用户主锚展示档、不是资金确认。' + esc(hc.verdict || '') + '</strong> ' +
       '<strong style="color:#e11d48">资金确认层样本 n=' + esc(fcFull.n || 0) + '&lt;40且留出未通过，只作展示层排序/证据等级，不进独立下注引擎、不构成投注建议。</strong> ' +
       '★结果列已接 CVM 权威 basket_result.json（ESPN/球探已核验比分），' + esc(s.mnlSettled || 0) + ' 场已填真实胜方与 home-away 比分；' +
@@ -780,7 +801,7 @@
           ' <span style="color:#94a3b8">｜让分辅助' + (v.rate !== null && v.rate !== undefined ? esc(v.rate) + '%' : '—') +
           (byLineRoi !== null ? ' ROI' + (byLineRoi >= 0 ? '+' : '') + esc(byLineRoi) + '%' : '') + '·仅参考</span>';
       }).join('<br>') +
-      '<br><span style="color:#fbbf24">★读懂：独赢站对面赔率3~10倍、命中3成即回本 → 命中43%≠亏钱(强推实为ROI+73.6%)；让分辅助命中率虽高(64.9%)但赔率仅1.65、整体ROI-7.8% → 命中高≠赚钱。看ROI不看命中率。</span></p></details>';
+      '<br><span style="color:#fbbf24">★读懂：独赢站对面赔率3~10倍、命中3成即回本 → 命中约52%配 ROI' + esc(mm.roi == null ? '—' : (mm.roi > 0 ? '+' : '') + mm.roi) + '%；让分辅助命中率 ' + esc((lsCur.all || {}).rate || '—') + '% 但赔率约1.7、ROI' + esc((lsCur.all || {}).roi == null ? '—' : (lsCur.all.roi > 0 ? '+' : '') + lsCur.all.roi) + '% → 两个盘口不能混读，主口径仍独赢。看ROI不看命中率。</span></p></details>';
     return head;
   }
 

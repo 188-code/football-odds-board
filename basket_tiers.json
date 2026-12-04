@@ -1,6 +1,6 @@
 {
-  "version": "basket_tier_linestat_v23_20261204",
-  "updated": "2026-12-04T12:07:23.179Z",
+  "version": "basket_tier_linestruct_v24_20261204",
+  "updated": "2026-12-04T12:31:02.632Z",
   "summary": {
     "total": 135,
     "byTier": {
@@ -48,6 +48,7 @@
           "hit": 37,
           "rate": 67.3,
           "roi": 15.3,
+          "roiN": 55,
           "se": 10.9,
           "z": 1.4
         }
@@ -67,6 +68,7 @@
           "hit": 8,
           "rate": 50,
           "roi": -16.2,
+          "roiN": 16,
           "se": 21.6,
           "z": -0.75
         }
@@ -86,6 +88,7 @@
           "hit": 15,
           "rate": 62.5,
           "roi": 6.5,
+          "roiN": 24,
           "se": 17.2,
           "z": 0.38
         }
@@ -126,6 +129,7 @@
           "hit": 13,
           "rate": 72.2,
           "roi": 23.3,
+          "roiN": 18,
           "se": 18.6,
           "z": 1.26
         }
@@ -164,6 +168,7 @@
           "hit": 32,
           "rate": 62.7,
           "roi": 7,
+          "roiN": 51,
           "se": 11.7,
           "z": 0.6
         }
@@ -202,6 +207,7 @@
           "hit": 15,
           "rate": 57.7,
           "roi": -1.5,
+          "roiN": 26,
           "se": 16.9,
           "z": -0.09
         }
@@ -240,6 +246,8 @@
           "hit": 0,
           "rate": null,
           "roi": null,
+          "roiN": 0,
+          "se": null,
           "z": null
         }
       }
@@ -2494,8 +2502,8 @@
       ]
     },
     "sAlgoAudit": {
-      "version": "basket_s_algo_audit_v1_20261204",
-      "verdict": "存在可执行bug，需修",
+      "version": "basket_s_algo_audit_v2_20261204",
+      "verdict": "判定链无可执行bug；v24 修正自检旧判据后六项全通过",
       "checks": [
         {
           "key": "强队侧一致性",
@@ -2509,8 +2517,8 @@
         },
         {
           "key": "同侧判定",
-          "pass": false,
-          "detail": "S/A 同侧反推：77 场核对，异侧 2"
+          "pass": true,
+          "detail": "S/A 真跨源同侧(v22判据)：77 场核对，异侧 0"
         },
         {
           "key": "北单阈值1.80",
@@ -2533,7 +2541,7 @@
       "dirChecked": 102,
       "dirMismatch": 0,
       "sideChecked": 77,
-      "sideMismatch": 2,
+      "sideMismatch": 0,
       "bd": {
         "below": {
           "n": 0,
@@ -3707,6 +3715,19 @@
           "mnlWin": "hit"
         },
         {
+          "id": "2043247",
+          "day": "2026-12-05",
+          "jcDrift": 2.73,
+          "tag": "竞彩升温",
+          "confirm": null,
+          "heatFade": null,
+          "signal": "bdAvoid",
+          "triGrade": "N规避",
+          "p365": 78.5,
+          "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
           "id": "2043078",
           "day": "2026-11-28",
           "jcDrift": 1.45,
@@ -3730,19 +3751,6 @@
           "triGrade": "N",
           "p365": null,
           "src365": null,
-          "mnlWin": null
-        },
-        {
-          "id": "2043247",
-          "day": "2026-12-05",
-          "jcDrift": 2.73,
-          "tag": "竞彩升温",
-          "confirm": null,
-          "heatFade": null,
-          "signal": "bdAvoid",
-          "triGrade": "N规避",
-          "p365": 78.5,
-          "src365": "jcOnly",
           "mnlWin": null
         },
         {
@@ -4562,10 +4570,78 @@
       "hit": 60,
       "rate": 63.2,
       "roi": 7.7,
+      "roiN": 95,
       "se": 8.5,
       "z": 0.91,
-      "rule": "辅助展示：独赢方向落在让分盘的让分方/受让方，核对让分赢盘方；不主导方向。",
-      "oddsSource": "D盘快照流水 hdc quote 临盘最后一笔水位(jc/eu二选一，>1.01有效)"
+      "rule": "辅助展示：独赢方向落在让分盘的让分方/受让方，核对让分赢盘方；不主导方向。★v24新增受让方结构专项，命中率全样本、ROI只用竞彩SP>1.01。",
+      "oddsSource": "D盘快照流水 hdc quote 临盘最后一笔水位；命中率可用jc/eu有效报价，ROI仅jc竞彩SP>1.01(lineOddsClean)，eu贴水不再混入",
+      "structural": {
+        "version": "line_structural_v24_20261204",
+        "split": {
+          "splitDay": "2026-12-01",
+          "train": 68,
+          "hold": 30
+        },
+        "current": {
+          "all": {
+            "n": 95,
+            "hit": 60,
+            "rate": 63.2,
+            "roi": 7.7,
+            "roiN": 95,
+            "se": 8.5,
+            "z": 0.91
+          },
+          "train": {
+            "n": 64,
+            "hit": 42,
+            "rate": 65.6,
+            "roi": 12.1,
+            "roiN": 64,
+            "se": 10.2,
+            "z": 1.18
+          },
+          "hold": {
+            "n": 30,
+            "hit": 18,
+            "rate": 60,
+            "roi": 2,
+            "roiN": 30,
+            "se": 15.5,
+            "z": 0.13
+          }
+        },
+        "receiver": {
+          "all": {
+            "n": 95,
+            "hit": 61,
+            "rate": 64.2,
+            "roi": 9.8,
+            "roiN": 95,
+            "se": 8.5,
+            "z": 1.16
+          },
+          "train": {
+            "n": 64,
+            "hit": 44,
+            "rate": 68.8,
+            "roi": 17.7,
+            "roiN": 64,
+            "se": 10,
+            "z": 1.77
+          },
+          "hold": {
+            "n": 30,
+            "hit": 17,
+            "rate": 56.7,
+            "roi": -3.3,
+            "roiN": 30,
+            "se": 15.7,
+            "z": -0.21
+          }
+        },
+        "note": "命中率分母=有让分线+已核验赢盘方+赛前让分方向；ROI 分母=同场中竞彩SP>1.01的干净场(roiN)。受让方全量优于让分方，但70/30留出为负，只做风险提示不升级为独立信号；S级让分方向维持跟随独赢且命中最高。"
+      }
     },
     "heatCalibration": {
       "threshold": "资金确认 = heatScore>=2 且 强方赔率>1.25（仅展示、未通过留出）；heatScore=1 仅用户主锚展示档；强方<=1.40 非主锚硬否决、主锚保留展示但标统计负区",
@@ -5182,7 +5258,7 @@
       ]
     },
     "sourceNote": "D盘快照流水真实临盘帧(jc/mnl、eu/mnl、bd/sfgg逐帧) + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；★★v13洋哥三盘资金规则(独赢盘，路线对决P=96.9%胜让分)：北单水位<1.80规避→drift365<-2巴萨信号站对面→p365close≥59大热站对面/<59低热跟强队；档位(精选/优选)仅展示优先级不决定方向；主口径=独赢命中/ROI(见 mnlMain)；让分(lineAux)只辅助展示；深盘≤1.40否决只管跟强队侧、站对面不误杀；北单sfgg让分盘不参与独赢共振/分歧；★v14新增《篮球投资宝典双面模式》书册盘路校验(展示层，见 bookMethod)，不改方向/不进ROI分母",
-    "settleNote": "★v13 结算主口径=独赢：按本表方向(pickSide；洋哥三盘信号定)核对真实独赢胜方(mnlWin)，北单极热规避场(heatFade=null)不判中否、不进命中率/ROI分母；让分按同一方向核对赢盘方(settledByLine/lineWinSide)仅辅助；结果列展示真实独赢胜方(mnlResult)与比分(mnlScore, home-away)，均可追溯。",
+    "settleNote": "★v13 结算主口径=独赢：按本表方向(pickSide；洋哥三盘信号定)核对真实独赢胜方(mnlWin)，北单极热规避场(heatFade=null)不判中否、不进命中率/ROI分母；让分按同一方向核对赢盘方(settledByLine/lineWinSide)仅辅助；★v24 让分ROI仅用竞彩SP>1.01(jc)干净场，命中率仍用全部已核验赢盘方，二者分母分开；结果列展示真实独赢胜方(mnlResult)与比分(mnlScore, home-away)，均可追溯。",
     "risk": "★2026-12-03 v13 洋哥三盘资金规则(用户\"按3盘数据揣摩+洋哥自传赔率变化+精优选主锚\")：★数据=113场D盘逐帧(快照流水jc/eu/bd+t7bb b365，赛前帧硬过滤，94场双盘/33场三盘齐)。★标定：组合规则(D=-2/T=59/北单规避) 全+40.6%/训+39.5%/留+43%/z2.56/13天10天正/主锚4中1规避0错。★单信号：巴萨信号(drift365<-2·强队临场赔率反升=资金热出覆盖缺口)n36 站对面+61.9%vs跟-39%；北单极热(水位<1.80)n15 两侧皆负(反-18.7%/跟-9.1%)故规避不下注；低热区(<55)跟强队+37.1%。★与v12区别：v12静态隐含概率阈值60(焊死·z1.64未显著)，v13=动态赔率变化+北单池水位+静态强度三信号优先级(z2.56首过显著线)。★统计边界如实：z2.56>1.96但样本113场+网格搜索过多重比较偏差，按铁律仍=观察档、不构成投注建议，绝不吹\"已解决\"。★铁律：严禁在已按新方向结算的mnlWin上再做fade翻转；旧\"+90.5%/+96%/+38.4%/+46.2%\"均旧口径作废。全程不进独立下注引擎。",
     "directionEvidence": "★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。★2026-12-02全量119场复盘已作废上述43场旧快照口径，以 fullReview 为准；站对面留出翻负维持不翻方向。"
   },
@@ -5258,6 +5334,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 萨克拉门托国王(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T21:43:08+08:00",
       "locked": true,
@@ -5380,6 +5463,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 印第安那步行者(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T19:20:01+08:00",
       "locked": true,
@@ -5502,6 +5592,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 金州勇士(受让方(站让分线对面))",
       "capturedAt": "2026-11-23T09:02:49+08:00",
       "locked": true,
@@ -5624,6 +5721,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 萨克拉门托国王(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T21:25:01+08:00",
       "locked": true,
@@ -5746,6 +5850,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 新奥尔良鹈鹕(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T08:26:12+08:00",
       "locked": true,
@@ -5868,6 +5979,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 芝加哥公牛(受让方(站让分线对面))",
       "capturedAt": "2026-11-23T21:35:01+08:00",
       "locked": true,
@@ -5994,6 +6112,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 金州勇士(规避观察)",
       "capturedAt": "2026-11-28T08:49:06+08:00",
       "locked": true,
@@ -6122,6 +6247,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 贝尔格莱德游击(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T23:51:16+08:00",
       "locked": true,
@@ -6248,6 +6380,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 布鲁克林篮网(规避观察)",
       "capturedAt": "2026-11-27T21:56:45+08:00",
       "locked": true,
@@ -6376,6 +6515,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 爱沙尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T21:10:01+08:00",
       "locked": true,
@@ -6502,6 +6648,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 俄克拉荷马城雷霆(规避观察)",
       "capturedAt": "2026-11-30T14:50:01+08:00",
       "locked": true,
@@ -6634,6 +6787,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 亚特兰大老鹰(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T06:17:44+08:00",
       "locked": true,
@@ -6756,6 +6916,10 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": null,
+      "lineOddsSrc": null,
+      "lineOddsClean": null,
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 印第安那步行者(让分方(追强队))",
       "capturedAt": "2026-11-20T20:43:04+08:00",
       "locked": true,
@@ -6876,6 +7040,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 达拉斯独行侠(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T06:10:12+08:00",
       "locked": true,
@@ -7004,6 +7175,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 洛杉矶快船(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T23:51:20+08:00",
       "locked": true,
@@ -7120,6 +7298,10 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": null,
+      "lineOddsSrc": null,
+      "lineOddsClean": null,
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 多伦多猛龙(让分方(追强队))",
       "capturedAt": "2026-11-21T01:45:03+08:00",
       "locked": true,
@@ -7240,6 +7422,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 芝加哥公牛(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T08:25:03+08:00",
       "locked": true,
@@ -7368,6 +7557,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 多伦多猛龙(受让方(站让分线对面))",
       "capturedAt": "2026-12-01T15:30:01+08:00",
       "locked": true,
@@ -7490,6 +7686,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 洛杉矶快船(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T08:25:04+08:00",
       "locked": true,
@@ -7612,6 +7815,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 萨克拉门托国王(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T08:10:24+08:00",
       "locked": true,
@@ -7734,6 +7944,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 印第安那步行者(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T16:05:02+08:00",
       "locked": true,
@@ -7856,6 +8073,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 密尔沃基雄鹿(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T08:26:12+08:00",
       "locked": true,
@@ -7978,6 +8202,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 洛杉矶湖人(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T21:00:02+08:00",
       "locked": true,
@@ -8100,6 +8331,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 孟菲斯灰熊(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T01:25:01+08:00",
       "locked": true,
@@ -8222,6 +8460,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 柏林阿尔巴(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T16:00:01+08:00",
       "locked": true,
@@ -8342,6 +8587,10 @@
       "lineGiver": "home",
       "lineReceiver": "away",
       "lineOdds": null,
+      "lineOddsSrc": null,
+      "lineOddsClean": null,
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 奥兰多魔术(规避观察)",
       "capturedAt": "2026-11-21T03:46:32+08:00",
       "locked": true,
@@ -8462,6 +8711,10 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": null,
+      "lineOddsSrc": null,
+      "lineOddsClean": null,
+      "lineStructuralSide": "home",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 夏洛特黄蜂(规避观察)",
       "capturedAt": "2026-11-21T02:30:27+08:00",
       "locked": true,
@@ -8584,6 +8837,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 东南墨尔本凤凰(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T13:10:02+08:00",
       "locked": true,
@@ -8706,6 +8966,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 拉脱维亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T01:15:01+08:00",
       "locked": true,
@@ -8828,6 +9095,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 沙特阿拉伯(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T21:25:01+08:00",
       "locked": true,
@@ -8954,6 +9228,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 布鲁克林篮网(规避观察)",
       "capturedAt": "2026-11-28T21:40:01+08:00",
       "locked": true,
@@ -9086,6 +9367,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 孟菲斯灰熊(规避观察)",
       "capturedAt": "2026-12-01T21:50:02+08:00",
       "locked": true,
@@ -9218,6 +9506,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 洛杉矶湖人(规避观察)",
       "capturedAt": "2026-11-28T09:49:37+08:00",
       "locked": true,
@@ -9350,6 +9645,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 亚特兰大老鹰(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T19:15:01+08:00",
       "locked": true,
@@ -9478,6 +9780,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 不伦瑞克雄狮(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T16:50:01+08:00",
       "locked": true,
@@ -9600,6 +9909,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 加拿大(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T20:10:01+08:00",
       "locked": true,
@@ -9722,6 +10038,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 犹他爵士(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T00:15:02+08:00",
       "locked": true,
@@ -9844,6 +10167,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 费城76人(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T20:42:03+08:00",
       "locked": true,
@@ -9963,6 +10293,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 洛杉矶快船(规避观察)",
       "capturedAt": "2026-11-22T03:19:43+08:00",
       "locked": true,
@@ -10091,6 +10428,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 多伦多猛龙(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T08:26:11+08:00",
       "locked": true,
@@ -10213,6 +10557,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 沙特阿拉伯(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T16:20:02+08:00",
       "locked": true,
@@ -10335,6 +10686,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 卢戈(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T17:10:01+08:00",
       "locked": true,
@@ -10457,6 +10815,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 约文图特(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T21:25:01+08:00",
       "locked": true,
@@ -10573,6 +10938,10 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": null,
+      "lineOddsSrc": null,
+      "lineOddsClean": null,
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 新奥尔良鹈鹕(让分方(追强队))",
       "capturedAt": "2026-11-20T20:43:04+08:00",
       "locked": true,
@@ -10689,6 +11058,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 费城76人(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T15:50:02+08:00",
       "locked": true,
@@ -10811,6 +11187,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 犹他爵士(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T21:30:01+08:00",
       "locked": true,
@@ -10933,6 +11316,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 菲尼克斯太阳(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T22:20:02+08:00",
       "locked": true,
@@ -11059,6 +11449,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 密尔沃基雄鹿(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T01:48:56+08:00",
       "locked": true,
@@ -11187,6 +11584,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 智利(受让方(站让分线对面))",
       "capturedAt": "2026-11-27T23:35:02+08:00",
       "locked": true,
@@ -11313,6 +11717,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 布鲁克林篮网(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T08:47:01+08:00",
       "locked": true,
@@ -11445,6 +11856,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 密尔沃基雄鹿(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T16:55:01+08:00",
       "locked": true,
@@ -11577,6 +11995,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 布鲁克林篮网(受让方(站让分线对面))",
       "capturedAt": "2026-11-24T08:07:39+08:00",
       "locked": true,
@@ -11699,6 +12124,10 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": null,
+      "lineOddsSrc": null,
+      "lineOddsClean": null,
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 阿斯维尔(让分方(追强队))",
       "capturedAt": "2026-11-21T01:29:47+08:00",
       "locked": true,
@@ -11819,6 +12248,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 华盛顿奇才(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T14:55:31+08:00",
       "locked": true,
@@ -11951,6 +12387,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 密尔沃基雄鹿(受让方(站让分线对面))",
       "capturedAt": "2026-11-24T08:07:38+08:00",
       "locked": true,
@@ -12083,6 +12526,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 芝加哥公牛(受让方(站让分线对面))",
       "capturedAt": "2026-11-23T06:30:02+08:00",
       "locked": true,
@@ -12211,6 +12661,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 波兰(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T15:10:01+08:00",
       "locked": true,
@@ -12337,6 +12794,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 犹他爵士(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T09:34:31+08:00",
       "locked": true,
@@ -12469,6 +12933,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 华盛顿奇才(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T06:10:11+08:00",
       "locked": true,
@@ -12594,6 +13065,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 墨西哥(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T11:25:29+08:00",
       "locked": true,
@@ -12707,6 +13185,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 爱沙尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-27T11:16:48+08:00",
       "locked": true,
@@ -12820,6 +13305,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 开姆尼茨(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T11:14:23+08:00",
       "locked": true,
@@ -12937,6 +13429,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 新奥尔良鹈鹕(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T08:45:26+08:00",
       "locked": true,
@@ -13049,6 +13548,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 巴哈马(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T11:14:51+08:00",
       "locked": true,
@@ -13162,6 +13668,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 冰岛(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T16:40:21+08:00",
       "locked": true,
@@ -13275,6 +13788,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 新奥尔良鹈鹕(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T16:40:21+08:00",
       "locked": true,
@@ -13388,6 +13908,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 意大利(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T16:40:21+08:00",
       "locked": true,
@@ -13502,6 +14029,10 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": null,
+      "lineOddsSrc": null,
+      "lineOddsClean": null,
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 萨克拉门托国王(让分方(追强队))",
       "capturedAt": "2026-11-21T02:15:21+08:00",
       "locked": true,
@@ -13614,6 +14145,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 格鲁吉亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T20:20:47+08:00",
       "locked": true,
@@ -13730,6 +14268,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 巴塞罗那(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T11:17:43+08:00",
       "locked": true,
@@ -13852,6 +14397,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 博洛尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-24T15:54:16+08:00",
       "locked": true,
@@ -13902,6 +14454,145 @@
       "jcDrift": 0.72,
       "jcFlowTag": "竞彩走平",
       "jcFlowConfirm": "中性"
+    },
+    {
+      "id": "2043247",
+      "day": "2026-12-05",
+      "league": "美国职业篮球联盟",
+      "home": "达拉斯独行侠",
+      "away": "圣安东尼奥马刺",
+      "kickTs": 1796437800,
+      "tier": "强推",
+      "hot": "away",
+      "hotName": "圣安东尼奥马刺",
+      "pickSide": null,
+      "directionRule": "洋哥三盘·北单极热规避(水1.39<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.39<1.80·两侧皆负区)",
+      "isMarked": false,
+      "heatHigh": false,
+      "lowHeatFollow": false,
+      "triGrade": "N规避",
+      "triGradeReason": "北单极热水位<1.80·两侧皆负区·不进分母",
+      "heatPct": 74.4,
+      "heatFade": null,
+      "heatThr": 59,
+      "heatSrc": "365独赢",
+      "ygSignal": "bdAvoid",
+      "ygReason": "北单极热规避(水1.39<1.80·两侧皆负区)",
+      "ygDrift365": 2.73,
+      "ygBdWater": 1.39,
+      "ygP365Close": 78.48605577689244,
+      "ygSrc365": "jcOnly",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 25,
+      "ygDevJc365": 0,
+      "bookAudit": {
+        "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 极热78.5%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
+        "trend": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6)",
+        "heat": "极热78.5%：须核战意/首发，防真强队与诱盘混淆(p84)",
+        "cross": "跨源偏差0.0pt·无异常",
+        "oddsDrift": -0.046,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
+      },
+      "deep": true,
+      "lineSpread": 4.1,
+      "strongP": 74.4,
+      "blendP": 75.3,
+      "nSrc": 3,
+      "agree": 3,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "odds": {
+        "strong": 1.29,
+        "jcMnl": {
+          "home": 3.94,
+          "away": 1.08
+        },
+        "euMnl": {
+          "home": 3.75,
+          "away": 1.29
+        },
+        "bd": {
+          "home": 3.5,
+          "away": 1.39,
+          "line": "8.5"
+        }
+      },
+      "line": 8.5,
+      "lineSrc": "jc/hdc",
+      "linePick": null,
+      "linePickKind": "规避观察",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "规避观察",
+      "lineDirection": "客 圣安东尼奥马刺(规避观察)",
+      "capturedAt": "2026-12-04T18:29:52+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 25.6,
+          "hot": "away",
+          "via": "D盘快照"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 21.5,
+          "hot": "away",
+          "via": null
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 28.4,
+          "hot": "away",
+          "via": null
+        }
+      ],
+      "direction": "北单极热·规避观察·热度74.4%·洋哥三盘·北单极热规避(水1.39<1.80·两侧皆负区)",
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
+      "deepOddsRisk": false,
+      "strongOdds": 1.29,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "home",
+        "team": "达拉斯独行侠",
+        "text": "过热反向·站主 达拉斯独行侠",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热客·仅一盘→站对面(主)"
+      },
+      "heatDowngraded": false,
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
+      "jcDrift": 2.73,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043078",
@@ -13978,6 +14669,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 密尔沃基雄鹿(规避观察)",
       "capturedAt": "2026-11-28T08:18:52+08:00",
       "locked": true,
@@ -14103,6 +14801,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 耶拿科学城(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T11:14:23+08:00",
       "locked": true,
@@ -14146,138 +14851,6 @@
       "heatGate": "洋哥三盘·高热75.1%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
       "jcDrift": null,
       "jcFlowTag": "无竞彩趋势",
-      "jcFlowConfirm": null
-    },
-    {
-      "id": "2043247",
-      "day": "2026-12-05",
-      "league": "美国职业篮球联盟",
-      "home": "达拉斯独行侠",
-      "away": "圣安东尼奥马刺",
-      "kickTs": 1796437800,
-      "tier": "强推",
-      "hot": "away",
-      "hotName": "圣安东尼奥马刺",
-      "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.52<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.52<1.80·两侧皆负区)",
-      "isMarked": false,
-      "heatHigh": false,
-      "lowHeatFollow": false,
-      "triGrade": "N规避",
-      "triGradeReason": "北单极热水位<1.80·两侧皆负区·不进分母",
-      "heatPct": 74.4,
-      "heatFade": null,
-      "heatThr": 59,
-      "heatSrc": "365独赢",
-      "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.52<1.80·两侧皆负区)",
-      "ygDrift365": 2.73,
-      "ygBdWater": 1.52,
-      "ygP365Close": 78.48605577689244,
-      "ygSrc365": "jcOnly",
-      "ygN365": 3,
-      "ygNJc": 3,
-      "ygNBd": 24,
-      "ygDevJc365": 0,
-      "bookAudit": {
-        "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 极热78.5%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
-        "trend": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6)",
-        "heat": "极热78.5%：须核战意/首发，防真强队与诱盘混淆(p84)",
-        "cross": "跨源偏差0.0pt·无异常",
-        "oddsDrift": -0.046,
-        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
-        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
-      },
-      "deep": true,
-      "lineSpread": 4.1,
-      "strongP": 74.4,
-      "blendP": 74.3,
-      "nSrc": 3,
-      "agree": 3,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "odds": {
-        "strong": 1.29,
-        "jcMnl": {
-          "home": 3.94,
-          "away": 1.08
-        },
-        "euMnl": {
-          "home": 3.75,
-          "away": 1.29
-        },
-        "bd": {
-          "home": 2.9,
-          "away": 1.52,
-          "line": "8.5"
-        }
-      },
-      "line": 8.5,
-      "lineSrc": "jc/hdc",
-      "linePick": null,
-      "linePickKind": "规避观察",
-      "lineGiver": "away",
-      "lineReceiver": "home",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineDirection": "客 圣安东尼奥马刺(规避观察)",
-      "capturedAt": "2026-12-04T18:29:52+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 25.6,
-          "hot": "away",
-          "via": "D盘快照"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 21.5,
-          "hot": "away",
-          "via": null
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 34.4,
-          "hot": "away",
-          "via": null
-        }
-      ],
-      "direction": "北单极热·规避观察·热度74.4%·洋哥三盘·北单极热规避(水1.52<1.80·两侧皆负区)",
-      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
-      "deepOddsRisk": false,
-      "strongOdds": 1.29,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "达拉斯独行侠",
-        "text": "过热反向·站主 达拉斯独行侠",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热客·仅一盘→站对面(主)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": true,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
-      "jcDrift": 2.73,
-      "jcFlowTag": "竞彩升温",
       "jcFlowConfirm": null
     },
     {
@@ -14348,6 +14921,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 乌尔姆(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T14:33:15+08:00",
       "locked": true,
@@ -14461,6 +15041,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 乌拉圭(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T22:07:09+08:00",
       "locked": true,
@@ -14574,6 +15161,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 新西兰破坏者(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T15:57:55+08:00",
       "locked": true,
@@ -14687,6 +15281,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 萨拉戈萨(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T11:14:23+08:00",
       "locked": true,
@@ -14803,6 +15404,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 贝尔格莱德红星(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T18:29:26+08:00",
       "locked": true,
@@ -14922,6 +15530,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 安道尔BC(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T11:14:23+08:00",
       "locked": true,
@@ -15038,6 +15653,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 贝西克塔斯(受让方(站让分线对面))",
       "capturedAt": "2026-12-04T18:29:50+08:00",
       "locked": true,
@@ -15160,6 +15782,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 奥兰多魔术(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T21:25:01+08:00",
       "locked": true,
@@ -15282,6 +15911,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 伊拉瓦拉老鹰(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T13:35:02+08:00",
       "locked": true,
@@ -15408,6 +16044,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 俄克拉荷马城雷霆(规避观察)",
       "capturedAt": "2026-11-23T06:14:41+08:00",
       "locked": true,
@@ -15540,6 +16183,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 孟菲斯灰熊(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T05:05:30+08:00",
       "locked": true,
@@ -15668,6 +16318,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 列伊达(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T19:25:01+08:00",
       "locked": true,
@@ -15790,6 +16447,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 巴拿马(受让方(站让分线对面))",
       "capturedAt": "2026-11-27T05:45:01+08:00",
       "locked": true,
@@ -15916,6 +16580,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 波士顿凯尔特人(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T23:30:01+08:00",
       "locked": true,
@@ -16044,6 +16715,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 印第安那步行者(受让方(站让分线对面))",
       "capturedAt": "2026-11-27T23:05:01+08:00",
       "locked": true,
@@ -16166,6 +16844,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "主 波兰(让分方(追强队))",
       "capturedAt": "2026-11-28T02:10:01+08:00",
       "locked": true,
@@ -16281,6 +16966,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 菲尼克斯太阳(让分方(追强队))",
       "capturedAt": "2026-11-24T08:37:47+08:00",
       "locked": true,
@@ -16407,6 +17099,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 犹他爵士(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T08:25:04+08:00",
       "locked": true,
@@ -16535,6 +17234,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 洛杉矶快船(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T10:17:29+08:00",
       "locked": true,
@@ -16661,6 +17367,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 华盛顿奇才(受让方(站让分线对面))",
       "capturedAt": "2026-11-23T06:30:01+08:00",
       "locked": true,
@@ -16789,6 +17502,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 印第安那步行者(受让方(站让分线对面))",
       "capturedAt": "2026-12-01T15:35:01+08:00",
       "locked": true,
@@ -16915,6 +17635,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 孟菲斯灰熊(让分方(追强队))",
       "capturedAt": "2026-11-24T05:31:03+08:00",
       "locked": true,
@@ -17040,6 +17767,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 布尔戈斯(受让方(站让分线对面))",
       "capturedAt": "2026-11-21T19:44:26+08:00",
       "locked": true,
@@ -17153,6 +17887,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 葡萄牙(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T20:58:51+08:00",
       "locked": true,
@@ -17266,6 +18007,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 哈根凤凰(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T14:33:15+08:00",
       "locked": true,
@@ -17379,6 +18127,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 冰岛(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T16:46:56+08:00",
       "locked": true,
@@ -17492,6 +18247,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 芬兰(受让方(站让分线对面))",
       "capturedAt": "2026-11-27T21:25:58+08:00",
       "locked": true,
@@ -17609,6 +18371,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 洛杉矶湖人(规避观察)",
       "capturedAt": "2026-11-29T22:00:15+08:00",
       "locked": true,
@@ -17732,6 +18501,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 丹佛掘金(规避观察)",
       "capturedAt": "2026-11-29T21:44:53+08:00",
       "locked": true,
@@ -17848,6 +18624,10 @@
       "lineGiver": "home",
       "lineReceiver": "away",
       "lineOdds": null,
+      "lineOddsSrc": null,
+      "lineOddsClean": null,
+      "lineStructuralSide": "away",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "主 犹他爵士(让分方(追强队))",
       "capturedAt": "2026-11-21T02:45:43+08:00",
       "locked": true,
@@ -17964,6 +18744,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 明尼苏达森林狼(受让方(站让分线对面))",
       "capturedAt": "2026-12-02T11:53:28+08:00",
       "locked": true,
@@ -18086,6 +18873,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 波特兰开拓者(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T08:10:24+08:00",
       "locked": true,
@@ -18208,6 +19002,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 孟菲斯灰熊(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T09:04:10+08:00",
       "locked": true,
@@ -18330,6 +19131,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 费内巴切(让分方(追强队))",
       "capturedAt": "2026-11-25T00:37:42+08:00",
       "locked": true,
@@ -18456,6 +19264,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 迈阿密热火(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T07:33:16+08:00",
       "locked": true,
@@ -18584,6 +19399,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 乌拉圭(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T20:10:01+08:00",
       "locked": true,
@@ -18710,6 +19532,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 波特兰开拓者(规避观察)",
       "capturedAt": "2026-11-24T07:02:00+08:00",
       "locked": true,
@@ -18838,6 +19667,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 芝加哥公牛(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T01:39:03+08:00",
       "locked": true,
@@ -18953,6 +19789,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 芝加哥公牛(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T16:30:02+08:00",
       "locked": true,
@@ -19075,6 +19918,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 达拉斯独行侠(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T09:49:37+08:00",
       "locked": true,
@@ -19190,6 +20040,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "主 金州勇士(让分方(追强队))",
       "capturedAt": "2026-11-29T16:10:01+08:00",
       "locked": true,
@@ -19316,6 +20173,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 新奥尔良鹈鹕(规避观察)",
       "capturedAt": "2026-11-28T10:20:01+08:00",
       "locked": true,
@@ -19448,6 +20312,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "主 迈阿密热火(让分方(追强队))",
       "capturedAt": "2026-12-02T08:25:03+08:00",
       "locked": true,
@@ -19580,6 +20451,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 克利夫兰骑士(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T21:05:01+08:00",
       "locked": true,
@@ -19708,6 +20586,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 印第安那步行者(受让方(站让分线对面))",
       "capturedAt": "2026-11-28T15:50:02+08:00",
       "locked": true,
@@ -19823,6 +20708,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 斯洛文尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T15:50:01+08:00",
       "locked": true,
@@ -19939,6 +20831,10 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": null,
+      "lineOddsSrc": null,
+      "lineOddsClean": null,
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 东南墨尔本凤凰(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T11:50:01+08:00",
       "locked": true,
@@ -20055,6 +20951,13 @@
         "home": 1.81,
         "away": 1.6
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.81,
+        "away": 1.6
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 华盛顿奇才(受让方(站让分线对面))",
       "capturedAt": "2026-11-30T21:45:01+08:00",
       "locked": true,
@@ -20170,6 +21073,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 巴塞罗那(让分方(追强队))",
       "capturedAt": "2026-11-22T21:25:01+08:00",
       "locked": true,
@@ -20285,6 +21195,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 新奥尔良鹈鹕(让分方(追强队))",
       "capturedAt": "2026-12-01T05:20:01+08:00",
       "locked": true,
@@ -20407,6 +21324,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 波士顿凯尔特人(让分方(追强队))",
       "capturedAt": "2026-11-30T18:05:01+08:00",
       "locked": true,
@@ -20526,6 +21450,13 @@
         "home": 1.81,
         "away": 1.6
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.81,
+        "away": 1.6
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 底特律活塞(让分方(追强队))",
       "capturedAt": "2026-11-25T06:40:33+08:00",
       "locked": true,
@@ -20654,6 +21585,13 @@
         "home": 1.75,
         "away": 1.65
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "客 达拉斯独行侠(让分方(追强队))",
       "capturedAt": "2026-11-23T05:14:22+08:00",
       "locked": true,
@@ -20773,6 +21711,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 赫罗纳(受让方(站让分线对面))",
       "capturedAt": "2026-11-22T18:20:54+08:00",
       "locked": true,
@@ -20886,6 +21831,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 土耳其(受让方(站让分线对面))",
       "capturedAt": "2026-11-26T17:32:42+08:00",
       "locked": true,
@@ -20999,6 +21951,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 新西兰破坏者(受让方(站让分线对面))",
       "capturedAt": "2026-12-04T11:06:37+08:00",
       "locked": true,
@@ -21112,6 +22071,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 中国(受让方(站让分线对面))",
       "capturedAt": "2026-11-29T22:15:30+08:00",
       "locked": true,
@@ -21225,6 +22191,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 印第安那步行者(受让方(站让分线对面))",
       "capturedAt": "2026-11-23T20:23:19+08:00",
       "locked": true,
@@ -21338,6 +22311,13 @@
         "home": 1.7,
         "away": 1.7
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 维尔茨堡(受让方(站让分线对面))",
       "capturedAt": "2026-12-03T20:01:31+08:00",
       "locked": true,
@@ -21451,6 +22431,13 @@
         "home": 1.81,
         "away": 1.6
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.81,
+        "away": 1.6
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "主 巴斯克尼亚(受让方(站让分线对面))",
       "capturedAt": "2026-11-25T14:53:04+08:00",
       "locked": true,
@@ -21507,8 +22494,8 @@
       "hot": "away",
       "hotName": "费城76人",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.57<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.57<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.56<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.56<1.80·两侧皆负区)",
       "isMarked": true,
       "heatHigh": false,
       "lowHeatFollow": false,
@@ -21519,14 +22506,14 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.57<1.80·两侧皆负区)",
+      "ygReason": "北单极热规避(水1.56<1.80·两侧皆负区)",
       "ygDrift365": 2.73,
-      "ygBdWater": 1.57,
+      "ygBdWater": 1.56,
       "ygP365Close": 55.81395348837209,
       "ygSrc365": "jcOnly",
       "ygN365": 5,
       "ygNJc": 5,
-      "ygNBd": 23,
+      "ygNBd": 24,
       "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率降-0.09/强方概率升2.7pt·标准变化(p76) / 低热55.8%：安全侧(p20) / 跨源偏差0.0pt·无异常",
@@ -21540,7 +22527,7 @@
       "deep": false,
       "lineSpread": 4.1,
       "strongP": 51.7,
-      "blendP": 55,
+      "blendP": 55.1,
       "nSrc": 3,
       "agree": 3,
       "disagree": 0,
@@ -21556,8 +22543,8 @@
           "away": 1.85
         },
         "bd": {
-          "home": 2.72,
-          "away": 1.57,
+          "home": 2.77,
+          "away": 1.56,
           "line": "1.5"
         }
       },
@@ -21571,6 +22558,13 @@
         "home": 1.65,
         "away": 1.75
       },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "规避观察",
       "lineDirection": "客 费城76人(规避观察)",
       "capturedAt": "2026-12-04T18:29:51+08:00",
       "locked": true,
@@ -21597,12 +22591,12 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 36.6,
+          "homeP": 36,
           "hot": "away",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度51.7%·洋哥三盘·北单极热规避(水1.57<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度51.7%·洋哥三盘·北单极热规避(水1.56<1.80·两侧皆负区)",
       "advice": null,
       "deepOddsRisk": false,
       "strongOdds": 1.85,

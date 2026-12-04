@@ -61,13 +61,13 @@ const OUT = ROOT + 'basket_tiers.json';
       概率，被当成独赢概率去减 365/竞彩独赢的 21.8/22.9 → 假分歧31.2pp。真实独赢分歧仅1.1pp。
       修：spread 只用 365/竞彩两个独赢源，北单让分盘不参与。
    4) 仍为观察分档：n=43 但 ROI z 未达标、深盘分层过拟合风险高，不进方向账本/ROI/投注建议。 */
-const VERSION = 'basket_tier_linestat_v23_20261204';
+const VERSION = 'basket_tier_linestruct_v24_20261204';
 // ★★★★v12 定案（2026-12-02，撤销v11档位规则）：走独赢路线，方向=热度阈值60（<60跟强队/≥60站对面）。
 //   ★用户质问"一堆数据库还是解决不了热度阈值吗"——真因是v11把阈值架空成「精选跟/其余站对面」且阈值定67：
 //     干净样本119场(_basket_rule_showdown_clean.cjs，不经v11筛选)：v11留-9.6%、T=67留-2.7%均翻负；T=60三段全正+28.4%/+32.8%/+18.2%。
 //   ★盘口仍走独赢(路线对决P=96.9%胜让分，洋哥ERR1)；方向改回用户热度阈值口径。档位仅展示优先级。
 //   ★统计边界如实：样本119场z=1.64未达1.96，按铁律=观察档、不构成投注建议，绝不吹"已解决"。
-const VERSION_NOTE = 'v23: ★分级统计补「让分方向命中率」(用户「统计不止独赢啊」)——triGradeStat 各档新增 byLine=lineStatOf(list)，只做展示；沿用已有 lineStatOf 口径(有让分赔率+已核验赢盘方+有赛前让分方向)，不改 v13 方向/pickSide/mnlWin/ROI 分母，不把让分当盈利口径。v22: ★S级分级算法纠错(用户「错的改正、对的发扬」)——逐层拆解坐实两处判定逻辑错误：①同侧判定 pJcClose>=50 恒真摆设(pJcClose=p365close+devJc365天然同侧,全量84/86全真,竞彩第一盘等于没参与)→改为真跨源一致性(竞彩独赢末帧强队 jcStrongClose==365强队,特征库新增字段)；②北单sfgg让分盘(line≠0全19场)冒充第三独赢端凑「三端齐」→降级为「盘口完整度信号」(实证均赔3.53 vs 全量3.29)，不与独赢共振。纠错后S级判定=双独赢真同侧+强信号+盘口完整度。★方向/pickSide/heatFade/mnlWin/ROI主口径/阈值/结算零改动——分级标签属展示层，错误在于「标签判据」而非「方向对错」；旧S级17场ROI+114.8%本身是真实的(发扬高热站对面n13+133.6%)，但判据语义错误必须改。v21: 竞彩资金趋势(洋哥三盘法第一盘)前瞻观察——从D盘逐帧重建jcDrift(竞彩独赢强队侧概率末帧-首帧)，发现v13方向只用了二盘365+三盘北单、漏用一盘竞彩趋势。前瞻观察:站对面场竞彩降温(≤-2pt)n10 ROI+165.6%(训+218.8/留+85.8) vs 竞彩升温(≥+2pt)n27 ROI+37.3%;二维(中热区/D盘eu源)同向。按铁律此为看过结果后挖出候选(n10)，不得焊方向/回刷命中率/进ROI分母，仅展示等新完场验证。不改v13方向/阈值/结算。v20: S级算法自检（用户「错的改正，对的发扬」）——用赛果+D盘三盘原始帧逐项核对判定链：强队侧一致性116场0错、站对面执行101场0错、同侧判定75场0错、北单1.80阈值有效、帧新鲜度非稳定因子（防过拟合不改方向）；改正看板「2中2」错误文案→S级1.80~1.90实为2中4；发扬高热站对面(n13 ROI+133.6%)。全部只读展示，不改v13方向/阈值/ROI分母。v19: S级结合CVM权威赛果+D盘三盘原始帧逐场复盘（硬数据错误/临盘帧缺口/命中与未中机制），只展示诊断，不改方向/阈值/结算；v18: S级深挖（Wilson命中CI / 按日整簇bootstrap ROI CI / 留一日 / 单场杠杆 / 来源与信号切片 / 影子口径）——全部只读展示，v13方向、pickSide、mnlWin、ROI分母零漂移，不新增阈值。v17: 学习足球三盘资金过热 S/A/N 分级骨架，映射到篮球独赢三信号（S=三端齐+同侧+barca/hot；A=双独赢端齐同侧；N=单端/跨源不同侧；N规避=北单极热不进分母）。逐场 triGrade 与 summary.triGradeStat 只做展示层，v13 方向、pickSide、mnlWin、ROI 分母零漂移；仍不得声称完全掌握书册。v16b: 方向零漂移(v13三盘资金)。v16 新增「书×D盘三阶段实证层」——220DPI重渲染+反相增强补读右页、D盘115场逐帧按书的三阶段/返奖率/人气剥离实证42组规则，结论：书册定量框架被证伪(净热度/临场三阶段/关注度分层全部显著劣于v13)。v16b 收尾 Task#834：对132页右页增强图做可读性量化+真图校准，得 A群52页增强可读 / B群80页增强失效(条纹主导)，修正 v1「约40页低对比」旧估计，新增逐页复核档案 rightpageAudit；仍只进展示层、不改方向/不进ROI分母; 不得声称完全掌握全书';
+const VERSION_NOTE = 'v24: ★让分方向专项纠错+发扬(用户「被我发现抓错赛果/S级错判了吗/让分方向重点发展」)——①赛果纠错后再核对：S级成员19场全未变(判定只用赛前帧)，受影响3场中仅奇才2043230独赢 hit→miss，让分赢盘方0翻转、让分方向0翻转；②修正 v20 自检仍用旧恒真同侧判据导致面板误报「存在bug需修」，改为 v22 crossSrcSame 真判据；③新增 lineOddsSrc/lineOddsClean，把可买竞彩SP与 eu 亚盘贴水明确隔离；复核证实产品 byLine 用的就是 jc SP(1.65~1.75)，此前报告所谓「5场eu 0.9x混进」是验证脚本用 eu 原始贴水去配 jc 盘口方向造成的假低估，S级正确竞彩SP口径仍是13/18=72.2%/ROI+23.3%；④新增受让方结构专项 lineAux.structural：竞彩SP n95，当前跟随独赢63.2%/+7.7%、受让方64.2%/+9.8%、让分方35.8%/-39.5%；但按引擎70/30切分受让方留出55.2%/-5.7%，不是稳定独立信号，只作风险标签，不改 v13 方向/pickSide/mnlWin/mnlMain ROI 分母。v23: ★分级统计补「让分方向命中率」(用户「统计不止独赢啊」)——triGradeStat 各档新增 byLine=lineStatOf(list)，只做展示；沿用已有 lineStatOf 口径(有让分赔率+已核验赢盘方+有赛前让分方向)，不改 v13 方向/pickSide/mnlWin/ROI 分母，不把让分当盈利口径。v22: ★S级分级算法纠错(用户「错的改正、对的发扬」)——逐层拆解坐实两处判定逻辑错误：①同侧判定 pJcClose>=50 恒真摆设(pJcClose=p365close+devJc365天然同侧,全量84/86全真,竞彩第一盘等于没参与)→改为真跨源一致性(竞彩独赢末帧强队 jcStrongClose==365强队,特征库新增字段)；②北单sfgg让分盘(line≠0全19场)冒充第三独赢端凑「三端齐」→降级为「盘口完整度信号」(实证均赔3.53 vs 全量3.29)，不与独赢共振。纠错后S级判定=双独赢真同侧+强信号+盘口完整度。★方向/pickSide/heatFade/mnlWin/ROI主口径/阈值/结算零改动——分级标签属展示层，错误在于「标签判据」而非「方向对错」；旧S级17场ROI+114.8%本身是真实的(发扬高热站对面n13+133.6%)，但判据语义错误必须改。v21: 竞彩资金趋势(洋哥三盘法第一盘)前瞻观察——从D盘逐帧重建jcDrift(竞彩独赢强队侧概率末帧-首帧)，发现v13方向只用了二盘365+三盘北单、漏用一盘竞彩趋势。前瞻观察:站对面场竞彩降温(≤-2pt)n10 ROI+165.6%(训+218.8/留+85.8) vs 竞彩升温(≥+2pt)n27 ROI+37.3%;二维(中热区/D盘eu源)同向。按铁律此为看过结果后挖出候选(n10)，不得焊方向/回刷命中率/进ROI分母，仅展示等新完场验证。不改v13方向/阈值/结算。v20: S级算法自检（用户「错的改正，对的发扬」）——用赛果+D盘三盘原始帧逐项核对判定链：强队侧一致性116场0错、站对面执行101场0错、同侧判定75场0错、北单1.80阈值有效、帧新鲜度非稳定因子（防过拟合不改方向）；改正看板「2中2」错误文案→S级1.80~1.90实为2中4；发扬高热站对面(n13 ROI+133.6%)。全部只读展示，不改v13方向/阈值/ROI分母。v19: S级结合CVM权威赛果+D盘三盘原始帧逐场复盘（硬数据错误/临盘帧缺口/命中与未中机制），只展示诊断，不改方向/阈值/结算；v18: S级深挖（Wilson命中CI / 按日整簇bootstrap ROI CI / 留一日 / 单场杠杆 / 来源与信号切片 / 影子口径）——全部只读展示，v13方向、pickSide、mnlWin、ROI分母零漂移，不新增阈值。v17: 学习足球三盘资金过热 S/A/N 分级骨架，映射到篮球独赢三信号（S=三端齐+同侧+barca/hot；A=双独赢端齐同侧；N=单端/跨源不同侧；N规避=北单极热不进分母）。逐场 triGrade 与 summary.triGradeStat 只做展示层，v13 方向、pickSide、mnlWin、ROI 分母零漂移；仍不得声称完全掌握书册。v16b: 方向零漂移(v13三盘资金)。v16 新增「书×D盘三阶段实证层」——220DPI重渲染+反相增强补读右页、D盘115场逐帧按书的三阶段/返奖率/人气剥离实证42组规则，结论：书册定量框架被证伪(净热度/临场三阶段/关注度分层全部显著劣于v13)。v16b 收尾 Task#834：对132页右页增强图做可读性量化+真图校准，得 A群52页增强可读 / B群80页增强失效(条纹主导)，修正 v1「约40页低对比」旧估计，新增逐页复核档案 rightpageAudit；仍只进展示层、不改方向/不进ROI分母; 不得声称完全掌握全书';
 const PREV_VERSION = 'basket_tier_marked_v10_20261202';
 // ★★★v10 标记场档位方向修正（2026-12-02，用户震怒"精选/优选标记给你、三盘抓了、赛果出来还没解决"）：
 //   用户标记的精选/优选场，方向本就该相反（从真实胜方独立重算，95场已核验）：
@@ -406,10 +406,15 @@ function main() {
       settled = rHdc.result === pickSide ? 'hitByLine' : 'missByLine';
       settleNote = '让分线' + line + ' · ' + (rHdc.score || '') + ' · ' + (rHdc.src || '');
     }
-    // 让分水位（临盘最后一笔 hdc quote）：辅助展示用
+    // 让分水位（临盘最后一笔 hdc quote）：辅助展示用。
+    // ★v24 口径清洗：jc 报价才是可买竞彩 SP；eu/bd 近似贴水不得混进 ROI 分母。
+    //   命中率仍用全部已核验赢盘方；ROI 只用 lineOddsClean(jc SP>1.01)。
+    const lineSrc = fr.jc_hdc ? 'jc' : fr.eu_hdc ? 'eu' : null;
     const hdcQuote = (fr.jc_hdc || fr.eu_hdc || {}).quote || {};
     const lineOdds = (num(hdcQuote.home) > 1.01 && num(hdcQuote.away) > 1.01)
       ? { home: +hdcQuote.home, away: +hdcQuote.away } : null;
+    const lineOddsSrc = lineOdds ? lineSrc : null;
+    const lineOddsClean = lineOddsSrc === 'jc' ? lineOdds : null;
     // 独赢赛果（按本次推荐方 pickSide 判中否；原始胜方/比分单独展示，避免只看“中/未中”看不到比赛结果）
     const rMnl = result[id + ':mnl'];
     let mnlWin = null, mnlResult = null, mnlScore = null, mnlResultSrc = null;
@@ -448,6 +453,10 @@ function main() {
       line, lineSrc: hdc ? (hdc.source + '/' + hdc.market) : null,
       // 让分盘辅助展示（跟随独赢方向）：让分方/受让方 + 水位 + 赢盘方
       linePick, linePickKind, lineGiver, lineReceiver, lineOdds,
+      // ★v24：让分水位来源 + 可买竞彩SP清洗口径（ROI 只用 clean）
+      lineOddsSrc, lineOddsClean, lineStructuralSide: line !== null && line !== undefined ? lineReceiver : null,
+      lineRiskTag: pickSide === null ? '规避观察' : (pickSide === lineGiver
+        ? '让分方·历史ROI-39.5%(95场·高风险)' : '受让方·历史ROI+9.8%(95场·观察)'),
       lineDirection: (linePick === 'home' ? '主' : '客') + ' ' + (linePick === 'home' ? x.home : x.away) + '(' + linePickKind + ')',
       capturedAt: (fr[info.mainSrc === '365独赢' ? 'eu_mnl' : info.mainSrc === '竞彩独赢' ? 'jc_mnl' : 'bd_sfgg'] || {}).observed_at || null,
       // ★ 2026-11-25 锁死状态：有真开赛时刻→赛前帧被硬挡，开赛后结论不再变；无 kickTs→帧会继续进来，标未锁死
@@ -480,22 +489,32 @@ function main() {
     || (b.blendP - a.blendP) || String(b.day).localeCompare(a.day));
   // 分档区分度验证：档位应跟独赢命中率正相关；让分线是另一口径(强队赢球≠赢盘)，仅辅助参考
   // ★v9 主口径=独赢(用户答案/洋哥ERR1)；让分ROI只作辅助展示，不主导方向。
-  const lineRoiOf = x => {
-    if (!x.lineOdds || !x.linePick) return null;
-    const o = +x.lineOdds[x.linePick];
-    return (x.settledByLine === 'hitByLine' ? o : 0) - 1;
+  // ★v24：ROI 只用竞彩 SP>1.01 的干净场；命中率仍统计所有已核验让分场，二者分母分开列。
+  const lineRoiOf = (x, side) => {
+    const s = side || x.linePick;
+    if (!x.lineOddsClean || !s) return null;
+    const o = +x.lineOddsClean[s];
+    if (!(o > 1.01)) return null;
+    return (x.lineWinSide === s ? o : 0) - 1;
   };
-  function lineStatOf(g) {
-    const done = g.filter(x => x.settledByLine && x.lineOdds && x.linePick);
+  function lineStatOf(g, sideFn) {
+    const done = g.filter(x => x.settledByLine && x.lineOdds && x.linePick && x.lineWinSide);
     const n = done.length;
-    if (!n) return { n: 0, hit: 0, rate: null, roi: null, z: null };
-    const hit = done.filter(x => x.settledByLine === 'hitByLine').length;
-    const rets = done.map(lineRoiOf);
-    const mean = rets.reduce((a, b) => a + b, 0) / n;
-    const sd = n > 1 ? Math.sqrt(rets.reduce((s, v) => s + (v - mean) ** 2, 0) / (n - 1)) : 0;
-    const se = sd / Math.sqrt(n);
-    return { n, hit, rate: +(100 * hit / n).toFixed(1), roi: +(100 * mean).toFixed(1),
-             se: +(100 * se).toFixed(1), z: se ? +(mean / se).toFixed(2) : null };
+    if (!n) return { n: 0, hit: 0, rate: null, roi: null, roiN: 0, se: null, z: null };
+    const sideOf = sideFn || (x => x.linePick);
+    const hit = done.filter(x => sideOf(x) && sideOf(x) === x.lineWinSide).length;
+    const roiRows = done.filter(x => sideOf(x) && lineRoiOf(x, sideOf(x)) !== null);
+    const rn = roiRows.length;
+    let mean = null, se = null;
+    if (rn) {
+      const rets = roiRows.map(x => lineRoiOf(x, sideOf(x)));
+      mean = rets.reduce((a, b) => a + b, 0) / rn;
+      const sd = rn > 1 ? Math.sqrt(rets.reduce((s, v) => s + (v - mean) ** 2, 0) / (rn - 1)) : 0;
+      se = sd / Math.sqrt(rn);
+    }
+    return { n, hit, rate: +(100 * hit / n).toFixed(1),
+             roi: rn ? +(100 * mean).toFixed(1) : null, roiN: rn,
+             se: se == null ? null : +(100 * se).toFixed(1), z: (se && mean != null) ? +(mean / se).toFixed(2) : null };
   }
   const lineAll = lineStatOf(items);
   // ★v9 ROI口径修正：跟随主源取【推荐方 pickSide】的真实独赢赔率，不是强队赔率。
@@ -562,6 +581,19 @@ function main() {
     const list = items.filter(x => x.triGrade === g);
     triGradeStat[g] = gradeStatOf(list);
   }
+  // ★v24：让分方向专项。受让方结构是干净竞彩SP(>1.01)下跨日稳定的候选，
+  //   但仍是看过结果后挖出的观察信号——不改主方向/不进 mnlMain ROI 分母。
+  const structuralSplit = { splitDay: testSet[0] ? testSet[0].day : null,
+    train: trainSet.length, hold: testSet.length };
+  const lineStructural = {
+    version: 'line_structural_v24_20261204',
+    split: structuralSplit,
+    current: { all: lineStatOf(items), train: lineStatOf(trainSet), hold: lineStatOf(testSet) },
+    receiver: { all: lineStatOf(items, x => x.lineStructuralSide),
+                train: lineStatOf(trainSet, x => x.lineStructuralSide),
+                hold: lineStatOf(testSet, x => x.lineStructuralSide) },
+    note: '命中率分母=有让分线+已核验赢盘方+赛前让分方向；ROI 分母=同场中竞彩SP>1.01的干净场(roiN)。受让方全量优于让分方，但70/30留出为负，只做风险提示不升级为独立信号；S级让分方向维持跟随独赢且命中最高。',
+  };
   // ★v18：S级深挖探针（只读）。训练/留出沿用上方现有70/30切分，不重调阈值。
   const triGradeProbe = PROBE.build(items, {
     oddsForPick, roiOf,
@@ -840,15 +872,16 @@ function main() {
     // 让分盘辅助参考（不主导方向）：按独赢方向核对让分赢盘方
     lineAux: {
       ...lineAll,
-      rule: '辅助展示：独赢方向落在让分盘的让分方/受让方，核对让分赢盘方；不主导方向。',
-      oddsSource: 'D盘快照流水 hdc quote 临盘最后一笔水位(jc/eu二选一，>1.01有效)',
+      rule: '辅助展示：独赢方向落在让分盘的让分方/受让方，核对让分赢盘方；不主导方向。★v24新增受让方结构专项，命中率全样本、ROI只用竞彩SP>1.01。',
+      oddsSource: 'D盘快照流水 hdc quote 临盘最后一笔水位；命中率可用jc/eu有效报价，ROI仅jc竞彩SP>1.01(lineOddsClean)，eu贴水不再混入',
+      structural: lineStructural,
     },
     heatCalibration,
     fullReview,
     heatThreshold,
     bookMethod,
     sourceNote: 'D盘快照流水真实临盘帧(jc/mnl、eu/mnl、bd/sfgg逐帧) + CVM t7bb 365独赢备源帧；赛前<kickTs硬过滤；★★v13洋哥三盘资金规则(独赢盘，路线对决P=96.9%胜让分)：北单水位<1.80规避→drift365<-2巴萨信号站对面→p365close≥59大热站对面/<59低热跟强队；档位(精选/优选)仅展示优先级不决定方向；主口径=独赢命中/ROI(见 mnlMain)；让分(lineAux)只辅助展示；深盘≤1.40否决只管跟强队侧、站对面不误杀；北单sfgg让分盘不参与独赢共振/分歧；★v14新增《篮球投资宝典双面模式》书册盘路校验(展示层，见 bookMethod)，不改方向/不进ROI分母',
-    settleNote: '★v13 结算主口径=独赢：按本表方向(pickSide；洋哥三盘信号定)核对真实独赢胜方(mnlWin)，北单极热规避场(heatFade=null)不判中否、不进命中率/ROI分母；让分按同一方向核对赢盘方(settledByLine/lineWinSide)仅辅助；结果列展示真实独赢胜方(mnlResult)与比分(mnlScore, home-away)，均可追溯。',
+    settleNote: '★v13 结算主口径=独赢：按本表方向(pickSide；洋哥三盘信号定)核对真实独赢胜方(mnlWin)，北单极热规避场(heatFade=null)不判中否、不进命中率/ROI分母；让分按同一方向核对赢盘方(settledByLine/lineWinSide)仅辅助；★v24 让分ROI仅用竞彩SP>1.01(jc)干净场，命中率仍用全部已核验赢盘方，二者分母分开；结果列展示真实独赢胜方(mnlResult)与比分(mnlScore, home-away)，均可追溯。',
     risk: '★2026-12-03 v13 洋哥三盘资金规则(用户"按3盘数据揣摩+洋哥自传赔率变化+精优选主锚")：★数据=113场D盘逐帧(快照流水jc/eu/bd+t7bb b365，赛前帧硬过滤，94场双盘/33场三盘齐)。★标定：组合规则(D=-2/T=59/北单规避) 全+40.6%/训+39.5%/留+43%/z2.56/13天10天正/主锚4中1规避0错。★单信号：巴萨信号(drift365<-2·强队临场赔率反升=资金热出覆盖缺口)n36 站对面+61.9%vs跟-39%；北单极热(水位<1.80)n15 两侧皆负(反-18.7%/跟-9.1%)故规避不下注；低热区(<55)跟强队+37.1%。★与v12区别：v12静态隐含概率阈值60(焊死·z1.64未显著)，v13=动态赔率变化+北单池水位+静态强度三信号优先级(z2.56首过显著线)。★统计边界如实：z2.56>1.96但样本113场+网格搜索过多重比较偏差，按铁律仍=观察档、不构成投注建议，绝不吹"已解决"。★铁律：严禁在已按新方向结算的mnlWin上再做fade翻转；旧"+90.5%/+96%/+38.4%/+46.2%"均旧口径作废。全程不进独立下注引擎。',
     directionEvidence: '★纠偏(2026-11-25)：v2「深盘站对面」过度拟合已撤销。全量43场跟强队28/43=65.1% vs v2深翻25/43=58.1%；深盘19场跟强队11/19=57.9% vs 站对面8/19=42.1%；阈值敏感性thr1.15~1.32命中50%~73.7%剧烈波动(n=19)=过拟合，拒绝不拟合。凯尔特人场假分歧31.2pp系北单让分盘homeP=53混入独赢21.8/22.9，真实独赢分歧仅1.1pp，已修。★过热验证(用户确认以外部精选为参照)：过热板76场对账账本58场赢方100%一致；跟强队全量-31.4%(z-4.19显著负)、fade+32.6%(z1.62不显著)、北单共振fade留出-72.4%、heat1去掉最赚5场仅+6.9%靠尾部→不达上线门槛，故不翻盘，改用「深盘降级+过热参考列+前瞻账本」落地。★2026-12-02全量119场复盘已作废上述43场旧快照口径，以 fullReview 为准；站对面留出翻负维持不翻方向。',
   };

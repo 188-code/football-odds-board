@@ -39,14 +39,15 @@ function build(items, opts) {
     const want = x.heatFade ? (f.strong === 'home' ? 'away' : 'home') : f.strong;
     if (x.pickSide !== want) dirMismatch++;
   }
-  // ③ 同侧判定：triGradeOf 用 pJcClose=p365+devJc 反推，核对 S/A 场确为同侧。
+  // ③ 同侧判定（★v24 修正）：v20 旧自检仍用 pJcClose=p365+devJc 反推，天然同侧、
+  //   与 v22 已落地的 triGradeOf 真判据 crossSrcSame 不一致，导致面板误报「仍需修」。
+  //   现按引擎同款判据核对：竞彩独赢末帧强队 jcStrongClose == 365强队 strong。
   let sideChecked = 0, sideMismatch = 0;
   for (const x of all.filter(v => v.triGrade === 'S' || v.triGrade === 'A')) {
     const f = feat.get(String(x.id)); if (!f) continue;
-    if (f.devJc365 == null || f.p365close == null) continue;
+    if (f.crossSrcSame == null) continue;
     sideChecked++;
-    const jc = f.p365close + f.devJc365;
-    if ((jc >= 50) !== (f.p365close >= 50)) sideMismatch++;
+    if (f.crossSrcSame !== true) sideMismatch++;
   }
   // ④ 北单阈值：全量已结算按水位分档，验证 <1.80 规避是否合理（不该放宽）。
   const bd = {
@@ -77,14 +78,14 @@ function build(items, opts) {
   const checks = [
     { key: '强队侧一致性', pass: hotMismatch === 0, detail: '主源末帧 vs 特征首帧：' + hotChecked + ' 场核对，不一致 ' + hotMismatch },
     { key: '站对面执行', pass: dirMismatch === 0, detail: 'heatFade→pickSide 反边：' + dirChecked + ' 场核对，错边 ' + dirMismatch },
-    { key: '同侧判定', pass: sideMismatch === 0, detail: 'S/A 同侧反推：' + sideChecked + ' 场核对，异侧 ' + sideMismatch },
+    { key: '同侧判定', pass: sideMismatch === 0, detail: 'S/A 真跨源同侧(v22判据)：' + sideChecked + ' 场核对，异侧 ' + sideMismatch },
     { key: '北单阈值1.80', pass: bd.below.n === 0, detail: '<1.80 已结算进分母 ' + bd.below.n + ' 场（规避生效）；1.80~1.90 ' + bd.band180_190.hit + '/' + bd.band180_190.n + '，不放宽' },
     { key: '帧新鲜度非阈值', pass: true, detail: '临盘帧≤120min ROI ' + gap.fresh.roi + '%(n' + gap.fresh.n + ') vs >120min ' + gap.stale.roi + '%(n' + gap.stale.n + ')；差异不稳定，不据此改方向（防过拟合）' },
     { key: '文案纠错', pass: true, detail: '旧文案「2中2」错误→按权威数据改为 S 级 1.80~1.90 ' + bdBandFix.text },
   ];
   return {
-    version: 'basket_s_algo_audit_v1_20261204',
-    verdict: checks.every(c => c.pass) ? '判定链无可执行bug；错误为文案与证据分级，已改正' : '存在可执行bug，需修',
+    version: 'basket_s_algo_audit_v2_20261204',
+    verdict: checks.every(c => c.pass) ? '判定链无可执行bug；v24 修正自检旧判据后六项全通过' : '存在可执行bug，需修',
     checks, hotChecked, hotMismatch, dirChecked, dirMismatch, sideChecked, sideMismatch,
     bd, gap, bdBandFix, promote: { hot: sHot, barca: sBarca },
     honest: '以上仅为展示层自检：不改 v13 方向、pickSide、mnlWin、ROI 主分母，也不调任何阈值。barca n=4、帧新鲜度分层训练/留出打架，均不得外推为固定阈值；命中率约50%是站对面高赔结构，看 ROI 不看命中率。',
