@@ -6,7 +6,7 @@
 'use strict';
 /* UI 版本戳（供线上验收 grep 用；engine.js 有 ENGINE_V，前端这一侧原本没有版本标记，
    「改动到底上线没有」只能靠源码特征串猜，这里补一个明确的）。 */
-const UI_V = '2026-12-04-观察档折叠-v32';   // ★ v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
+const UI_V = '2026-12-04-资金板准精选次标-v34';   // ★ v34（用户授权）：准精选 ⊂ A级优选，资金板主标签 S>A>N 会把 15 场 near 全部吃成 A；行内追加独立「准精选·两盘」次标(data-fp-near-tag)，主标签/S/A/N判定/排序/方向/账本/ROI零改动。v33：全量清单队名回退；v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
 /* ★ 2026-11-27 v19~v21：精选/优选标签的 tid 索引。__TRI_ELITE__ 是异步 gzip 注入，
    到达后建索引并触发一次卡片增量刷新（只更新标签，不重建整页）。
    v21 增 upS/upA/upN：赛前候选（未来场未结算），只在资金板展示，不进命中/ROI 分母。 */
@@ -8916,7 +8916,13 @@ function fundplateHistoryHTML(){
          只拼 HTML 字符串，不碰 code/label、不碰任何判定与分母。 */
       const obs = triShallowObsPill(triShallowHcapOf(e, tid));
       if (!code) return obs;
-      return '<span data-fp-elite-tag="'+code+'" class="pill" style="color:'+col+';border-color:'+col+';font-weight:800;margin-left:6px" title="'+esc(title)+'">'+label+'</span>' + obs;
+      /* ★ v34（用户 2026-12-04 授权，纯展示层）：准精选 ⊂ A级优选（15/15 同时在 prefer 池），
+         资金板主标签按 S→A→N 只贴一个，导致 near 全被 A 吃掉、肉眼看不到。
+         这里只追加独立次标 data-fp-near-tag，不参与 code/label/_eliteRank 排序，
+         不改 S/A/N 判定、冻结方向、阈值、账本、结算、ROI；主标签优先级原样保留。 */
+      const nearTag = (!T.near || !T.near[tid] || code === 'N' || code === 'uN' || code === 'pN') ? ''
+        : '<span data-fp-near-tag="N" class="pill" style="color:#7c3aed;border-color:#7c3aed;font-weight:800;margin-left:6px" title="准精选：两盘齐但非三盘合流，不冒称三盘合流。主标签仍是 A级优选（准精选是优选上位池子集），此标仅说明该场同时命中准精选池">准精选</span>';
+      return '<span data-fp-elite-tag="'+code+'" class="pill" style="color:'+col+';border-color:'+col+';font-weight:800;margin-left:6px" title="'+esc(title)+'">'+label+'</span>' + nearTag + obs;
     }catch(_e){ return ''; }
   };
   const H = (typeof window !== 'undefined' && window.__FUNDPLATE_HISTORY__) || {};
@@ -10508,6 +10514,11 @@ function fundplateHistoryHTML(){
       if (!tAll.length) return '';
       var Hmap = {};
       allItems.forEach(function(e){ if (e && e.tid != null) Hmap[String(e.tid)] = e; });
+      /* ★2026-12-04：账本区队名空白修复。tri_trail 里 T<tid> 键条目（旧别名，watch 未设 true）
+         用 T<tid> 去 Hmap(纯数字 tid) 查不到 → _fpName 返回空 → 对阵列只剩 "vs"。
+         好场次其实有完整 seg，不能让队名空白误以为漏采。双保险：①Hmap 同时挂 T 前缀别名；
+         ②渲染时若 _fpName 仍空，回退 tri_trail 自带的 it.home/away/league（多为中文）。 */
+      Object.keys(T2).forEach(function(k){ if (/^T\d+$/.test(k) && Hmap[k.slice(1)] && !Hmap[k]) Hmap[k] = Hmap[k.slice(1)]; });
       // 日期集合 = 账本 ∪ 观察 ∪ tri 全量，保证只在 tri 里出现的日期也能被筛选到
       var tDays = Array.from(new Set(tAll.map(function(x){ return String(x.it.day||''); }).filter(Boolean)));
       var aDays = Array.from(new Set(_allDays.concat(tDays))).sort().reverse();
@@ -10541,9 +10552,10 @@ function fundplateHistoryHTML(){
       };
       var tRows = tItems.map(function(x){
         var it=x.it, be=Hmap[x.k]||{}, isW=it.watch===true, seg=it.seg||{};
-        var hm = isW ? String(it.home||'')  : (_fpName(be.homeId,be.home,be.homeZht) || _cleanName(be.home||''));
-        var aw = isW ? String(it.away||'')  : (_fpName(be.awayId,be.away,be.awayZht) || _cleanName(be.away||''));
-        var lg = isW ? String(it.league||'') : (_fpName(null,be.league,'') || _cleanName(be.league||''));
+        // ★2026-12-04：账本区 _fpName 解析为空时回退 tri_trail 自带字段，避免好场次显示空白"vs"
+        var hm = isW ? String(it.home||'')  : (_fpName(be.homeId,be.home,be.homeZht) || _cleanName(be.home||'') || _cleanName(it.home||''));
+        var aw = isW ? String(it.away||'')  : (_fpName(be.awayId,be.away,be.awayZht) || _cleanName(be.away||'') || _cleanName(it.away||''));
+        var lg = isW ? String(it.league||'') : (_fpName(null,be.league,'') || _cleanName(be.league||'') || _cleanName(it.league||''));
         /* ★2026-11-25 分层门槛：有观察方向的场不再一律标"观察区·未入围"（用户："不要错过好比赛，不要漏而已"）。
            短序列观察档(10~19帧+齐+同向+真临盘)已给展示方向，徽章改为"观察方向已给·仅展示"，
            原因用 late.why 的门槛判定（不再拿"未取得北单快照"这类流水账当主因误导）。 */
