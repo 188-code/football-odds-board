@@ -6,7 +6,7 @@
 'use strict';
 /* UI 版本戳（供线上验收 grep 用；engine.js 有 ENGINE_V，前端这一侧原本没有版本标记，
    「改动到底上线没有」只能靠源码特征串猜，这里补一个明确的）。 */
-const UI_V = '2026-12-05-帝哥复盘严格三端对齐补样本-v35';   // ★ v35：帝哥板块原复盘恒「已完场0场」空壳（实时列表完场场无官方SP被挡）。纯展示层新增 _dgReviewHistoryHTML() 读 __DG_REVIEW_HISTORY__（同tid官方SP末帧+外围欧赔+完场比分三端齐全的6场离线样本），n小只报读数不算命中率。不改 _dgBuildRows 主表/判档/方向/阈值/账本/ROI。v34=资金板准精选次标。   // ★ v34（用户授权）：准精选 ⊂ A级优选，资金板主标签 S>A>N 会把 15 场 near 全部吃成 A；行内追加独立「准精选·两盘」次标(data-fp-near-tag)，主标签/S/A/N判定/排序/方向/账本/ROI零改动。v33：全量清单队名回退；v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
+const UI_V = '2026-12-05-帝哥决策存档与可执行读法-v36';   // ★ v35：帝哥板块原复盘恒「已完场0场」空壳（实时列表完场场无官方SP被挡）。纯展示层新增 _dgReviewHistoryHTML() 读 __DG_REVIEW_HISTORY__（同tid官方SP末帧+外围欧赔+完场比分三端齐全的6场离线样本），n小只报读数不算命中率。不改 _dgBuildRows 主表/判档/方向/阈值/账本/ROI。v34=资金板准精选次标。   // ★ v34（用户授权）：准精选 ⊂ A级优选，资金板主标签 S>A>N 会把 15 场 near 全部吃成 A；行内追加独立「准精选·两盘」次标(data-fp-near-tag)，主标签/S/A/N判定/排序/方向/账本/ROI零改动。v33：全量清单队名回退；v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
 /* ★ 2026-11-27 v19~v21：精选/优选标签的 tid 索引。__TRI_ELITE__ 是异步 gzip 注入，
    到达后建索引并触发一次卡片增量刷新（只更新标签，不重建整页）。
    v21 增 upS/upA/upN：赛前候选（未来场未结算），只在资金板展示，不进命中/ROI 分母。 */
@@ -20937,7 +20937,15 @@ function _dgOpinion(r){
     if(/正常/.test(t)) return '乙口径正常：可列跟踪，按甲模拟线决定是否出手';
     return '数据不足，暂不出手';
   };
-  segs.push('<b style="color:'+v.col+'">'+esc(v.tier)+'</b> → '+action());
+  /* v36：把「下注方向在哪里」写成一眼可见的可执行结论；本模块不新增方向，只如实标不出手/跟踪/文档推演 */
+  const exec=()=>{
+    const t=String(v.tier||'');
+    if(/放弃|错配|数据不足|代理|漏抓/.test(t)) return '不出手·等补数据';
+    if(/谨慎|观察/.test(t)) return '不出手·仅观察';
+    if(v.hotPer&&v.hotPer.v>=6) return '方向观察：逆官方更热 '+esc(v.hotPer.side)+'（文档推演·非下注）';
+    return '跟踪·无独立下注方向';
+  };
+  segs.push('<b style="color:'+v.col+'">'+esc(v.tier)+'</b> → '+action()+' ｜ <b>可执行：'+exec()+'</b>');
 
   /* ② 乙：给判档数字；错配给具体触发项，不再只说「禁止据此下结论」 */
   if(v.mismWhy&&v.mismWhy.length){
@@ -21075,7 +21083,8 @@ function _dgRender(){
 function _dgZone(z){ window._dgState.zone=z; _dgRender(); }
 function _dgReadFilters(){
   const st=window._dgState||{};
-  const g=id=>{const e=document.getElementById(id);return e?e.value:null;};
+  /* v36：页面其他板块也可能有同名 id，必须优先从弹窗内部取过滤器，否则「全部状态」点了不生效 */
+  const g=id=>{const m=document.getElementById('dgModal');const e=(m&&m.querySelector('#'+id))||document.getElementById(id);return e?e.value:null;};
   st.day=g('dgDay')||'all'; st.state=g('dgState')||'live'; st.sort=g('dgSort')||'risk';
 }
 function _dgReRender(){ _dgReadFilters(); _dgRender(); }
@@ -21284,8 +21293,113 @@ function _dgDataStatusHTML(b){
    + (ok?'':'<br><span style="color:var(--red)">⚠ 7m 回退真值表也缺失，模拟盘第②步口径变粗，判档仅可作背景对照。</span>')
    + '</div>';
 }
+/* === v36 决策存档：赛前快照只写一次，落在本机 localStorage，刷新/关页不丢 === */
+const DG_ARC_KEY='dg_decision_archive_v1';
+function _dgArcLoad(){ try{ const o=JSON.parse(localStorage.getItem(DG_ARC_KEY)||'{}'); return (o&&typeof o==='object')?o:{}; }catch(e){ return {}; } }
+function _dgArcSave(rows){
+  try{
+    const db=_dgArcLoad(); let added=0;
+    for(const r of (rows||[])){
+      if(!r||!r.tid) continue;
+      const k=String(r.tid)+'|'+String(r.day||'');
+      if(db[k]) continue;                    // 首登快照永不覆盖：这是复盘的最基本纪律
+      const v=r.v||{}, s=v.sim||{};
+      db[k]={tid:String(r.tid),day:String(r.day||''),time:String(r.time||''),home:r.home||'',away:r.away||'',league:r.league||'',
+        state:String(r.state||'0'), preMatch:String(r.state)!=='-1',
+        tier:String(v.tier||''),act:String(v.act||''),
+        delta:v.delta!=null?+(+v.delta).toFixed(2):null, dev:r.dev!=null?+(+r.dev).toFixed(2):null,
+        hot:v.hotPer?{side:String(v.hotPer.side),v:+(+v.hotPer.v).toFixed(1)}:null,
+        off:(v.off&&v.off.o)?v.off.o.map(Number):null,
+        out:(v.out&&v.out.o&&!v.out.proxy)?v.out.o.map(Number):null,
+        simComplete:!!s.simComplete, gap:String(s.simGapKind||''),
+        ouLine:(s.ouLine!=null?s.ouLine:null), hcLine:(s.hcLine!=null?s.hcLine:null),
+        realOU:(v.realOU!=null?v.realOU:null), realHc:(v.realHc!=null?v.realHc:null),
+        overGate:!!v.overGate, capturedAt:new Date().toISOString(), uiV:'v36'};
+      added++;
+    }
+    const keys=Object.keys(db);
+    if(keys.length>2000){ keys.sort((a,b)=>String(db[a].capturedAt).localeCompare(String(db[b].capturedAt))); for(const k of keys.slice(0,keys.length-2000)) delete db[k]; }
+    localStorage.setItem(DG_ARC_KEY,JSON.stringify(db));
+    window._dgArcN=Object.keys(db).length;
+    return added;
+  }catch(e){ return 0; }
+}
+function _dgArcDir(r){
+  const t=String(r.tier||'');
+  if(/放弃|错配|数据不足|代理|漏抓/.test(t)) return '不出手·等补数据';
+  if(/谨慎|观察/.test(t)) return '不出手·仅观察';
+  if(r.hot&&r.hot.v>=6) return '方向观察：逆官方更热 '+r.hot.side+'（文档推演·非下注）';
+  return '跟踪·无独立下注方向';
+}
+function _dgArcExport(){
+  try{
+    const db=_dgArcLoad(), blob=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='dg_decision_archive_'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  }catch(e){ alert('导出失败：'+e.message); }
+}
+function _dgArcImport(input){
+  try{
+    const f=input&&input.files&&input.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=function(){
+      try{ const inc=JSON.parse(rd.result)||{}, db=_dgArcLoad(); let n=0;
+        for(const k in inc){ if(!db[k]&&inc[k]&&inc[k].tid){ db[k]=inc[k]; n++; } }
+        localStorage.setItem(DG_ARC_KEY,JSON.stringify(db)); alert('已导入 '+n+' 场存档');
+        location.reload();
+      }catch(e){ alert('导入失败：'+e.message); }
+    };
+    rd.readAsText(f);
+  }catch(e){ alert('导入失败：'+e.message); }
+}
+function _dgArcClear(){
+  if(confirm('确认清空本机帝哥决策存档？不可撤销，建议先导出。')){ localStorage.removeItem(DG_ARC_KEY); location.reload(); }
+}
+function _dgArcHTML(){
+  try{
+    const db=_dgArcLoad(), all=Object.keys(db).sort(function(a,b){ return String(db[b].day+db[b].time).localeCompare(String(db[a].day+db[a].time)); });
+    const list=all.slice(0,300).map(function(k){ return db[k]; });
+    const esc=_dgEsc;
+    const body=list.map(function(x){
+      let score='—', mm=null;
+      try{ if(typeof MATCHES!=='undefined') mm=MATCHES.find(function(y){ return String(y.tid)===String(x.tid); }); }catch(e){}
+      if(mm&&String(mm.state)==='-1'&&mm.home_score!=null) score=mm.home_score+':'+mm.away_score;
+      const chk=score==='—'?'<span style="color:var(--mut)">未完场</span>':'<b>'+esc(score)+'</b>';
+      return '<tr style="border-top:1px solid var(--line)">'
+        +'<td style="white-space:nowrap">'+esc(x.day)+' '+esc(x.time)+'<br><span style="color:var(--mut);font-size:9px">存 '+esc(String(x.capturedAt||'').slice(0,16).replace('T',' '))+'</span>'+(x.preMatch===false?'<br><span style="color:#f59e0b;font-size:9px">完场补存·非赛前</span>':'')+'</td>'
+        +'<td style="min-width:130px">'+esc(x.league)+' '+esc(x.home)+' vs '+esc(x.away)+'</td>'
+        +'<td style="white-space:nowrap">'+esc(x.tier)+'</td>'
+        +'<td style="white-space:nowrap">'+(x.delta!=null?((x.delta>=0?'+':'')+x.delta.toFixed(1)+'pt'):'—')+(x.dev!=null?'<br><span style="color:var(--mut);font-size:9px">偏离 '+x.dev.toFixed(1)+'</span>':'')+'</td>'
+        +'<td>'+esc(_dgArcDir(x))+'</td>'
+        +'<td style="white-space:nowrap">'+chk+'</td></tr>';
+    }).join('');
+    return '<details style="margin-top:9px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--card2)">'
+      +'<summary style="cursor:pointer;font-size:11px;font-weight:700">🗂 历史决策存档 · 本机自动保存 '+all.length+' 场（赛前快照只写一次 · 换设备需导出/导入）</summary>'
+      +'<div style="font-size:10px;color:var(--mut);margin:6px 0 7px;line-height:1.6">每次打开/刷新本板，把当时未开赛场的档位、Δ、逐项热门侧、甲五步、可执行方向存成快照；已存过的场<b>不会被后来的刷新覆盖</b>，所以能拿赛前结论去核对赛果。存档在本机浏览器，不随线上刷新丢失；线上 PUBLIC 页面无服务端账本，跨设备请用导出/导入。</div>'
+      +'<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:7px"><button onclick="_dgArcExport()" style="font-size:10px;cursor:pointer">导出 JSON</button><label style="font-size:10px;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:2px 7px">导入 JSON<input type="file" accept="application/json" style="display:none" onchange="_dgArcImport(this)"></label><button onclick="_dgArcClear()" style="font-size:10px;cursor:pointer;color:#f59e0b">清空</button><span style="color:var(--mut);font-size:9.5px">当前 '+all.length+' 场 · 表中最多显示 300 场</span></div>'
+      +(body?('<div style="overflow:auto;max-height:360px"><table style="min-width:860px;border-collapse:collapse;width:100%"><thead><tr style="background:var(--card2);color:var(--mut)"><th>开赛 / 存档时刻</th><th>对阵</th><th>当时判档</th><th>当时 Δ</th><th>当时可执行方向</th><th>赛果</th></tr></thead><tbody>'+body+'</tbody></table></div>'):'<span style="color:var(--mut)">尚无存档，打开本板即自动保存当前未开赛场次。</span>')
+      +'</details>';
+  }catch(e){ return '<div style="color:var(--mut);font-size:10px">存档读取失败：'+_dgEsc(e.message)+'</div>'; }
+}
+function _dgValidityHTML(built){
+  try{
+    const rows=built.rows||[], n=rows.length;
+    const sim=rows.filter(function(r){ return r.v.sim&&r.v.sim.simComplete; }).length;
+    const real=rows.filter(function(r){ return r.v.realOU!=null||r.v.realHc!=null; }).length;
+    const noTrade=rows.filter(function(r){ return /放弃|错配|谨慎|数据不足|观察/.test(String(r.v.tier||'')); }).length;
+    const arN=(window._dgArcN!=null)?window._dgArcN:Object.keys(_dgArcLoad()).length;
+    const col=sim&&real?'var(--grn)':'var(--yel)';
+    return '<div id="dgValidity" style="border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:9px;font-size:10.5px;line-height:1.7">'
+      +'<b>📊 本批有效性（先读这行）</b>：共 <b>'+n+'</b> 场 ｜ 甲五步齐全 <b style="color:'+col+'">'+sim+'</b> 场 ｜ 拿到真实大小球/让球对照 <b style="color:'+col+'">'+real+'</b> 场 ｜ 不出手/观察 <b>'+noTrade+'</b> 场 ｜ 历史存档 <b>'+arN+'</b> 场。'
+      +'<br><b>本模块不产出独立下注方向</b>；每行「可执行」列只写「不出手 / 跟踪 / 逆官方更热（文档推演·非下注）」。甲五步或实盘缺失时，大小球对照<b>不成立</b>，不能拿来下大小球。'
+      +'</div>';
+  }catch(e){ return ''; }
+}
 function openDg(){
   const built=_dgBuildRows();
+  _dgArcSave(built.rows);   // v36：赛前快照只写一次，刷新/重算不覆盖
   window._dgState={rows:built.rows,med:built.med,medBy:built.medBy,nDelta:built.nDelta,zone:'jc',day:'all',state:'live',sort:'risk'};
   const html=
     '<style>#dgModal>div{scrollbar-width:thin;scrollbar-color:rgba(13,148,136,.6) rgba(255,255,255,.05)}#dgModal>div::-webkit-scrollbar{width:13px;height:13px}#dgModal>div::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:7px}#dgModal>div::-webkit-scrollbar-thumb{background:rgba(13,148,136,.6);border-radius:7px;border:3px solid transparent;background-clip:content-box}#dgModal>div::-webkit-scrollbar-thumb:hover{background:rgba(13,148,136,.9);background-clip:content-box}#dgModal *::-webkit-scrollbar{width:11px;height:11px}#dgModal *::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:6px}#dgModal *::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}</style>'
@@ -21299,7 +21413,10 @@ function openDg(){
   +  '📌 <b>本板是「避雷 / 观察板」，不是推荐下注板</b>：结论只可能是 <span style="color:var(--red);font-weight:700">放弃</span> / <span style="color:var(--yel);font-weight:700">谨慎</span> / 仅观察——这些<b>都不下注</b>。它的价值是帮你在几百场 obscure 比赛里<b>排雷（识别陷阱场、别送钱）</b>，不是出买信号。'
   +  '<br>💡 <b>真下注边在别处</b>：① 比赛卡片上的 <span style="color:#5fd49a;font-weight:700">🟢结构下盘 +31.6%·可下注</span> 绿标（平手盘/结构下盘 edge，CVM 标定 66.3% 命中 / +31.6% ROI / 95%CI[22.7,40.5] 显著）；② <b>⭐今日优选精选 / 洋哥精选板</b> 的「最终下注方向」列（洋哥精选 24注 87.0%/+48.1%，z=3.54，唯一满足「两段同向 + n≥10 + 显著」的下注级信号）。'
   +  '<br>🔗 当某场同时挂着结构下盘 / 洋哥精选信号时，会在下方「综合意见」列一并标出，方便一处看全。'
+  +  '<br>⚽ <b>大小球怎么下</b>：本模块<b>不下大小球</b>。只有甲五步齐全且拿到真实大小球盘，才做「模拟线 vs 实盘」对照；五步缺步时页面显示「甲未建盘·不比」，那个参考值<b>不是盘口、不能下注</b>。真要下大小球请用主看板「⑤ 大小球」同源矩阵：模型大球P≥60 下大、≤50 下小，中间「无稳定方向」不下注。'
+  +  '<br>🗂 <b>历史记录</b>：本板已改为赛前快照自动存档（同场只存一次、刷新不覆盖），下方「历史决策存档」可回看与导出。'
   + '</div>'
+  + _dgValidityHTML(built)
   + '<details style="background:rgba(13,148,136,.09);border:1px solid rgba(13,148,136,.4);border-radius:8px;margin-bottom:9px;font-size:11px;line-height:1.75;color:var(--txt)"><summary style="cursor:pointer;padding:9px 11px;font-weight:700;color:#0d9488">📖 判据依据与口径说明（点开）· 甲·模拟盘(五步齐全才建盘) ｜ 乙·返还抽水(Δ&gt;6pt 判热门) ｜ 野鸡区只观察</summary><div style="padding:0 11px 9px">'
   +  '<b style="color:#0d9488">甲 · 模拟盘（原文算式）</b>：交锋场均造球 ① 与 近期主客造球 ② 折半 → 大小球线；交锋净胜差 ③ 与 近期净胜差之差 ④ 折半 → 让球盘（正=主让）。原文例题复算：2.6 / 2.6 → <b>2.5</b>；+0.2 / −0.6 → <b>客让 0.25</b>。<b style="color:var(--yel)">异常门 |Δ|≥0.5 / 1.0 球是本模块自定，原文只说「数据异常则放弃」、从未给数值门</b>；取 0.25 档与真实开盘对照亦属实现选择。<b style="color:var(--yel)">★ 五步必须齐全才建盘</b>：真实批次常缺 ①③ 历史交锋真值，此时按文档「(①+②)/2、(③+④)/2」根本不成立，模块<b>不建模拟盘、不比实盘、不参与判档</b>（此前拿 ②④ 单步外推硬凑，曾产出 4.5 球大小球、主让 5.25 球这类不存在的盘口并拿去判档，已修）。<br>'
   +  '<b style="color:#0d9488">乙 · 返还抽水换算（原文算式）</b>：Σ(1/官方SP) − Σ(1/外围SP) 的百分点差，原文「<b>≤6pt 正常、&gt;6pt</b> 大热/诱盘/假盘」——<b>只定义正向 Δ</b>；本模块对称化为 |Δ|&gt;6pt，属扩展，原始单侧结论同时展示。逐项按「<b>官方隐含 − 外围隐含 ≥ +6pt</b>」判该侧官方端更热、难正常打出（负向=官方更冷，<b>不判热门</b>）。教程原例：竞彩 112% vs 外围 104%（差 8pt），客胜 65% vs 58%（+7pt）→ 小心客胜。原文逐项先取整再加总，本模块用未取整倒数，差 ≤0.5pt。<br>'
@@ -21331,6 +21448,7 @@ function openDg(){
   +  '<th>开赛</th><th>联赛 · 对阵</th><th>官方 SP 胜/平/负</th><th>外围 胜/平/负</th><th>抽水差 Δ</th><th>逐项 / 公司离散</th><th>真逐帧动态</th><th>模拟大小球 → 实盘</th><th>模拟让球 → 实盘</th><th>判档</th><th>触发项</th><th>综合意见</th><th>明细</th>'
   + '</tr></thead><tbody id="dgTbody"></tbody></table></div>'
   + _dgReviewHTML(window._dgState)
+  + _dgArcHTML()
   + '</div></div></div>';
   let host=document.getElementById('dgModal'); if(host&&host.parentNode) host.parentNode.removeChild(host);
   const wrap=document.createElement('div'); wrap.innerHTML=html; document.body.appendChild(wrap);
@@ -21343,6 +21461,7 @@ function openDg(){
     if(!document.getElementById('dgModal')){ clearInterval(window._dgTimer); return; }
     try{
       const b=_dgBuildRows(), st=window._dgState||{};
+      _dgArcSave(b.rows);
       st.rows=b.rows; st.med=b.med; st.medBy=b.medBy; st.nDelta=b.nDelta; window._dgState=st;
       _dgRender();
       const ts=document.getElementById('dgLiveTs'); if(ts) ts.textContent='本帧 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
@@ -21359,6 +21478,7 @@ try{
       const st=window._dgState;
       if(!st||!document.getElementById('dgModal')) return;
       const b=_dgBuildRows();
+      _dgArcSave(b.rows);
       st.rows=b.rows; st.med=b.med; st.medBy=b.medBy; st.nDelta=b.nDelta;
       if(typeof _dgRender==='function') _dgRender();
     }catch(e){ console.warn('dg-battle-ready',e); }
