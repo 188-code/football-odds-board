@@ -8921,7 +8921,7 @@ function fundplateHistoryHTML(){
          这里只追加独立次标 data-fp-near-tag，不参与 code/label/_eliteRank 排序，
          不改 S/A/N 判定、冻结方向、阈值、账本、结算、ROI；主标签优先级原样保留。 */
       const nearTag = (!T.near || !T.near[tid] || code === 'N' || code === 'uN' || code === 'pN') ? ''
-        : '<span data-fp-near-tag="N" class="pill" style="color:#7c3aed;border-color:#7c3aed;font-weight:800;margin-left:6px" title="准精选：两盘齐但非三盘合流，不冒称三盘合流。主标签仍是 A级优选（准精选是优选上位池子集），此标仅说明该场同时命中准精选池">准精选</span>';
+        : '<span data-fp-near-tag="N" data-fp-near-tid="'+esc(tid)+'" class="pill" style="color:#7c3aed;border-color:#7c3aed;font-weight:800;margin-left:6px" title="准精选：两盘齐但非三盘合流，不冒称三盘合流。主标签仍是 A级优选（准精选是优选上位池子集），此标仅说明该场同时命中准精选池">准精选</span>';
       return '<span data-fp-elite-tag="'+code+'" class="pill" style="color:'+col+';border-color:'+col+';font-weight:800;margin-left:6px" title="'+esc(title)+'">'+label+'</span>' + nearTag + obs;
     }catch(_e){ return ''; }
   };
