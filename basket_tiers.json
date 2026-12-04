@@ -1,6 +1,6 @@
 {
-  "version": "basket_tier_sreplay_v19_20261204",
-  "updated": "2026-12-04T00:42:02.307Z",
+  "version": "basket_tier_algoaudit_v20_20261204",
+  "updated": "2026-12-04T00:53:41.758Z",
   "summary": {
     "total": 131,
     "byTier": {
@@ -2438,6 +2438,102 @@
           "mech": "待结算"
         }
       ]
+    },
+    "sAlgoAudit": {
+      "version": "basket_s_algo_audit_v1_20261204",
+      "verdict": "判定链无可执行bug；错误为文案与证据分级，已改正",
+      "checks": [
+        {
+          "key": "强队侧一致性",
+          "pass": true,
+          "detail": "主源末帧 vs 特征首帧：116 场核对，不一致 0"
+        },
+        {
+          "key": "站对面执行",
+          "pass": true,
+          "detail": "heatFade→pickSide 反边：101 场核对，错边 0"
+        },
+        {
+          "key": "同侧判定",
+          "pass": true,
+          "detail": "S/A 同侧反推：75 场核对，异侧 0"
+        },
+        {
+          "key": "北单阈值1.80",
+          "pass": true,
+          "detail": "<1.80 已结算进分母 0 场（规避生效）；1.80~1.90 4/6，不放宽"
+        },
+        {
+          "key": "帧新鲜度非阈值",
+          "pass": true,
+          "detail": "临盘帧≤120min ROI 131%(n11) vs >120min 85%(n6)；差异不稳定，不据此改方向（防过拟合）"
+        },
+        {
+          "key": "文案纠错",
+          "pass": true,
+          "detail": "旧文案「2中2」错误→按权威数据改为 S 级 1.80~1.90 2中4"
+        }
+      ],
+      "hotChecked": 116,
+      "hotMismatch": 0,
+      "dirChecked": 101,
+      "dirMismatch": 0,
+      "sideChecked": 75,
+      "sideMismatch": 0,
+      "bd": {
+        "below": {
+          "n": 0,
+          "hit": 0,
+          "rate": null,
+          "roi": null
+        },
+        "band180_190": {
+          "n": 6,
+          "hit": 4,
+          "rate": 66.7,
+          "roi": 102.8
+        },
+        "above190": {
+          "n": 14,
+          "hit": 8,
+          "rate": 57.1,
+          "roi": 98.3
+        }
+      },
+      "gap": {
+        "fresh": {
+          "n": 11,
+          "hit": 7,
+          "rate": 63.6,
+          "roi": 131
+        },
+        "stale": {
+          "n": 6,
+          "hit": 3,
+          "rate": 50,
+          "roi": 85
+        }
+      },
+      "bdBandFix": {
+        "hit": 2,
+        "n": 4,
+        "text": "2中4"
+      },
+      "promote": {
+        "hot": {
+          "n": 13,
+          "hit": 8,
+          "rate": 61.5,
+          "roi": 133.6
+        },
+        "barca": {
+          "n": 4,
+          "hit": 2,
+          "rate": 50,
+          "roi": 53.5
+        }
+      },
+      "honest": "以上仅为展示层自检：不改 v13 方向、pickSide、mnlWin、ROI 主分母，也不调任何阈值。barca n=4、帧新鲜度分层训练/留出打架，均不得外推为固定阈值；命中率约50%是站对面高赔结构，看 ROI 不看命中率。"
     },
     "mnlMain": {
       "n": 94,

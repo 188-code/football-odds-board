@@ -470,6 +470,7 @@
       '</tbody></table></details>' : '';
     // ★v19：S级结合赛果+D盘三盘原始帧复盘（只读诊断，不改方向/阈值/结算）
     const rp = object(s.sReplay), rpSum = object(rp.summary);
+    const aa = object(s.sAlgoAudit);
     const replayById = {};
     for (const r of list(rp.rows)) replayById[String(r.id)] = r;
     const mechFmt = o => Object.keys(o).map(k => k + ' ' + o[k] + '场').join('；') || '—';
@@ -484,10 +485,26 @@
       ' / 北单让分 ' + esc((rpSum.frameCoverage || {}).bd) + ' / t7bb备源 ' + esc((rpSum.frameCoverage || {}).t7) + '</td></tr>' +
       '<tr><th>发扬</th><td>' + esc(mechFmt(rpSum.hitMech)) + '</td></tr>' +
       '<tr><th>修正边界</th><td>' + esc(mechFmt(rpSum.missMech)) +
-      '；北单水位 1.80~1.90 是 2中2，扩阈值会误杀，不焊新阈值；方向判错不得回刷历史命中率</td></tr>' +
+      '；北单水位 1.80~1.90 权威核对为 ' + esc(aa.bdBandFix ? aa.bdBandFix.text : '2中4') + '（v20 更正旧文案「2中2」之误），全量该区间 4/6命中，扩阈值无益、不焊新阈值；方向判错不得回刷历史命中率</td></tr>' +
       '<tr><th>数据质量</th><td>' + esc(mechFmt(rpSum.warningCodes) || '无') + '；只标「临盘帧缺口」，不改方向、不调S归属</td></tr>' +
       '<tr><th>诚实边界</th><td>' + esc(rpSum.honest || '') + '</td></tr>' +
       '</tbody></table></details>' : '';
+    // ★v20 S级算法自检面板：把「算法哪里错了/对的发扬」逐项固化，全部只读展示。
+    const auditChecks = Array.isArray(aa.checks) ? aa.checks : [];
+    const sAlgoAuditPanel = auditChecks.length ? '<details class="bh-reference" id="basketSAlgoAuditPanel" data-verdict="' + esc(aa.verdict || '') +
+      '" data-pass="' + auditChecks.filter(c => c.pass).length + '" data-total="' + auditChecks.length +
+      '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(59,130,246,.4);border-radius:10px;background:rgba(59,130,246,.06)">' +
+      '<summary style="font-weight:800;color:#93c5fd">★v20 S级算法自检：判定链逐项核对 ' + auditChecks.filter(c => c.pass).length + '/' + auditChecks.length +
+      ' 通过 · ' + esc(aa.verdict || '') + ' · 展开看逐项证据与发扬项</summary>' +
+      '<table><thead><tr><th>自检项</th><th>结论</th><th>逐项证据</th></tr></thead><tbody>' +
+      auditChecks.map(c => '<tr><td>' + esc(c.key) + '</td><td style="color:' + (c.pass ? '#6ee7b7' : '#fca5a5') + ';font-weight:700">' +
+        (c.pass ? '通过' : '需修') + '</td><td>' + esc(c.detail) + '</td></tr>').join('') +
+      '</tbody></table>' +
+      '<p style="margin-top:6px">★发扬：高热站对面 hot n=' + esc((aa.promote || {}).hot && aa.promote.hot.n) +
+      ' / 命中率 ' + esc((aa.promote || {}).hot && aa.promote.hot.rate) + '% / ROI ' + esc((aa.promote || {}).hot && aa.promote.hot.roi) +
+      '%；barca n=' + esc((aa.promote || {}).barca && aa.promote.barca.n) + '（样本小，不外推阈值）。</p>' +
+      '<p class="bh-muted" style="margin-top:4px">' + esc(aa.honest || '') + '</p>' +
+      '</details>' : '';
     const gradePanel = '<div style="margin:10px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.35);border-radius:10px;background:rgba(245,158,11,.06)">' +
       '<div style="font-weight:800;color:#fbbf24;margin-bottom:6px">★v17 三盘资金分级（学习足球 S/A/N 骨架，映射篮球独赢三信号；方向零漂移）</div>' +
       '<table><thead><tr><th>分级</th><th>场次 / 命中率 / ROI / 均赔 / 回本线</th></tr></thead><tbody>' +
@@ -600,6 +617,7 @@
       gradePanel +
       sProbePanel +
       sReplayPanel +
+      sAlgoAuditPanel +
       '<p style="color:#e11d48;font-weight:700">★★主口径=独赢（洋哥ERR1）：命中率 ' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% · ROI' + (mm.roi > 0 ? '+' : '') + esc(mm.roi || '—') + '%（z' + esc(mm.z || '—') + '）。方向=' + esc(mm.rule || '') + '</p>' +
       '<p class="bh-missing">档位=信号强度分级：强推（强队隐含≥70%或≥65%且≥2源共振）/ 精选（≥60%且≥2源）/ 优选（≥55%且≥2源）；' +
       '<strong style="color:#e11d48">两独赢源强度分歧≥15pp 降一档</strong>（只用365/竞彩独赢算，北单sfgg是让分盘不参与，避免假分歧）。' +
