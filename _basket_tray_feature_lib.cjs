@@ -75,6 +75,11 @@ function buildFeatureMap() {
     // ★v14 书册校验：同口径归一化后，竞彩与365临盘强方隐含概率偏差（书 p4~p5：统一返奖率换算看态度）
     const jcC = jcM[jcM.length - 1];
     const devJc365 = (jcC && fc) ? +(P(jcC, strong) - P(fc, strong)).toFixed(2) : null;
+    // ★v22 修正「漏了第一盘」：竞彩独赢盘自己判的强队侧（用竞彩末帧赔率），
+    // 与365强队侧做真实跨源一致性校验。旧 triGradeOf 用 pJcClose>=50 判同侧=p365close+devJc365
+    // 天然同侧恒真（全量84/86全真），竞彩盘实际没参与判定。
+    const jcStrongClose = jcC ? (jcC.h <= jcC.a ? 'home' : 'away') : null;
+    const crossSrcSame = jcStrongClose ? (jcStrongClose === strong) : null;
     const bdc = bdS[bdS.length - 1];
     const bdWaterClose = bdc ? (strong === 'home' ? +bdc.h : +bdc.a) : null;
     map.set(id, {
@@ -83,6 +88,7 @@ function buildFeatureMap() {
       p365open: pOpen, p365close: pClose,
       drift365: (pOpen != null && pClose != null) ? +(pClose - pOpen).toFixed(2) : null,
       devJc365,
+      jcStrongClose, crossSrcSame,
       bdWaterClose,
       oddStrongClose: fc ? (strong === 'home' ? fc.h : fc.a) : null,
       oddFadeClose: fc ? (strong === 'home' ? fc.a : fc.h) : null,

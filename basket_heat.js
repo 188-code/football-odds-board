@@ -517,6 +517,26 @@
       ' / 无数据 ' + esc((jf.sConfirm || {}).无 || 0) + '。</p>' +
       '<p class="bh-muted" style="margin-top:4px">' + esc(jf.note || '') + '</p>' +
       '</details>' : '';
+    // ★v22 S级分级算法纠错面板：两处判定逻辑错误 + 逐层拆解 + 发扬项，全部只读展示。
+    const gf = object(s.sGradeFix);
+    const gfLayerRows = (Array.isArray(gf.layers) ? gf.layers : []).map(l =>
+      '<tr><td>' + esc(l.name) + '</td><td>' + esc(l.n) + ' 场 · ' + esc(l.hit) + '/' + esc(l.n) + '=' + esc(l.rate == null ? '—' : l.rate) + '% · ROI' +
+      (l.roi > 0 ? '+' : '') + esc(l.roi == null ? '—' : l.roi) + '% · 均赔 ' + esc(l.avgOdd == null ? '—' : l.avgOdd) + '</td></tr>').join('');
+    const gfPromoteHot = object(gf.promote && gf.promote.hot);
+    const gfErr1 = object(gf.err1), gfErr2 = object(gf.err2);
+    const sGradeFixPanel = gfLayerRows ? '<details class="bh-reference" id="basketSGradeFixPanel" data-version="' + esc(gf.version || '') +
+      '" data-fake-rate="' + esc(gfErr1.fakeTrueRate == null ? '' : gfErr1.fakeTrueRate) +
+      '" data-bd-nonzero="' + esc(gfErr2.nonzeroRate == null ? '' : gfErr2.nonzeroRate) +
+      '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(239,68,68,.45);border-radius:10px;background:rgba(239,68,68,.06)">' +
+      '<summary style="font-weight:800;color:#fca5a5">★★v22 S级分级算法纠错（错的改正 / 对的发扬）· 展开看逐层证据</summary>' +
+      '<p style="margin:4px 0;color:#fca5a5;font-weight:700">纠错①同侧判定是恒真摆设：旧判据 pJcClose=p365close+devJc365 天然同侧，' + esc(gfErr1.fakeTrue || 0) + '/' + esc(gfErr1.devAvail || 0) + '=' + esc(gfErr1.fakeTrueRate || '—') + '% 全真，竞彩第一盘等于没参与 → 改用竞彩末帧强队与365强队真跨源一致性。</p>' +
+      '<p style="margin:4px 0;color:#fca5a5;font-weight:700">纠错②北单让分盘冒充独赢共振端：S级 ' + esc(gfErr2.sBdNonZero || 0) + '/' + esc(gfErr2.sWithBd || 0) + '=' + esc(gfErr2.nonzeroRate || '—') + '% 北单让分线非0，却被算「三端齐」独赢端 → 降级为盘口完整度信号，不与独赢共振。</p>' +
+      '<table><thead><tr><th>判定层逐层叠加（看哪层真正在筛）</th><th>场次 / 命中 / ROI / 均赔</th></tr></thead><tbody>' + gfLayerRows + '</tbody></table>' +
+      '<p style="margin:4px 0">发扬：S级内高热站对面 ' + esc(gfPromoteHot.hit == null ? '—' : gfPromoteHot.hit) + '/' + esc(gfPromoteHot.n || 0) + '，ROI' +
+      (gfPromoteHot.roi > 0 ? '+' : '') + esc(gfPromoteHot.roi == null ? '—' : gfPromoteHot.roi) + '%（训练 ' + esc((gf.promote && gf.promote.hot && gf.promote.hot.train && gf.promote.hot.train.roi) || '—') +
+      '% / 留出 ' + esc((gf.promote && gf.promote.hot && gf.promote.hot.hold && gf.promote.hot.hold.roi) || '—') + '%）——已验证主赚钱模式，继续发扬。</p>' +
+      '<p class="bh-muted" style="margin-top:4px">' + esc(gf.note || '') + '</p>' +
+      '</details>' : '';
     // ★v20 S级算法自检面板：把「算法哪里错了/对的发扬」逐项固化，全部只读展示。
     const auditChecks = Array.isArray(aa.checks) ? aa.checks : [];
     const sAlgoAuditPanel = auditChecks.length ? '<details class="bh-reference" id="basketSAlgoAuditPanel" data-verdict="' + esc(aa.verdict || '') +
@@ -649,6 +669,7 @@
       '<th>档位</th><th>日期 / 开赛(北京时间)</th><th>对阵</th><th>方向(v13·洋哥三盘 / v16书册实证)</th><th>强度 / 共振</th><th>让分线</th><th>结算(独赢主)</th><th>三盘信号源</th><th>过热反向参考</th>' +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       gradePanel +
+      sGradeFixPanel +
       jcFlowPanel +
       sProbePanel +
       sReplayPanel +
