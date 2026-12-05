@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-05T20:06:27.123Z",
+  "updated": "2026-12-05T21:06:18.535Z",
   "summary": {
     "total": 135,
     "byTier": {
@@ -2423,7 +2423,7 @@
           "frames": {
             "jc": 3,
             "eu": 8,
-            "bd": 44,
+            "bd": 46,
             "t7": 1
           },
           "raw": {
@@ -2442,11 +2442,11 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-06T03:54:22+08:00",
-              "home": 2.05,
-              "away": 1.95,
+              "iso": "2026-12-06T04:24:32+08:00",
+              "home": 2.15,
+              "away": 1.86,
               "line": -5.5,
-              "strongWater": 2.05,
+              "strongWater": 2.15,
               "eligible": false
             },
             "t7Last": {
@@ -2464,7 +2464,7 @@
           "product": {
             "p365close": 63.61445783132531,
             "drift365": -1.4,
-            "bdWater": 2.05,
+            "bdWater": 2.15,
             "pick": "away",
             "heatFade": true,
             "odds": 2.64,
@@ -16092,8 +16092,8 @@
       "hot": "away",
       "hotName": "波士顿凯尔特人",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.66<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.66<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.64<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.64<1.80·两侧皆负区)",
       "isMarked": true,
       "heatHigh": false,
       "lowHeatFollow": false,
@@ -16104,14 +16104,14 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.66<1.80·两侧皆负区)",
+      "ygReason": "北单极热规避(水1.64<1.80·两侧皆负区)",
       "ygDrift365": 8.85,
-      "ygBdWater": 1.66,
+      "ygBdWater": 1.64,
       "ygP365Close": 65.88235294117646,
       "ygSrc365": "D盘eu",
       "ygN365": 5,
       "ygNJc": 2,
-      "ygNBd": 52,
+      "ygNBd": 56,
       "ygDevJc365": -3.56,
       "bookAudit": {
         "tag": "等效赔率降-0.24/强方概率升8.8pt·标准变化(p76) / 高热65.9%：资金超覆盖疑点(p20) / 365较竞彩超买强队+3.6pt(p5)",
@@ -16148,8 +16148,8 @@
           "away": 1.45
         },
         "bd": {
-          "home": 2.49,
-          "away": 1.66,
+          "home": 2.55,
+          "away": 1.64,
           "line": "2.5"
         }
       },
@@ -16196,12 +16196,12 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 40,
+          "homeP": 39.1,
           "hot": "away",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度65.9%·洋哥三盘·北单极热规避(水1.66<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度65.9%·洋哥三盘·北单极热规避(水1.64<1.80·两侧皆负区)",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
       "strongOdds": 1.45,
@@ -16529,12 +16529,12 @@
       "ygSignal": "hot",
       "ygReason": "高热63.6%≥59·大热必死",
       "ygDrift365": -1.4,
-      "ygBdWater": 2.05,
+      "ygBdWater": 2.15,
       "ygP365Close": 63.61445783132531,
       "ygSrc365": "D盘eu",
       "ygN365": 8,
       "ygNJc": 3,
-      "ygNBd": 44,
+      "ygNBd": 46,
       "ygDevJc365": 0.15,
       "bookAudit": {
         "tag": "等效赔率Δ0.03≤0.05·噪音区不解读(p6) / 高热63.6%：资金超覆盖疑点(p20) / 跨源偏差0.1pt·无异常",
@@ -16571,8 +16571,8 @@
           "away": 2.64
         },
         "bd": {
-          "home": 2.05,
-          "away": 1.95,
+          "home": 2.15,
+          "away": 1.86,
           "line": "-5.5"
         }
       },
@@ -16619,7 +16619,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 48.8,
+          "homeP": 46.4,
           "hot": "away",
           "via": null
         }
