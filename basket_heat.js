@@ -685,8 +685,10 @@
         '" style="display:inline-block;padding:1px 6px;border-radius:9px;color:#fff;font-weight:700;background:' +
         (rr.product.mnlWin === 'hit' ? '#0f766e' : rr.product.mnlWin === 'miss' ? '#b45309' : '#64748b') + '">复盘 ' +
         esc(rr.product.mnlWin === 'hit' ? '中' : rr.product.mnlWin === 'miss' ? '错' : '待') + '</span>' : '';
+      const tb = x.tierBasis || {};
+      const tbTip = tb.baseP != null ? ('v25分档基线(两独赢源)=' + tb.baseP + '% · 同侧' + tb.baseAgree + '源 · 北单让分=' + (tb.bdRole || '—') + ' · 加分' + (tb.bdBonus || 0) + 'pp') : '';
       return '<tr><td>' + badge(x.tier) + tgBadge + replayBadge + '</td><td>' + esc(x.day) + '<br><small style="color:#38bdf8;font-weight:600">' + esc(kickBJ) + '</small></td><td>' + esc(x.home) + ' vs ' + esc(x.away) +
-        '</td><td>' + dirCell + '</td><td>' + esc(x.blendP) + '%<br><small>' + esc(x.nSrc) + '源·共振' + esc(x.agree) + '</small>' + heatTag + '</td>' +
+        '</td><td>' + dirCell + '</td><td title="' + esc(tbTip) + '">' + esc(x.blendP) + '%<br><small>' + esc(x.nSrc) + '源·共振' + esc(x.agree) + '</small>' + heatTag + '</td>' +
         '<td>' + (x.line !== null && x.line !== undefined ? '让 ' + esc(x.line) : '—') + '<br><small>' + esc(x.lineSrc || '') + '</small>' + lineTag + '</td>' +
         '<td>' + st + lockTag + '</td><td><small>' + srcs + '</small></td><td>' + fadeCell + '</td></tr>';
     }).join('');
@@ -710,7 +712,8 @@
       sAlgoAuditPanel +
       '<p style="color:#e11d48;font-weight:700">★★主口径=独赢（洋哥ERR1）：命中率 ' + esc(mm.hit || 0) + '/' + esc(mm.n || 0) + '=' + esc(mm.rate || '—') + '% · ROI' + (mm.roi > 0 ? '+' : '') + esc(mm.roi || '—') + '%（z' + esc(mm.z || '—') + '）。方向=' + esc(mm.rule || '') + '</p>' +
       '<p class="bh-missing">档位=信号强度分级：强推（强队隐含≥70%或≥65%且≥2源共振）/ 精选（≥60%且≥2源）/ 优选（≥55%且≥2源）；' +
-      '<strong style="color:#e11d48">两独赢源强度分歧≥15pp 降一档</strong>（只用365/竞彩独赢算，北单sfgg是让分盘不参与，避免假分歧）。' +
+      '<strong style="color:#e11d48">★v25 口径统一：强度/共振只算365独赢(w3)+竞彩独赢(w2)两个独赢源；北单sfgg（让分胜负盘·line≠0）只做盘口完整度加分——强队同侧才加（增益≤2pp、共振+1），反侧不扣分也不计假分歧；北单不得单独造「强推」，一次加分最多升一档。故让分盘临场翻转不会再单独把一场从主表踢下去。</strong> ' +
+      '<strong style="color:#e11d48">两独赢源强度分歧≥15pp 降一档</strong>（只用365/竞彩独赢算，避免假分歧）。' +
       '<strong style="color:#e11d48">★★最终方向（v13·洋哥三盘资金）：①北单强队水位 &lt; 1.80 → 极端热区·规避观察（两侧皆负不下注）；②365强队临场隐含概率 drift &lt; -2pt（赔率反升·洋哥巴萨信号=资金热出覆盖缺口）→ 站对面；③p365收盘 ≥ 59% → 大热必死站对面，&lt; 59% → 低热安全侧跟强队。档位(精选/优选/强推)仅展示优先级、不决定方向。</strong>' +
       '<strong style="color:#2563eb">为何从静态60升级为三盘资金信号：113场D盘逐帧标定(_basket_tray_heat_model.cjs) 组合规则 全+40.6%/训+39.5%/留+43%/z2.56（首次过1.96显著线）/13天10天正/主锚4中1规避0错；巴萨信号n36 站对面+61.9% vs 跟强队-39%；北单极热区n15两侧皆负。v12纯静态阈值全+28.4%/z1.64未显著，已被覆盖。</strong>' +
       '<strong style="color:#2563eb">盘口路线对决：独赢ROI+38~46% vs 让分+10%，bootstrap P(让分&gt;独赢)=3.1% → 独赢胜96.9%（洋哥ERR1：算方向用独赢盘）；让分水位1.7上限低已弃用。</strong>' +
