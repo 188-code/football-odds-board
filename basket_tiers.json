@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-05T12:06:47.438Z",
+  "updated": "2026-12-05T13:07:29.559Z",
   "summary": {
     "total": 136,
     "byTier": {
@@ -2474,7 +2474,7 @@
           "frames": {
             "jc": 3,
             "eu": 4,
-            "bd": 16,
+            "bd": 20,
             "t7": 0
           },
           "raw": {
@@ -2493,11 +2493,11 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-05T20:04:57+08:00",
-              "home": 1.96,
-              "away": 2.03,
+              "iso": "2026-12-05T21:05:38+08:00",
+              "home": 1.88,
+              "away": 2.13,
               "line": -5.5,
-              "strongWater": 1.96,
+              "strongWater": 1.88,
               "eligible": false
             },
             "t7Last": null,
@@ -2510,7 +2510,7 @@
           "product": {
             "p365close": 61.23456790123457,
             "drift365": -3.78,
-            "bdWater": 1.96,
+            "bdWater": 1.88,
             "pick": "away",
             "heatFade": true,
             "odds": 2.48,
@@ -16164,8 +16164,8 @@
       "hot": "away",
       "hotName": "波士顿凯尔特人",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.65<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.65<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.61<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.61<1.80·两侧皆负区)",
       "isMarked": true,
       "heatHigh": false,
       "lowHeatFollow": false,
@@ -16176,14 +16176,14 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.65<1.80·两侧皆负区)",
+      "ygReason": "北单极热规避(水1.61<1.80·两侧皆负区)",
       "ygDrift365": 7.98,
-      "ygBdWater": 1.65,
+      "ygBdWater": 1.61,
       "ygP365Close": 65.01182033096927,
       "ygSrc365": "D盘eu",
       "ygN365": 4,
       "ygNJc": 2,
-      "ygNBd": 23,
+      "ygNBd": 26,
       "ygDevJc365": -2.68,
       "bookAudit": {
         "tag": "等效赔率降-0.21/强方概率升8.0pt·标准变化(p76) / 高热65.0%：资金超覆盖疑点(p20) / 跨源偏差-2.7pt·无异常",
@@ -16220,8 +16220,8 @@
           "away": 1.48
         },
         "bd": {
-          "home": 2.52,
-          "away": 1.65,
+          "home": 2.62,
+          "away": 1.61,
           "line": "2.5"
         }
       },
@@ -16268,12 +16268,12 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 39.6,
+          "homeP": 38.1,
           "hot": "away",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度65%·洋哥三盘·北单极热规避(水1.65<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度65%·洋哥三盘·北单极热规避(水1.61<1.80·两侧皆负区)",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
       "strongOdds": 1.48,
@@ -18031,13 +18031,13 @@
       "lineGiver": "home",
       "lineReceiver": "away",
       "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.65,
+        "away": 1.75
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.65,
+        "away": 1.75
       },
       "lineStructuralSide": "away",
       "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
@@ -18893,12 +18893,12 @@
       "ygSignal": "barca",
       "ygReason": "洋哥巴萨信号(强队临场反升赔-3.8pt·热出缺口)",
       "ygDrift365": -3.78,
-      "ygBdWater": 1.96,
+      "ygBdWater": 1.88,
       "ygP365Close": 61.23456790123457,
       "ygSrc365": "D盘eu",
       "ygN365": 4,
       "ygNJc": 3,
-      "ygNBd": 16,
+      "ygNBd": 20,
       "ygDevJc365": 2.53,
       "bookAudit": {
         "tag": "等效赔率升0.10/强方概率跌-3.8pt·降盘升水诱盘风险(p108) / 高热61.2%：资金超覆盖疑点(p20) / 跨源偏差2.5pt·无异常",
@@ -18935,12 +18935,12 @@
           "away": 2.48
         },
         "bd": {
-          "home": 1.96,
-          "away": 2.03,
+          "home": 1.88,
+          "away": 2.13,
           "line": "-5.5"
         }
       },
-      "line": -5.5,
+      "line": -4.5,
       "lineSrc": "jc/hdc",
       "linePick": "away",
       "linePickKind": "受让方(站让分线对面)",
@@ -18983,7 +18983,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 50.9,
+          "homeP": 53.1,
           "hot": "home",
           "via": null
         }
