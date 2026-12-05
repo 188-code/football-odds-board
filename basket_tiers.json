@@ -1,18 +1,18 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-05T04:08:11.313Z",
+  "updated": "2026-12-05T05:07:13.470Z",
   "summary": {
-    "total": 137,
+    "total": 136,
     "byTier": {
       "强推": 74,
       "精选": 25,
-      "优选": 38
+      "优选": 37
     },
     "byDay": {
       "2026-12-03": 9,
       "2026-11-23": 11,
       "2026-11-28": 16,
-      "2026-12-05": 4,
+      "2026-12-05": 3,
       "2026-11-30": 15,
       "2026-11-24": 7,
       "2026-12-02": 9,
@@ -26,13 +26,13 @@
       "2026-11-27": 6,
       "2026-12-06": 6
     },
-    "withLine": 137,
+    "withLine": 136,
     "settledByLine": 98,
     "resultSource": "CVM权威 basket_result.json + basket_dir_ledger.json（本地只读拉回；ESPN/球探已核验比分，含 home-away 比分与胜方）",
     "mnlSettled": 96,
     "deepOddsGuard": 0,
-    "withOverheatFade": 127,
-    "overheatConflict": 28,
+    "withOverheatFade": 126,
+    "overheatConflict": 27,
     "tierStat": {
       "强推": {
         "n": 74,
@@ -75,7 +75,7 @@
         }
       },
       "优选": {
-        "n": 38,
+        "n": 37,
         "mnl": {
           "n": 27,
           "hit": 17,
@@ -175,7 +175,7 @@
         }
       },
       "N": {
-        "n": 43,
+        "n": 42,
         "avoid": 0,
         "mnl": {
           "n": 22,
@@ -805,18 +805,18 @@
           "breakEven": 32.4
         },
         "N": {
-          "n": 43,
+          "n": 42,
           "hit": 10,
-          "rate": 23.3,
+          "rate": 23.8,
           "hitCI": {
-            "lo": 13.2,
-            "hi": 37.7
+            "lo": 13.5,
+            "hi": 38.5
           },
-          "roi": -24.3,
-          "se": 23.2,
-          "z": -1.05,
-          "avgOdds": 3.38,
-          "breakEven": 29.6
+          "roi": -22.5,
+          "se": 23.7,
+          "z": -0.95,
+          "avgOdds": 3.42,
+          "breakEven": 29.2
         },
         "allSettled": {
           "n": 96,
@@ -4630,23 +4630,10 @@
           "p365": null,
           "src365": null,
           "mnlWin": null
-        },
-        {
-          "id": "2043299",
-          "day": "2026-12-05",
-          "jcDrift": null,
-          "tag": "无竞彩趋势",
-          "confirm": null,
-          "heatFade": false,
-          "signal": "fallback",
-          "triGrade": "N",
-          "p365": null,
-          "src365": null,
-          "mnlWin": null
         }
       ],
       "integrity": {
-        "rows": 137,
+        "rows": 136,
         "settled": 96,
         "fadeWithJc": 60,
         "sRows": 20
@@ -18395,12 +18382,12 @@
       "ygSignal": "hot",
       "ygReason": "高热62.3%≥59·大热必死",
       "ygDrift365": 1.76,
-      "ygBdWater": 2.01,
+      "ygBdWater": 1.99,
       "ygP365Close": 62.32686980609419,
       "ygSrc365": "jcOnly",
       "ygN365": 2,
       "ygNJc": 2,
-      "ygNBd": 2,
+      "ygNBd": 3,
       "ygDevJc365": 0,
       "bookAudit": {
         "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 高热62.3%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
@@ -18416,14 +18403,14 @@
       "strongP": 65,
       "blendP": 63.9,
       "nSrc": 2,
-      "agree": 2,
+      "agree": 3,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
         "baseP": 63.9,
         "baseAgree": 2,
         "bdBonus": 0,
-        "bdRole": "反侧不扣分(不计假分歧)",
+        "bdRole": "同向加分",
         "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
       },
       "odds": {
@@ -18437,8 +18424,8 @@
           "away": 2.75
         },
         "bd": {
-          "home": 2.01,
-          "away": 1.98,
+          "home": 1.99,
+          "away": 2,
           "line": "-5.5"
         }
       },
@@ -18485,8 +18472,8 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 49.6,
-          "hot": "away",
+          "homeP": 50.1,
+          "hot": "home",
           "via": null
         }
       ],
@@ -23465,7 +23452,7 @@
       "deep": false,
       "lineSpread": 3.6,
       "strongP": 57,
-      "blendP": 59.3,
+      "blendP": 58.8,
       "nSrc": 2,
       "agree": 3,
       "disagree": 0,
@@ -23473,7 +23460,7 @@
       "tierBasis": {
         "baseP": 58.4,
         "baseAgree": 2,
-        "bdBonus": 0.85,
+        "bdBonus": 0.37,
         "bdRole": "同向加分",
         "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
       },
@@ -23488,8 +23475,8 @@
           "away": 1.68
         },
         "bd": {
-          "home": 2.74,
-          "away": 1.57,
+          "home": 2.53,
+          "away": 1.64,
           "line": "2.5"
         }
       },
@@ -23536,7 +23523,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 36.4,
+          "homeP": 39.3,
           "hot": "away",
           "via": null
         }
@@ -23690,133 +23677,6 @@
       "fundConfirm": false,
       "anchorDisplay": false,
       "heatGate": "洋哥三盘·低热57.8%<60(无逐帧·静态回退)(低热安全侧·跟强队)",
-      "jcDrift": null,
-      "jcFlowTag": "无竞彩趋势",
-      "jcFlowConfirm": null
-    },
-    {
-      "id": "2043299",
-      "day": "2026-12-05",
-      "league": "澳大利亚篮球联赛",
-      "home": "阿德莱德36人",
-      "away": "塔斯马尼亚跳蚁",
-      "kickTs": 1796459400,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "阿德莱德36人",
-      "pickSide": "home",
-      "directionRule": "洋哥三盘·低热55.4%<60(无逐帧·静态回退)",
-      "markRule": "洋哥三盘·低热55.4%<60(无逐帧·静态回退)",
-      "isMarked": true,
-      "heatHigh": false,
-      "lowHeatFollow": true,
-      "triGrade": "N",
-      "triGradeReason": "无D盘逐帧特征·只观察",
-      "heatPct": 55.4,
-      "heatFade": false,
-      "heatThr": 59,
-      "heatSrc": "竞彩独赢",
-      "ygSignal": "fallback",
-      "ygReason": "低热55.4%<60(无逐帧·静态回退)",
-      "ygDrift365": null,
-      "ygBdWater": null,
-      "ygP365Close": null,
-      "ygSrc365": null,
-      "ygN365": 0,
-      "ygNJc": 0,
-      "ygNBd": 0,
-      "ygDevJc365": null,
-      "bookAudit": {
-        "tag": "无逐帧·不判",
-        "trend": "无赛前逐帧，不做书册盘路判读",
-        "heat": "—",
-        "cross": "—",
-        "oddsDrift": null,
-        "refs": "p6/p7/p66",
-        "caution": "数据不足，绝不臆测"
-      },
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 55.4,
-      "blendP": 55.4,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "tierBasis": {
-        "baseP": 55.4,
-        "baseAgree": 1,
-        "bdBonus": 0,
-        "bdRole": "无北单让分参考",
-        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
-      },
-      "odds": {
-        "strong": 1.53,
-        "jcMnl": {
-          "home": 1.53,
-          "away": 1.9
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": -2.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "home",
-      "linePickKind": "让分方(追强队)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineOddsSrc": "jc",
-      "lineOddsClean": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineStructuralSide": "away",
-      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
-      "lineDirection": "主 阿德莱德36人(让分方(追强队))",
-      "capturedAt": "2026-12-05T11:06:05+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 55.4,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "跟强队(主 阿德莱德36人)·热度55.4%·洋哥三盘·低热55.4%<60(无逐帧·静态回退)",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.53,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "仅竞彩独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "塔斯马尼亚跳蚁",
-        "text": "过热反向·站客 塔斯马尼亚跳蚁",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热55.4%<60(无逐帧·静态回退)(低热安全侧·跟强队)",
       "jcDrift": null,
       "jcFlowTag": "无竞彩趋势",
       "jcFlowConfirm": null
