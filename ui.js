@@ -286,13 +286,27 @@ function startFundFreshTimer(){
     if (document.hidden) return;
     pull('fundplate_hist.js', () => {
       pull('tri_yg_live.js', () => {
+       pull('tri_elite_live.js', () => {   // ★ v32：赛前 S/A/N 候选（tri_elite_picks 产出）也走高频外链
         try{
           const fp = window.__FUNDPLATE_HISTORY__ || {};
           const yg = window.__TRI_YG_LIVE__ || {};
+          const te = window.__TRI_ELITE_LIVE__ || {};
+          const el = te.upcoming || {};
           const sig = String((fp.items||[]).length) + '|' + String(fp.summary && fp.summary.settled || '')
-                    + '|' + String(yg.generated || '') + '|' + String(yg.n || '');
+                    + '|' + String(yg.generated || '') + '|' + String(yg.n || '')
+                    + '|TE' + String((el.elite||[]).length) + '/' + String((el.prefer||[]).length)
+                    + '/' + String((el.near||[]).length) + '/' + String((te.pending||[]).length);
           if (sig === window.__fundFreshSig) return;   // 数据未变，零重渲（不制造页面跳动）
           window.__fundFreshSig = sig;
+          // ★ v32：用最新外链覆盖只读展示池 __TRI_ELITE__（不碰判定/账本），并重建标签索引 + 就地重渲赛前候选区
+          try{
+            if (window.__TRI_ELITE_LIVE__ && (window.__TRI_ELITE_LIVE__.elite || window.__TRI_ELITE_LIVE__.upcoming)){
+              window.__TRI_ELITE__ = window.__TRI_ELITE_LIVE__;
+              if (typeof _triEliteReadyFn === 'function') _triEliteReadyFn();
+              // 赛前候选区卡片/资金板历史行标签一并补画（均为纯展示函数）
+              try{ if (typeof _paintTriEliteTags === 'function') _paintTriEliteTags(); }catch(e){}
+            }
+          }catch(e){}
           // 资金板弹窗正开着 → 就地重渲历史块（含诊断区），不关弹窗、不跳页
           try{
             const m = $('fundPlateModal');
@@ -304,6 +318,7 @@ function startFundFreshTimer(){
           // 若三盘实时榜面板正开着，也重渲（若存在对应渲染函数）
           try{ if (typeof renderFundToday === 'function') renderFundToday(); }catch(e){}
         }catch(e){}
+       });
       });
     });
   }, 2*60*1000);   // 每 2 分钟
