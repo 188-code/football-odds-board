@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-06T17:07:16.172Z",
+  "updated": "2026-12-06T18:07:29.274Z",
   "summary": {
     "total": 147,
     "byTier": {
@@ -2034,7 +2034,7 @@
           "frames": {
             "jc": 4,
             "eu": 3,
-            "bd": 50,
+            "bd": 54,
             "t7": 5
           },
           "raw": {
@@ -2053,11 +2053,11 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-07T00:49:28+08:00",
-              "home": 2.73,
-              "away": 1.57,
+              "iso": "2026-12-07T02:05:49+08:00",
+              "home": 2.55,
+              "away": 1.64,
               "line": -11.5,
-              "strongWater": 2.73,
+              "strongWater": 2.55,
               "eligible": false
             },
             "t7Last": {
@@ -2075,7 +2075,7 @@
           "product": {
             "p365close": 79.17383820998279,
             "drift365": -1.29,
-            "bdWater": 2.73,
+            "bdWater": 2.55,
             "pick": "away",
             "heatFade": true,
             "odds": 4.6,
@@ -6733,8 +6733,8 @@
       "hot": "home",
       "hotName": "明尼苏达森林狼",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.74<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.74<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.77<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.77<1.80·两侧皆负区)",
       "isMarked": false,
       "heatHigh": false,
       "lowHeatFollow": false,
@@ -6745,14 +6745,14 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.74<1.80·两侧皆负区)",
+      "ygReason": "北单极热规避(水1.77<1.80·两侧皆负区)",
       "ygDrift365": 4.01,
-      "ygBdWater": 1.74,
+      "ygBdWater": 1.77,
       "ygP365Close": 75.43520309477756,
       "ygSrc365": "D盘eu",
       "ygN365": 4,
       "ygNJc": 2,
-      "ygNBd": 49,
+      "ygNBd": 53,
       "ygDevJc365": -0.38,
       "bookAudit": {
         "tag": "等效赔率降-0.07/强方概率升4.0pt·标准变化(p76) / 极热75.4%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-0.4pt·无异常",
@@ -6789,8 +6789,8 @@
           "away": 3.9
         },
         "bd": {
-          "home": 1.74,
-          "away": 2.33,
+          "home": 1.77,
+          "away": 2.28,
           "line": "-7.5"
         }
       },
@@ -6837,12 +6837,12 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 57.2,
+          "homeP": 56.3,
           "hot": "home",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度75.4%·洋哥三盘·北单极热规避(水1.74<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度75.4%·洋哥三盘·北单极热规避(水1.77<1.80·两侧皆负区)",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
       "strongOdds": 1.27,
@@ -12568,12 +12568,12 @@
       "ygSignal": "hot",
       "ygReason": "高热79.2%≥59·大热必死",
       "ygDrift365": -1.29,
-      "ygBdWater": 2.73,
+      "ygBdWater": 2.55,
       "ygP365Close": 79.17383820998279,
       "ygSrc365": "D盘eu",
       "ygN365": 3,
       "ygNJc": 4,
-      "ygNBd": 50,
+      "ygNBd": 54,
       "ygDevJc365": 0.05,
       "bookAudit": {
         "tag": "等效赔率Δ0.02≤0.05·噪音区不解读(p6) / 极热79.2%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.1pt·无异常",
@@ -12610,8 +12610,8 @@
           "away": 4.6
         },
         "bd": {
-          "home": 2.73,
-          "away": 1.57,
+          "home": 2.55,
+          "away": 1.64,
           "line": "-11.5"
         }
       },
@@ -12658,7 +12658,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 36.5,
+          "homeP": 39.1,
           "hot": "away",
           "via": null
         }
@@ -22040,12 +22040,12 @@
       "ygSignal": "cool",
       "ygReason": "低热58.0%<59·安全侧",
       "ygDrift365": -1.28,
-      "ygBdWater": 2.17,
+      "ygBdWater": 2.09,
       "ygP365Close": 58.015267175572525,
       "ygSrc365": "D盘eu",
       "ygN365": 13,
       "ygNJc": 11,
-      "ygNBd": 51,
+      "ygNBd": 54,
       "ygDevJc365": -2.2,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 低热58.0%：安全侧(p20) / 跨源偏差-2.2pt·无异常",
@@ -22082,8 +22082,8 @@
           "away": 2.28
         },
         "bd": {
-          "home": 2.17,
-          "away": 1.85,
+          "home": 2.09,
+          "away": 1.91,
           "line": "-3.5"
         }
       },
@@ -22130,7 +22130,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 46,
+          "homeP": 47.8,
           "hot": "away",
           "via": null
         }
