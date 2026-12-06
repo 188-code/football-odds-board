@@ -1,12 +1,12 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-06T06:19:38.729Z",
+  "updated": "2026-12-06T07:06:17.236Z",
   "summary": {
-    "total": 149,
+    "total": 150,
     "byTier": {
       "强推": 80,
       "精选": 25,
-      "优选": 44
+      "优选": 45
     },
     "byDay": {
       "2026-12-03": 9,
@@ -24,59 +24,59 @@
       "2026-11-22": 9,
       "2026-12-06": 13,
       "2026-12-04": 7,
-      "2026-12-07": 7,
+      "2026-12-07": 8,
       "2026-11-27": 6
     },
-    "withLine": 149,
-    "settledByLine": 101,
+    "withLine": 150,
+    "settledByLine": 103,
     "resultSource": "CVM权威 basket_result.json + basket_dir_ledger.json（本地只读拉回；ESPN/球探已核验比分，含 home-away 比分与胜方）",
-    "mnlSettled": 99,
+    "mnlSettled": 101,
     "deepOddsGuard": 0,
-    "withOverheatFade": 136,
-    "overheatConflict": 30,
+    "withOverheatFade": 137,
+    "overheatConflict": 31,
     "tierStat": {
       "强推": {
         "n": 80,
         "mnl": {
-          "n": 55,
+          "n": 56,
           "hit": 24,
-          "rate": 43.6,
-          "roi": 74.1,
-          "z": 2.42,
-          "avgOdds": 4.08
+          "rate": 42.9,
+          "roi": 71,
+          "z": 2.35,
+          "avgOdds": 4.1
         },
         "byLine": {
-          "n": 47,
+          "n": 48,
           "hit": 30,
-          "rate": 63.8,
-          "roi": 9.3,
-          "roiN": 47,
+          "rate": 62.5,
+          "roi": 7,
+          "roiN": 48,
           "se": 12.1,
-          "z": 0.76
+          "z": 0.58
         }
       },
       "精选": {
         "n": 25,
         "mnl": {
-          "n": 15,
-          "hit": 7,
-          "rate": 46.7,
-          "roi": 5.6,
-          "z": 0.18,
-          "avgOdds": 2.37
+          "n": 16,
+          "hit": 8,
+          "rate": 50,
+          "roi": 14.7,
+          "z": 0.48,
+          "avgOdds": 2.38
         },
         "byLine": {
-          "n": 13,
-          "hit": 7,
-          "rate": 53.8,
-          "roi": -10,
-          "roiN": 13,
-          "se": 24.1,
-          "z": -0.42
+          "n": 14,
+          "hit": 8,
+          "rate": 57.1,
+          "roi": -4.6,
+          "roiN": 14,
+          "se": 22.9,
+          "z": -0.2
         }
       },
       "优选": {
-        "n": 44,
+        "n": 45,
         "mnl": {
           "n": 29,
           "hit": 17,
@@ -101,14 +101,14 @@
         "n": 22,
         "avoid": 0,
         "mnl": {
-          "n": 20,
-          "hit": 10,
-          "rate": 50,
-          "roi": 82.5,
-          "se": 44.8,
-          "z": 1.84,
-          "avgOdds": 3.84,
-          "breakEven": 26
+          "n": 21,
+          "hit": 11,
+          "rate": 52.4,
+          "roi": 85.8,
+          "se": 42.8,
+          "z": 2.01,
+          "avgOdds": 3.77,
+          "breakEven": 26.5
         },
         "train": {
           "n": 15,
@@ -119,21 +119,21 @@
           "z": 1.34
         },
         "holdout": {
-          "n": 5,
-          "hit": 3,
-          "rate": 60,
-          "roi": 124.2,
-          "se": 99.1,
-          "z": 1.25
+          "n": 6,
+          "hit": 4,
+          "rate": 66.7,
+          "roi": 128.7,
+          "se": 81,
+          "z": 1.59
         },
         "byLine": {
-          "n": 15,
-          "hit": 11,
-          "rate": 73.3,
-          "roi": 24.7,
-          "roiN": 15,
-          "se": 20.1,
-          "z": 1.23
+          "n": 16,
+          "hit": 12,
+          "rate": 75,
+          "roi": 27.2,
+          "roiN": 16,
+          "se": 19,
+          "z": 1.43
         }
       },
       "A": {
@@ -150,20 +150,20 @@
           "breakEven": 32.6
         },
         "train": {
-          "n": 36,
+          "n": 37,
           "hit": 20,
-          "rate": 55.6,
-          "roi": 65.7,
-          "se": 34.4,
-          "z": 1.91
+          "rate": 54.1,
+          "roi": 61.2,
+          "se": 33.8,
+          "z": 1.81
         },
         "holdout": {
-          "n": 19,
+          "n": 18,
           "hit": 8,
-          "rate": 42.1,
-          "roi": -0.6,
-          "se": 28.9,
-          "z": -0.02
+          "rate": 44.4,
+          "roi": 4.9,
+          "se": 30,
+          "z": 0.17
         },
         "byLine": {
           "n": 47,
@@ -176,17 +176,17 @@
         }
       },
       "N": {
-        "n": 51,
+        "n": 52,
         "avoid": 0,
         "mnl": {
-          "n": 24,
+          "n": 25,
           "hit": 10,
-          "rate": 41.7,
-          "roi": 35.6,
-          "se": 37.5,
-          "z": 0.95,
-          "avgOdds": 3.16,
-          "breakEven": 31.6
+          "rate": 40,
+          "roi": 30.2,
+          "se": 36.3,
+          "z": 0.83,
+          "avgOdds": 3.24,
+          "breakEven": 30.9
         },
         "train": {
           "n": 18,
@@ -197,21 +197,21 @@
           "z": 1.39
         },
         "holdout": {
-          "n": 6,
+          "n": 7,
           "hit": 1,
-          "rate": 16.7,
-          "roi": -48.3,
-          "se": 51.7,
-          "z": -0.94
+          "rate": 14.3,
+          "roi": -55.7,
+          "se": 44.3,
+          "z": -1.26
         },
         "byLine": {
-          "n": 22,
+          "n": 23,
           "hit": 11,
-          "rate": 50,
-          "roi": -14.8,
-          "roiN": 22,
-          "se": 18.6,
-          "z": -0.79
+          "rate": 47.8,
+          "roi": -18.5,
+          "roiN": 23,
+          "se": 18.2,
+          "z": -1.02
         }
       },
       "N规避": {
@@ -259,23 +259,23 @@
     "triGradeProbe": {
       "version": "basket_s_grade_probe_v1_20261204",
       "base": {
-        "n": 20,
-        "hit": 10,
-        "rate": 50,
+        "n": 21,
+        "hit": 11,
+        "rate": 52.4,
         "hitCI": {
-          "lo": 29.9,
-          "hi": 70.1
+          "lo": 32.4,
+          "hi": 71.7
         },
-        "roi": 82.5,
-        "se": 44.8,
-        "z": 1.84,
-        "avgOdds": 3.84,
-        "breakEven": 26
+        "roi": 85.8,
+        "se": 42.8,
+        "z": 2.01,
+        "avgOdds": 3.77,
+        "breakEven": 26.5
       },
       "integrity": {
         "sTotal": 22,
-        "settled": 20,
-        "pending": 2,
+        "settled": 21,
+        "pending": 1,
         "allFadeTrue": true,
         "noJcOnlySource": true,
         "missingThreeFrameCount": 0,
@@ -294,82 +294,87 @@
           "breakEven": 26.2
         },
         "holdout": {
-          "n": 5,
-          "hit": 3,
-          "rate": 60,
+          "n": 6,
+          "hit": 4,
+          "rate": 66.7,
           "hitCI": {
-            "lo": 23.1,
-            "hi": 88.2
+            "lo": 30,
+            "hi": 90.3
           },
-          "roi": 124.2,
-          "se": 99.1,
-          "z": 1.25,
-          "avgOdds": 3.91,
-          "breakEven": 25.6
+          "roi": 128.7,
+          "se": 81,
+          "z": 1.59,
+          "avgOdds": 3.68,
+          "breakEven": 27.2
         },
         "splitDay": "2026-12-01"
       },
       "bootROI": {
         "method": "按日整簇 bootstrap 4000 次",
-        "lo95": 5.7,
-        "hi95": 168.9,
-        "positiveShare": 98.2
+        "lo95": 10.2,
+        "hi95": 167.6,
+        "positiveShare": 98.9
       },
       "looDay": [
         {
           "excludedDay": "2026-11-29",
-          "roi": 64.5,
-          "n": 19
+          "roi": 68.9,
+          "n": 20
         },
         {
           "excludedDay": "2026-12-03",
-          "roi": 65.8,
-          "n": 19
+          "roi": 70.1,
+          "n": 20
         },
         {
           "excludedDay": "2026-12-02",
-          "roi": 68.3,
-          "n": 18
+          "roi": 72.7,
+          "n": 19
         },
         {
           "excludedDay": "2026-11-24",
-          "roi": 77.3,
-          "n": 18
+          "roi": 81.2,
+          "n": 19
         },
         {
           "excludedDay": "2026-11-28",
-          "roi": 77.4,
-          "n": 17
+          "roi": 81.4,
+          "n": 18
+        },
+        {
+          "excludedDay": "2026-12-06",
+          "roi": 82.5,
+          "n": 20
         },
         {
           "excludedDay": "2026-11-25",
-          "roi": 83.4,
-          "n": 18
+          "roi": 86.9,
+          "n": 19
         },
         {
           "excludedDay": "2026-11-30",
-          "roi": 86.4,
-          "n": 18
+          "roi": 89.8,
+          "n": 19
         },
         {
           "excludedDay": "2026-11-23",
-          "roi": 88.2,
-          "n": 18
+          "roi": 91.5,
+          "n": 19
         },
         {
           "excludedDay": "2026-12-04",
-          "roi": 92.2,
-          "n": 19
+          "roi": 95.1,
+          "n": 20
         },
         {
           "excludedDay": "2026-12-05",
-          "roi": 92.2,
-          "n": 19
+          "roi": 95.1,
+          "n": 20
         },
         {
           "excludedDay": "2026-11-22",
-          "roi": 114.8,
-          "n": 17
+          "roi": 116.8,
+          "n": 18
         }
       ],
       "leverage": {
@@ -387,14 +392,14 @@
           "odds": 2.65,
           "ret": -1
         },
-        "dropTop1Roi": 64.5,
-        "dropWorst1Roi": 92.2,
-        "top1RoiPoints": 21.3
+        "dropTop1Roi": 68.9,
+        "dropWorst1Roi": 95.1,
+        "top1RoiPoints": 20.2
       },
       "path": {
         "maxDrawdownUnits": -3,
         "longestMissStreak": 3,
-        "endingUnits": 16.51
+        "endingUnits": 18.02
       },
       "slices": {
         "signal": [
@@ -415,35 +420,35 @@
           },
           {
             "key": "barca",
-            "n": 5,
-            "hit": 2,
-            "rate": 40,
+            "n": 6,
+            "hit": 3,
+            "rate": 50,
             "hitCI": {
-              "lo": 11.8,
-              "hi": 76.9
+              "lo": 18.8,
+              "hi": 81.2
             },
-            "roi": 22.8,
-            "se": 76.4,
-            "z": 0.3,
-            "avgOdds": 3.63,
-            "breakEven": 27.5
+            "roi": 44.2,
+            "se": 66,
+            "z": 0.67,
+            "avgOdds": 3.44,
+            "breakEven": 29.1
           }
         ],
         "src365": [
           {
             "key": "D盘eu",
-            "n": 15,
-            "hit": 6,
-            "rate": 40,
+            "n": 16,
+            "hit": 7,
+            "rate": 43.8,
             "hitCI": {
-              "lo": 19.8,
-              "hi": 64.3
+              "lo": 23.1,
+              "hi": 66.8
             },
-            "roi": 47.3,
-            "se": 50.9,
-            "z": 0.93,
-            "avgOdds": 3.98,
-            "breakEven": 25.1
+            "roi": 53.8,
+            "se": 48,
+            "z": 1.12,
+            "avgOdds": 3.89,
+            "breakEven": 25.7
           },
           {
             "key": "t7bb",
@@ -479,18 +484,18 @@
           },
           {
             "key": "精选",
-            "n": 4,
-            "hit": 1,
-            "rate": 25,
+            "n": 5,
+            "hit": 2,
+            "rate": 40,
             "hitCI": {
-              "lo": 4.6,
-              "hi": 69.9
+              "lo": 11.8,
+              "hi": 76.9
             },
-            "roi": -34.7,
-            "se": 65.3,
-            "z": -0.53,
-            "avgOdds": 2.7,
-            "breakEven": 37
+            "roi": 2.4,
+            "se": 62.7,
+            "z": 0.04,
+            "avgOdds": 2.66,
+            "breakEven": 37.6
           },
           {
             "key": "优选",
@@ -541,18 +546,18 @@
           },
           {
             "key": "低于3.00",
-            "n": 7,
-            "hit": 4,
-            "rate": 57.1,
+            "n": 8,
+            "hit": 5,
+            "rate": 62.5,
             "hitCI": {
-              "lo": 25,
-              "hi": 84.2
+              "lo": 30.6,
+              "hi": 86.3
             },
-            "roi": 50.9,
-            "se": 53.7,
-            "z": 0.95,
-            "avgOdds": 2.68,
-            "breakEven": 37.3
+            "roi": 63.4,
+            "se": 48.2,
+            "z": 1.32,
+            "avgOdds": 2.66,
+            "breakEven": 37.6
           },
           {
             "key": "5.00以上",
@@ -588,18 +593,18 @@
           },
           {
             "key": "60-69",
-            "n": 7,
-            "hit": 4,
-            "rate": 57.1,
+            "n": 8,
+            "hit": 5,
+            "rate": 62.5,
             "hitCI": {
-              "lo": 25,
-              "hi": 84.2
+              "lo": 30.6,
+              "hi": 86.3
             },
-            "roi": 50.9,
-            "se": 53.7,
-            "z": 0.95,
-            "avgOdds": 2.68,
-            "breakEven": 37.3
+            "roi": 63.4,
+            "se": 48.2,
+            "z": 1.32,
+            "avgOdds": 2.66,
+            "breakEven": 37.6
           },
           {
             "key": "80以上",
@@ -650,18 +655,18 @@
           },
           {
             "key": "drift<-2",
-            "n": 5,
-            "hit": 2,
-            "rate": 40,
+            "n": 6,
+            "hit": 3,
+            "rate": 50,
             "hitCI": {
-              "lo": 11.8,
-              "hi": 76.9
+              "lo": 18.8,
+              "hi": 81.2
             },
-            "roi": 22.8,
-            "se": 76.4,
-            "z": 0.3,
-            "avgOdds": 3.63,
-            "breakEven": 27.5
+            "roi": 44.2,
+            "se": 66,
+            "z": 0.67,
+            "avgOdds": 3.44,
+            "breakEven": 29.1
           }
         ]
       },
@@ -669,34 +674,34 @@
         {
           "key": "当前生产S",
           "shadow": false,
-          "n": 20,
-          "hit": 10,
-          "rate": 50,
+          "n": 21,
+          "hit": 11,
+          "rate": 52.4,
           "hitCI": {
-            "lo": 29.9,
-            "hi": 70.1
+            "lo": 32.4,
+            "hi": 71.7
           },
-          "roi": 82.5,
-          "se": 44.8,
-          "z": 1.84,
-          "avgOdds": 3.84,
-          "breakEven": 26
+          "roi": 85.8,
+          "se": 42.8,
+          "z": 2.01,
+          "avgOdds": 3.77,
+          "breakEven": 26.5
         },
         {
           "key": "仅barca信号",
           "shadow": true,
-          "n": 5,
-          "hit": 2,
-          "rate": 40,
+          "n": 6,
+          "hit": 3,
+          "rate": 50,
           "hitCI": {
-            "lo": 11.8,
-            "hi": 76.9
+            "lo": 18.8,
+            "hi": 81.2
           },
-          "roi": 22.8,
-          "se": 76.4,
-          "z": 0.3,
-          "avgOdds": 3.63,
-          "breakEven": 27.5
+          "roi": 44.2,
+          "se": 66,
+          "z": 0.67,
+          "avgOdds": 3.44,
+          "breakEven": 29.1
         },
         {
           "key": "仅hot信号",
@@ -717,18 +722,18 @@
         {
           "key": "仅D盘eu源",
           "shadow": true,
-          "n": 15,
-          "hit": 6,
-          "rate": 40,
+          "n": 16,
+          "hit": 7,
+          "rate": 43.8,
           "hitCI": {
-            "lo": 19.8,
-            "hi": 64.3
+            "lo": 23.1,
+            "hi": 66.8
           },
-          "roi": 47.3,
-          "se": 50.9,
-          "z": 0.93,
-          "avgOdds": 3.98,
-          "breakEven": 25.1
+          "roi": 53.8,
+          "se": 48,
+          "z": 1.12,
+          "avgOdds": 3.89,
+          "breakEven": 25.7
         },
         {
           "key": "仅t7bb备源",
@@ -749,34 +754,34 @@
         {
           "key": "剔除5倍以上赔",
           "shadow": true,
-          "n": 16,
-          "hit": 8,
-          "rate": 50,
+          "n": 17,
+          "hit": 9,
+          "rate": 52.9,
           "hitCI": {
-            "lo": 28,
-            "hi": 72
+            "lo": 31,
+            "hi": 73.8
           },
-          "roi": 64.1,
-          "se": 44.4,
-          "z": 1.44,
-          "avgOdds": 3.48,
-          "breakEven": 28.7
+          "roi": 69.2,
+          "se": 42,
+          "z": 1.65,
+          "avgOdds": 3.43,
+          "breakEven": 29.2
         },
         {
           "key": "北单帧>=2",
           "shadow": true,
-          "n": 20,
-          "hit": 10,
-          "rate": 50,
+          "n": 21,
+          "hit": 11,
+          "rate": 52.4,
           "hitCI": {
-            "lo": 29.9,
-            "hi": 70.1
+            "lo": 32.4,
+            "hi": 71.7
           },
-          "roi": 82.5,
-          "se": 44.8,
-          "z": 1.84,
-          "avgOdds": 3.84,
-          "breakEven": 26
+          "roi": 85.8,
+          "se": 42.8,
+          "z": 2.01,
+          "avgOdds": 3.77,
+          "breakEven": 26.5
         },
         {
           "key": "p365>=70",
@@ -811,32 +816,32 @@
           "breakEven": 32.2
         },
         "N": {
-          "n": 51,
+          "n": 52,
           "hit": 10,
-          "rate": 19.6,
+          "rate": 19.2,
           "hitCI": {
-            "lo": 11,
-            "hi": 32.5
+            "lo": 10.8,
+            "hi": 31.9
           },
-          "roi": -36.2,
-          "se": 19.9,
-          "z": -1.82,
-          "avgOdds": 3.31,
-          "breakEven": 30.2
+          "roi": -37.4,
+          "se": 19.5,
+          "z": -1.92,
+          "avgOdds": 3.28,
+          "breakEven": 30.5
         },
         "allSettled": {
-          "n": 99,
-          "hit": 48,
+          "n": 101,
+          "hit": 49,
           "rate": 48.5,
           "hitCI": {
-            "lo": 38.9,
-            "hi": 58.2
+            "lo": 39,
+            "hi": 58.1
           },
-          "roi": 49.1,
-          "se": 18.7,
-          "z": 2.62,
-          "avgOdds": 3.25,
-          "breakEven": 30.8
+          "roi": 48.6,
+          "se": 18.4,
+          "z": 2.64,
+          "avgOdds": 3.26,
+          "breakEven": 30.7
         }
       },
       "rows": [
@@ -1147,6 +1152,24 @@
           "ret": -1
         },
         {
+          "id": "2043307",
+          "day": "2026-12-06",
+          "name": "波特兰开拓者 vs 孟菲斯灰熊",
+          "tier": "精选",
+          "signal": "barca",
+          "src365": "D盘eu",
+          "drift": -3.19,
+          "p365": 61.8,
+          "bdWater": 2.76,
+          "n365": 10,
+          "nJc": 3,
+          "nBd": 53,
+          "pick": "away",
+          "odds": 2.51,
+          "result": "hit",
+          "ret": 1.51
+        },
+        {
           "id": "2043209",
           "day": "2026-12-02",
           "name": "金州勇士 vs 犹他爵士",
@@ -1201,14 +1224,14 @@
           "ret": 1.36
         }
       ],
-      "honest": "S级 n=20，命中率 Wilson 95%CI 29.9~70.1%；ROI 按日整簇95%CI 5.7~168.9%。t7bb为备源、北单sfgg为让分参考，全部切片均为样本内描述，不构成新阈值或投注建议；方向仍由v13决定，零漂移。"
+      "honest": "S级 n=21，命中率 Wilson 95%CI 32.4~71.7%；ROI 按日整簇95%CI 10.2~167.6%。t7bb为备源、北单sfgg为让分参考，全部切片均为样本内描述，不构成新阈值或投注建议；方向仍由v13决定，零漂移。"
     },
     "sReplay": {
       "version": "basket_s_replay_v1_20261204",
       "summary": {
         "sTotal": 22,
-        "settled": 20,
-        "hit": 10,
+        "settled": 21,
+        "hit": 11,
         "miss": 10,
         "hardIssueRows": 0,
         "hardIssueCodes": {},
@@ -1224,7 +1247,7 @@
         },
         "hitMech": {
           "高热站对面兑现": 8,
-          "巴萨信号兑现": 2
+          "巴萨信号兑现": 3
         },
         "missMech": {
           "未中·竞彩较365超买强队但未触发规避": 2,
@@ -1233,7 +1256,6 @@
           "未中·北单水位临界1.80~1.90": 2
         },
         "pending": [
-          "2043307",
           "2043039"
         ],
         "frameCoverage": {
@@ -2469,21 +2491,21 @@
             "pick": "away",
             "heatFade": true,
             "odds": 2.51,
-            "mnlWin": null,
-            "mnlResult": null,
-            "score": null
+            "mnlWin": "hit",
+            "mnlResult": "away",
+            "score": "88-102"
           },
           "authority": {
-            "verified": false,
-            "result": null,
-            "score": null,
-            "src": null
+            "verified": true,
+            "result": "away",
+            "score": "88-102",
+            "src": "ESPN NBA scoreboard event=401909453 date=2026-12-06T03:00Z 孟菲斯灰熊102@波特兰开拓者88 | calc:88-102 → away"
           },
           "hardIssues": [],
           "warnings": [
             "临盘帧缺口169分钟"
           ],
-          "mech": "待结算"
+          "mech": "巴萨信号兑现"
         },
         {
           "id": "2043209",
@@ -2764,12 +2786,12 @@
         {
           "key": "强队侧一致性",
           "pass": true,
-          "detail": "主源末帧 vs 特征首帧：124 场核对，不一致 0"
+          "detail": "主源末帧 vs 特征首帧：125 场核对，不一致 0"
         },
         {
           "key": "站对面执行",
           "pass": true,
-          "detail": "heatFade→pickSide 反边：106 场核对，错边 0"
+          "detail": "heatFade→pickSide 反边：107 场核对，错边 0"
         },
         {
           "key": "同侧判定",
@@ -2784,7 +2806,7 @@
         {
           "key": "帧新鲜度非阈值",
           "pass": true,
-          "detail": "临盘帧≤120min ROI 95.5%(n13) vs >120min 58.6%(n7)；差异不稳定，不据此改方向（防过拟合）"
+          "detail": "临盘帧≤120min ROI 95.5%(n13) vs >120min 70.1%(n8)；差异不稳定，不据此改方向（防过拟合）"
         },
         {
           "key": "文案纠错",
@@ -2792,9 +2814,9 @@
           "detail": "旧文案「2中2」错误→按权威数据改为 S 级 1.80~1.90 2中4"
         }
       ],
-      "hotChecked": 124,
+      "hotChecked": 125,
       "hotMismatch": 0,
-      "dirChecked": 106,
+      "dirChecked": 107,
       "dirMismatch": 0,
       "sideChecked": 80,
       "sideMismatch": 0,
@@ -2812,10 +2834,10 @@
           "roi": 102.8
         },
         "above190": {
-          "n": 18,
-          "hit": 9,
-          "rate": 50,
-          "roi": 63.4
+          "n": 19,
+          "hit": 10,
+          "rate": 52.6,
+          "roi": 68.1
         }
       },
       "gap": {
@@ -2826,10 +2848,10 @@
           "roi": 95.5
         },
         "stale": {
-          "n": 7,
-          "hit": 3,
-          "rate": 42.9,
-          "roi": 58.6
+          "n": 8,
+          "hit": 4,
+          "rate": 50,
+          "roi": 70.1
         }
       },
       "bdBandFix": {
@@ -2845,10 +2867,10 @@
           "roi": 102.5
         },
         "barca": {
-          "n": 5,
-          "hit": 2,
-          "rate": 40,
-          "roi": 22.8
+          "n": 6,
+          "hit": 3,
+          "rate": 50,
+          "roi": 44.2
         }
       },
       "honest": "以上仅为展示层自检：不改 v13 方向、pickSide、mnlWin、ROI 主分母，也不调任何阈值。barca n=4、帧新鲜度分层训练/留出打架，均不得外推为固定阈值；命中率约50%是站对面高赔结构，看 ROI 不看命中率。"
@@ -2857,10 +2879,10 @@
       "version": "v22-sgrade-fix",
       "err1": {
         "name": "同侧判定恒真摆设",
-        "devAvail": 91,
-        "fakeTrue": 88,
-        "fakeTrueRate": 96.7,
-        "realSame": 91,
+        "devAvail": 93,
+        "fakeTrue": 90,
+        "fakeTrueRate": 96.8,
+        "realSame": 93,
         "realDiff": 0,
         "fix": "改用竞彩独赢盘末帧强队==365强队(crossSrcSame)做真跨源一致性"
       },
@@ -2875,43 +2897,43 @@
       "layers": [
         {
           "name": "全量已结算",
-          "n": 99,
-          "hit": 48,
+          "n": 101,
+          "hit": 49,
           "rate": 48.5,
-          "roi": 49.1,
-          "avgOdd": 3.25
+          "roi": 48.6,
+          "avgOdd": 3.26
         },
         {
           "name": "+有竞彩独赢",
-          "n": 91,
-          "hit": 47,
+          "n": 93,
+          "hit": 48,
           "rate": 51.6,
-          "roi": 55,
-          "avgOdd": 3.17
+          "roi": 54.4,
+          "avgOdd": 3.19
         },
         {
           "name": "+有北单盘(盘口完整度)",
-          "n": 24,
-          "hit": 13,
-          "rate": 54.2,
-          "roi": 73.3,
-          "avgOdd": 3.48
+          "n": 25,
+          "hit": 14,
+          "rate": 56,
+          "roi": 76.4,
+          "avgOdd": 3.44
         },
         {
           "name": "+真跨源同侧(新判据)",
-          "n": 24,
-          "hit": 13,
-          "rate": 54.2,
-          "roi": 73.3,
-          "avgOdd": 3.48
+          "n": 25,
+          "hit": 14,
+          "rate": 56,
+          "roi": 76.4,
+          "avgOdd": 3.44
         },
         {
           "name": "+v13强信号=新S",
-          "n": 20,
-          "hit": 10,
-          "rate": 50,
-          "roi": 82.5,
-          "avgOdd": 3.84
+          "n": 21,
+          "hit": 11,
+          "rate": 52.4,
+          "roi": 85.8,
+          "avgOdd": 3.77
         }
       ],
       "promote": {
@@ -2971,10 +2993,10 @@
         },
         "flat": {
           "all": {
-            "n": 24,
+            "n": 25,
             "hit": 13,
-            "rate": 54.2,
-            "roi": 62.9
+            "rate": 52,
+            "roi": 56.4
           },
           "train": {
             "n": 11,
@@ -2983,18 +3005,18 @@
             "roi": 80
           },
           "hold": {
-            "n": 13,
+            "n": 14,
             "hit": 6,
-            "rate": 46.2,
-            "roi": 48.4
+            "rate": 42.9,
+            "roi": 37.8
           }
         },
         "hot": {
           "all": {
-            "n": 28,
-            "hit": 12,
-            "rate": 42.9,
-            "roi": 32.8
+            "n": 29,
+            "hit": 13,
+            "rate": 44.8,
+            "roi": 36.9
           },
           "train": {
             "n": 14,
@@ -3003,10 +3025,10 @@
             "roi": 19.3
           },
           "hold": {
-            "n": 14,
-            "hit": 7,
-            "rate": 50,
-            "roi": 46.3
+            "n": 15,
+            "hit": 8,
+            "rate": 53.3,
+            "roi": 53.3
           }
         }
       },
@@ -3019,10 +3041,10 @@
             "roi": 84.6
           },
           "hot": {
-            "n": 12,
-            "hit": 3,
-            "rate": 25,
-            "roi": -28.3
+            "n": 13,
+            "hit": 4,
+            "rate": 30.8,
+            "roi": -14.5
           }
         },
         "t7bb": {
@@ -3643,7 +3665,7 @@
           "triGrade": "N",
           "p365": 80,
           "src365": "jcOnly",
-          "mnlWin": null
+          "mnlWin": "miss"
         },
         {
           "id": "2043143",
@@ -4228,7 +4250,7 @@
           "triGrade": "S",
           "p365": 61.8,
           "src365": "D盘eu",
-          "mnlWin": null
+          "mnlWin": "hit"
         },
         {
           "id": "2043209",
@@ -4790,6 +4812,19 @@
           "mnlWin": "hit"
         },
         {
+          "id": "2043321",
+          "day": "2026-12-07",
+          "jcDrift": -8.82,
+          "tag": "竞彩降温",
+          "confirm": "分歧",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "N",
+          "p365": 58,
+          "src365": "D盘eu",
+          "mnlWin": null
+        },
+        {
           "id": "2043315",
           "day": "2026-12-06",
           "jcDrift": null,
@@ -4948,13 +4983,13 @@
         {
           "id": "2043325",
           "day": "2026-12-07",
-          "jcDrift": null,
-          "tag": "无竞彩趋势",
+          "jcDrift": 1.53,
+          "tag": "竞彩走平",
           "confirm": null,
           "heatFade": null,
           "signal": "bdAvoid",
           "triGrade": "N规避",
-          "p365": 55.3,
+          "p365": 54.9,
           "src365": "D盘eu",
           "mnlWin": null
         },
@@ -4986,96 +5021,96 @@
         }
       ],
       "integrity": {
-        "rows": 149,
-        "settled": 99,
-        "fadeWithJc": 62,
+        "rows": 150,
+        "settled": 101,
+        "fadeWithJc": 64,
         "sRows": 22
       }
     },
     "mnlMain": {
-      "n": 99,
-      "hit": 48,
+      "n": 101,
+      "hit": 49,
       "rate": 48.5,
-      "roi": 49.1,
-      "se": 18.7,
-      "z": 2.62,
+      "roi": 48.6,
+      "se": 18.4,
+      "z": 2.64,
       "rule": "★v13 洋哥三盘资金规则(独赢盘)：①北单sfgg强队水位<1.80→极端热区规避观察；②365强队临场隐含概率drift<-2pt(赔率反升·洋哥巴萨信号=资金热出覆盖缺口)→站对面；③p365close≥59→大热必死站对面、<59→低热安全侧跟强队。档位(精选/优选)仅展示优先级、不决定方向。",
       "evidence": "★113场D盘逐帧标定(_basket_tray_heat_model.cjs，快照流水jc/eu/bd+t7bb b365备源，赛前帧硬过滤)：组合规则 全量ROI+40.6%/训练+39.5%/留出+43%/z2.56(首次过1.96显著线)/13天10天正/主锚4中1规避0错。★单信号：巴萨信号n36 站对面+61.9% vs 跟强队-39%；北单极热区n15 反-18.7%/跟-9.1%两侧皆负(故规避)；竞彩超买偏差>+3pt n23 反+9.5%/跟-9.3%。★对比v12静态T=60：全+28.4%/留+18.2%/z1.64未显著——v13把静态阈值升级为三盘资金动态信号后显著性、ROI、主锚兼容全面提升。",
       "why": "★洋哥自传方法论落地：大热必死=资金超过赔率+返还率覆盖范围(巴萨案例临场胜赔反升=热出缺口)；北单池水位=真实资金方向；同返还率换算偏差=资金超买。v12只用静态隐含概率(焊死)，v13加入赔率变化漂移+北单池水位后z从1.64升到2.56。命中率约50%是站对面高赔率结构，看ROI不看命中率。"
     },
     "lineAux": {
-      "n": 84,
-      "hit": 51,
-      "rate": 60.7,
-      "roi": 3.5,
-      "roiN": 84,
-      "se": 9.1,
-      "z": 0.38,
+      "n": 86,
+      "hit": 52,
+      "rate": 60.5,
+      "roi": 3,
+      "roiN": 86,
+      "se": 9,
+      "z": 0.33,
       "rule": "辅助展示：独赢方向落在让分盘的让分方/受让方，核对让分赢盘方；不主导方向。★v24新增受让方结构专项，命中率全样本、ROI只用竞彩SP>1.01。",
       "oddsSource": "D盘快照流水 hdc quote 临盘最后一笔水位；命中率可用jc/eu有效报价，ROI仅jc竞彩SP>1.01(lineOddsClean)，eu贴水不再混入",
       "structural": {
         "version": "line_structural_v24_20261204",
         "split": {
           "splitDay": "2026-12-01",
-          "train": 69,
-          "hold": 30
+          "train": 70,
+          "hold": 31
         },
         "current": {
           "all": {
-            "n": 84,
-            "hit": 51,
-            "rate": 60.7,
-            "roi": 3.5,
-            "roiN": 84,
-            "se": 9.1,
-            "z": 0.38
+            "n": 86,
+            "hit": 52,
+            "rate": 60.5,
+            "roi": 3,
+            "roiN": 86,
+            "se": 9,
+            "z": 0.33
           },
           "train": {
-            "n": 54,
+            "n": 55,
             "hit": 34,
-            "rate": 63,
-            "roi": 7.4,
-            "roiN": 54,
+            "rate": 61.8,
+            "roi": 5.5,
+            "roiN": 55,
             "se": 11.3,
-            "z": 0.65
+            "z": 0.48
           },
           "hold": {
-            "n": 30,
-            "hit": 17,
-            "rate": 56.7,
-            "roi": -3.5,
-            "roiN": 30,
-            "se": 15.7,
-            "z": -0.22
+            "n": 31,
+            "hit": 18,
+            "rate": 58.1,
+            "roi": -1.3,
+            "roiN": 31,
+            "se": 15.3,
+            "z": -0.08
           }
         },
         "receiver": {
           "all": {
-            "n": 84,
-            "hit": 53,
-            "rate": 63.1,
-            "roi": 7.9,
-            "roiN": 84,
-            "se": 9.1,
-            "z": 0.87
+            "n": 86,
+            "hit": 54,
+            "rate": 62.8,
+            "roi": 7.3,
+            "roiN": 86,
+            "se": 9,
+            "z": 0.81
           },
           "train": {
-            "n": 54,
+            "n": 55,
             "hit": 36,
-            "rate": 66.7,
-            "roi": 14,
-            "roiN": 54,
+            "rate": 65.5,
+            "roi": 11.9,
+            "roiN": 55,
             "se": 11.1,
-            "z": 1.26
+            "z": 1.08
           },
           "hold": {
-            "n": 30,
-            "hit": 17,
-            "rate": 56.7,
-            "roi": -3.2,
-            "roiN": 30,
-            "se": 15.7,
-            "z": -0.2
+            "n": 31,
+            "hit": 18,
+            "rate": 58.1,
+            "roi": -1,
+            "roiN": 31,
+            "se": 15.4,
+            "z": -0.06
           }
         },
         "note": "命中率分母=有让分线+已核验赢盘方+赛前让分方向；ROI 分母=同场中竞彩SP>1.01的干净场(roiN)。受让方全量优于让分方，但70/30留出为负，只做风险提示不升级为独立信号；S级让分方向维持跟随独赢且命中最高。"
@@ -5109,35 +5144,35 @@
         "verdict": "11-30 历史审计快照：纯本地D盘原始三盘口径 heat>=2且强方>1.25 只有 n=18、ROI+3.6%、z=0.2，未站住；产品口径含365备源，不能冒充纯D盘三盘实证。本次权威赛果回填后的产品口径以 heatCalibration.fundConfirm/heat1Ok 实时字段为准。"
       },
       "split": {
-        "total": 99,
-        "train": 69,
-        "test": 30,
+        "total": 101,
+        "train": 70,
+        "test": 31,
         "splitDay": "2026-12-01"
       },
       "fundConfirm": {
         "full": {
-          "n": 62,
-          "hit": 34,
-          "rate": 54.8,
-          "roi": 41.4,
-          "se": 17.6,
-          "z": 2.35
+          "n": 63,
+          "hit": 35,
+          "rate": 55.6,
+          "roi": 43.2,
+          "se": 17.4,
+          "z": 2.48
         },
         "train": {
-          "n": 42,
+          "n": 43,
           "hit": 23,
-          "rate": 54.8,
-          "roi": 41.6,
-          "se": 21.6,
-          "z": 1.93
+          "rate": 53.5,
+          "roi": 38.3,
+          "se": 21.4,
+          "z": 1.8
         },
         "test": {
           "n": 20,
-          "hit": 11,
-          "rate": 55,
-          "roi": 41,
-          "se": 31.2,
-          "z": 1.32
+          "hit": 12,
+          "rate": 60,
+          "roi": 53.5,
+          "se": 30.7,
+          "z": 1.74
         }
       },
       "heat1Ok": {
@@ -5508,11 +5543,11 @@
         "note": "每张跨页=左白底正文+右彩色竖条纹底文字；章首页右半为纯色章名；右半为系统性低对比区"
       },
       "counts": {
-        "withAudit": 124,
-        "noise": 75,
+        "withAudit": 125,
+        "noise": 76,
         "trapRisk": 23,
         "standard": 23,
-        "crossBuy": 46
+        "crossBuy": 47
       },
       "conflicts": [
         "X1【与v13-②冲突】p66「80%的赔率变化是正常调整、返奖率没变化或略低于37.5%都正常，不代表庄家态度」+ p6「0.05级变化多为噪音」→ v13把 drift365<-2pt 赔率反升直接当反向信号，未经37.5%返奖率基线去噪，存在把正常调整当信号的可能。方向不动（v13为113场D盘逐帧标定 z=2.56），但此冲突必须显示。",
@@ -11907,14 +11942,14 @@
       "lineDirection": "客 布里斯班子弹(受让方(站让分线对面))",
       "capturedAt": "2026-12-06T11:45:01+08:00",
       "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
+      "settledByLine": "missByLine",
+      "settleNote": "让分线-10.5 · 101-81 · 球探完场比分 results_t7 sid=722293 墨尔本联-布里斯班子弹 101-81 | 队名严格配对(日期±2天/开赛±18h) | calc:101-11.5=89.5 vs 81 → home",
+      "mnlWin": "miss",
+      "mnlResult": "home",
+      "mnlScore": "101-81",
+      "mnlResultSrc": "球探完场比分 results_t7 sid=722293 墨尔本联-布里斯班子弹 101-81 | 队名严格配对(日期±2天/开赛±18h) | calc:101-81 → home",
+      "scoreOrder": "home-away",
+      "lineWinSide": "home",
       "sources": [
         {
           "src": "365独赢",
@@ -12587,20 +12622,20 @@
         },
         "bd": null
       },
-      "line": -11.5,
+      "line": -12.5,
       "lineSrc": "jc/hdc",
       "linePick": "away",
       "linePickKind": "受让方(站让分线对面)",
       "lineGiver": "home",
       "lineReceiver": "away",
       "lineOdds": {
-        "home": 1.6,
-        "away": 1.81
+        "home": 1.65,
+        "away": 1.75
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.6,
-        "away": 1.81
+        "home": 1.65,
+        "away": 1.75
       },
       "lineStructuralSide": "away",
       "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
@@ -14289,8 +14324,8 @@
           "away": 4.9
         },
         "bd": {
-          "home": 3.26,
-          "away": 1.44,
+          "home": 2.82,
+          "away": 1.54,
           "line": "-11.5"
         }
       },
@@ -14337,7 +14372,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 30.6,
+          "homeP": 35.3,
           "hot": "away",
           "via": null
         }
@@ -15620,13 +15655,13 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": {
-        "home": 1.75,
-        "away": 1.65
+        "home": 1.81,
+        "away": 1.6
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.75,
-        "away": 1.65
+        "home": 1.81,
+        "away": 1.6
       },
       "lineStructuralSide": "home",
       "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
@@ -15813,8 +15848,8 @@
       "hot": "home",
       "hotName": "明尼苏达森林狼",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.54<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.54<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.68<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.68<1.80·两侧皆负区)",
       "isMarked": false,
       "heatHigh": false,
       "lowHeatFollow": false,
@@ -15825,14 +15860,14 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.54<1.80·两侧皆负区)",
+      "ygReason": "北单极热规避(水1.68<1.80·两侧皆负区)",
       "ygDrift365": 1.19,
-      "ygBdWater": 1.54,
+      "ygBdWater": 1.68,
       "ygP365Close": 72.61410788381743,
       "ygSrc365": "D盘eu",
       "ygN365": 2,
       "ygNJc": 1,
-      "ygNBd": 10,
+      "ygNBd": 12,
       "ygDevJc365": 0.47,
       "bookAudit": {
         "tag": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6) / 极热72.6%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.5pt·无异常",
@@ -15869,8 +15904,8 @@
           "away": 3.5
         },
         "bd": {
-          "home": 1.54,
-          "away": 2.82,
+          "home": 1.68,
+          "away": 2.46,
           "line": "-7.5"
         }
       },
@@ -15917,12 +15952,12 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 64.7,
+          "homeP": 59.4,
           "hot": "home",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度72.6%·洋哥三盘·北单极热规避(水1.54<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度72.6%·洋哥三盘·北单极热规避(水1.68<1.80·两侧皆负区)",
       "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.32,
@@ -17851,14 +17886,14 @@
       "lineDirection": "客 孟菲斯灰熊(受让方(站让分线对面))",
       "capturedAt": "2026-12-06T08:10:48+08:00",
       "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
+      "settledByLine": "hitByLine",
+      "settleNote": "让分线-4.5 · 88-102 · ESPN NBA scoreboard event=401909453 date=2026-12-06T03:00Z 孟菲斯灰熊102@波特兰开拓者88 | calc:88-3.5=84.5 vs 102 → away",
+      "mnlWin": "hit",
+      "mnlResult": "away",
+      "mnlScore": "88-102",
+      "mnlResultSrc": "ESPN NBA scoreboard event=401909453 date=2026-12-06T03:00Z 孟菲斯灰熊102@波特兰开拓者88 | calc:88-102 → away",
+      "scoreOrder": "home-away",
+      "lineWinSide": "away",
       "sources": [
         {
           "src": "365独赢",
@@ -23619,6 +23654,152 @@
       "jcFlowConfirm": "确认"
     },
     {
+      "id": "2043321",
+      "day": "2026-12-07",
+      "league": "美国职业篮球联盟",
+      "home": "犹他爵士",
+      "away": "密尔沃基雄鹿",
+      "kickTs": 1796594400,
+      "tier": "优选",
+      "hot": "home",
+      "hotName": "犹他爵士",
+      "pickSide": "home",
+      "directionRule": "洋哥三盘·低热58.0%<59·安全侧",
+      "markRule": "洋哥三盘·低热58.0%<59·安全侧",
+      "isMarked": true,
+      "heatHigh": false,
+      "lowHeatFollow": true,
+      "triGrade": "N",
+      "triGradeReason": "两独赢源强队不同侧·只观察",
+      "heatPct": 58,
+      "heatFade": false,
+      "heatThr": 59,
+      "heatSrc": "365独赢",
+      "ygSignal": "cool",
+      "ygReason": "低热58.0%<59·安全侧",
+      "ygDrift365": -1.28,
+      "ygBdWater": 1.98,
+      "ygP365Close": 58.015267175572525,
+      "ygSrc365": "D盘eu",
+      "ygN365": 3,
+      "ygNJc": 5,
+      "ygNBd": 13,
+      "ygDevJc365": -9.49,
+      "bookAudit": {
+        "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 低热58.0%：安全侧(p20) / 365较竞彩超买强队+9.5pt(p5)",
+        "trend": "等效赔率Δ0.04≤0.05·噪音区不解读(p6)",
+        "heat": "低热58.0%：安全侧(p20)",
+        "cross": "365较竞彩超买强队+9.5pt(p5)",
+        "oddsDrift": 0.037,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
+      },
+      "deep": false,
+      "lineSpread": 9.5,
+      "strongP": 58,
+      "blendP": 55.4,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "tierBasis": {
+        "baseP": 55.4,
+        "baseAgree": 1,
+        "bdBonus": 0,
+        "bdRole": "同向加分",
+        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
+      },
+      "odds": {
+        "strong": 1.65,
+        "jcMnl": {
+          "home": 1.75,
+          "away": 1.65
+        },
+        "euMnl": {
+          "home": 1.65,
+          "away": 2.28
+        },
+        "bd": {
+          "home": 1.98,
+          "away": 2.01,
+          "line": "-3.5"
+        }
+      },
+      "line": 1.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
+      "lineDirection": "主 犹他爵士(受让方(站让分线对面))",
+      "capturedAt": "2026-12-06T14:55:01+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 58,
+          "hot": "home",
+          "via": "CVM t7bb备源"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 48.5,
+          "hot": "away",
+          "via": null
+        },
+        {
+          "src": "北单sfgg",
+          "homeP": 50.4,
+          "hot": "home",
+          "via": null
+        }
+      ],
+      "direction": "跟强队(主 犹他爵士)·热度58%·洋哥三盘·低热58.0%<59·安全侧",
+      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
+      "deepOddsRisk": false,
+      "strongOdds": 1.65,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "密尔沃基雄鹿",
+        "text": "过热反向·站客 密尔沃基雄鹿",
+        "sameAsOurs": false,
+        "heatScore": 2,
+        "verdict": "两端合流(竞彩+365)·站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "洋哥三盘·低热58.0%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": -8.82,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "分歧"
+    },
+    {
       "id": "2043315",
       "day": "2026-12-06",
       "league": "德国篮球联赛",
@@ -25153,64 +25334,64 @@
       "hot": "away",
       "hotName": "洛杉矶湖人",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.48<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.48<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.56<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.56<1.80·两侧皆负区)",
       "isMarked": true,
       "heatHigh": false,
       "lowHeatFollow": false,
       "triGrade": "N规避",
       "triGradeReason": "北单极热水位<1.80·两侧皆负区·不进分母",
-      "heatPct": 55.3,
+      "heatPct": 54.9,
       "heatFade": null,
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.48<1.80·两侧皆负区)",
-      "ygDrift365": -0.37,
-      "ygBdWater": 1.48,
-      "ygP365Close": 55.26992287917738,
+      "ygReason": "北单极热规避(水1.56<1.80·两侧皆负区)",
+      "ygDrift365": -0.74,
+      "ygBdWater": 1.56,
+      "ygP365Close": 54.89690721649485,
       "ygSrc365": "D盘eu",
-      "ygN365": 2,
-      "ygNJc": 1,
-      "ygNBd": 13,
-      "ygDevJc365": 0.54,
+      "ygN365": 3,
+      "ygNJc": 2,
+      "ygNBd": 16,
+      "ygDevJc365": 2.45,
       "bookAudit": {
-        "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 低热55.3%：安全侧(p20) / 跨源偏差0.5pt·无异常",
-        "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
-        "heat": "低热55.3%：安全侧(p20)",
-        "cross": "跨源偏差0.5pt·无异常",
-        "oddsDrift": 0.012,
+        "tag": "等效赔率Δ0.02≤0.05·噪音区不解读(p6) / 低热54.9%：安全侧(p20) / 跨源偏差2.5pt·无异常",
+        "trend": "等效赔率Δ0.02≤0.05·噪音区不解读(p6)",
+        "heat": "低热54.9%：安全侧(p20)",
+        "cross": "跨源偏差2.5pt·无异常",
+        "oddsDrift": 0.024,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": false,
-      "lineSpread": 0.5,
-      "strongP": 55.3,
-      "blendP": 57.4,
+      "lineSpread": 2.4,
+      "strongP": 54.9,
+      "blendP": 57.2,
       "nSrc": 2,
       "agree": 3,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
-        "baseP": 55.5,
+        "baseP": 55.9,
         "baseAgree": 2,
-        "bdBonus": 1.96,
+        "bdBonus": 1.32,
         "bdRole": "同向加分",
         "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
       },
       "odds": {
-        "strong": 1.74,
+        "strong": 1.75,
         "jcMnl": {
-          "home": 1.92,
-          "away": 1.52
+          "home": 1.99,
+          "away": 1.48
         },
         "euMnl": {
-          "home": 2.15,
-          "away": 1.74
+          "home": 2.13,
+          "away": 1.75
         },
         "bd": {
-          "home": 3.04,
-          "away": 1.48,
+          "home": 2.75,
+          "away": 1.56,
           "line": "2.5"
         }
       },
@@ -25232,7 +25413,7 @@
       "lineStructuralSide": "home",
       "lineRiskTag": "规避观察",
       "lineDirection": "客 洛杉矶湖人(规避观察)",
-      "capturedAt": "2026-12-06T11:27:37+08:00",
+      "capturedAt": "2026-12-06T14:59:23+08:00",
       "locked": true,
       "settledByLine": null,
       "settleNote": null,
@@ -25245,27 +25426,27 @@
       "sources": [
         {
           "src": "365独赢",
-          "homeP": 44.7,
+          "homeP": 45.1,
           "hot": "away",
           "via": "D盘快照"
         },
         {
           "src": "竞彩独赢",
-          "homeP": 44.2,
+          "homeP": 42.7,
           "hot": "away",
           "via": null
         },
         {
           "src": "北单sfgg",
-          "homeP": 32.7,
+          "homeP": 36.2,
           "hot": "away",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度55.3%·洋哥三盘·北单极热规避(水1.48<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度54.9%·洋哥三盘·北单极热规避(水1.56<1.80·两侧皆负区)",
       "advice": null,
       "deepOddsRisk": false,
-      "strongOdds": 1.74,
+      "strongOdds": 1.75,
       "anchorHighRisk": false,
       "isAnchor": false,
       "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
@@ -25284,8 +25465,8 @@
       "fundConfirm": false,
       "anchorDisplay": false,
       "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
-      "jcDrift": null,
-      "jcFlowTag": "无竞彩趋势",
+      "jcDrift": 1.53,
+      "jcFlowTag": "竞彩走平",
       "jcFlowConfirm": null
     },
     {
@@ -25352,8 +25533,8 @@
         },
         "euMnl": null,
         "bd": {
-          "home": 1.4,
-          "away": 3.45,
+          "home": 1.55,
+          "away": 2.81,
           "line": "-2.5"
         }
       },
@@ -25394,7 +25575,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 71.1,
+          "homeP": 64.4,
           "hot": "home",
           "via": null
         }
