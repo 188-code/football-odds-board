@@ -264,6 +264,50 @@ function startFreshnessTimer(){
       showOfflineBanner(__lastBannerTime);
   }, 60000);
 }
+
+/* ★ 2026-12-06 「三盘资金过热持续实时」：独立高频账本拉取。
+   背景：CVM 主链每 10 分钟重建 fundplate_hist.js / tri_yg_live.js（方向判定 113 秒不能更快）。
+   前端原来只在整页部署（version.json 变化）时才软刷新重拉账本 → 页面开着时最新入围/末帧要等部署。
+   这里每 2 分钟静默重拉两个外链 JS，只在数据签名变化时就地重渲资金板/实时榜：
+   ① 不整页 reload（避开历史「无限重载/页面跳动」坑）② 不碰 version.json ③ 不碰任何方向/账本/阈值判定。
+   ④ 页面隐藏时不拉，避免后台标签空耗。纯展示层新鲜度增强。 */
+function startFundFreshTimer(){
+  if (window.__fundFreshTimer) return;
+  window.__fundFreshSig = window.__fundFreshSig || '';
+  const pull = (src, cb) => {
+    try{
+      const s = document.createElement('script');
+      s.src = src + '?_r=' + Date.now();
+      s.async = true; s.onload = cb; s.onerror = cb;
+      (document.head || document.getElementsByTagName('head')[0]).appendChild(s);
+    }catch(e){ if (cb) cb(); }
+  };
+  window.__fundFreshTimer = setInterval(() => {
+    if (document.hidden) return;
+    pull('fundplate_hist.js', () => {
+      pull('tri_yg_live.js', () => {
+        try{
+          const fp = window.__FUNDPLATE_HISTORY__ || {};
+          const yg = window.__TRI_YG_LIVE__ || {};
+          const sig = String((fp.items||[]).length) + '|' + String(fp.summary && fp.summary.settled || '')
+                    + '|' + String(yg.generated || '') + '|' + String(yg.n || '');
+          if (sig === window.__fundFreshSig) return;   // 数据未变，零重渲（不制造页面跳动）
+          window.__fundFreshSig = sig;
+          // 资金板弹窗正开着 → 就地重渲历史块（含诊断区），不关弹窗、不跳页
+          try{
+            const m = $('fundPlateModal');
+            if (m && m.classList.contains('show')){
+              const host = $('fpHistHost');
+              if (host && typeof fundplateHistoryHTML === 'function') host.innerHTML = fundplateHistoryHTML();
+            }
+          }catch(e){}
+          // 若三盘实时榜面板正开着，也重渲（若存在对应渲染函数）
+          try{ if (typeof renderFundToday === 'function') renderFundToday(); }catch(e){}
+        }catch(e){}
+      });
+    });
+  }, 2*60*1000);   // 每 2 分钟
+}
 /* 三段盘路状态文案（横幅用）
    主路径：WorkBuddy 平台自动化每 15 分钟云端重算初/中/临三段 + PPI 并重部署（关机也更新）。
    可选增强：用户自行部署 Cloudflare Worker 后，浏览器额外每 5 分钟合并其 live_fused.json。 */
@@ -19934,6 +19978,7 @@ async function init(){
   // 2) http(s)：先秒出内置快照（有的话）→ 后台并行探测数据源 → 通了就升级实时
   //    这样手机点开就有内容，不用等探测（探测最长 ~30s）
   startVersionWatch();                                                      // 版本自检：后台重部署后自动刷新
+  startFundFreshTimer();                                                    // ★ 三盘资金过热：每2分钟静默重拉账本（纯展示层，不碰方向）
 
   // ★ 2026-10-10：重载后恢复滚动位置（消除整页刷新「跳回顶部」的跳动感）
   try{
