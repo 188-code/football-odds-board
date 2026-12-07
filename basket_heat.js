@@ -1234,7 +1234,7 @@
       await loadOverheatWatch(scriptURL || window.location.href);
       try { render(); } catch (error) { state.data = previous; if (previous) render(); throw error; }
       notice.className = 'bh-notice';
-      notice.textContent = (imported(next) ? IMPORT_NOTICE + '。updated 仅为导入 / 结果生成时间。' : '已读取本次采集结果；报价可能为历史快照，以各端观察时点和逐源状态为准。') + '主画面手动刷新；精选/优选/强推分档与三盘资金过热表每15分钟自动跟进。';
+      notice.textContent = (imported(next) ? IMPORT_NOTICE + '。updated 仅为导入 / 结果生成时间。' : '已读取本次采集结果；报价可能为历史快照，以各端观察时点和逐源状态为准。') + '主画面/精选优选强推分档/三盘资金过热表每2分钟自动跟进（仅弹窗打开时，数据未变零重渲）。';
     } catch (error) {
       notice.className = 'bh-notice bh-error';
       notice.textContent = '篮球数据读取失败：' + (error && error.name === 'AbortError' ? '请求超过 15 秒' : text(error && error.message) || '未知错误') +
@@ -1384,9 +1384,11 @@
     modal.setAttribute('aria-hidden', 'true');
     if (state.focus && state.focus.isConnected) state.focus.focus();
   };
-  /* ★ 2026-11-24/25 自动跟进：精选/优选/强推 + 三盘资金过热表都由本机每30分钟重算推上线，
-     前端每15分钟自检（cache:no-store），updated 变化才重渲对应槽位。
-     只更新这两个槽位，不动主画面/筛选/焦点；弹窗未打开时不发请求。 */
+  /* ★ 2026-12-07 实时化：用户要求「篮球看板未开赛实时数据更新，别漏 S 级」。
+     旧逻辑每15分钟才自检、且只在弹窗打开时发请求 → 未开赛场次（水位/SP/分档）长时间停在打开那一刻。
+     修法（纯展示层，不碰判定/账本/方向/阈值）：①间隔 15min→2min；②主画面 basket_heat.json 也纳入
+     自检（旧版只在手动刷新/初次打开时读一次），updated 变化才就地重渲，保留筛选/焦点/滚动；
+     ③S/A/N 分档篮<=basket_tiers.json 与三盘资金过热表照旧按 updated 变化重渲对应槽位。 */
   function startTierWatch() {
     if (window.__bkTierWatch) return;
     window.__bkTierWatch = true;
@@ -1395,8 +1397,30 @@
       { key: 'overheat', file: 'basket_overheat.json', slot: '#basketHeatOverheatSlot', draw: overheatHTML },
       { key: 'overheatWatch', file: 'overheat_watch.json', slot: '#basketHeatWatchSlot', draw: overheatWatchHTML }
     ];
+    const mainWatch = async () => {
+      if (!modal || !modal.classList.contains('show') || state.loading) return;
+      try {
+        const url = new URL('basket_heat.json', scriptURL || window.location.href);
+        if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) return;
+        const r = await fetch(url.href, { cache: 'no-store', credentials: 'same-origin', mode: 'same-origin', redirect: 'error' });
+        if (!r.ok) return;
+        const d = await r.json();
+        if (!d || !d.updated || d.updated === (state.data && state.data.updated)) return; // 未变：零重渲
+        const next = validate(d);
+        const prev = state.data;
+        state.data = next;
+        // 保住筛选/焦点/滚动：render() 只读 state.day/selling/keyword/market，不改这些控件
+        const focusId = (document.activeElement && document.activeElement.id) || '';
+        const scroller = modal.querySelector('.bh-scroll, #basketHeatRows');
+        const st = scroller ? scroller.scrollTop : null;
+        try { render(); } catch (e) { state.data = prev; return; }
+        if (focusId) { const el = document.getElementById(focusId); if (el && el.focus) try { el.focus(); } catch (e) {} }
+        if (scroller && st != null) scroller.scrollTop = st;
+      } catch (_) { /* 自检失败不影响已有画面，下一轮重试 */ }
+    };
     setInterval(async () => {
       if (!modal || !modal.classList.contains('show')) return;
+      await mainWatch();
       for (const cfg of WATCH) {
         try {
           const before = state[cfg.key] && state[cfg.key].updated;
@@ -1414,7 +1438,7 @@
           }
         } catch (_) { /* 自检失败不影响已有画面，下一轮重试 */ }
       }
-    }, 15 * 60 * 1000);
+    }, 2 * 60 * 1000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
