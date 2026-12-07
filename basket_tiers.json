@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-07T19:07:39.964Z",
+  "updated": "2026-12-07T21:06:30.850Z",
   "summary": {
     "total": 151,
     "byTier": {
@@ -3444,7 +3444,7 @@
           "heatFade": null,
           "signal": "bdAvoid",
           "triGrade": "N规避",
-          "p365": 68.5,
+          "p365": 68,
           "src365": "D盘eu",
           "mnlWin": null
         },
@@ -5650,9 +5650,9 @@
       },
       "counts": {
         "withAudit": 132,
-        "noise": 79,
+        "noise": 80,
         "trapRisk": 25,
-        "standard": 25,
+        "standard": 24,
         "crossBuy": 48
       },
       "conflicts": [
@@ -8669,64 +8669,64 @@
       "hot": "home",
       "hotName": "多伦多猛龙",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.66<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.66<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.76<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.76<1.80·两侧皆负区)",
       "isMarked": false,
       "heatHigh": false,
       "lowHeatFollow": false,
       "triGrade": "N规避",
       "triGradeReason": "北单极热水位<1.80·两侧皆负区·不进分母",
-      "heatPct": 68.5,
+      "heatPct": 68,
       "heatFade": null,
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.66<1.80·两侧皆负区)",
-      "ygDrift365": 2.66,
-      "ygBdWater": 1.66,
-      "ygP365Close": 68.53932584269663,
+      "ygReason": "北单极热规避(水1.76<1.80·两侧皆负区)",
+      "ygDrift365": 2.14,
+      "ygBdWater": 1.76,
+      "ygP365Close": 68.02721088435374,
       "ygSrc365": "D盘eu",
-      "ygN365": 5,
+      "ygN365": 6,
       "ygNJc": 3,
-      "ygNBd": 58,
-      "ygDevJc365": 4.55,
+      "ygNBd": 63,
+      "ygDevJc365": 5.06,
       "bookAudit": {
-        "tag": "等效赔率降-0.06/强方概率升2.7pt·标准变化(p76) / 高热68.5%：资金超覆盖疑点(p20) / 竞彩较365超买强队+4.5pt(p5)",
-        "trend": "等效赔率降-0.06/强方概率升2.7pt·标准变化(p76)",
-        "heat": "高热68.5%：资金超覆盖疑点(p20)",
-        "cross": "竞彩较365超买强队+4.5pt(p5)",
-        "oddsDrift": -0.059,
+        "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 高热68.0%：资金超覆盖疑点(p20) / 竞彩较365超买强队+5.1pt(p5)",
+        "trend": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6)",
+        "heat": "高热68.0%：资金超覆盖疑点(p20)",
+        "cross": "竞彩较365超买强队+5.1pt(p5)",
+        "oddsDrift": -0.048,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": false,
-      "lineSpread": 4.6,
-      "strongP": 68.5,
-      "blendP": 70.4,
+      "lineSpread": 5.1,
+      "strongP": 68,
+      "blendP": 70.1,
       "nSrc": 2,
       "agree": 3,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
-        "baseP": 70.4,
+        "baseP": 70.1,
         "baseAgree": 2,
         "bdBonus": 0,
         "bdRole": "同向加分",
         "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
       },
       "odds": {
-        "strong": 1.4,
+        "strong": 1.41,
         "jcMnl": {
           "home": 1.16,
           "away": 3.15
         },
         "euMnl": {
-          "home": 1.4,
-          "away": 3.05
+          "home": 1.41,
+          "away": 3
         },
         "bd": {
-          "home": 1.66,
-          "away": 2.49,
+          "home": 1.76,
+          "away": 2.3,
           "line": "-5.5"
         }
       },
@@ -8748,7 +8748,7 @@
       "lineStructuralSide": "away",
       "lineRiskTag": "规避观察",
       "lineDirection": "客 夏洛特黄蜂(规避观察)",
-      "capturedAt": "2026-12-08T02:57:23+08:00",
+      "capturedAt": "2026-12-08T04:27:46+08:00",
       "locked": true,
       "settledByLine": null,
       "settleNote": null,
@@ -8761,7 +8761,7 @@
       "sources": [
         {
           "src": "365独赢",
-          "homeP": 68.5,
+          "homeP": 68,
           "hot": "home",
           "via": "D盘快照"
         },
@@ -8773,15 +8773,15 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 60,
+          "homeP": 56.7,
           "hot": "home",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度68.5%·洋哥三盘·北单极热规避(水1.66<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度68%·洋哥三盘·北单极热规避(水1.76<1.80·两侧皆负区)",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
-      "strongOdds": 1.4,
+      "strongOdds": 1.41,
       "anchorHighRisk": false,
       "isAnchor": false,
       "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
