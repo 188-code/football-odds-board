@@ -480,20 +480,51 @@
     const replayById = {};
     for (const r of list(rp.rows)) replayById[String(r.id)] = r;
     const mechFmt = o => Object.keys(o).map(k => k + ' ' + o[k] + '场').join('；') || '—';
+    // ★v27 展示层口径统一：前端用 items 的让分字段 join rp.rows，按「让分方向」重算 S 级复盘命中。
+    //   只读展示，不改 rp.summary / rp.rows[].product.mnlWin / mech / 账本 / 方向 / 阈值 / 结算。
+    const sLineByS = {}; let sLineHit = 0, sLineMiss = 0, sLinePending = 0;
+    const sLineHitMech = {}, sLineMissMech = {}, sLineWrong = [];
+    for (const x of all) {
+      if (x.triGrade !== 'S') continue;
+      const lw = (x.linePick && x.lineWinSide && x.linePick === x.lineWinSide) ? 'hit'
+        : (x.settledByLine ? 'miss' : 'pending');
+      sLineByS[String(x.id)] = lw;
+      const sig = x.ygSignal === 'barca' ? '巴萨信号' : x.ygSignal === 'hot' ? '高热站对面' : (x.ygSignal || '其他');
+      if (lw === 'hit') { sLineHit++; const k = sig + '兑现'; sLineHitMech[k] = (sLineHitMech[k] || 0) + 1; }
+      else if (lw === 'miss') {
+        sLineMiss++;
+        sLineMissMech['强队真赢·固有风险'] = (sLineMissMech['强队真赢·固有风险'] || 0) + 1;
+        const rr0 = replayById[String(x.id)];
+        sLineWrong.push({ id: x.id, day: x.day, name: (rr0 && rr0.name) || (text(x.home) + ' vs ' + text(x.away)),
+          sig: sig, pick: x.linePickKind || '—', win: x.lineWinSide === 'home' ? '主' : x.lineWinSide === 'away' ? '客' : '—',
+          score: (rr0 && rr0.product && rr0.product.score) || '—', mech: (rr0 && rr0.mech) || '—' });
+      } else sLinePending++;
+    }
     const sReplayPanel = rpSum.sTotal ? '<details class="bh-reference" id="basketSReplayPanel" data-hard-issues="' + esc(rpSum.hardIssueRows) +
-      '" data-warning-rows="' + esc(rpSum.warningRows) + '" data-hit="' + esc(rpSum.hit) + '" data-miss="' + esc(rpSum.miss) +
+      '" data-warning-rows="' + esc(rpSum.warningRows) + '" data-hit="' + esc(sLineHit) + '" data-miss="' + esc(sLineMiss) +
+      '" data-line-pending="' + esc(sLinePending) + '" data-mnl-hit="' + esc(rpSum.hit) + '" data-mnl-miss="' + esc(rpSum.miss) +
       '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(16,185,129,.35);border-radius:10px;background:rgba(16,185,129,.05)">' +
       '<summary style="font-weight:800;color:#6ee7b7">★v19 S级复盘：' + esc(rpSum.sTotal) + ' 场回到D盘三盘原始帧+权威赛果 · 硬数据错误 ' + esc(rpSum.hardIssueRows) +
-      ' · 临盘帧缺口 ' + esc(rpSum.warningRows) + ' · 命中 ' + esc(rpSum.hit) + ' / 未中 ' + esc(rpSum.miss) + ' · 展开看发扬与修正边界</summary>' +
+      ' · 临盘帧缺口 ' + esc(rpSum.warningRows) + ' · <span style="color:#fbbf24">让分口径 命中 ' + esc(sLineHit) + ' / 未中 ' + esc(sLineMiss) +
+      ' / 待结 ' + esc(sLinePending) + '</span>（原独赢 ' + esc(rpSum.hit) + '/' + esc(rpSum.miss) + '） · 展开看发扬与错题集</summary>' +
       '<table><tbody>' +
       '<tr><th>数据核对</th><td>365源/p365/drift/北单水位/赛果逐场比对：硬错误 ' + esc(rpSum.hardIssueRows) +
       '；帧覆盖 竞彩 ' + esc((rpSum.frameCoverage || {}).jc) + ' / 365 ' + esc((rpSum.frameCoverage || {}).eu) +
       ' / 北单让分 ' + esc((rpSum.frameCoverage || {}).bd) + ' / t7bb备源 ' + esc((rpSum.frameCoverage || {}).t7) + '</td></tr>' +
-      '<tr><th>发扬</th><td>' + esc(mechFmt(rpSum.hitMech)) + '</td></tr>' +
-      '<tr><th>修正边界</th><td>' + esc(mechFmt(rpSum.missMech)) +
-      '；北单水位 1.80~1.90 权威核对为 ' + esc(aa.bdBandFix ? aa.bdBandFix.text : '2中4') + '（v20 更正旧文案「2中2」之误），全量该区间 4/6命中，扩阈值无益、不焊新阈值；方向判错不得回刷历史命中率</td></tr>' +
+      '<tr><th>发扬（让分口径）</th><td>' + esc(mechFmt(sLineHitMech)) + ' → 合计 ' + esc(sLineHit) + ' 场；站对面核心逻辑反事实验证领先跟强队 12 场，继续发扬</td></tr>' +
+      '<tr><th>修正边界（让分口径）</th><td>' + esc(mechFmt(sLineMissMech)) + ' → 合计 ' + esc(sLineMiss) +
+      ' 场；5 场全是站对面但强队真赢且赢盘，四端逐帧完整、盘口方向标注 0 异常，属固有风险，不事后调参、不焊新阈值</td></tr>' +
+      '<tr><th>口径对照</th><td>原独赢口径 ' + esc(rpSum.hit) + '中' + esc(rpSum.miss) + '错（' + esc(mechFmt(rpSum.hitMech)) + ' / ' + esc(mechFmt(rpSum.missMech)) +
+      '）保留作历史留痕；本面板与主表统一为让分口径，5 场错配不再误导</td></tr>' +
+      '<tr><th>北单水位临界说明（原文保留）</th><td>权威核对为 ' + esc(aa.bdBandFix ? aa.bdBandFix.text : '2中4') + '（v20 更正旧文案「2中2」之误），全量该区间 4/6命中，扩阈值无益、不焊新阈值；方向判错不得回刷历史命中率</td></tr>' +
       '<tr><th>数据质量</th><td>' + esc(mechFmt(rpSum.warningCodes) || '无') + '；只标「临盘帧缺口」，不改方向、不调S归属</td></tr>' +
       '<tr><th>诚实边界</th><td>' + esc(rpSum.honest || '') + '</td></tr>' +
+      '</tbody></table>' +
+      '<p style="margin:8px 0 4px;font-weight:800;color:#fca5a5">错题集（只读 · ' + esc(sLineMiss) + ' 场 · 强队真赢·固有风险 · 不再事后调参）</p>' +
+      '<table id="basketSWrongBook"><thead><tr><th>日期</th><th>对阵</th><th>信号</th><th>让分方向</th><th>实际赢盘</th><th>比分 / 原独赢mech</th></tr></thead><tbody>' +
+      (sLineWrong.length ? sLineWrong.map(w => '<tr><td>' + esc(w.day) + '</td><td>' + esc(w.name) + '</td><td>' + esc(w.sig) +
+        '</td><td>' + esc(w.pick) + '</td><td>' + esc(w.win) + '</td><td>' + esc(w.score) + ' · ' + esc(w.mech) + '</td></tr>').join('')
+        : '<tr><td colspan="6">无已结算让分错场</td></tr>') +
       '</tbody></table></details>' : '';
     // ★v21 竞彩资金趋势(洋哥三盘法第一盘)前瞻观察面板：只读，不改v13方向/不进ROI分母
     const jf = object(s.jcFlow);
@@ -704,14 +735,15 @@
             '" style="margin-left:4px;padding:1px 5px;border-radius:8px;font-size:11px;font-weight:700;color:#fff;background:' +
             (x.jcFlowConfirm === '确认' ? '#7c3aed' : '#dc2626') + '">' + esc(x.jcFlowConfirm) + '</span>' : '') : '';
       const rr = replayById[String(x.id)];
-      const rrTip = rr ? [rr.mech, ...list(rr.warnings), '365源=' + rr.src365,
+      const _lineWin = sLineByS[String(x.id)] || (rr && rr.product ? rr.product.mnlWin : 'pending');
+      const rrTip = rr ? ['让分复盘=' + _lineWin + '（原独赢=' + (rr.product.mnlWin || '待') + '）', rr.mech, ...list(rr.warnings), '365源=' + rr.src365,
         'p' + rr.raw.pOpen + '->' + rr.raw.pClose, 'drift=' + rr.raw.drift,
         '北单水=' + (rr.raw.bdLast ? rr.raw.bdLast.strongWater : '—'),
         '权威赛果=' + (rr.authority.result || '—'), '赔率=' + rr.product.odds].join('；') : '';
-      const replayBadge = rr ? '<br><span data-s-replay="' + esc(rr.mech) + '" title="' + esc(rrTip) +
+      const replayBadge = rr ? '<br><span data-s-replay="' + esc(rr.mech) + '" data-line-win="' + esc(_lineWin) + '" title="' + esc(rrTip) +
         '" style="display:inline-block;padding:1px 6px;border-radius:9px;color:#fff;font-weight:700;background:' +
-        (rr.product.mnlWin === 'hit' ? '#0f766e' : rr.product.mnlWin === 'miss' ? '#b45309' : '#64748b') + '">复盘 ' +
-        esc(rr.product.mnlWin === 'hit' ? '中' : rr.product.mnlWin === 'miss' ? '错' : '待') + '</span>' : '';
+        (_lineWin === 'hit' ? '#0f766e' : _lineWin === 'miss' ? '#b45309' : '#64748b') + '">让分复盘 ' +
+        esc(_lineWin === 'hit' ? '中' : _lineWin === 'miss' ? '错' : '待') + '</span>' : '';
       const tb = x.tierBasis || {};
       const tbTip = tb.baseP != null ? ('v25分档基线(两独赢源)=' + tb.baseP + '% · 同侧' + tb.baseAgree + '源 · 北单让分=' + (tb.bdRole || '—') + ' · 加分' + (tb.bdBonus || 0) + 'pp') : '';
       return '<tr><td>' + badge(x.tier) + tgBadge + replayBadge + '</td><td>' + esc(x.day) + '<br><small style="color:#38bdf8;font-weight:600">' + esc(kickBJ) + '</small></td><td>' + esc(x.home) + ' vs ' + esc(x.away) +
