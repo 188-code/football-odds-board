@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-07T12:06:53.116Z",
+  "updated": "2026-12-07T13:07:08.928Z",
   "summary": {
     "total": 151,
     "byTier": {
@@ -4517,9 +4517,9 @@
         {
           "id": "2043331",
           "day": "2026-12-08",
-          "jcDrift": 1.76,
-          "tag": "竞彩走平",
-          "confirm": "中性",
+          "jcDrift": 3.2,
+          "tag": "竞彩升温",
+          "confirm": "确认",
           "heatFade": false,
           "signal": "cool",
           "triGrade": "A",
@@ -9393,7 +9393,7 @@
       "ygSrc365": "D盘eu",
       "ygN365": 2,
       "ygNJc": 3,
-      "ygNBd": 32,
+      "ygNBd": 36,
       "ygDevJc365": 6.11,
       "bookAudit": {
         "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 高热67.0%：资金超覆盖疑点(p20) / 竞彩较365超买强队+6.1pt(p5)",
@@ -9431,7 +9431,7 @@
         },
         "bd": {
           "home": 1.54,
-          "away": 2.85,
+          "away": 2.81,
           "line": "-5.5"
         }
       },
@@ -9442,13 +9442,13 @@
       "lineGiver": "home",
       "lineReceiver": "away",
       "lineOdds": {
-        "home": 1.75,
-        "away": 1.65
+        "home": 1.7,
+        "away": 1.7
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.75,
-        "away": 1.65
+        "home": 1.7,
+        "away": 1.7
       },
       "lineStructuralSide": "away",
       "lineRiskTag": "规避观察",
@@ -9478,7 +9478,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 64.9,
+          "homeP": 64.6,
           "hot": "home",
           "via": null
         }
@@ -19757,28 +19757,28 @@
       "ygP365Close": 58.58585858585859,
       "ygSrc365": "D盘eu",
       "ygN365": 4,
-      "ygNJc": 2,
+      "ygNJc": 3,
       "ygNBd": 0,
-      "ygDevJc365": 3.74,
+      "ygDevJc365": 5.17,
       "bookAudit": {
-        "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 低热58.6%：安全侧(p20) / 竞彩较365超买强队+3.7pt(p5)",
+        "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 低热58.6%：安全侧(p20) / 竞彩较365超买强队+5.2pt(p5)",
         "trend": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6)",
         "heat": "低热58.6%：安全侧(p20)",
-        "cross": "竞彩较365超买强队+3.7pt(p5)",
+        "cross": "竞彩较365超买强队+5.2pt(p5)",
         "oddsDrift": -0.028,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": false,
-      "lineSpread": 3.7,
+      "lineSpread": 5.2,
       "strongP": 58.6,
-      "blendP": 60.1,
+      "blendP": 60.7,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
-        "baseP": 60.1,
+        "baseP": 60.7,
         "baseAgree": 2,
         "bdBonus": 0,
         "bdRole": "无北单让分参考",
@@ -19787,8 +19787,8 @@
       "odds": {
         "strong": 1.64,
         "jcMnl": {
-          "home": 1.36,
-          "away": 2.25
+          "home": 1.33,
+          "away": 2.34
         },
         "euMnl": {
           "home": 1.64,
@@ -19833,7 +19833,7 @@
         },
         {
           "src": "竞彩独赢",
-          "homeP": 62.3,
+          "homeP": 63.8,
           "hot": "home",
           "via": null
         }
@@ -19860,9 +19860,9 @@
       "fundConfirm": false,
       "anchorDisplay": true,
       "heatGate": "洋哥三盘·低热58.6%<59·安全侧(低热安全侧·跟强队)",
-      "jcDrift": 1.76,
-      "jcFlowTag": "竞彩走平",
-      "jcFlowConfirm": "中性"
+      "jcDrift": 3.2,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042950",
