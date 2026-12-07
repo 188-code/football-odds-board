@@ -9100,12 +9100,51 @@ function fundplateHistoryHTML(){
     }catch(_e){}
     return null;
   };
-  const _netHotTagHTML = function(nh){
+  /* ★ 2026-12-08 v28 展示层：净超买 netPt 读的是 fundplate 冻结快照(e.netPt/op.netPt)，
+     与实时三盘序列(tri_trail.seg)时间窗可能不同步、方向可能相反（威尼斯/普沃茨克实证）。
+     这里只【展示】"旧快照"提示：读 op.trail 各端 t1 的最新时间与 dirTrail 末帧时间比对，
+     超过 6 小时即视为旧快照。绝不改 netPt 数值、判定、方向、阈值、账本、ROI。 */
+  const _netHotStaleInfo = function(e){
+    try{
+      if (!e) return null;
+      // 已结算场：冻结是设计口径，不打"旧快照"提示（只对未开赛/进行中的赛前场提示）
+      // 注意：已结算场 state 常为 0、靠 result=win/lose/push 标识，不能加 state!==0 条件
+      if (e.result && e.result !== 'pending') return null;
+      var o = e.op;
+      if (typeof o === 'string'){ try{ o = JSON.parse(o); }catch(_x){ o = null; } }
+      var trail = (o && o.trail) || {};
+      var snapTs = [];
+      for (var _k in trail){
+        var _t = trail[_k] && trail[_k].t1;
+        if (!_t) continue;
+        var _ms = Date.parse(String(_t).replace(/-/g,'/'));
+        if (isFinite(_ms)) snapTs.push(_ms);
+      }
+      if (!snapTs.length) return null;
+      var snap = Math.max.apply(null, snapTs);
+      // 与实时帧（dirTrail 末帧）比对；没有实时帧则以当前时间比对
+      var ref = Date.now(), refTxt = '当前';
+      var dt = Array.isArray(e.dirTrail) ? e.dirTrail : [];
+      if (dt.length){
+        var last = dt[dt.length-1];
+        var lm = last && (last.t || last.ts || last.capturedAt);
+        if (lm){ var lms = Date.parse(String(lm).replace(/-/g,'/')); if (isFinite(lms)){ ref = lms; refTxt = '实时三盘末帧'; } }
+      }
+      var ageH = (ref - snap) / 3600000;
+      if (ageH < 6) return null;
+      return { ageH: Math.round(ageH), snapTxt: new Date(snap).toLocaleString('zh-CN',{hour12:false}), refTxt: refTxt };
+    }catch(_x){ return null; }
+  };
+  const _netHotTagHTML = function(nh, e){
     if (!nh) return '';
+    var _st = _netHotStaleInfo(e);
     return '<div style="margin-top:4px;font-size:10px;font-weight:800;color:#22d3ee;line-height:1.35">'
       + '📡 极端净超买 · 过热强度提示'
       + '<div style="font-size:9px;font-weight:400;opacity:.85">北单净超买 ' + (+nh.netPt).toFixed(1)
-      + 'pp · 全库前1.5% · <b>未通过留出验证</b> · 不并入 A强推业绩</div></div>';
+      + 'pp · 全库前1.5% · <b>未通过留出验证</b> · 不并入 A强推业绩</div>'
+      + (_st ? '<div style="font-size:9px;font-weight:600;color:#94a3b8;margin-top:2px">⏸ 旧快照 ' + esc(_st.snapTxt)
+        + '（距' + esc(_st.refTxt) + '约' + _st.ageH + 'h）· 非实时 · 以三盘Δ实时序列为准</div>' : '')
+      + '</div>';
   };
   /* ★ 2026-11-17：当前/未开赛场优先读最新 __TRI_TRAIL，冻结 e.trail 只用于历史复盘。
      事故：瑞士vs苏格兰(2981515) 11-16 10:53 首登冻结的 trail 只有 365 15帧、竞彩/北单皆空，
@@ -10056,7 +10095,7 @@ function fundplateHistoryHTML(){
              明确「未通过留出验证」，不与 A强推橙色徽章混读。 */
           return '<td style="padding:6px 7px;font-weight:700;white-space:normal;color:'+_col+'">'+_badge
             + '<div style="font-size:9.5px;opacity:.65;margin-top:2px;color:#94a3b8;font-weight:400">'+esc(_a)+'</div>'
-            + _rqTagHTML(_rqStrongOf(e)) + _netHotTagHTML(_netHotOf(e)) + '</td>';
+            + _rqTagHTML(_rqStrongOf(e)) + _netHotTagHTML(_netHotOf(e), e) + '</td>';
         })()
       +'<td style="padding:6px 7px;white-space:nowrap;font-weight:700">'+esc(sc)+'</td>'
       +'<td style="padding:6px 7px;font-weight:800;color:'+rc+';white-space:nowrap">'+rs+margin
