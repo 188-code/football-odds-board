@@ -429,7 +429,8 @@
     const ts = object(s.tierStat);
     // ★v17 三盘资金分级：S/A/N 证据等级，只展示不进分母；字段来自 basket_tiers.json 的 triGradeStat
     const tgs = object(s.triGradeStat);
-    const gradeColor = { S: '#f59e0b', A: '#2563eb', N: '#64748b', 'N规避': '#f97316' };
+    // ★v26：A+/A- 仅为 A 级展示细分色；S/N 配色与判定不动。
+    const gradeColor = { S: '#f59e0b', A: '#2563eb', 'A+': '#7c3aed', 'A-': '#60a5fa', N: '#64748b', 'N规避': '#f97316' };
     const gradeBadge = (g, tip) => '<span data-tri-grade="' + esc(g || '') + '" title="' + esc(tip || '') + '" style="display:inline-block;padding:1px 6px;border-radius:9px;color:#fff;font-weight:800;background:' +
       (gradeColor[g] || '#64748b') + '">' + esc(g || '—') + '</span>';
     const gradeFmt = o => {
@@ -580,7 +581,24 @@
       '<div style="font-weight:800;color:#fbbf24;margin-bottom:6px">★v17 三盘资金分级（学习足球 S/A/N 骨架，映射篮球独赢三信号；方向零漂移）· v24 让分方向竞彩SP清洗</div>' +
       '<table><thead><tr><th>分级</th><th>场次 / 独赢命中率 / ROI / 均赔 / 回本线 / 让分方向命中率</th></tr></thead><tbody>' +
       ['S', 'A', 'N', 'N规避'].map(g => '<tr><td>' + gradeBadge(g) + '</td><td>' + gradeFmt(tgs[g]) + '</td></tr>').join('') +
-      '</tbody></table><p class="bh-muted" style="margin-top:6px">' + esc(s.triGradeRule || '') +
+      '</tbody></table>' +
+      /* ★v26：A+/A- 只做展示统计，不改原 S/A/N 表任何一行，也不进任何分母。 */
+      (() => {
+        const Aall = all.filter(x => x.triGrade === 'A');
+        const isAp = x => x.ygSignal === 'barca' && /受让方/.test(String(x.linePickKind || ''));
+        const Ap = Aall.filter(isAp), Am = Aall.filter(x => !isAp(x));
+        const fmt = arr => {
+          const done = arr.filter(x => x.linePick && x.lineWinSide);
+          if (!done.length) return arr.length + ' 场 · 暂无可核让分结果';
+          const h = done.filter(x => x.linePick === x.lineWinSide).length;
+          return arr.length + ' 场 · 让分方向 ' + h + '/' + done.length + '=' + (h / done.length * 100).toFixed(1) + '%';
+        };
+        return '<p style="margin:6px 0 0;font-size:12px;color:#c4b5fd">★v26 A+/A- 细分（仅 A 级，S 级不动）：' +
+          gradeBadge('A+') + ' ' + fmt(Ap) + '（barca信号 drift&lt;-2 且让分受让方） · ' +
+          gradeBadge('A-') + ' ' + fmt(Am) + '（其余 A 级）。' +
+          '纯展示层：不进 v13 方向、不改阈值/账本/ROI/结算；干净集独立校验 drift&lt;-2 为 18/29=62.1%（非账本自证 89%），仅观察不构成投注建议。</p>';
+      })() +
+      '<p class="bh-muted" style="margin-top:6px">' + esc(s.triGradeRule || '') +
       ' 分级只表示证据强弱，不改变 v13 方向、不进 mnlMain 分母；S 级留出样本极小，不构成投注建议。</p></div>';
     const rows = items.map(x => {
       const srcs = list(x.sources).map(v => esc(v.src) + (v.via ? '<small style="color:#94a3b8">(' + esc(v.via) + ')</small>' : '') + ' ' + esc(v.homeP) + '%→' + (v.hot === 'home' ? '主' : '客')).join(' · ')
@@ -669,9 +687,18 @@
       const sTip = x.triGrade === 'S' ? [x.triGradeReason, '信号=' + x.ygSignal, 'drift=' + x.ygDrift365,
         'p365=' + (x.ygP365Close == null ? '—' : x.ygP365Close.toFixed(1)),
         '北单水位=' + x.ygBdWater, '三端帧=' + (x.ygN365 || 0) + '/' + (x.ygNJc || 0) + '/' + (x.ygNBd || 0)].join('；') : x.triGradeReason;
+      /* ★v26 A+/A- 展示细分（纯展示层）：仅当 triGrade==='A' 才细分——
+         A+=ygSignal==='barca'(drift365<-2 强队临场反升赔) 且让分角色=受让方；其余 A=A-。
+         S/N 级不进入此分支，判定与显示完全不变；不进方向/阈值/账本/ROI/结算/分母。 */
+      const aSub = x.triGrade === 'A'
+        ? (x.ygSignal === 'barca' && /受让方/.test(String(x.linePickKind || '')) ? 'A+' : 'A-')
+        : x.triGrade;
+      const aTip = x.triGrade === 'A'
+        ? sTip + '；v26细分=' + aSub + '（' + (aSub === 'A+' ? 'barca信号drift365<-2且让分受让方' : '其余A级') + '，纯展示层不进方向/ROI分母）'
+        : sTip;
       const jfTip = (x.jcFlowTag && x.jcFlowTag !== '无竞彩趋势')
         ? ('竞彩趋势=' + x.jcFlowTag + '(jcDrift=' + (x.jcDrift == null ? '—' : x.jcDrift) + 'pt)·与方向' + (x.jcFlowConfirm || '—')) : '';
-      const tgBadge = x.triGrade ? '<br>' + gradeBadge(x.triGrade, sTip + (jfTip ? '；' + jfTip : '')) +
+      const tgBadge = x.triGrade ? '<br>' + gradeBadge(aSub, aTip + (jfTip ? '；' + jfTip : '')) +
         (x.triGrade === 'S' && x.jcFlowConfirm && x.jcFlowConfirm !== '无' && x.jcFlowConfirm !== '中性'
           ? '<span data-jc-confirm="' + esc(x.jcFlowConfirm) + '" title="' + esc(jfTip) +
             '" style="margin-left:4px;padding:1px 5px;border-radius:8px;font-size:11px;font-weight:700;color:#fff;background:' +
@@ -715,6 +742,7 @@
       '<strong style="color:#e11d48">★v25 口径统一：强度/共振只算365独赢(w3)+竞彩独赢(w2)两个独赢源；北单sfgg（让分胜负盘·line≠0）只做盘口完整度加分——强队同侧才加（增益≤2pp、共振+1），反侧不扣分也不计假分歧；北单不得单独造「强推」，一次加分最多升一档。故让分盘临场翻转不会再单独把一场从主表踢下去。</strong> ' +
       '<strong style="color:#e11d48">两独赢源强度分歧≥15pp 降一档</strong>（只用365/竞彩独赢算，避免假分歧）。' +
       '<strong style="color:#e11d48">★★最终方向（v13·洋哥三盘资金）：①北单强队水位 &lt; 1.80 → 极端热区·规避观察（两侧皆负不下注）；②365强队临场隐含概率 drift &lt; -2pt（赔率反升·洋哥巴萨信号=资金热出覆盖缺口）→ 站对面；③p365收盘 ≥ 59% → 大热必死站对面，&lt; 59% → 低热安全侧跟强队。档位(精选/优选/强推)仅展示优先级、不决定方向。</strong>' +
+      '<strong style="color:#7c3aed">★v26 A+/A-（仅展示层，S 级完全不动）：A+=A 级且 barca 信号(drift365&lt;-2)且让分受让方；A-=其余 A 级。方向/阈值/账本/ROI/结算零改动，不进任何分母，仅观察不构成投注建议。</strong>' +
       '<strong style="color:#2563eb">为何从静态60升级为三盘资金信号：113场D盘逐帧标定(_basket_tray_heat_model.cjs) 组合规则 全+40.6%/训+39.5%/留+43%/z2.56（首次过1.96显著线）/13天10天正/主锚4中1规避0错；巴萨信号n36 站对面+61.9% vs 跟强队-39%；北单极热区n15两侧皆负。v12纯静态阈值全+28.4%/z1.64未显著，已被覆盖。</strong>' +
       '<strong style="color:#2563eb">盘口路线对决：独赢ROI+38~46% vs 让分+10%，bootstrap P(让分&gt;独赢)=3.1% → 独赢胜96.9%（洋哥ERR1：算方向用独赢盘）；让分水位1.7上限低已弃用。</strong>' +
       '（热度=独赢强方隐含概率，决定方向；让分/赔率Δ仅辅助展示不主导方向。）' +
