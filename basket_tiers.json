@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-07T11:07:37.479Z",
+  "updated": "2026-12-07T12:06:53.116Z",
   "summary": {
     "total": 151,
     "byTier": {
@@ -9374,8 +9374,8 @@
       "hot": "home",
       "hotName": "多伦多猛龙",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.52<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.52<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.54<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.54<1.80·两侧皆负区)",
       "isMarked": false,
       "heatHigh": false,
       "lowHeatFollow": false,
@@ -9386,14 +9386,14 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.52<1.80·两侧皆负区)",
+      "ygReason": "北单极热规避(水1.54<1.80·两侧皆负区)",
       "ygDrift365": 1.09,
-      "ygBdWater": 1.52,
+      "ygBdWater": 1.54,
       "ygP365Close": 66.97459584295612,
       "ygSrc365": "D盘eu",
       "ygN365": 2,
       "ygNJc": 3,
-      "ygNBd": 30,
+      "ygNBd": 32,
       "ygDevJc365": 6.11,
       "bookAudit": {
         "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 高热67.0%：资金超覆盖疑点(p20) / 竞彩较365超买强队+6.1pt(p5)",
@@ -9430,8 +9430,8 @@
           "away": 2.9
         },
         "bd": {
-          "home": 1.52,
-          "away": 2.9,
+          "home": 1.54,
+          "away": 2.85,
           "line": "-5.5"
         }
       },
@@ -9478,12 +9478,12 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 65.6,
+          "homeP": 64.9,
           "hot": "home",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度67%·洋哥三盘·北单极热规避(水1.52<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度67%·洋哥三盘·北单极热规避(水1.54<1.80·两侧皆负区)",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
       "strongOdds": 1.43,
@@ -25655,13 +25655,13 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.65,
+        "away": 1.75
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.65,
+        "away": 1.75
       },
       "lineStructuralSide": "home",
       "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
