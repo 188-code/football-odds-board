@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-08T10:06:23.057Z",
+  "updated": "2026-12-08T11:06:44.481Z",
   "summary": {
     "total": 155,
     "byTier": {
@@ -139,7 +139,7 @@
         }
       },
       "A": {
-        "n": 60,
+        "n": 61,
         "avoid": 0,
         "mnl": {
           "n": 57,
@@ -178,7 +178,7 @@
         }
       },
       "N": {
-        "n": 53,
+        "n": 52,
         "avoid": 0,
         "mnl": {
           "n": 27,
@@ -809,32 +809,32 @@
       ],
       "context": {
         "Aonly": {
-          "n": 60,
+          "n": 61,
           "hit": 29,
-          "rate": 48.3,
+          "rate": 47.5,
           "hitCI": {
-            "lo": 36.2,
-            "hi": 60.7
+            "lo": 35.5,
+            "hi": 59.8
           },
-          "roi": 30.6,
-          "se": 22.9,
-          "z": 1.34,
-          "avgOdds": 3.08,
-          "breakEven": 32.5
+          "roi": 28.4,
+          "se": 22.6,
+          "z": 1.26,
+          "avgOdds": 3.07,
+          "breakEven": 32.6
         },
         "N": {
-          "n": 53,
+          "n": 52,
           "hit": 10,
-          "rate": 18.9,
+          "rate": 19.2,
           "hitCI": {
-            "lo": 10.6,
-            "hi": 31.4
+            "lo": 10.8,
+            "hi": 31.9
           },
-          "roi": -36.8,
-          "se": 19.5,
-          "z": -1.89,
-          "avgOdds": 3.26,
-          "breakEven": 30.7
+          "roi": -35.6,
+          "se": 19.9,
+          "z": -1.79,
+          "avgOdds": 3.27,
+          "breakEven": 30.6
         },
         "allSettled": {
           "n": 106,
@@ -2751,7 +2751,7 @@
           "frames": {
             "jc": 2,
             "eu": 3,
-            "bd": 23,
+            "bd": 27,
             "t7": 0
           },
           "raw": {
@@ -2770,11 +2770,11 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-08T17:57:53+08:00",
-              "home": 1.87,
-              "away": 2.14,
+              "iso": "2026-12-08T18:58:11+08:00",
+              "home": 1.97,
+              "away": 2.03,
               "line": 4.5,
-              "strongWater": 2.14,
+              "strongWater": 2.03,
               "eligible": false
             },
             "t7Last": null,
@@ -2787,7 +2787,7 @@
           "product": {
             "p365close": 65.01182033096927,
             "drift365": 3.1,
-            "bdWater": 2.14,
+            "bdWater": 2.03,
             "pick": "home",
             "heatFade": true,
             "odds": 2.75,
@@ -2948,17 +2948,17 @@
         {
           "key": "强队侧一致性",
           "pass": false,
-          "detail": "主源末帧 vs 特征首帧：133 场核对，不一致 1"
+          "detail": "主源末帧 vs 特征首帧：134 场核对，不一致 1"
         },
         {
           "key": "站对面执行",
           "pass": false,
-          "detail": "heatFade→pickSide 反边：115 场核对，错边 1"
+          "detail": "heatFade→pickSide 反边：116 场核对，错边 1"
         },
         {
           "key": "同侧判定",
           "pass": true,
-          "detail": "S/A 真跨源同侧(v22判据)：84 场核对，异侧 0"
+          "detail": "S/A 真跨源同侧(v22判据)：85 场核对，异侧 0"
         },
         {
           "key": "北单阈值1.80",
@@ -2976,11 +2976,11 @@
           "detail": "旧文案「2中2」错误→按权威数据改为 S 级 1.80~1.90 2中4"
         }
       ],
-      "hotChecked": 133,
+      "hotChecked": 134,
       "hotMismatch": 1,
-      "dirChecked": 115,
+      "dirChecked": 116,
       "dirMismatch": 1,
-      "sideChecked": 84,
+      "sideChecked": 85,
       "sideMismatch": 0,
       "bd": {
         "below": {
@@ -4434,10 +4434,10 @@
           "tag": "无竞彩趋势",
           "confirm": null,
           "heatFade": true,
-          "signal": "fallback",
-          "triGrade": "N",
-          "p365": null,
-          "src365": null,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 63,
+          "src365": "t7bb",
           "mnlWin": null
         },
         {
@@ -5770,8 +5770,8 @@
         "note": "每张跨页=左白底正文+右彩色竖条纹底文字；章首页右半为纯色章名；右半为系统性低对比区"
       },
       "counts": {
-        "withAudit": 133,
-        "noise": 78,
+        "withAudit": 134,
+        "noise": 79,
         "trapRisk": 26,
         "standard": 25,
         "crossBuy": 48
@@ -14889,13 +14889,13 @@
       "lineGiver": "home",
       "lineReceiver": "away",
       "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.65,
+        "away": 1.75
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.65,
+        "away": 1.75
       },
       "lineStructuralSide": "away",
       "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
@@ -15928,8 +15928,8 @@
           "away": 1.28
         },
         "bd": {
-          "home": 1.92,
-          "away": 2.08,
+          "home": 1.86,
+          "away": 2.16,
           "line": "8.5"
         }
       },
@@ -15940,13 +15940,13 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.75,
+        "away": 1.65
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.7,
-        "away": 1.7
+        "home": 1.75,
+        "away": 1.65
       },
       "lineStructuralSide": "home",
       "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
@@ -15976,7 +15976,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 52,
+          "homeP": 53.7,
           "hot": "home",
           "via": null
         }
@@ -18200,35 +18200,35 @@
       "hot": "away",
       "hotName": "巴伦西亚",
       "pickSide": "home",
-      "directionRule": "洋哥三盘·高热63%≥60(无逐帧·静态回退)",
-      "markRule": "洋哥三盘·高热63%≥60(无逐帧·静态回退)",
+      "directionRule": "洋哥三盘·高热63.0%≥59·大热必死",
+      "markRule": "洋哥三盘·高热63.0%≥59·大热必死",
       "isMarked": true,
       "heatHigh": true,
       "lowHeatFollow": false,
-      "triGrade": "N",
-      "triGradeReason": "无D盘逐帧特征·只观察",
+      "triGrade": "A",
+      "triGradeReason": "双独赢真同侧(365+竞彩末帧同队)，未达S",
       "heatPct": 63,
       "heatFade": true,
       "heatThr": 59,
       "heatSrc": "365独赢",
-      "ygSignal": "fallback",
-      "ygReason": "高热63%≥60(无逐帧·静态回退)",
-      "ygDrift365": null,
+      "ygSignal": "hot",
+      "ygReason": "高热63.0%≥59·大热必死",
+      "ygDrift365": 0,
       "ygBdWater": null,
-      "ygP365Close": null,
-      "ygSrc365": null,
-      "ygN365": 0,
-      "ygNJc": 0,
+      "ygP365Close": 62.962962962962955,
+      "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 1,
       "ygNBd": 0,
-      "ygDevJc365": null,
+      "ygDevJc365": 0.8,
       "bookAudit": {
-        "tag": "无逐帧·不判",
-        "trend": "无赛前逐帧，不做书册盘路判读",
-        "heat": "—",
-        "cross": "—",
-        "oddsDrift": null,
-        "refs": "p6/p7/p66",
-        "caution": "数据不足，绝不臆测"
+        "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 高热63.0%：资金超覆盖疑点(p20) / 跨源偏差0.8pt·无异常",
+        "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
+        "heat": "高热63.0%：资金超覆盖疑点(p20)",
+        "cross": "跨源偏差0.8pt·无异常",
+        "oddsDrift": 0,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": false,
       "lineSpread": 0.8,
@@ -18299,7 +18299,7 @@
           "via": null
         }
       ],
-      "direction": "站热队对面(主 约文图特)·热度63%·洋哥三盘·高热63%≥60(无逐帧·静态回退)",
+      "direction": "站热队对面(主 约文图特)·热度63%·洋哥三盘·高热63.0%≥59·大热必死",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
       "strongOdds": 1.5,
@@ -18320,7 +18320,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热63%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "heatGate": "洋哥三盘·高热63.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
       "jcDrift": null,
       "jcFlowTag": "无竞彩趋势",
       "jcFlowConfirm": null
@@ -19823,12 +19823,12 @@
       "ygSignal": "hot",
       "ygReason": "高热65.0%≥59·大热必死",
       "ygDrift365": 3.1,
-      "ygBdWater": 2.14,
+      "ygBdWater": 2.03,
       "ygP365Close": 65.01182033096927,
       "ygSrc365": "D盘eu",
       "ygN365": 3,
       "ygNJc": 2,
-      "ygNBd": 23,
+      "ygNBd": 27,
       "ygDevJc365": -1.25,
       "bookAudit": {
         "tag": "等效赔率降-0.08/强方概率升3.1pt·标准变化(p76) / 高热65.0%：资金超覆盖疑点(p20) / 跨源偏差-1.3pt·无异常",
@@ -19865,8 +19865,8 @@
           "away": 1.48
         },
         "bd": {
-          "home": 1.87,
-          "away": 2.14,
+          "home": 1.97,
+          "away": 2.03,
           "line": "4.5"
         }
       },
@@ -19913,7 +19913,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 53.4,
+          "homeP": 50.7,
           "hot": "home",
           "via": null
         }
