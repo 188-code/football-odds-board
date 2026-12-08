@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-08T19:06:22.092Z",
+  "updated": "2026-12-08T20:07:03.731Z",
   "summary": {
     "total": 155,
     "byTier": {
@@ -1513,7 +1513,7 @@
           "frames": {
             "jc": 1,
             "eu": 2,
-            "bd": 48,
+            "bd": 51,
             "t7": 2
           },
           "raw": {
@@ -1532,11 +1532,11 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-09T02:55:02+08:00",
-              "home": 1.95,
-              "away": 2.04,
+              "iso": "2026-12-09T03:55:17+08:00",
+              "home": 2.06,
+              "away": 1.94,
               "line": 8.5,
-              "strongWater": 2.04,
+              "strongWater": 1.94,
               "eligible": false
             },
             "t7Last": {
@@ -1554,7 +1554,7 @@
           "product": {
             "p365close": 74.4047619047619,
             "drift365": -0.4,
-            "bdWater": 2.04,
+            "bdWater": 1.94,
             "pick": "home",
             "heatFade": true,
             "odds": 3.75,
@@ -2824,7 +2824,7 @@
           "frames": {
             "jc": 2,
             "eu": 10,
-            "bd": 54,
+            "bd": 58,
             "t7": 0
           },
           "raw": {
@@ -2843,11 +2843,11 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-09T02:39:59+08:00",
+              "iso": "2026-12-09T03:55:17+08:00",
               "home": 2.08,
-              "away": 1.92,
+              "away": 1.91,
               "line": 4.5,
-              "strongWater": 1.92,
+              "strongWater": 1.91,
               "eligible": false
             },
             "t7Last": null,
@@ -2860,7 +2860,7 @@
           "product": {
             "p365close": 63.85542168674698,
             "drift365": 1.94,
-            "bdWater": 1.92,
+            "bdWater": 1.91,
             "pick": "home",
             "heatFade": true,
             "odds": 2.65,
@@ -7159,12 +7159,12 @@
       "ygSignal": "hot",
       "ygReason": "高热74.4%≥59·大热必死",
       "ygDrift365": -0.4,
-      "ygBdWater": 2.04,
+      "ygBdWater": 1.94,
       "ygP365Close": 74.4047619047619,
       "ygSrc365": "D盘eu",
       "ygN365": 2,
       "ygNJc": 1,
-      "ygNBd": 48,
+      "ygNBd": 51,
       "ygDevJc365": 1.35,
       "bookAudit": {
         "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 极热74.4%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差1.4pt·无异常",
@@ -7180,14 +7180,14 @@
       "strongP": 74.4,
       "blendP": 74.9,
       "nSrc": 2,
-      "agree": 2,
+      "agree": 3,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
         "baseP": 74.9,
         "baseAgree": 2,
         "bdBonus": 0,
-        "bdRole": "反侧不扣分(不计假分歧)",
+        "bdRole": "同向加分",
         "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
       },
       "odds": {
@@ -7201,8 +7201,8 @@
           "away": 1.29
         },
         "bd": {
-          "home": 1.95,
-          "away": 2.04,
+          "home": 2.06,
+          "away": 1.94,
           "line": "8.5"
         }
       },
@@ -7249,8 +7249,8 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 51.1,
-          "hot": "home",
+          "homeP": 48.5,
+          "hot": "away",
           "via": null
         }
       ],
@@ -19816,12 +19816,12 @@
       "ygSignal": "hot",
       "ygReason": "高热63.9%≥59·大热必死",
       "ygDrift365": 1.94,
-      "ygBdWater": 1.92,
+      "ygBdWater": 1.91,
       "ygP365Close": 63.85542168674698,
       "ygSrc365": "D盘eu",
       "ygN365": 10,
       "ygNJc": 2,
-      "ygNBd": 54,
+      "ygNBd": 58,
       "ygDevJc365": -0.1,
       "bookAudit": {
         "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 高热63.9%：资金超覆盖疑点(p20) / 跨源偏差-0.1pt·无异常",
@@ -19859,7 +19859,7 @@
         },
         "bd": {
           "home": 2.08,
-          "away": 1.92,
+          "away": 1.91,
           "line": "4.5"
         }
       },
@@ -19906,7 +19906,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 48,
+          "homeP": 47.9,
           "hot": "away",
           "via": null
         }
