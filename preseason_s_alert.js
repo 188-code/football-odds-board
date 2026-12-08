@@ -6,7 +6,7 @@
    消失逻辑全在前端实时做：① 开赛(kickTs<=now) ② 该场已进入 __TRI_ELITE_LIVE__.upcoming.elite（转真S）。
 */
 window.__PRESEASON_S_ALERT__ = {
-  "v": "20261208t1642",
+  "v": "20261208t2306",
   "rows": [
     {
       "tid": "3073200",
@@ -25,7 +25,7 @@ window.__PRESEASON_S_ALERT__ = {
       "dir": "买受让方·客队费耶诺德",
       "dirBasis": "大热必死：三端同向认定主队维京过热→反买受让方",
       "why": "三端同向 signs[1,1,1]/same=3/converge=true，亚盘受让0.5升到让0.25(浅)，欧赔客队2.00退烧到2.88；账本recDir=观察·无真实盘口，op.trail.nSrc=1未同步→引擎未判S",
-      "src": "D盘365逐帧749帧(末16:22)+线上tri_trail eu383帧"
+      "src": "D盘365逐帧(建立快照16:22)+线上tri_trail eu383帧；实时帧见下方详情框（本行不刷新）"
     },
     {
       "tid": "3073096",
@@ -44,7 +44,7 @@ window.__PRESEASON_S_ALERT__ = {
       "dir": "买受让方（平手盘·按大热必死定侧）",
       "dirBasis": "三端同向收敛、平手浅盘；具体受让方以临场盘口为准",
       "why": "三端同向 signs[1,1,1]/same=3/converge=true，亚盘平手0→0，欧赔主队34.8%升37.9%；账本recDir=观察，op.trail.nSrc=1未同步→引擎未判S",
-      "src": "D盘365逐帧412帧(末15:13)+线上tri_trail eu218帧"
+      "src": "D盘365逐帧(建立快照15:13)+线上tri_trail eu218帧；实时帧见下方详情框（本行不刷新）"
     }
   ]
 };

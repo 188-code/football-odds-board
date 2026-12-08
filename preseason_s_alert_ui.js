@@ -34,8 +34,22 @@
     });
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]; }); }
+  // 只读 __TRI_TRAIL__ 取当前实时帧数（alias v2 已把 W_ 碎片桥接到数字 key）；不写任何数据。
+  function liveSrc(tid) {
+    try {
+      var items = (window.__TRI_TRAIL__ || {}).items || {};
+      var it = items[String(tid)] || items['T' + tid];
+      if (!it || !it.seg) return null;
+      var seg = it.seg;
+      var n = function (o) { return o && typeof o.n === 'number' ? o.n : null; };
+      var jc = n(seg.jc), bd = n(seg.bd), eu = n(seg.eu);
+      if (jc == null && bd == null && eu == null) return null;
+      return '实时帧（三盘资金板块同源）：竞彩' + (jc == null ? '-' : jc) + ' / 北单' + (bd == null ? '-' : bd) + ' / 365 ' + (eu == null ? '-' : eu);
+    } catch (e) { return null; }
+  }
   function rowHTML(r) {
     var pct = function (arr) { return (arr || []).map(function (x) { return (+x).toFixed(1); }).join(' / '); };
+    var live = liveSrc(r.tid);
     return '<div style="padding:8px 10px;border-bottom:1px dashed rgba(255,255,255,.12)">' +
       '<div style="font-weight:700;font-size:13px;color:#f59e0b">' + esc(bj(r.kickTs)) + ' ' + esc(r.league || '') +
         ' · ' + esc(dec(r.home)) + ' vs ' + esc(dec(r.away)) +
@@ -44,7 +58,8 @@
       '<div style="font-size:11px;color:#94a3b8;margin-top:2px">依据：' + esc(r.dirBasis) + ' ｜ signs=[' + esc((r.signs || []).join(',')) + '] same=' + esc(r.same) + ' nSrc=' + esc(r.nSrc) + ' 盘口' + esc(r.hcap0) + '→' + esc(r.hcap1) + '</div>' +
       '<div style="font-size:11px;color:#94a3b8;margin-top:2px">欧赔 ' + pct(r.euOpen) + '% → ' + pct(r.euClose) + '%</div>' +
       '<div style="font-size:11px;color:#64748b;margin-top:2px">' + esc(r.why) + '</div>' +
-      '<div style="font-size:10px;color:#475569;margin-top:2px">来源：' + esc(r.src) + '</div>' +
+      '<div style="font-size:10px;color:#475569;margin-top:2px">' + (live ? esc(live) : esc(r.src)) + '</div>' +
+      '<div style="font-size:10px;color:#64748b;margin-top:2px">建立快照：' + esc(r.src) + '</div>' +
       '</div>';
   }
   function render() {
@@ -66,7 +81,7 @@
         '<span style="font-weight:800;color:#f59e0b;font-size:14px">⚠ 赛前S动态预警（观察层 · 非锁档 · 非投注建议）</span>' +
         '<span style="font-size:11px;color:#94a3b8">' + rows.length + ' 场 · 开赛/转真S自动消失 · 每60s重算</span>' +
       '</div>' +
-      '<div style="font-size:11px;color:#64748b;padding:6px 10px;background:rgba(0,0,0,.15)">D盘独立源交叉核验：三端齐+同向收敛+浅盘，但账本方向链未生成、引擎暂未判S，故提前亮预警。方向为预警推演，非锁档方向、不构成投注建议；以引擎正式S标签为准。</div>' +
+      '<div style="font-size:11px;color:#64748b;padding:6px 10px;background:rgba(0,0,0,.15)">D盘独立源交叉核验：三端齐+同向收敛+浅盘，但账本方向链未生成、引擎暂未判S，故提前亮预警。方向为预警推演，非锁档方向、不构成投注建议；以引擎正式S标签为准。<br><span style="color:#fbbf24">方向/欧赔/依据为建立时静态快照；帧数每60s随三盘资金板块实时刷新</span></div>' +
       rows.map(rowHTML).join('');
   }
   // 等 DOM 就绪后首次渲染
@@ -74,4 +89,11 @@
   else render();
   // D盘/线上外链每2分钟重拉，这里60s重算可见性即可（开赛按本机时间，转真S读外链）
   window.__psaTimer = setInterval(render, 60 * 1000);
+  // tri_trail 是 gzip 异步解压 + alias v2 异步桥接，首屏 render 时常还没就绪 → 实时帧读不到。
+  // 数据就绪事件 + 短重试（≤30s）让"来源"行尽快显示实时帧；只重渲染本框，不碰任何判定数据。
+  window.addEventListener('tri-trail-ready', render, true);
+  var _rt = 0, _rtTimer = setInterval(function () {
+    if (++_rt > 15) { clearInterval(_rtTimer); return; }
+    render();
+  }, 2000);
 })();
