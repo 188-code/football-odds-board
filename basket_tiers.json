@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-08T07:06:17.828Z",
+  "updated": "2026-12-08T08:06:41.622Z",
   "summary": {
     "total": 155,
     "byTier": {
@@ -2751,7 +2751,7 @@
           "frames": {
             "jc": 2,
             "eu": 2,
-            "bd": 12,
+            "bd": 15,
             "t7": 0
           },
           "raw": {
@@ -2770,11 +2770,11 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-08T14:57:11+08:00",
-              "home": 2.02,
-              "away": 1.97,
+              "iso": "2026-12-08T15:57:23+08:00",
+              "home": 1.98,
+              "away": 2.01,
               "line": 4.5,
-              "strongWater": 1.97,
+              "strongWater": 2.01,
               "eligible": false
             },
             "t7Last": null,
@@ -2787,7 +2787,7 @@
           "product": {
             "p365close": 63.85542168674698,
             "drift365": 1.94,
-            "bdWater": 1.97,
+            "bdWater": 2.01,
             "pick": "home",
             "heatFade": true,
             "odds": 2.65,
@@ -15928,8 +15928,8 @@
           "away": 1.28
         },
         "bd": {
-          "home": 3.24,
-          "away": 1.44,
+          "home": 2.65,
+          "away": 1.6,
           "line": "8.5"
         }
       },
@@ -15940,13 +15940,13 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": {
-        "home": 1.6,
-        "away": 1.81
+        "home": 1.7,
+        "away": 1.7
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.6,
-        "away": 1.81
+        "home": 1.7,
+        "away": 1.7
       },
       "lineStructuralSide": "home",
       "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
@@ -15976,7 +15976,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 30.8,
+          "homeP": 37.6,
           "hot": "away",
           "via": null
         }
@@ -19687,12 +19687,12 @@
       "ygSignal": "hot",
       "ygReason": "高热63.9%≥59·大热必死",
       "ygDrift365": 1.94,
-      "ygBdWater": 1.97,
+      "ygBdWater": 2.01,
       "ygP365Close": 63.85542168674698,
       "ygSrc365": "D盘eu",
       "ygN365": 2,
       "ygNJc": 2,
-      "ygNBd": 12,
+      "ygNBd": 15,
       "ygDevJc365": -0.1,
       "bookAudit": {
         "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 高热63.9%：资金超覆盖疑点(p20) / 跨源偏差-0.1pt·无异常",
@@ -19708,14 +19708,14 @@
       "strongP": 63.9,
       "blendP": 63.8,
       "nSrc": 2,
-      "agree": 3,
+      "agree": 2,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
         "baseP": 63.8,
         "baseAgree": 2,
         "bdBonus": 0,
-        "bdRole": "同向加分",
+        "bdRole": "反侧不扣分(不计假分歧)",
         "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
       },
       "odds": {
@@ -19729,8 +19729,8 @@
           "away": 1.5
         },
         "bd": {
-          "home": 2.02,
-          "away": 1.97,
+          "home": 1.98,
+          "away": 2.01,
           "line": "4.5"
         }
       },
@@ -19777,8 +19777,8 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 49.4,
-          "hot": "away",
+          "homeP": 50.4,
+          "hot": "home",
           "via": null
         }
       ],
@@ -24555,20 +24555,20 @@
         "euMnl": null,
         "bd": null
       },
-      "line": 4.5,
+      "line": 5.5,
       "lineSrc": "jc/hdc",
       "linePick": "home",
       "linePickKind": "受让方(站让分线对面)",
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": {
-        "home": 1.81,
-        "away": 1.6
+        "home": 1.75,
+        "away": 1.65
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.81,
-        "away": 1.6
+        "home": 1.75,
+        "away": 1.65
       },
       "lineStructuralSide": "home",
       "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
