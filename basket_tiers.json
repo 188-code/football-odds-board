@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-09T08:07:08.967Z",
+  "updated": "2026-12-09T09:07:01.370Z",
   "summary": {
     "total": 161,
     "byTier": {
@@ -4713,6 +4713,19 @@
           "mnlWin": "miss"
         },
         {
+          "id": "2043369",
+          "day": "2026-12-10",
+          "jcDrift": 7.3,
+          "tag": "竞彩升温",
+          "confirm": "分歧",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "N",
+          "p365": 67.9,
+          "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
           "id": "2043051",
           "day": "2026-11-27",
           "jcDrift": 1.44,
@@ -4724,19 +4737,6 @@
           "p365": 66.2,
           "src365": "jcOnly",
           "mnlWin": "hit"
-        },
-        {
-          "id": "2043369",
-          "day": "2026-12-10",
-          "jcDrift": 5.22,
-          "tag": "竞彩升温",
-          "confirm": "分歧",
-          "heatFade": true,
-          "signal": "hot",
-          "triGrade": "N",
-          "p365": 65.8,
-          "src365": "jcOnly",
-          "mnlWin": null
         },
         {
           "id": "2043071",
@@ -20077,6 +20077,133 @@
       "jcFlowConfirm": "中性"
     },
     {
+      "id": "2043369",
+      "day": "2026-12-10",
+      "league": "西班牙篮球联赛",
+      "home": "安道尔BC",
+      "away": "萨拉戈萨",
+      "kickTs": 1796842800,
+      "tier": "精选",
+      "hot": "away",
+      "hotName": "萨拉戈萨",
+      "pickSide": "home",
+      "directionRule": "洋哥三盘·高热67.9%≥59·大热必死",
+      "markRule": "洋哥三盘·高热67.9%≥59·大热必死",
+      "isMarked": true,
+      "heatHigh": true,
+      "lowHeatFollow": false,
+      "triGrade": "N",
+      "triGradeReason": "无真365独赢源·只观察",
+      "heatPct": 67.9,
+      "heatFade": true,
+      "heatThr": 59,
+      "heatSrc": "竞彩独赢",
+      "ygSignal": "hot",
+      "ygReason": "高热67.9%≥59·大热必死",
+      "ygDrift365": 7.3,
+      "ygBdWater": null,
+      "ygP365Close": 67.86632390745501,
+      "ygSrc365": "jcOnly",
+      "ygN365": 5,
+      "ygNJc": 5,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
+      "bookAudit": {
+        "tag": "等效赔率降-0.18/强方概率升7.3pt·标准变化(p76) / 高热67.9%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
+        "trend": "等效赔率降-0.18/强方概率升7.3pt·标准变化(p76)",
+        "heat": "高热67.9%：资金超覆盖疑点(p20)",
+        "cross": "跨源偏差0.0pt·无异常",
+        "oddsDrift": -0.178,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
+      },
+      "deep": false,
+      "lineSpread": 0,
+      "strongP": 67.9,
+      "blendP": 67.9,
+      "nSrc": 1,
+      "agree": 1,
+      "disagree": 0,
+      "mainSrc": "竞彩独赢",
+      "tierBasis": {
+        "baseP": 67.9,
+        "baseAgree": 1,
+        "bdBonus": 0,
+        "bdRole": "无北单让分参考",
+        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
+      },
+      "odds": {
+        "strong": 1.25,
+        "jcMnl": {
+          "home": 2.64,
+          "away": 1.25
+        },
+        "euMnl": null,
+        "bd": null
+      },
+      "line": 4.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "away",
+      "lineReceiver": "home",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "home",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
+      "lineDirection": "主 安道尔BC(受让方(站让分线对面))",
+      "capturedAt": "2026-12-09T16:26:00+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "竞彩独赢",
+          "homeP": 32.1,
+          "hot": "away",
+          "via": null
+        }
+      ],
+      "direction": "站热队对面(主 安道尔BC)·热度67.9%·洋哥三盘·高热67.9%≥59·大热必死",
+      "advice": null,
+      "deepOddsRisk": false,
+      "strongOdds": 1.25,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "仅竞彩独赢",
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "home",
+        "team": "安道尔BC",
+        "text": "过热反向·站主 安道尔BC",
+        "sameAsOurs": true,
+        "heatScore": 1,
+        "verdict": "一盘大热客·仅一盘→站对面(主)"
+      },
+      "heatDowngraded": false,
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "洋哥三盘·高热67.9%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 7.3,
+      "jcFlowTag": "竞彩升温",
+      "jcFlowConfirm": "分歧"
+    },
+    {
       "id": "2043051",
       "day": "2026-11-27",
       "league": "男篮世界杯预选赛",
@@ -20202,133 +20329,6 @@
       "jcDrift": 1.44,
       "jcFlowTag": "竞彩走平",
       "jcFlowConfirm": "中性"
-    },
-    {
-      "id": "2043369",
-      "day": "2026-12-10",
-      "league": "西班牙篮球联赛",
-      "home": "安道尔BC",
-      "away": "萨拉戈萨",
-      "kickTs": 1796842800,
-      "tier": "精选",
-      "hot": "away",
-      "hotName": "萨拉戈萨",
-      "pickSide": "home",
-      "directionRule": "洋哥三盘·高热65.8%≥59·大热必死",
-      "markRule": "洋哥三盘·高热65.8%≥59·大热必死",
-      "isMarked": true,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "triGrade": "N",
-      "triGradeReason": "无真365独赢源·只观察",
-      "heatPct": 65.8,
-      "heatFade": true,
-      "heatThr": 59,
-      "heatSrc": "竞彩独赢",
-      "ygSignal": "hot",
-      "ygReason": "高热65.8%≥59·大热必死",
-      "ygDrift365": 5.22,
-      "ygBdWater": null,
-      "ygP365Close": 65.78249336870027,
-      "ygSrc365": "jcOnly",
-      "ygN365": 4,
-      "ygNJc": 4,
-      "ygNBd": 0,
-      "ygDevJc365": 0,
-      "bookAudit": {
-        "tag": "等效赔率降-0.13/强方概率升5.2pt·标准变化(p76) / 高热65.8%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
-        "trend": "等效赔率降-0.13/强方概率升5.2pt·标准变化(p76)",
-        "heat": "高热65.8%：资金超覆盖疑点(p20)",
-        "cross": "跨源偏差0.0pt·无异常",
-        "oddsDrift": -0.131,
-        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
-        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
-      },
-      "deep": false,
-      "lineSpread": 0,
-      "strongP": 65.8,
-      "blendP": 65.8,
-      "nSrc": 1,
-      "agree": 1,
-      "disagree": 0,
-      "mainSrc": "竞彩独赢",
-      "tierBasis": {
-        "baseP": 65.8,
-        "baseAgree": 1,
-        "bdBonus": 0,
-        "bdRole": "无北单让分参考",
-        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
-      },
-      "odds": {
-        "strong": 1.29,
-        "jcMnl": {
-          "home": 2.48,
-          "away": 1.29
-        },
-        "euMnl": null,
-        "bd": null
-      },
-      "line": 5.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "home",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "away",
-      "lineReceiver": "home",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineOddsSrc": "jc",
-      "lineOddsClean": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineStructuralSide": "home",
-      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
-      "lineDirection": "主 安道尔BC(受让方(站让分线对面))",
-      "capturedAt": "2026-12-09T15:55:45+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "竞彩独赢",
-          "homeP": 34.2,
-          "hot": "away",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(主 安道尔BC)·热度65.8%·洋哥三盘·高热65.8%≥59·大热必死",
-      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
-      "deepOddsRisk": false,
-      "strongOdds": 1.29,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "仅竞彩独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "home",
-        "team": "安道尔BC",
-        "text": "过热反向·站主 安道尔BC",
-        "sameAsOurs": true,
-        "heatScore": 1,
-        "verdict": "一盘大热客·仅一盘→站对面(主)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": true,
-      "heatGate": "洋哥三盘·高热65.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
-      "jcDrift": 5.22,
-      "jcFlowTag": "竞彩升温",
-      "jcFlowConfirm": "分歧"
     },
     {
       "id": "2043071",
@@ -22215,13 +22215,13 @@
       "lineGiver": "away",
       "lineReceiver": "home",
       "lineOdds": {
-        "home": 1.65,
-        "away": 1.75
+        "home": 1.75,
+        "away": 1.65
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.65,
-        "away": 1.75
+        "home": 1.75,
+        "away": 1.65
       },
       "lineStructuralSide": "home",
       "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
