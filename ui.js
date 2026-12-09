@@ -6,7 +6,7 @@
 'use strict';
 /* UI 版本戳（供线上验收 grep 用；engine.js 有 ENGINE_V，前端这一侧原本没有版本标记，
    「改动到底上线没有」只能靠源码特征串猜，这里补一个明确的）。 */
-const UI_V = '2026-12-05-帝哥开赛整行冻结全量存档-v37';   // ★ v35：帝哥板块原复盘恒「已完场0场」空壳（实时列表完场场无官方SP被挡）。纯展示层新增 _dgReviewHistoryHTML() 读 __DG_REVIEW_HISTORY__（同tid官方SP末帧+外围欧赔+完场比分三端齐全的6场离线样本），n小只报读数不算命中率。不改 _dgBuildRows 主表/判档/方向/阈值/账本/ROI。v34=资金板准精选次标。   // ★ v34（用户授权）：准精选 ⊂ A级优选，资金板主标签 S>A>N 会把 15 场 near 全部吃成 A；行内追加独立「准精选·两盘」次标(data-fp-near-tag)，主标签/S/A/N判定/排序/方向/账本/ROI零改动。v33：全量清单队名回退；v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
+const UI_V = '2026-12-09-A级水位分档展示标-v38';   // ★ v38（用户授权·纯展示层）：A级优选场旁追加高水≥0.95/中水0.85~0.95/低水<0.85 独立次标 data-fp-water-tag，低水标「水薄·收益口径偏弱」。只读账本 e.water，35天D盘实证买受让档高水ROI+22%/低水-10.62%、水位与赛果独立；不改 S/A/N 判定、方向、阈值、账本、结算、ROI、任何分母。   // ★ v35：帝哥板块原复盘恒「已完场0场」空壳（实时列表完场场无官方SP被挡）。纯展示层新增 _dgReviewHistoryHTML() 读 __DG_REVIEW_HISTORY__（同tid官方SP末帧+外围欧赔+完场比分三端齐全的6场离线样本），n小只报读数不算命中率。不改 _dgBuildRows 主表/判档/方向/阈值/账本/ROI。v34=资金板准精选次标。   // ★ v34（用户授权）：准精选 ⊂ A级优选，资金板主标签 S>A>N 会把 15 场 near 全部吃成 A；行内追加独立「准精选·两盘」次标(data-fp-near-tag)，主标签/S/A/N判定/排序/方向/账本/ROI零改动。v33：全量清单队名回退；v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
 /* ★ 2026-11-27 v19~v21：精选/优选标签的 tid 索引。__TRI_ELITE__ 是异步 gzip 注入，
    到达后建索引并触发一次卡片增量刷新（只更新标签，不重建整页）。
    v21 增 upS/upA/upN：赛前候选（未来场未结算），只在资金板展示，不进命中/ROI 分母。 */
@@ -8952,6 +8952,24 @@ function fundplateHistoryHTML(){
     }
     return String(v || '').replace(/<[^>]+>/g, '').replace(/&#x?[0-9a-fA-F]+;/g, '').trim();
   };
+  /* ★ v38（2026-12-09 用户授权·纯展示层）：A级优选场「水位分档」独立次标 data-fp-water-tag。
+     只读账本 e.water（受让方净赔率=均赔-1），按高水≥0.95/中水0.85~0.95/低水<0.85 三档贴一枚 pill；
+     35天D盘全量实证（roi_verify/roi_cross）：买受让档高水 ROI +22%(n=88,CI[4.01,39.93])、
+     中水 +17.47%、低水 -10.62%(n=74)。水位与赛果独立(赢场均水0.8861/输场均水0.8864)，非事后挑水。
+     ⚠ n小、未放量，仅观察提示·非投注建议；不改 S/A/N 判定、方向、阈值、账本、结算、ROI、任何分母。 */
+  const _fpWaterTag = function(e, code){
+    try{
+      if (!e || (code !== 'A' && code !== 'uA' && code !== 'pA')) return '';
+      var w = (e.water != null && isFinite(+e.water)) ? +e.water : null;
+      if (w == null) return '';
+      var tier, col, tip;
+      if (w >= 0.95){ tier='高水'; col='#0d9488'; tip='高水≥0.95（受让方均赔'+(1+w).toFixed(2)+'）·买受让档实证 ROI +22%(n=88,CI[4.01,39.93])。仅观察提示·非投注建议·n小不放量·不改方向/档位/账本'; }
+      else if (w >= 0.85){ tier='中水'; col='#64748b'; tip='中水0.85~0.95（受让方均赔'+(1+w).toFixed(2)+'）·买受让档实证 ROI +17.47%。仅观察提示·非投注建议·不改方向/档位/账本'; }
+      else { tier='低水'; col='#dc2626'; tip='低水<0.85（受让方均赔'+(1+w).toFixed(2)+'）·水薄·收益口径偏弱：买受让档实证 ROI -10.62%(n=74)。仅观察提示·非投注建议·不改方向/档位/账本'; }
+      var txt = tier + ' ' + w.toFixed(2) + (w < 0.85 ? '·水薄' : '');
+      return '<span data-fp-water-tag="'+esc(tier)+'" data-fp-water-w="'+w.toFixed(2)+'" class="pill" style="color:'+col+';border-color:'+col+';margin-left:6px" title="'+esc(tip)+'">'+esc(txt)+'</span>';
+    }catch(_x){ return ''; }
+  };
   /* ★ v21 用户澄清：标签必须出现在【三盘资金过热板块自己的历史比赛行】里，不是复盘池。
      只读 window._triEliteTag（__TRI_ELITE__ 异步到达后建索引），按 tid 给本行贴 S/A/N；
      未来场用 upS/upA/upN，文案带「赛前」且明确未结算。不改 recDir / 引擎 / 任何分母。 */
@@ -8981,7 +8999,9 @@ function fundplateHistoryHTML(){
          不改 S/A/N 判定、冻结方向、阈值、账本、结算、ROI；主标签优先级原样保留。 */
       const nearTag = (!T.near || !T.near[tid] || code === 'N' || code === 'uN' || code === 'pN') ? ''
         : '<span data-fp-near-tag="N" data-fp-near-tid="'+esc(tid)+'" class="pill" style="color:#7c3aed;border-color:#7c3aed;font-weight:800;margin-left:6px" title="准精选：两盘齐但非三盘合流，不冒称三盘合流。主标签仍是 A级优选（准精选是优选上位池子集），此标仅说明该场同时命中准精选池">准精选</span>';
-      return '<span data-fp-elite-tag="'+code+'" class="pill" style="color:'+col+';border-color:'+col+';font-weight:800;margin-left:6px" title="'+esc(title)+'">'+label+'</span>' + nearTag + obs;
+      /* ★ v38：A级（含赛前/待结算）追加独立水位分档次标；S/N 档不贴，纯展示、只读 e.water。 */
+      const waterTag = _fpWaterTag(e, code);
+      return '<span data-fp-elite-tag="'+code+'" class="pill" style="color:'+col+';border-color:'+col+';font-weight:800;margin-left:6px" title="'+esc(title)+'">'+label+'</span>' + nearTag + obs + waterTag;
     }catch(_e){ return ''; }
   };
   const H = (typeof window !== 'undefined' && window.__FUNDPLATE_HISTORY__) || {};
