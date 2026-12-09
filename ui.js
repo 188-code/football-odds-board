@@ -6,7 +6,7 @@
 'use strict';
 /* UI 版本戳（供线上验收 grep 用；engine.js 有 ENGINE_V，前端这一侧原本没有版本标记，
    「改动到底上线没有」只能靠源码特征串猜，这里补一个明确的）。 */
-const UI_V = '2026-12-09-A级水位分档展示标-v38';   // ★ v38（用户授权·纯展示层）：A级优选场旁追加高水≥0.95/中水0.85~0.95/低水<0.85 独立次标 data-fp-water-tag，低水标「水薄·收益口径偏弱」。只读账本 e.water，35天D盘实证买受让档高水ROI+22%/低水-10.62%、水位与赛果独立；不改 S/A/N 判定、方向、阈值、账本、结算、ROI、任何分母。   // ★ v35：帝哥板块原复盘恒「已完场0场」空壳（实时列表完场场无官方SP被挡）。纯展示层新增 _dgReviewHistoryHTML() 读 __DG_REVIEW_HISTORY__（同tid官方SP末帧+外围欧赔+完场比分三端齐全的6场离线样本），n小只报读数不算命中率。不改 _dgBuildRows 主表/判档/方向/阈值/账本/ROI。v34=资金板准精选次标。   // ★ v34（用户授权）：准精选 ⊂ A级优选，资金板主标签 S>A>N 会把 15 场 near 全部吃成 A；行内追加独立「准精选·两盘」次标(data-fp-near-tag)，主标签/S/A/N判定/排序/方向/账本/ROI零改动。v33：全量清单队名回退；v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
+const UI_V = '2026-12-09-三盘过热角标判定盲区-v39';   // ★ v39（用户授权·纯展示层）：角标恒4根因=bake冻结659h→实时回退场(tri_yg_live)在判定链里本就bigHot=false不给方向，却被计入"正式过热"角标→恒挂4场已完赛欧冠。B方案只改展示：角标数字排除回退场、回退场行标"判定盲区·合流链停摆"，并在面板顶部说明该窗口"未产出合流判定≠市场无合流"。三盘合流判定逻辑/阈值/方向/账本/结算/ROI/锁档/S级/历史S回放零改动。 // ★ v38（用户授权·纯展示层）：A级优选场旁追加高水≥0.95/中水0.85~0.95/低水<0.85 独立次标 data-fp-water-tag，低水标「水薄·收益口径偏弱」。只读账本 e.water，35天D盘实证买受让档高水ROI+22%/低水-10.62%、水位与赛果独立；不改 S/A/N 判定、方向、阈值、账本、结算、ROI、任何分母。   // ★ v35：帝哥板块原复盘恒「已完场0场」空壳（实时列表完场场无官方SP被挡）。纯展示层新增 _dgReviewHistoryHTML() 读 __DG_REVIEW_HISTORY__（同tid官方SP末帧+外围欧赔+完场比分三端齐全的6场离线样本），n小只报读数不算命中率。不改 _dgBuildRows 主表/判档/方向/阈值/账本/ROI。v34=资金板准精选次标。   // ★ v34（用户授权）：准精选 ⊂ A级优选，资金板主标签 S>A>N 会把 15 场 near 全部吃成 A；行内追加独立「准精选·两盘」次标(data-fp-near-tag)，主标签/S/A/N判定/排序/方向/账本/ROI零改动。v33：全量清单队名回退；v32：仅把「实时观察档·未入账」251行长表改成 details/summary 默认折叠，行数据/排序/意见/分母零改动。v31：纯前端新增「浅主让+0.25·观察」独立提示标（11-28/29 S/A 18场15中 z=2.07，n小不放量）；不改 S/A 判定/方向/结算/分母。v30=赛前 S/A/N 档位锁进 tri_elite_lock.json，开赛后冻结；新增 pending 承接「已开赛未结算」空窗，标签不再突然消失。v27=资金板渲染瞬间同步兜底建索引（异步事件丢失→标签全空）；v26=标签置顶+历史表分页；v24=四卡老库真值标注；v23=新源逐日命中；v22=停更告知；v21=资金板标签
 /* ★ 2026-11-27 v19~v21：精选/优选标签的 tid 索引。__TRI_ELITE__ 是异步 gzip 注入，
    到达后建索引并触发一次卡片增量刷新（只更新标签，不重建整页）。
    v21 增 upS/upA/upN：赛前候选（未来场未结算），只在资金板展示，不进命中/ROI 分母。 */
@@ -10750,6 +10750,17 @@ function _fpHistSet(k, v){
     }
   }catch(_e){ console.warn('fpHistSet failed:', _e && _e.message); }
 }
+/* ★ v39（用户授权·纯展示层）：回退场判定——与 _fundHeat() 内部 liveFallback 的判定条件逐字一致
+   （_LI = window.__TRI_YG_LIVE__.items; if(_LI[String(tid)]) ...）。回退场来自冻结期的 365 单端补救表，
+   在判定链里本就 bigHot=false（不给合流方向、缺二盘365操盘），不是「三盘合流正式过热」。
+   旧角标把它们计入 → bake 冻结时恒挂已完赛残场（如 12-09 欧冠 4 场）。此处只用于展示角标计数，
+   不参与任何判定/方向/账本/阈值/结算/ROI/S级。 */
+function _fpIsLiveFallback(tid){
+  try{
+    var L=window.__TRI_YG_LIVE__;
+    return !!(L && L.items && Object.prototype.hasOwnProperty.call(L.items, String(tid)));
+  }catch(e){ return false; }
+}
 function showFundPlateAlert(){
   // ★ 过热扫描依赖 odds.eu（在 bake_detail.js）；明细未加载时无信号，需确保加载后再算角标。
   if (!window.__BAKE_DETAIL__){
@@ -10763,9 +10774,19 @@ function showFundPlateAlert(){
     if (!badge){ badge=document.createElement('span'); badge.id='btnFundPlateBadge';
       badge.style.cssText='position:absolute;top:-7px;right:-9px;min-width:18px;height:18px;line-height:18px;text-align:center;background:#a855f7;color:#fff;border-radius:9px;font-size:11px;font-weight:800;padding:0 4px;box-shadow:0 1px 3px rgba(0,0,0,.3)';
       _b.style.position='relative'; _b.appendChild(badge); }
-    const hot=picks.length;   // 角标 = 「正式过热 +N」场数（与参考软件同口径：只数强队被超买）
-    if (hot){ badge.style.display='inline-block'; badge.textContent=hot>99?'99+':String(hot); }
-    else badge.style.display='none';
+    /* ★ v39 B方案：角标只数「真实烘焙场」的正式过热（排除回退场）；回退场单独以琥珀色"盲"标提示，
+       不再把 365 单端补救场伪装成"合流过热 N 场"。判定链未改，仅展示口径。 */
+    const _liveN = picks.filter(function(r){ return _fpIsLiveFallback(r && r.tid); }).length;
+    const hot = picks.length - _liveN;   // 角标 = 真实烘焙场的「正式过热 +N」场数
+    if (hot){
+      badge.style.display='inline-block'; badge.textContent=hot>99?'99+':String(hot);
+      badge.style.background='#a855f7'; badge.title='正式过热 '+hot+' 场' + (_liveN?('；另有 '+_liveN+' 场实时回退场处于判定盲区，不计入'):'');
+    } else if (_liveN){
+      badge.style.display='inline-block'; badge.textContent='盲';
+      badge.style.background='#d97706'; badge.title='判定盲区：'+_liveN+' 场为 365 单端实时回退场（bake 冻结期补救），三盘合流判定链未产出结论——非「市场无合流」。详见面板顶部说明。';
+    } else {
+      badge.style.display='none'; badge.title='';
+    }
   }
 }
 /* ★★ 2026-11-11 阵容情报结构化分析器（用户："赛前阵容已经出来了，怎么你还不分析"）
@@ -11110,8 +11131,19 @@ function openFundPlate(){
     +'<div><b style="color:#7c3aed">◦ 翻转·观察</b>：冷门被买爆，铁律只观察不追高。<b style="color:#64748b">⚪ 常温</b>：不构成过热，观察。</div>'
     +'<div style="color:#9ca3af;font-size:11px;margin-top:3px">⚠ 绝大多数行是 🟡/◦/⚪ 观察档（不下注）；只有 🟢 才是可下注信号。本板展示集=统计集，不改任何下注阈值。</div>'
     +'</div>';
+  /* ★ v39 B方案（纯展示层）：判定盲区横幅——只在本轮存在实时回退场时显示，明确"未产出合流判定 ≠ 市场无合流"。
+     不参与任何判定/方向/账本/阈值/结算/ROI/S级。 */
+  const _blindN = rows.filter(function(r){ return _fpIsLiveFallback(r && r.tid); }).length;
+  const _blindBanner = _blindN ? (
+    '<div data-fp-blind-banner="1" style="margin:8px 0 13px;padding:11px 14px;border-radius:9px;border:1px solid rgba(217,119,6,.55);background:rgba(217,119,6,.10);color:#fbbf24;font-size:12.5px;line-height:1.75">'
+    +'<div style="font-weight:900;font-size:13.5px;margin-bottom:3px">⚠ 判定盲区 · 合流链停摆（'+_blindN+' 场实时回退场）</div>'
+    +'<div style="color:#dbe6f2">当前烘焙数据冻结，本轮 <b>'+_blindN+'</b> 场为 <b>365 单端实时回退场</b>（缺二盘 365 操盘字段），三盘资金合流判定链<b>未产出结论</b>——'
+    +'这<b style="color:#fbbf24">不等于"市场没有合流"</b>。这些场在本板只显示过热事实、<b>不给合流方向</b>（判定链里 bigHot 恒 false），角标也不计入。'
+    +'原始三端数据（北单资金/365逐帧）仍在采集；待烘焙链恢复、单探针 HTTP 200 后重烘焙，合流判定与角标自动回归。</div></div>'
+  ) : '';
   const html=
     _truthBanner
+    + _blindBanner
     + _caseReview
     + _confluenceLegend
     + _scaleDef
