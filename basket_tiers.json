@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-09T21:06:52.899Z",
+  "updated": "2026-12-09T22:07:06.045Z",
   "summary": {
     "total": 155,
     "byTier": {
@@ -141,7 +141,7 @@
         }
       },
       "A": {
-        "n": 64,
+        "n": 65,
         "avoid": 0,
         "mnl": {
           "n": 58,
@@ -180,7 +180,7 @@
         }
       },
       "N": {
-        "n": 48,
+        "n": 47,
         "avoid": 0,
         "mnl": {
           "n": 23,
@@ -816,30 +816,30 @@
       ],
       "context": {
         "Aonly": {
-          "n": 64,
+          "n": 65,
           "hit": 30,
-          "rate": 46.9,
+          "rate": 46.2,
           "hitCI": {
-            "lo": 35.2,
-            "hi": 58.9
+            "lo": 34.6,
+            "hi": 58.1
           },
-          "roi": 25.1,
-          "se": 21.7,
-          "z": 1.15,
+          "roi": 23.1,
+          "se": 21.5,
+          "z": 1.08,
           "avgOdds": 3.02,
           "breakEven": 33.1
         },
         "N": {
-          "n": 48,
+          "n": 47,
           "hit": 7,
-          "rate": 14.6,
+          "rate": 14.9,
           "hitCI": {
-            "lo": 7.2,
-            "hi": 27.2
+            "lo": 7.4,
+            "hi": 27.7
           },
-          "roi": -49.8,
-          "se": 19.3,
-          "z": -2.57,
+          "roi": -48.7,
+          "se": 19.7,
+          "z": -2.47,
           "avgOdds": 3.28,
           "breakEven": 30.5
         },
@@ -3064,17 +3064,17 @@
         {
           "key": "强队侧一致性",
           "pass": true,
-          "detail": "主源末帧 vs 特征首帧：134 场核对，不一致 0"
+          "detail": "主源末帧 vs 特征首帧：135 场核对，不一致 0"
         },
         {
           "key": "站对面执行",
           "pass": true,
-          "detail": "heatFade→pickSide 反边：116 场核对，错边 0"
+          "detail": "heatFade→pickSide 反边：117 场核对，错边 0"
         },
         {
           "key": "同侧判定",
           "pass": true,
-          "detail": "S/A 真跨源同侧(v22判据)：89 场核对，异侧 0"
+          "detail": "S/A 真跨源同侧(v22判据)：90 场核对，异侧 0"
         },
         {
           "key": "北单阈值1.80",
@@ -3092,11 +3092,11 @@
           "detail": "旧文案「2中2」错误→按权威数据改为 S 级 1.80~1.90 2中4"
         }
       ],
-      "hotChecked": 134,
+      "hotChecked": 135,
       "hotMismatch": 0,
-      "dirChecked": 116,
+      "dirChecked": 117,
       "dirMismatch": 0,
-      "sideChecked": 89,
+      "sideChecked": 90,
       "sideMismatch": 0,
       "bd": {
         "below": {
@@ -4336,19 +4336,6 @@
           "mnlWin": "miss"
         },
         {
-          "id": "2043372",
-          "day": "2026-12-11",
-          "jcDrift": null,
-          "tag": "无竞彩趋势",
-          "confirm": null,
-          "heatFade": true,
-          "signal": "fallback",
-          "triGrade": "N",
-          "p365": null,
-          "src365": null,
-          "mnlWin": null
-        },
-        {
           "id": "2043305",
           "day": "2026-12-06",
           "jcDrift": null,
@@ -4398,6 +4385,19 @@
           "triGrade": "N",
           "p365": 70.7,
           "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
+          "id": "2043372",
+          "day": "2026-12-11",
+          "jcDrift": null,
+          "tag": "无竞彩趋势",
+          "confirm": null,
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "A",
+          "p365": 68.1,
+          "src365": "D盘eu",
           "mnlWin": null
         },
         {
@@ -5886,9 +5886,9 @@
         "note": "每张跨页=左白底正文+右彩色竖条纹底文字；章首页右半为纯色章名；右半为系统性低对比区"
       },
       "counts": {
-        "withAudit": 134,
+        "withAudit": 135,
         "noise": 81,
-        "trapRisk": 26,
+        "trapRisk": 27,
         "standard": 23,
         "crossBuy": 51
       },
@@ -16180,142 +16180,6 @@
       "jcFlowConfirm": null
     },
     {
-      "id": "2043372",
-      "day": "2026-12-11",
-      "league": "欧洲篮球联赛",
-      "home": "米兰",
-      "away": "拜仁慕尼黑",
-      "kickTs": 1796931000,
-      "tier": "强推",
-      "hot": "home",
-      "hotName": "米兰",
-      "pickSide": "away",
-      "directionRule": "洋哥三盘·高热72.3%≥60(无逐帧·静态回退)",
-      "markRule": "洋哥三盘·高热72.3%≥60(无逐帧·静态回退)",
-      "isMarked": false,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "triGrade": "N",
-      "triGradeReason": "无D盘逐帧特征·只观察",
-      "heatPct": 72.3,
-      "heatFade": true,
-      "heatThr": 59,
-      "heatSrc": "365独赢",
-      "ygSignal": "fallback",
-      "ygReason": "高热72.3%≥60(无逐帧·静态回退)",
-      "ygDrift365": null,
-      "ygBdWater": null,
-      "ygP365Close": null,
-      "ygSrc365": null,
-      "ygN365": 0,
-      "ygNJc": 0,
-      "ygNBd": 0,
-      "ygDevJc365": null,
-      "bookAudit": {
-        "tag": "无逐帧·不判",
-        "trend": "无赛前逐帧，不做书册盘路判读",
-        "heat": "—",
-        "cross": "—",
-        "oddsDrift": null,
-        "refs": "p6/p7/p66",
-        "caution": "数据不足，绝不臆测"
-      },
-      "deep": false,
-      "lineSpread": 2.8,
-      "strongP": 72.3,
-      "blendP": 71.2,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "tierBasis": {
-        "baseP": 71.2,
-        "baseAgree": 2,
-        "bdBonus": 0,
-        "bdRole": "无北单让分参考",
-        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
-      },
-      "odds": {
-        "strong": 1.3,
-        "jcMnl": {
-          "home": 1.22,
-          "away": 2.78
-        },
-        "euMnl": {
-          "home": 1.3,
-          "away": 3.4
-        },
-        "bd": null
-      },
-      "line": -6.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "away",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineOddsSrc": "jc",
-      "lineOddsClean": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineStructuralSide": "away",
-      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
-      "lineDirection": "客 拜仁慕尼黑(受让方(站让分线对面))",
-      "capturedAt": "2026-12-09T11:01:50+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 72.3,
-          "hot": "home",
-          "via": "D盘快照"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 69.5,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(客 拜仁慕尼黑)·热度72.3%·洋哥三盘·高热72.3%≥60(无逐帧·静态回退)",
-      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
-      "deepOddsRisk": false,
-      "strongOdds": 1.3,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "拜仁慕尼黑",
-        "text": "过热反向·站客 拜仁慕尼黑",
-        "sameAsOurs": true,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": true,
-      "heatGate": "洋哥三盘·高热72.3%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
-      "jcDrift": null,
-      "jcFlowTag": "无竞彩趋势",
-      "jcFlowConfirm": null
-    },
-    {
       "id": "2043305",
       "day": "2026-12-06",
       "league": "西班牙篮球联赛",
@@ -16840,6 +16704,142 @@
       "jcDrift": 1.23,
       "jcFlowTag": "竞彩走平",
       "jcFlowConfirm": "中性"
+    },
+    {
+      "id": "2043372",
+      "day": "2026-12-11",
+      "league": "欧洲篮球联赛",
+      "home": "米兰",
+      "away": "拜仁慕尼黑",
+      "kickTs": 1796931000,
+      "tier": "强推",
+      "hot": "home",
+      "hotName": "米兰",
+      "pickSide": "away",
+      "directionRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-4.2pt·热出缺口)",
+      "markRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-4.2pt·热出缺口)",
+      "isMarked": false,
+      "heatHigh": true,
+      "lowHeatFollow": false,
+      "triGrade": "A",
+      "triGradeReason": "双独赢真同侧(365+竞彩末帧同队)，未达S",
+      "heatPct": 68.1,
+      "heatFade": true,
+      "heatThr": 59,
+      "heatSrc": "365独赢",
+      "ygSignal": "barca",
+      "ygReason": "洋哥巴萨信号(强队临场反升赔-4.2pt·热出缺口)",
+      "ygDrift365": -4.21,
+      "ygBdWater": null,
+      "ygP365Close": 68.12933025404158,
+      "ygSrc365": "D盘eu",
+      "ygN365": 2,
+      "ygNJc": 1,
+      "ygNBd": 0,
+      "ygDevJc365": 1.37,
+      "bookAudit": {
+        "tag": "等效赔率升0.09/强方概率跌-4.2pt·降盘升水诱盘风险(p108) / 高热68.1%：资金超覆盖疑点(p20) / 跨源偏差1.4pt·无异常",
+        "trend": "等效赔率升0.09/强方概率跌-4.2pt·降盘升水诱盘风险(p108)",
+        "heat": "高热68.1%：资金超覆盖疑点(p20)",
+        "cross": "跨源偏差1.4pt·无异常",
+        "oddsDrift": 0.085,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
+      },
+      "deep": false,
+      "lineSpread": 1.4,
+      "strongP": 68.1,
+      "blendP": 68.7,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "tierBasis": {
+        "baseP": 68.7,
+        "baseAgree": 2,
+        "bdBonus": 0,
+        "bdRole": "无北单让分参考",
+        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
+      },
+      "odds": {
+        "strong": 1.38,
+        "jcMnl": {
+          "home": 1.22,
+          "away": 2.78
+        },
+        "euMnl": {
+          "home": 1.38,
+          "away": 2.95
+        },
+        "bd": null
+      },
+      "line": -6.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
+      "lineDirection": "客 拜仁慕尼黑(受让方(站让分线对面))",
+      "capturedAt": "2026-12-10T05:53:44+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 68.1,
+          "hot": "home",
+          "via": "D盘快照"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 69.5,
+          "hot": "home",
+          "via": null
+        }
+      ],
+      "direction": "站热队对面(客 拜仁慕尼黑)·热度68.1%·洋哥三盘·洋哥巴萨信号(强队临场反升赔-4.2pt·热出缺口)",
+      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
+      "deepOddsRisk": false,
+      "strongOdds": 1.38,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢",
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "away",
+        "team": "拜仁慕尼黑",
+        "text": "过热反向·站客 拜仁慕尼黑",
+        "sameAsOurs": true,
+        "heatScore": 1,
+        "verdict": "一盘大热主·仅一盘→站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": true,
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-4.2pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": null,
+      "jcFlowTag": "无竞彩趋势",
+      "jcFlowConfirm": null
     },
     {
       "id": "2043042",
