@@ -1,1 +1,1 @@
-window.__TRI_YG_LIVE__={"generated": "2026-12-11 01:17:00", "n": 1, "items": {"W_5YyX5Y2VTk98MjAyNjEyMDh8ODF85pav5pmu5YipfOWMl-ilv-WFsA": {"heatSrc": "beidan", "bdDirOk": true, "src": "tri365-live", "exp_hcap": 0.5, "heatSide": "W", "ygDiff": {"max": 2.97, "gap": 6.15, "overGap": false, "hotSide": "W", "R365": 0.9385}, "netJc": null, "netBd": 5.37, "netEu": -9.59, "day": "20261211"}}};
+window.__TRI_YG_LIVE__={"generated": "2026-12-11 01:27:20", "n": 0, "items": {}};
