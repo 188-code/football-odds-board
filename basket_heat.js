@@ -465,6 +465,89 @@
      ★标定：113场D盘逐帧(_basket_tray_heat_model.cjs) 全+40.6%/训+39.5%/留+43%/z2.56(首次过1.96)/13天10天正/主锚4中1规避0错。
      盘口仍走独赢(路线对决P=96.9%胜让分)；档位仅展示优先级不决定方向。观察档、不构成投注建议。
      ★纠错：v7"+90.5%"、v8"让分主口径"、v9~v10、v11精选档位规则、v12纯静态阈值(焊死)均历史留痕。*/
+  /* ★★ v28 复盘池（2026-12-11，纯展示层，仿足球「精选三盘合流强推·复盘池」）：
+     只读 state.tiers（basket_tiers.json 权威），按 S级精选 / A级优选 / 强推 / 精选 / 优选 分组出
+     「统计卡 + 逐场明细表」。命中/ROI 一律取权威 summary（triGradeStat/tierStat），不重算、不落盘；
+     方向/阈值/账本/结算/ROI分母/S级判定条件一个字节不动。命中率约50%是站对面高赔率结构，卡上明示看 ROI 不看命中率。 */
+  function replayPoolHTML() {
+    const t = state.tiers;
+    if (!t || !Array.isArray(t.items) || !t.items.length) return '';
+    const s = t.summary || {};
+    const all = t.items;
+    const tgs = object(s.triGradeStat), ts = object(s.tierStat);
+    // 分组（按已结算口径：mnlWin==='hit'|'miss'；未结算单列为待结算，不进命中率分母）
+    const settled = x => x && (x.mnlWin === 'hit' || x.mnlWin === 'miss');
+    const grp = {
+      S: all.filter(x => x.triGrade === 'S'),
+      A: all.filter(x => x.triGrade === 'A'),
+      强推: all.filter(x => x.tier === '强推'),
+      精选: all.filter(x => x.tier === '精选'),
+      优选: all.filter(x => x.tier === '优选')
+    };
+    const stat = arr => { let n = 0, hit = 0; for (const x of arr) if (settled(x)) { n++; if (x.mnlWin === 'hit') hit++; }
+      return { all: arr.length, n: n, hit: hit, rate: n ? (100 * hit / n).toFixed(1) : '—' }; };
+    const stats = {};
+    for (const k of Object.keys(grp)) stats[k] = stat(grp[k]);
+    const roiOf = o => (o && o.n ? ('ROI' + (o.roi > 0 ? '+' : '') + o.roi + '% · z' + o.z + ' · 均赔' + o.avgOdds) : '无已结算样本');
+    const card = (label, st, roi, col) => '<div class="rp-card"><div class="rp-n" style="color:' + col + '">' + st.hit + '/' + st.n +
+      '</div><div class="rp-l">' + label + '命中</div><div class="rp-r">' + st.rate + '% · ' + st.all + '场 · ' + roi + '</div></div>';
+    const cards = '<div class="rp-cards">' +
+      card('S级精选', stats.S, roiOf(tgs.S.mnl), '#f59e0b') +
+      card('A级优选', stats.A, roiOf(tgs.A.mnl), '#2563eb') +
+      card('强推', stats['强推'], roiOf(ts['强推'] && ts['强推'].mnl), '#e11d48') +
+      card('精选', stats['精选'], roiOf(ts['精选'] && ts['精选'].mnl), '#7c3aed') +
+      card('优选', stats['优选'], roiOf(ts['优选'] && ts['优选'].mnl), '#16a34a') +
+      '</div>';
+    // 明细行：档位 / 日期·开赛 / tid / 对阵 / 联赛 / 冻结方向 / 强度共振 / 让分线 / 结算源 / 结果 / 端同向
+    const kicker = x => { const ms = num(x.kickTs);
+      return ms !== null && Number.isFinite(new Date(ms * 1000).getTime())
+        ? (() => { const hm = new Date(ms * 1000 + 8 * 3600 * 1000).toISOString().slice(11, 16); return hm === '00:00' ? '源未给时刻' : hm; })()
+        : '—'; };
+    const srcShort = x => String(x.mnlResultSrc || x.settleNote || '').slice(0, 10) || '—';
+    const resBadge = x => x.mnlWin === 'hit' ? '<span style="color:#4ade80;font-weight:800">中</span>'
+      : x.mnlWin === 'miss' ? '<span style="color:#f87171;font-weight:800">错</span>'
+      : '<span style="color:#94a3b8">待结算</span>';
+    const rowsOf = arr => arr.map(x => {
+      const ab = x.triGrade === 'A' ? (x.ygSignal === 'barca' && /受让方/.test(String(x.linePickKind || '')) ? 'A+' : 'A-') : (x.triGrade || '—');
+      const gradeCol = x.triGrade === 'S' ? '#f59e0b' : /^A/.test(String(x.triGrade)) ? '#2563eb' : '#64748b';
+      return '<tr data-rp-row="' + esc(x.id) + '" data-rp-win="' + esc(x.mnlWin || '') + '">' +
+        '<td>' + badge(x.tier) + '<br><span style="display:inline-block;margin-top:2px;padding:1px 6px;border-radius:9px;color:#fff;font-weight:800;background:' + gradeCol + '">' + esc(ab) + '</span></td>' +
+        '<td>' + esc(x.day) + '<br><small style="color:#38bdf8">' + esc(kicker(x)) + '</small></td>' +
+        '<td>' + esc(x.id) + '</td>' +
+        '<td>' + esc(x.home) + ' vs ' + esc(x.away) + '</td>' +
+        '<td><small>' + esc(x.league || '—') + '</small></td>' +
+        '<td><small>' + esc(String(x.direction || '').slice(0, 34)) + '</small></td>' +
+        '<td>' + esc(x.blendP == null ? '—' : x.blendP + '%') + '<br><small>' + esc(x.nSrc) + '源·共振' + esc(x.agree) + '</small></td>' +
+        '<td>' + (x.line !== null && x.line !== undefined ? '让 ' + esc(x.line) : '—') + '</td>' +
+        '<td><small>' + esc(srcShort(x)) + '</small></td>' +
+        '<td>' + resBadge(x) + '</td></tr>';
+    }).join('');
+    const tbl = (title, color, arr) => {
+      const st = stats[title === 'S级精选' ? 'S' : title === 'A级优选' ? 'A' : title];
+      return '<h4 style="margin:14px 0 6px;color:' + color + '">' + title + ' <small style="color:#94a3b8;font-weight:400">（已结算 ' + st.n + ' · 命中 ' + st.hit + '/' + st.n + '=' + st.rate + '% · 全部 ' + st.all + ' 场）</small></h4>' +
+        '<div class="bh-scroll" tabindex="0"><table class="rp-tbl"><thead><tr>' +
+        '<th>档位</th><th>日期/开赛</th><th>tid</th><th>对阵</th><th>联赛</th><th>冻结方向(v13)</th><th>强度/共振</th><th>让分线</th><th>结算源</th><th>结果</th>' +
+        '</tr></thead><tbody>' + (rowsOf(arr) || '<tr><td colspan="10">无场次</td></tr>') + '</tbody></table></div>';
+    };
+    const mm = s.mnlMain || {};
+    // 独立定义 badge（tierHTML 内的同名函数是局部的，此处访问不到）
+    const rpRank = { 强推: '#e11d48', 精选: '#2563eb', 优选: '#16a34a' };
+    const badge = tier => '<span style="display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-weight:800;background:' +
+      (rpRank[tier] || '#64748b') + '">' + esc(tier) + '</span>';
+    return '<details class="bh-reference" id="basketReplayPool" data-rp-s="' + stats.S.hit + '/' + stats.S.n +
+      '" data-rp-a="' + stats.A.hit + '/' + stats.A.n + '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.4);border-radius:10px;background:rgba(245,158,11,.05)">' +
+      '<summary style="font-weight:800;color:#fbbf24">★ 精选 / 强推 / 优选 / 等级复盘池（只读 · 全场次已结算 · 权威结算口径）</summary>' +
+      '<p class="note" style="margin:8px 0;border-left:3px solid #f59e0b;padding-left:8px">严格口径：方向赛前冻结 + 权威赛果结算（CVM basket_result.json + basket_dir_ledger.json，ESPN/球探已核验）。' +
+      '<b>只作复盘池，不并入主账业绩、不据此放量</b>。命中率约 ' + esc(mm.rate || '50') + '% 是「站对面高赔率结构」，<b style="color:#fca5a5">看 ROI / 均赔，不看命中率</b>；' +
+      '未结算场单列不进命中率分母。纯展示：方向 / 阈值 / 账本 / 结算 / ROI分母 / S级判定条件均未改动。</p>' +
+      cards +
+      tbl('S级精选', '#f59e0b', grp.S) +
+      tbl('A级优选', '#2563eb', grp.A) +
+      tbl('强推', '#e11d48', grp['强推']) +
+      tbl('精选', '#7c3aed', grp['精选']) +
+      tbl('优选', '#16a34a', grp['优选']) +
+      '</details>';
+  }
   function tierHTML() {
     const t = state.tiers;
     const none = '<details class="bh-reference" id="basketHeatTiers"><summary>精选 / 优选 / 强推 分档（跟强队·真实临盘）· 尚未生成</summary>' +
@@ -937,7 +1020,8 @@
           (byLineRoi !== null ? ' ROI' + (byLineRoi >= 0 ? '+' : '') + esc(byLineRoi) + '%' : '') + '·仅参考</span>';
       }).join('<br>') +
       '<br><span style="color:#fbbf24">★读懂：独赢站对面赔率3~10倍、命中3成即回本 → 命中约52%配 ROI' + esc(mm.roi == null ? '—' : (mm.roi > 0 ? '+' : '') + mm.roi) + '%；让分辅助命中率 ' + esc((lsCur.all || {}).rate || '—') + '% 但赔率约1.7、ROI' + esc((lsCur.all || {}).roi == null ? '—' : (lsCur.all.roi > 0 ? '+' : '') + lsCur.all.roi) + '% → 两个盘口不能混读，主口径仍独赢。看ROI不看命中率。</span></p></details>';
-    return head;
+    // ★v28：复盘池置顶（全量已结算，不受当日筛选影响；纯展示、只读权威数据）
+    return replayPoolHTML() + head;
   }
 
   /* ★v4 前瞻账本：我方方向 vs 外部过热反向 两套 ROI 逐日滚动对照 */
@@ -1416,6 +1500,14 @@
 @media(max-width:900px){#basketHeatModal .bh-dir-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #basketHeatModal .bh-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line,#2c3848);border-radius:6px}#basketHeatModal table{width:100%;min-width:660px;border-collapse:collapse;font-size:12px;color:inherit}
 #basketHeatModal th,#basketHeatModal td{text-align:left;padding:8px;border-bottom:1px solid var(--line,#2c3848);vertical-align:top}#basketHeatModal ul{padding-left:22px}#basketHeatModal li{margin:8px 0}
+/* ★v28 复盘池：统计卡横排 + 分组明细表（注入弹窗 CSS，落地页/主看板均生效） */
+#basketHeatModal .rp-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+@media(max-width:760px){#basketHeatModal .rp-cards{grid-template-columns:repeat(2,1fr)}}
+#basketHeatModal .rp-card{background:var(--card2,rgba(127,127,127,.08));border:1px solid var(--line,#2c3848);border-radius:10px;padding:9px;text-align:center}
+#basketHeatModal .rp-card .rp-n{font-size:20px;font-weight:800}
+#basketHeatModal .rp-card .rp-l{font-size:11px;color:var(--mut,#8b9bab);margin-top:1px}
+#basketHeatModal .rp-card .rp-r{font-size:10px;color:var(--mut,#8b9bab);margin-top:4px;line-height:1.4}
+#basketHeatModal .rp-tbl th{background:var(--card2,rgba(127,127,127,.08));white-space:nowrap}
 #btnBasketHeat{color:var(--fg,var(--txt,#e6edf3));border-color:var(--line,#2c3848)}
 @media(max-width:900px){#basketHeatModal .bh-three,#basketHeatModal .bh-statuses{grid-template-columns:1fr}#basketHeatModal .mbox{margin:8px;padding:12px}#basketHeatModal .bh-match{padding:10px}#basketHeatModal .bh-filters label{flex-wrap:wrap}#basketHeatModal #basketHeatKeyword{max-width:100%;width:190px}}
 `;
