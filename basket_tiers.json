@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-11T16:07:05.048Z",
+  "updated": "2026-12-11T17:06:34.326Z",
   "summary": {
     "total": 170,
     "byTier": {
@@ -832,8 +832,8 @@
           "roi": 24.4,
           "se": 20,
           "z": 1.22,
-          "avgOdds": 3.02,
-          "breakEven": 33.1
+          "avgOdds": 3.01,
+          "breakEven": 33.2
         },
         "N": {
           "n": 49,
@@ -4923,19 +4923,6 @@
           "mnlWin": null
         },
         {
-          "id": "2043400",
-          "day": "2026-12-12",
-          "jcDrift": -4.76,
-          "tag": "竞彩降温",
-          "confirm": "确认",
-          "heatFade": true,
-          "signal": "hot",
-          "triGrade": "A",
-          "p365": 73.8,
-          "src365": "D盘eu",
-          "mnlWin": null
-        },
-        {
           "id": "2042950",
           "day": "2026-11-21",
           "jcDrift": -1.48,
@@ -4999,6 +4986,19 @@
           "p365": 59.3,
           "src365": "D盘eu",
           "mnlWin": "hit"
+        },
+        {
+          "id": "2043400",
+          "day": "2026-12-12",
+          "jcDrift": -4.76,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 68.1,
+          "src365": "D盘eu",
+          "mnlWin": null
         },
         {
           "id": "2042977",
@@ -21341,142 +21341,6 @@
       "jcFlowConfirm": null
     },
     {
-      "id": "2043400",
-      "day": "2026-12-12",
-      "league": "欧洲篮球联赛",
-      "home": "帕纳辛纳科斯",
-      "away": "奥林匹亚科斯",
-      "kickTs": 1797016500,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "帕纳辛纳科斯",
-      "pickSide": "away",
-      "directionRule": "洋哥三盘·高热73.8%≥59·大热必死",
-      "markRule": "洋哥三盘·高热73.8%≥59·大热必死",
-      "isMarked": true,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "triGrade": "A",
-      "triGradeReason": "双独赢真同侧(365+竞彩末帧同队)，未达S",
-      "heatPct": 73.8,
-      "heatFade": true,
-      "heatThr": 59,
-      "heatSrc": "365独赢",
-      "ygSignal": "hot",
-      "ygReason": "高热73.8%≥59·大热必死",
-      "ygDrift365": 18.65,
-      "ygBdWater": null,
-      "ygP365Close": 73.77049180327869,
-      "ygSrc365": "D盘eu",
-      "ygN365": 6,
-      "ygNJc": 4,
-      "ygNBd": 0,
-      "ygDevJc365": -22.3,
-      "bookAudit": {
-        "tag": "等效赔率降-0.46/强方概率升18.6pt·标准变化(p76) / 极热73.8%：须核战意/首发，防真强队与诱盘混淆(p84) / 365较竞彩超买强队+22.3pt(p5)",
-        "trend": "等效赔率降-0.46/强方概率升18.6pt·标准变化(p76)",
-        "heat": "极热73.8%：须核战意/首发，防真强队与诱盘混淆(p84)",
-        "cross": "365较竞彩超买强队+22.3pt(p5)",
-        "oddsDrift": -0.459,
-        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
-        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
-      },
-      "deep": false,
-      "lineSpread": 22.3,
-      "strongP": 73.8,
-      "blendP": 64.9,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "tierBasis": {
-        "baseP": 64.9,
-        "baseAgree": 2,
-        "bdBonus": 0,
-        "bdRole": "无北单让分参考",
-        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
-      },
-      "odds": {
-        "strong": 1.28,
-        "jcMnl": {
-          "home": 1.65,
-          "away": 1.75
-        },
-        "euMnl": {
-          "home": 1.28,
-          "away": 3.6
-        },
-        "bd": null
-      },
-      "line": -1.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "away",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineOddsSrc": "jc",
-      "lineOddsClean": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineStructuralSide": "away",
-      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
-      "lineDirection": "客 奥林匹亚科斯(受让方(站让分线对面))",
-      "capturedAt": "2026-12-12T00:06:04+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 73.8,
-          "hot": "home",
-          "via": "D盘快照"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 51.5,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(客 奥林匹亚科斯)·热度73.8%·洋哥三盘·高热73.8%≥59·大热必死",
-      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
-      "deepOddsRisk": false,
-      "strongOdds": 1.28,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢",
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "奥林匹亚科斯",
-        "text": "过热反向·站客 奥林匹亚科斯",
-        "sameAsOurs": true,
-        "heatScore": 2,
-        "verdict": "两端合流(竞彩+365)·站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": true,
-      "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热73.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
-      "jcDrift": -4.76,
-      "jcFlowTag": "竞彩降温",
-      "jcFlowConfirm": "确认"
-    },
-    {
       "id": "2042950",
       "day": "2026-11-21",
       "league": "澳大利亚篮球联赛",
@@ -22073,6 +21937,142 @@
       "jcDrift": null,
       "jcFlowTag": "无竞彩趋势",
       "jcFlowConfirm": null
+    },
+    {
+      "id": "2043400",
+      "day": "2026-12-12",
+      "league": "欧洲篮球联赛",
+      "home": "帕纳辛纳科斯",
+      "away": "奥林匹亚科斯",
+      "kickTs": 1797016500,
+      "tier": "优选",
+      "hot": "home",
+      "hotName": "帕纳辛纳科斯",
+      "pickSide": "away",
+      "directionRule": "洋哥三盘·高热68.1%≥59·大热必死",
+      "markRule": "洋哥三盘·高热68.1%≥59·大热必死",
+      "isMarked": true,
+      "heatHigh": true,
+      "lowHeatFollow": false,
+      "triGrade": "A",
+      "triGradeReason": "双独赢真同侧(365+竞彩末帧同队)，未达S",
+      "heatPct": 68.1,
+      "heatFade": true,
+      "heatThr": 59,
+      "heatSrc": "365独赢",
+      "ygSignal": "hot",
+      "ygReason": "高热68.1%≥59·大热必死",
+      "ygDrift365": 13.01,
+      "ygBdWater": null,
+      "ygP365Close": 68.12933025404158,
+      "ygSrc365": "D盘eu",
+      "ygN365": 7,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": -16.66,
+      "bookAudit": {
+        "tag": "等效赔率降-0.35/强方概率升13.0pt·标准变化(p76) / 高热68.1%：资金超覆盖疑点(p20) / 365较竞彩超买强队+16.7pt(p5)",
+        "trend": "等效赔率降-0.35/强方概率升13.0pt·标准变化(p76)",
+        "heat": "高热68.1%：资金超覆盖疑点(p20)",
+        "cross": "365较竞彩超买强队+16.7pt(p5)",
+        "oddsDrift": -0.346,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
+      },
+      "deep": false,
+      "lineSpread": 16.6,
+      "strongP": 68.1,
+      "blendP": 61.5,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "tierBasis": {
+        "baseP": 61.5,
+        "baseAgree": 2,
+        "bdBonus": 0,
+        "bdRole": "无北单让分参考",
+        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
+      },
+      "odds": {
+        "strong": 1.38,
+        "jcMnl": {
+          "home": 1.65,
+          "away": 1.75
+        },
+        "euMnl": {
+          "home": 1.38,
+          "away": 2.95
+        },
+        "bd": null
+      },
+      "line": -1.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.7,
+        "away": 1.7
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
+      "lineDirection": "客 奥林匹亚科斯(受让方(站让分线对面))",
+      "capturedAt": "2026-12-12T00:36:28+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 68.1,
+          "hot": "home",
+          "via": "D盘快照"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 51.5,
+          "hot": "home",
+          "via": null
+        }
+      ],
+      "direction": "站热队对面(客 奥林匹亚科斯)·热度68.1%·洋哥三盘·高热68.1%≥59·大热必死",
+      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
+      "deepOddsRisk": false,
+      "strongOdds": 1.38,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢",
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "奥林匹亚科斯",
+        "text": "过热反向·站客 奥林匹亚科斯",
+        "sameAsOurs": true,
+        "heatScore": 2,
+        "verdict": "两端合流(竞彩+365)·站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "洋哥三盘·高热68.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -4.76,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2042977",
