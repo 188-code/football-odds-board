@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-11T19:11:45.829Z",
+  "updated": "2026-12-11T20:06:22.413Z",
   "summary": {
     "total": 170,
     "byTier": {
@@ -142,7 +142,7 @@
         }
       },
       "A": {
-        "n": 74,
+        "n": 75,
         "avoid": 0,
         "mnl": {
           "n": 65,
@@ -181,7 +181,7 @@
         }
       },
       "N": {
-        "n": 49,
+        "n": 48,
         "avoid": 0,
         "mnl": {
           "n": 22,
@@ -822,32 +822,32 @@
       ],
       "context": {
         "Aonly": {
-          "n": 74,
+          "n": 75,
           "hit": 34,
-          "rate": 45.9,
+          "rate": 45.3,
           "hitCI": {
-            "lo": 35.1,
-            "hi": 57.2
+            "lo": 34.6,
+            "hi": 56.6
           },
-          "roi": 24.4,
-          "se": 20,
-          "z": 1.22,
-          "avgOdds": 3.02,
-          "breakEven": 33.1
+          "roi": 22.8,
+          "se": 19.8,
+          "z": 1.15,
+          "avgOdds": 3.05,
+          "breakEven": 32.8
         },
         "N": {
-          "n": 49,
+          "n": 48,
           "hit": 6,
-          "rate": 12.2,
+          "rate": 12.5,
           "hitCI": {
-            "lo": 5.7,
-            "hi": 24.2
+            "lo": 5.9,
+            "hi": 24.7
           },
-          "roi": -55.9,
-          "se": 18.5,
-          "z": -3.01,
-          "avgOdds": 3.28,
-          "breakEven": 30.5
+          "roi": -54.9,
+          "se": 18.9,
+          "z": -2.91,
+          "avgOdds": 3.24,
+          "breakEven": 30.9
         },
         "allSettled": {
           "n": 112,
@@ -3157,17 +3157,17 @@
         {
           "key": "强队侧一致性",
           "pass": true,
-          "detail": "主源末帧 vs 特征首帧：149 场核对，不一致 0"
+          "detail": "主源末帧 vs 特征首帧：150 场核对，不一致 0"
         },
         {
           "key": "站对面执行",
           "pass": true,
-          "detail": "heatFade→pickSide 反边：128 场核对，错边 0"
+          "detail": "heatFade→pickSide 反边：129 场核对，错边 0"
         },
         {
           "key": "同侧判定",
           "pass": true,
-          "detail": "S/A 真跨源同侧(v22判据)：100 场核对，异侧 0"
+          "detail": "S/A 真跨源同侧(v22判据)：101 场核对，异侧 0"
         },
         {
           "key": "北单阈值1.80",
@@ -3185,11 +3185,11 @@
           "detail": "旧文案「2中2」错误→按权威数据改为 S 级 1.80~1.90 2中5"
         }
       ],
-      "hotChecked": 149,
+      "hotChecked": 150,
       "hotMismatch": 0,
-      "dirChecked": 128,
+      "dirChecked": 129,
       "dirMismatch": 0,
-      "sideChecked": 100,
+      "sideChecked": 101,
       "sideMismatch": 0,
       "bd": {
         "below": {
@@ -4058,10 +4058,10 @@
           "tag": "无竞彩趋势",
           "confirm": null,
           "heatFade": true,
-          "signal": "fallback",
-          "triGrade": "N",
-          "p365": null,
-          "src365": null,
+          "signal": "hot",
+          "triGrade": "A",
+          "p365": 82,
+          "src365": "t7bb",
           "mnlWin": null
         },
         {
@@ -6174,8 +6174,8 @@
         "note": "每张跨页=左白底正文+右彩色竖条纹底文字；章首页右半为纯色章名；右半为系统性低对比区"
       },
       "counts": {
-        "withAudit": 149,
-        "noise": 92,
+        "withAudit": 150,
+        "noise": 93,
         "trapRisk": 27,
         "standard": 25,
         "crossBuy": 56
@@ -12658,35 +12658,35 @@
       "hot": "home",
       "hotName": "特内里费",
       "pickSide": "away",
-      "directionRule": "洋哥三盘·高热82%≥60(无逐帧·静态回退)",
-      "markRule": "洋哥三盘·高热82%≥60(无逐帧·静态回退)",
+      "directionRule": "洋哥三盘·高热82.0%≥59·大热必死",
+      "markRule": "洋哥三盘·高热82.0%≥59·大热必死",
       "isMarked": false,
       "heatHigh": true,
       "lowHeatFollow": false,
-      "triGrade": "N",
-      "triGradeReason": "无D盘逐帧特征·只观察",
+      "triGrade": "A",
+      "triGradeReason": "双独赢真同侧(365+竞彩末帧同队)，未达S",
       "heatPct": 82,
       "heatFade": true,
       "heatThr": 59,
       "heatSrc": "365独赢",
-      "ygSignal": "fallback",
-      "ygReason": "高热82%≥60(无逐帧·静态回退)",
-      "ygDrift365": null,
+      "ygSignal": "hot",
+      "ygReason": "高热82.0%≥59·大热必死",
+      "ygDrift365": 0,
       "ygBdWater": null,
-      "ygP365Close": null,
-      "ygSrc365": null,
-      "ygN365": 0,
-      "ygNJc": 0,
+      "ygP365Close": 82.03125,
+      "ygSrc365": "t7bb",
+      "ygN365": 2,
+      "ygNJc": 1,
       "ygNBd": 0,
-      "ygDevJc365": null,
+      "ygDevJc365": 0.67,
       "bookAudit": {
-        "tag": "无逐帧·不判",
-        "trend": "无赛前逐帧，不做书册盘路判读",
-        "heat": "—",
-        "cross": "—",
-        "oddsDrift": null,
-        "refs": "p6/p7/p66",
-        "caution": "数据不足，绝不臆测"
+        "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 极热82.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.7pt·无异常",
+        "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
+        "heat": "极热82.0%：须核战意/首发，防真强队与诱盘混淆(p84)",
+        "cross": "跨源偏差0.7pt·无异常",
+        "oddsDrift": 0,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": true,
       "lineSpread": 0.7,
@@ -12757,7 +12757,7 @@
           "via": null
         }
       ],
-      "direction": "站热队对面(客 曼雷萨)·热度82%·洋哥三盘·高热82%≥60(无逐帧·静态回退)",
+      "direction": "站热队对面(客 曼雷萨)·热度82%·洋哥三盘·高热82.0%≥59·大热必死",
       "advice": null,
       "deepOddsRisk": false,
       "strongOdds": 1.15,
@@ -12778,7 +12778,7 @@
       "resonant": true,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热82%≥60(无逐帧·静态回退)(v13标定:全+40.6%/留+43%/z2.56)",
+      "heatGate": "洋哥三盘·高热82.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
       "jcDrift": null,
       "jcFlowTag": "无竞彩趋势",
       "jcFlowConfirm": null
