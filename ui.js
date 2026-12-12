@@ -287,15 +287,18 @@ function startFundFreshTimer(){
     pull('fundplate_hist.js', () => {
       pull('tri_yg_live.js', () => {
        pull('tri_elite_live.js', () => {   // ★ v32：赛前 S/A/N 候选（tri_elite_picks 产出）也走高频外链
+        pull('s_candidate_live.js', () => {   // ★ 2026-12-12 S候选区（隔离空锁复现·纯展示）高频外链
         try{
           const fp = window.__FUNDPLATE_HISTORY__ || {};
           const yg = window.__TRI_YG_LIVE__ || {};
           const te = window.__TRI_ELITE_LIVE__ || {};
           const el = te.upcoming || {};
+          const sc = window.__S_CANDIDATE_LIVE__ || {};
           const sig = String((fp.items||[]).length) + '|' + String(fp.summary && fp.summary.settled || '')
                     + '|' + String(yg.generated || '') + '|' + String(yg.n || '')
                     + '|TE' + String((el.elite||[]).length) + '/' + String((el.prefer||[]).length)
-                    + '/' + String((el.near||[]).length) + '/' + String((te.pending||[]).length);
+                    + '/' + String((el.near||[]).length) + '/' + String((te.pending||[]).length)
+                    + '|SC' + String(sc.built || '') + '/' + String((sc.items||[]).length);
           if (sig === window.__fundFreshSig) return;   // 数据未变，零重渲（不制造页面跳动）
           window.__fundFreshSig = sig;
           // ★ v32：用最新外链覆盖只读展示池 __TRI_ELITE__（不碰判定/账本），并重建标签索引 + 就地重渲赛前候选区
@@ -306,6 +309,8 @@ function startFundFreshTimer(){
               // 赛前候选区卡片/资金板历史行标签一并补画（均为纯展示函数）
               try{ if (typeof _paintTriEliteTags === 'function') _paintTriEliteTags(); }catch(e){}
             }
+            // ★ 2026-12-12 S候选区：用外链覆盖只读展示数据（不碰判定）
+            if (window.__S_CANDIDATE_LIVE__) window.__S_CANDIDATE__ = window.__S_CANDIDATE_LIVE__;
           }catch(e){}
           // 资金板弹窗正开着 → 就地重渲历史块（含诊断区），不关弹窗、不跳页
           try{
@@ -318,9 +323,10 @@ function startFundFreshTimer(){
           // 若三盘实时榜面板正开着，也重渲（若存在对应渲染函数）
           try{ if (typeof renderFundToday === 'function') renderFundToday(); }catch(e){}
         }catch(e){}
-       });
-      });
-    });
+        });   // s_candidate_live.js
+       });   // tri_elite_live.js
+      });   // tri_yg_live.js
+    });   // fundplate_hist.js
   }, 2*60*1000);   // 每 2 分钟
 }
 /* 三段盘路状态文案（横幅用）
@@ -9908,11 +9914,49 @@ function fundplateHistoryHTML(){
         + '<div style="overflow-x:auto"><table style="width:100%;border-collapse-collapse:collapse;font-size:11px"><thead><tr style="opacity:.6;font-size:10px;text-align:left"><th>开赛</th><th>对阵</th><th>档位</th><th>冻结方向</th><th>盘口</th><th>信号</th><th>状态</th></tr></thead><tbody>'+body+'</tbody></table></div></div>';
     }catch(_e){ return ''; }
   };
+  /* ★ 2026-12-12 S候选区（纯展示层）：读 __S_CANDIDATE__（隔离空锁复现的 raw S）。
+     展示「按统一 S 判据应为 S、因赛前锁档暂列 A」的未开赛场，逐场列判据明细自证。
+     ★ 铁律：不改 S 判定/阈值/锁档/账本/方向/结算/ROI；不并入 __TRI_ELITE__ 正式池；未结算不计任何分母；非下注指令。 */
+  const _sCandidateHTML = function(){
+    try{
+      const S = window.__S_CANDIDATE__ || window.__S_CANDIDATE_LIVE__ || {};
+      const list = (S.items||[]).filter(function(r){
+        const kt = Number(r && r.kickTs)||0;
+        if (kt && kt <= Date.now()) return false;              // 已开赛不展示（赛前候选）
+        if (VIEW.day!=='all' && String(r.day||'')!==VIEW.day) return false;
+        return true;
+      });
+      if (!list.length) return '';
+      const fn = function(x){ try{ return decodeName(x) || x; }catch(_e){ return x; } };
+      const body = list.map(function(r){
+        const left = Math.max(0, Math.round(((Number(r.kickTs)||0)-Date.now())/60000));
+        const flags = [
+          r.nSrc>=3 ? '<b style="color:#5fd49a">三端齐 '+r.nSrc+'/3</b>' : '',
+          r.converge ? '<b style="color:#5fd49a">序列三端同向</b>' : '',
+          r.fundFormal ? '<b style="color:#fbbf24">资金破缺口合流(heat '+r.heatScore+')</b>' : '',
+          r.shallow ? '浅盘 '+esc(r.hcap==null?'—':r.hcap) : '',
+          r.dirOk ? '买方向' : ''
+        ].filter(Boolean).join(' · ') || '—';
+        return '<tr style="border-top:1px solid rgba(148,163,184,.14)">'
+          + '<td style="padding:5px 6px;white-space:nowrap;opacity:.85">'+esc(String(r.day||'').slice(4,6)+'-'+String(r.day||'').slice(6,8)+' '+String(r.kickoff||''))+'</td>'
+          + '<td style="padding:5px 6px;white-space:nowrap">'+esc(fn(r.home))+' vs '+esc(fn(r.away))+'</td>'
+          + '<td style="padding:5px 6px;white-space:nowrap"><span class="pill" style="color:#fca5a5;border-color:#fca5a5" title="生产池因赛前锁档暂列 A">A</span> <span style="opacity:.5">→</span> <span class="pill" style="color:#f59e0b;border-color:#f59e0b" title="同一 S 判据、隔离空锁复现的档位">S候选</span></td>'
+          + '<td style="padding:5px 6px;font-size:10.5px;line-height:1.5">'+flags+'</td>'
+          + '<td style="padding:5px 6px;font-size:10.5px;max-width:300px" title="'+esc(String(r.dir||''))+'">'+esc(String(r.dir||'').slice(0,50))+'</td>'
+          + '<td style="padding:5px 6px;white-space:nowrap;color:#94a3b8;font-size:10px">'+(r.kickTs?('未开赛 · '+left+'分后'):'待定')+'</td></tr>';
+      }).join('');
+      const built = S.built ? String(S.built).slice(0,16).replace('T',' ') : '';
+      return '<div id="fpSCandidate" data-s-candidate="1" style="margin:0 0 10px;padding:9px 11px;border-radius:8px;background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.5)">'
+        + '<div style="font-size:12.5px;font-weight:800;color:#f59e0b;margin-bottom:5px">🟠 S 候选区 · 数据够 S、被赛前锁档暂列 A（'+list.length+' 场）<span style="font-weight:400;opacity:.7;font-size:10px"> · 隔离复现 '+esc(built)+'</span></div>'
+        + '<div style="font-size:10.5px;opacity:.86;line-height:1.65;margin-bottom:7px">这些场<b>三端齐 + 浅盘 + 买方向 + 序列三端同向/资金合流</b>，按<b>与历史 S 完全相同的判据</b>本应是 S，只是赛前首次符合时被锁档压在 A、开赛后不再重判，所以正式池里看不到。<b style="color:#fca5a5">未结算，不计业绩/命中率/ROI，也不是下注指令</b>；点开只是让你盯住这些"够格却被锁在 A"的场。<br>判据/阈值/锁档/账本/方向/结算 <b>一字未改</b>，本区仅<b>独立演示</b>；S 锁定规则本身不动。</div>'
+        + '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr style="opacity:.6;font-size:10px;text-align:left"><th>开赛</th><th>对阵</th><th>当前→候选</th><th>够格判据</th><th>冻结方向</th><th>状态</th></tr></thead><tbody>'+body+'</tbody></table></div></div>';
+    }catch(_e){ return ''; }
+  };
   const _seTxt = dec.length ? ('±' + Math.round(100/Math.sqrt(dec.length)) + 'pt SE') : '样本不足';
   const _filteredKpi = _kpi('当前筛选·赛前结算', dec.length+' 注', '#7c3aed')
     + _kpi('受让方 / 让球方命中', (rate==null?'—':rate+'%')+' / '+(dec.length ? (Math.round(nLose/dec.length*1000)/10)+'%' : '—'))
     + _kpi('样本误差', _seTxt);
-  const sum = _upcomingEliteHTML() + _covBox + _peakBox + _liveWatchHTML() + _convWatchHTML() + _kpi('已登记', items.length+' 场')
+  const sum = _sCandidateHTML() + _upcomingEliteHTML() + _covBox + _peakBox + _liveWatchHTML() + _convWatchHTML() + _kpi('已登记', items.length+' 场')
     + (function(){
         var _p=0,_tri=0,_triWin=0,_triLose=0;
         try{
