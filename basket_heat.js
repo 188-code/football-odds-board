@@ -66,7 +66,7 @@
     unsolved: '「双面模式」定义：全书正文（含 Word 版）仍无作者自述，只能从版式推测（正面理论+反面彩色问答/案例），诚实保留未解',
     boundary: 'Word 版读全只提升"看得清"，不改变"能不能用"：此前 v16 已用 D 盘 115 场逐帧证伪书册定量框架（净热度/临场三阶段/关注度分层全部显著劣于 v13 基线），书册只做定性解释。v5.2 已对 4 张关键原图逐张复核（胜率72.9%/标准盘37.5%/仓位1/10~1/12/变盘220.5→218.5，硬数字全对），四轮自检累计更正 4 处档案错误（p115实为四原则、旧PDF缺第5部分、第8~10章归属第3部分+"九项打分"实为22项指标+五维雷达+六条打分、标准盘37.5%属第7章非第9章）——文字层已通但不敢称完全弄通。本区块为纯展示层——S 级判定条件/阈值/方向/账本/结算/ROI/锁档/历史 S 回放全部零改动，不构成投注建议。',
   };
-  const state = { data: null, ledger: null, preset: null, overheat: null, tiers: null, day: '', market: 'mnl', keyword: '', selling: false, loading: false, focus: null };
+  const state = { data: null, ledger: null, preset: null, overheat: null, tiers: null, recvView: null, day: '', market: 'mnl', keyword: '', selling: false, loading: false, focus: null };
   let modal;
   let observer;
   const scriptURL = document.currentScript && document.currentScript.src;
@@ -801,6 +801,17 @@
       }
       let lineTag = '';
       if (x.linePickKind) lineTag = '<br><small style="color:#0ea5e9">让分方向 ' + esc(x.linePickKind) + '</small>';
+      // ★v40 受让方视角（纯展示·并列）：从独立 basket_recv_view.json 读 D 盘归一受让方，
+      //   镜像字段一个字节不动；只有当受让方≠镜像才高亮差异，并标注命中核对。观察档、不下注口径。
+      const rv = (state.recvView && state.recvView.rows || []).find(r => String(r.id) === String(x.id));
+      if (rv && rv.recv) {
+        const recvTxt = rv.recv === 'home' ? '主' : '客';
+        const sameTxt = rv.same === false ? '<span style="color:#f59e0b">·与镜像不同</span>' : (rv.same === true ? '·同向' : '');
+        let hitTxt = '';
+        if (rv.settled && rv.hit !== null)
+          hitTxt = ' <span style="color:' + (rv.hit ? '#16a34a' : '#e54545') + '">受让' + (rv.hit ? '✓' : '✗') + '</span>';
+        lineTag += '<br><small style="color:#7c3aed" title="D盘归一让分线判受让方；引擎lineReceiver因t7bb符号未归一是错的，故用独立文件。仅辅助展示，不进方向/账本/ROI分母">受让方视角 ' + recvTxt + sameTxt + hitTxt + '</small>';
+      }
       if (x.lineRiskTag) lineTag += '<br><small style="color:' + (/高风险/.test(x.lineRiskTag) ? '#fca5a5' : '#7dd3fc') + '">' + esc(x.lineRiskTag) + '</small>';
       if (x.lineWinSide === 'home' || x.lineWinSide === 'away')
         lineTag += '<br><small style="color:#a78bfa">实际赢盘方 ' + (x.lineWinSide === 'home' ? '主' : '客') + '</small>';
@@ -916,6 +927,7 @@
       '<strong style="color:#e11d48">两独赢源强度分歧≥15pp 降一档</strong>（只用365/竞彩独赢算，避免假分歧）。' +
       '<strong style="color:#e11d48">★★最终方向（v13·洋哥三盘资金）：①北单强队水位 &lt; 1.80 → 极端热区·规避观察（两侧皆负不下注）；②365强队临场隐含概率 drift &lt; -2pt（赔率反升·洋哥巴萨信号=资金热出覆盖缺口）→ 站对面；③p365收盘 ≥ 59% → 大热必死站对面，&lt; 59% → 低热安全侧跟强队。档位(精选/优选/强推)仅展示优先级、不决定方向。</strong>' +
       '<strong style="color:#7c3aed">★v26 A+/A-（仅展示层，S 级完全不动）：A+=A 级且 barca 信号(drift365&lt;-2)且让分受让方；A-=其余 A 级。方向/阈值/账本/ROI/结算零改动，不进任何分母，仅观察不构成投注建议。</strong>' +
+      '<strong style="color:#7c3aed">★v40 受让方视角（纯展示·独立文件 basket_recv_view.json）：让分线列并列显示 D 盘归一让分线判出的受让方（jc/eu 原样、b365 取负；L&lt;0→客受让 / L&gt;0→主受让），受让≠镜像才高亮并标命中核对。引擎原 lineReceiver 因 t7bb/hdc 符号未归一是错的，故不用。全量受让 ' + esc((state.recvView && state.recvView.summary || {}).recvRate == null ? '—' : state.recvView.summary.recvRate + '%') + ' vs 镜像 ' + esc((state.recvView && state.recvView.summary || {}).mirrorRate == null ? '—' : state.recvView.summary.mirrorRate + '%') + '。仅辅助展示，不进方向/账本/ROI主账/命中分母；观察档、不构成投注建议。</strong>' +
       '<strong style="color:#2563eb">为何从静态60升级为三盘资金信号：113场D盘逐帧标定(_basket_tray_heat_model.cjs) 组合规则 全+40.6%/训+39.5%/留+43%/z2.56（首次过1.96显著线）/13天10天正/主锚4中1规避0错；巴萨信号n36 站对面+61.9% vs 跟强队-39%；北单极热区n15两侧皆负。v12纯静态阈值全+28.4%/z1.64未显著，已被覆盖。</strong>' +
       '<strong style="color:#2563eb">盘口路线对决：独赢ROI+38~46% vs 让分+10%，bootstrap P(让分&gt;独赢)=3.1% → 独赢胜96.9%（洋哥ERR1：算方向用独赢盘）；让分水位1.7上限低已弃用。</strong>' +
       '（热度=独赢强方隐含概率，决定方向；让分/赔率Δ仅辅助展示不主导方向。）' +
@@ -1414,6 +1426,19 @@
       if (d && typeof d === 'object' && Array.isArray(d.items) && d.summary && typeof d.summary === 'object') state.tiers = d;
     } catch (_) { /* 分档 JSON 缺失不影响观察板主画面 */ }
   }
+  // ★v40 受让方视角（纯展示·独立数据文件）：D盘归一让分线算的受让方 + 权威赛果
+  //   不读引擎 lineReceiver（t7bb/hdc 符号未归一是错的），只读独立 basket_recv_view.json。
+  //   仅并列展示，不进方向/账本/ROI主账/命中分母。
+  async function loadRecvView(baseURL) {
+    try {
+      const url = new URL('basket_recv_view.json', baseURL);
+      if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) return;
+      const response = await fetch(url.href, { cache: 'no-store', credentials: 'same-origin', mode: 'same-origin', redirect: 'error' });
+      if (!response.ok) return;
+      const d = await response.json();
+      if (d && typeof d === 'object' && Array.isArray(d.rows)) state.recvView = d;
+    } catch (_) { /* 受让方视角数据缺失不影响主画面 */ }
+  }
   // ★v4 前瞻账本：两套方向（我方跟强队 vs 外部过热反向）按真实赔率滚动结算
   async function loadOverheatWatch(baseURL) {
     try {
@@ -1447,6 +1472,7 @@
       await loadPreset(scriptURL || window.location.href);
       await loadOverheat(scriptURL || window.location.href);
       await loadTiers(scriptURL || window.location.href);
+      await loadRecvView(scriptURL || window.location.href);
       await loadOverheatWatch(scriptURL || window.location.href);
       try { render(); } catch (error) { state.data = previous; if (previous) render(); throw error; }
       notice.className = 'bh-notice';
