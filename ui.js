@@ -9928,6 +9928,8 @@ function fundplateHistoryHTML(){
       });
       if (!list.length) return '';
       const fn = function(x){ try{ return decodeName(x) || x; }catch(_e){ return x; } };
+      const nA = list.filter(function(r){ return String(r.curTier||'')!=='S'; }).length;
+      const nS = list.length - nA;
       const body = list.map(function(r){
         const left = Math.max(0, Math.round(((Number(r.kickTs)||0)-Date.now())/60000));
         const flags = [
@@ -9940,15 +9942,15 @@ function fundplateHistoryHTML(){
         return '<tr style="border-top:1px solid rgba(148,163,184,.14)">'
           + '<td style="padding:5px 6px;white-space:nowrap;opacity:.85">'+esc(String(r.day||'').slice(4,6)+'-'+String(r.day||'').slice(6,8)+' '+String(r.kickoff||''))+'</td>'
           + '<td style="padding:5px 6px;white-space:nowrap">'+esc(fn(r.home))+' vs '+esc(fn(r.away))+'</td>'
-          + '<td style="padding:5px 6px;white-space:nowrap"><span class="pill" style="color:#fca5a5;border-color:#fca5a5" title="生产池因赛前锁档暂列 A">A</span> <span style="opacity:.5">→</span> <span class="pill" style="color:#f59e0b;border-color:#f59e0b" title="同一 S 判据、隔离空锁复现的档位">S候选</span></td>'
+          + '<td style="padding:5px 6px;white-space:nowrap"><span class="pill" style="color:'+(String(r.curTier||'')==='S'?'#f59e0b':'#fca5a5')+';border-color:'+(String(r.curTier||'')==='S'?'#f59e0b':'#fca5a5')+'" title="生产池当前档位">'+(String(r.curTier||'')==='S'?'S(已入池)':'A(锁档压制)')+'</span> <span style="opacity:.5">→</span> <span class="pill" style="color:#f59e0b;border-color:#f59e0b" title="同一 S 判据、隔离空锁复现的档位">S候选</span></td>'
           + '<td style="padding:5px 6px;font-size:10.5px;line-height:1.5">'+flags+'</td>'
           + '<td style="padding:5px 6px;font-size:10.5px;max-width:300px" title="'+esc(String(r.dir||''))+'">'+esc(String(r.dir||'').slice(0,50))+'</td>'
           + '<td style="padding:5px 6px;white-space:nowrap;color:#94a3b8;font-size:10px">'+(r.kickTs?('未开赛 · '+left+'分后'):'待定')+'</td></tr>';
       }).join('');
       const built = S.built ? String(S.built).slice(0,16).replace('T',' ') : '';
       return '<div id="fpSCandidate" data-s-candidate="1" style="margin:0 0 10px;padding:9px 11px;border-radius:8px;background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.5)">'
-        + '<div style="font-size:12.5px;font-weight:800;color:#f59e0b;margin-bottom:5px">🟠 S 候选区 · 数据够 S、被赛前锁档暂列 A（'+list.length+' 场）<span style="font-weight:400;opacity:.7;font-size:10px"> · 隔离复现 '+esc(built)+'</span></div>'
-        + '<div style="font-size:10.5px;opacity:.86;line-height:1.65;margin-bottom:7px">这些场<b>三端齐 + 浅盘 + 买方向 + 序列三端同向/资金合流</b>，按<b>与历史 S 完全相同的判据</b>本应是 S，只是赛前首次符合时被锁档压在 A、开赛后不再重判，所以正式池里看不到。<b style="color:#fca5a5">未结算，不计业绩/命中率/ROI，也不是下注指令</b>；点开只是让你盯住这些"够格却被锁在 A"的场。<br>判据/阈值/锁档/账本/方向/结算 <b>一字未改</b>，本区仅<b>独立演示</b>；S 锁定规则本身不动。</div>'
+        + '<div style="font-size:12.5px;font-weight:800;color:#f59e0b;margin-bottom:5px">🟠 S 候选区 · 按统一 S 判据够格（'+list.length+' 场：锁档压 A '+nA+' · 已入 S 池 '+nS+'）<span style="font-weight:400;opacity:.7;font-size:10px"> · 隔离复现 '+esc(built)+'</span></div>'
+        + '<div style="font-size:10.5px;opacity:.86;line-height:1.65;margin-bottom:7px">这些场<b>三端齐 + 浅盘 + 买方向 + 序列三端同向/资金合流</b>，按<b>与历史 S 完全相同的判据</b>够格是 S（隔离空锁复现）。多数场因赛前首次符合时被锁档压在 <b>A</b>、开赛后不再重判，正式池里看不到；少数场随 CVM 数据更新已正式锁 S。<b style="color:#fca5a5">未结算，不计业绩/命中率/ROI，也不是下注指令</b>；此处只让你盯住这些"够格但曾被锁在 A"的场。<br>判据/阈值/锁档/账本/方向/结算 <b>一字未改</b>，本区仅<b>独立演示</b>；S 锁定规则本身不动。</div>'
         + '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px"><thead><tr style="opacity:.6;font-size:10px;text-align:left"><th>开赛</th><th>对阵</th><th>当前→候选</th><th>够格判据</th><th>冻结方向</th><th>状态</th></tr></thead><tbody>'+body+'</tbody></table></div></div>';
     }catch(_e){ return ''; }
   };

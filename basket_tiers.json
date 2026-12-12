@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-12T06:30:23.499Z",
+  "updated": "2026-12-12T07:06:59.035Z",
   "summary": {
     "total": 179,
     "byTier": {
@@ -4997,7 +4997,7 @@
           "heatFade": null,
           "signal": "bdAvoid",
           "triGrade": "N规避",
-          "p365": 57.8,
+          "p365": 58.1,
           "src365": "D盘eu",
           "mnlWin": null
         },
@@ -5730,19 +5730,6 @@
           "mnlWin": null
         },
         {
-          "id": "2043457",
-          "day": "2026-12-13",
-          "jcDrift": 1.53,
-          "tag": "竞彩走平",
-          "confirm": "中性",
-          "heatFade": false,
-          "signal": "cool",
-          "triGrade": "A",
-          "p365": 55.9,
-          "src365": "D盘eu",
-          "mnlWin": null
-        },
-        {
           "id": "2043300",
           "day": "2026-12-05",
           "jcDrift": 1.84,
@@ -5754,6 +5741,19 @@
           "p365": 56.5,
           "src365": "jcOnly",
           "mnlWin": "miss"
+        },
+        {
+          "id": "2043457",
+          "day": "2026-12-13",
+          "jcDrift": 1.53,
+          "tag": "竞彩走平",
+          "confirm": "中性",
+          "heatFade": false,
+          "signal": "cool",
+          "triGrade": "A",
+          "p365": 55.4,
+          "src365": "D盘eu",
+          "mnlWin": null
         },
         {
           "id": "2043458",
@@ -15281,8 +15281,8 @@
           "away": 4.2
         },
         "bd": {
-          "home": 1.93,
-          "away": 2.06,
+          "home": 1.99,
+          "away": 2,
           "line": "-8.5"
         }
       },
@@ -15329,7 +15329,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 51.6,
+          "homeP": 50.1,
           "hot": "home",
           "via": null
         }
@@ -17995,8 +17995,8 @@
           "away": 1.45
         },
         "bd": {
-          "home": 1.89,
-          "away": 2.12,
+          "home": 1.84,
+          "away": 2.17,
           "line": "6.5"
         }
       },
@@ -18043,7 +18043,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 52.9,
+          "homeP": 54.1,
           "hot": "home",
           "via": null
         }
@@ -22160,64 +22160,64 @@
       "hot": "home",
       "hotName": "费城76人",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.44<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.44<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.47<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.47<1.80·两侧皆负区)",
       "isMarked": true,
       "heatHigh": false,
       "lowHeatFollow": false,
       "triGrade": "N规避",
       "triGradeReason": "北单极热水位<1.80·两侧皆负区·不进分母",
-      "heatPct": 57.8,
+      "heatPct": 58.1,
       "heatFade": null,
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.44<1.80·两侧皆负区)",
-      "ygDrift365": -0.25,
-      "ygBdWater": 1.44,
-      "ygP365Close": 57.76081424936387,
+      "ygReason": "北单极热规避(水1.47<1.80·两侧皆负区)",
+      "ygDrift365": 0.11,
+      "ygBdWater": 1.47,
+      "ygP365Close": 58.121827411167516,
       "ygSrc365": "D盘eu",
-      "ygN365": 3,
+      "ygN365": 4,
       "ygNJc": 3,
-      "ygNBd": 2,
-      "ygDevJc365": 6,
+      "ygNBd": 3,
+      "ygDevJc365": 5.64,
       "bookAudit": {
-        "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 低热57.8%：安全侧(p20) / 竞彩较365超买强队+6.0pt(p5)",
-        "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
-        "heat": "低热57.8%：安全侧(p20)",
-        "cross": "竞彩较365超买强队+6.0pt(p5)",
-        "oddsDrift": 0.008,
+        "tag": "等效赔率Δ-0.00≤0.05·噪音区不解读(p6) / 低热58.1%：安全侧(p20) / 竞彩较365超买强队+5.6pt(p5)",
+        "trend": "等效赔率Δ-0.00≤0.05·噪音区不解读(p6)",
+        "heat": "低热58.1%：安全侧(p20)",
+        "cross": "竞彩较365超买强队+5.6pt(p5)",
+        "oddsDrift": -0.003,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": false,
-      "lineSpread": 6,
-      "strongP": 57.8,
-      "blendP": 61.7,
+      "lineSpread": 5.7,
+      "strongP": 58.1,
+      "blendP": 61.6,
       "nSrc": 2,
       "agree": 3,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
-        "baseP": 60.2,
+        "baseP": 60.4,
         "baseAgree": 2,
-        "bdBonus": 1.51,
+        "bdBonus": 1.24,
         "bdRole": "同向加分",
         "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
       },
       "odds": {
-        "strong": 1.66,
+        "strong": 1.65,
         "jcMnl": {
           "home": 1.33,
           "away": 2.34
         },
         "euMnl": {
-          "home": 1.66,
-          "away": 2.27
+          "home": 1.65,
+          "away": 2.29
         },
         "bd": {
-          "home": 1.44,
-          "away": 3.24,
+          "home": 1.47,
+          "away": 3.1,
           "line": "-3.5"
         }
       },
@@ -22239,7 +22239,7 @@
       "lineStructuralSide": "away",
       "lineRiskTag": "规避观察",
       "lineDirection": "客 奥兰多魔术(规避观察)",
-      "capturedAt": "2026-12-12T13:13:03+08:00",
+      "capturedAt": "2026-12-12T14:41:28+08:00",
       "locked": true,
       "settledByLine": null,
       "settleNote": null,
@@ -22252,7 +22252,7 @@
       "sources": [
         {
           "src": "365独赢",
-          "homeP": 57.8,
+          "homeP": 58.1,
           "hot": "home",
           "via": "D盘快照"
         },
@@ -22264,15 +22264,15 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 69.2,
+          "homeP": 67.8,
           "hot": "home",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度57.8%·洋哥三盘·北单极热规避(水1.44<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度58.1%·洋哥三盘·北单极热规避(水1.47<1.80·两侧皆负区)",
       "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
-      "strongOdds": 1.66,
+      "strongOdds": 1.65,
       "anchorHighRisk": false,
       "isAnchor": false,
       "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
@@ -24409,8 +24409,8 @@
       "hot": "home",
       "hotName": "克利夫兰骑士",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.39<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.39<1.80·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.38<1.80·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.38<1.80·两侧皆负区)",
       "isMarked": true,
       "heatHigh": false,
       "lowHeatFollow": false,
@@ -24421,14 +24421,14 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.39<1.80·两侧皆负区)",
+      "ygReason": "北单极热规避(水1.38<1.80·两侧皆负区)",
       "ygDrift365": 0.26,
-      "ygBdWater": 1.39,
+      "ygBdWater": 1.38,
       "ygP365Close": 57.39795918367348,
       "ygSrc365": "t7bb",
       "ygN365": 2,
       "ygNJc": 2,
-      "ygNBd": 6,
+      "ygNBd": 7,
       "ygDevJc365": -2.72,
       "bookAudit": {
         "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 低热57.4%：安全侧(p20) / 跨源偏差-2.7pt·无异常",
@@ -24465,8 +24465,8 @@
           "away": 2.24
         },
         "bd": {
-          "home": 1.39,
-          "away": 3.51,
+          "home": 1.38,
+          "away": 3.56,
           "line": "-3.5"
         }
       },
@@ -24513,12 +24513,12 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 71.6,
+          "homeP": 72.1,
           "hot": "home",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度57.1%·洋哥三盘·北单极热规避(水1.39<1.80·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度57.1%·洋哥三盘·北单极热规避(水1.38<1.80·两侧皆负区)",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
       "strongOdds": 1.68,
@@ -29392,142 +29392,6 @@
       "jcFlowConfirm": "确认"
     },
     {
-      "id": "2043457",
-      "day": "2026-12-13",
-      "league": "美国职业篮球联盟",
-      "home": "迈阿密热火",
-      "away": "纽约尼克斯",
-      "kickTs": 1797125400,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "迈阿密热火",
-      "pickSide": "home",
-      "directionRule": "洋哥三盘·低热55.9%<59·安全侧",
-      "markRule": "洋哥三盘·低热55.9%<59·安全侧",
-      "isMarked": true,
-      "heatHigh": false,
-      "lowHeatFollow": true,
-      "triGrade": "A",
-      "triGradeReason": "双独赢真同侧(365+竞彩末帧同队)，未达S",
-      "heatPct": 55.9,
-      "heatFade": false,
-      "heatThr": 59,
-      "heatSrc": "365独赢",
-      "ygSignal": "cool",
-      "ygReason": "低热55.9%<59·安全侧",
-      "ygDrift365": -0.11,
-      "ygBdWater": null,
-      "ygP365Close": 55.8974358974359,
-      "ygSrc365": "D盘eu",
-      "ygN365": 3,
-      "ygNJc": 2,
-      "ygNBd": 0,
-      "ygDevJc365": 1.45,
-      "bookAudit": {
-        "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 低热55.9%：安全侧(p20) / 跨源偏差1.4pt·无异常",
-        "trend": "等效赔率Δ0.00≤0.05·噪音区不解读(p6)",
-        "heat": "低热55.9%：安全侧(p20)",
-        "cross": "跨源偏差1.4pt·无异常",
-        "oddsDrift": 0.004,
-        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
-        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
-      },
-      "deep": false,
-      "lineSpread": 1.4,
-      "strongP": 55.9,
-      "blendP": 56.5,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "tierBasis": {
-        "baseP": 56.5,
-        "baseAgree": 2,
-        "bdBonus": 0,
-        "bdRole": "无北单让分参考",
-        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
-      },
-      "odds": {
-        "strong": 1.72,
-        "jcMnl": {
-          "home": 1.48,
-          "away": 1.99
-        },
-        "euMnl": {
-          "home": 1.72,
-          "away": 2.18
-        },
-        "bd": null
-      },
-      "line": -2.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "home",
-      "linePickKind": "让分方(追强队)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.6,
-        "away": 1.81
-      },
-      "lineOddsSrc": "jc",
-      "lineOddsClean": {
-        "home": 1.6,
-        "away": 1.81
-      },
-      "lineStructuralSide": "away",
-      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
-      "lineDirection": "主 迈阿密热火(让分方(追强队))",
-      "capturedAt": "2026-12-12T13:28:14+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 55.9,
-          "hot": "home",
-          "via": "D盘快照"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 57.3,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "跟强队(主 迈阿密热火)·热度55.9%·洋哥三盘·低热55.9%<59·安全侧",
-      "advice": null,
-      "deepOddsRisk": false,
-      "strongOdds": 1.72,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "纽约尼克斯",
-        "text": "过热反向·站客 纽约尼克斯",
-        "sameAsOurs": false,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热55.9%<59·安全侧(低热安全侧·跟强队)",
-      "jcDrift": 1.53,
-      "jcFlowTag": "竞彩走平",
-      "jcFlowConfirm": "中性"
-    },
-    {
       "id": "2043300",
       "day": "2026-12-05",
       "league": "德国篮球联赛",
@@ -29644,6 +29508,142 @@
       "anchorDisplay": false,
       "heatGate": "洋哥三盘·低热56.5%<59·安全侧(低热安全侧·跟强队)",
       "jcDrift": 1.84,
+      "jcFlowTag": "竞彩走平",
+      "jcFlowConfirm": "中性"
+    },
+    {
+      "id": "2043457",
+      "day": "2026-12-13",
+      "league": "美国职业篮球联盟",
+      "home": "迈阿密热火",
+      "away": "纽约尼克斯",
+      "kickTs": 1797125400,
+      "tier": "优选",
+      "hot": "home",
+      "hotName": "迈阿密热火",
+      "pickSide": "home",
+      "directionRule": "洋哥三盘·低热55.4%<59·安全侧",
+      "markRule": "洋哥三盘·低热55.4%<59·安全侧",
+      "isMarked": true,
+      "heatHigh": false,
+      "lowHeatFollow": true,
+      "triGrade": "A",
+      "triGradeReason": "双独赢真同侧(365+竞彩末帧同队)，未达S",
+      "heatPct": 55.4,
+      "heatFade": false,
+      "heatThr": 59,
+      "heatSrc": "365独赢",
+      "ygSignal": "cool",
+      "ygReason": "低热55.4%<59·安全侧",
+      "ygDrift365": -0.63,
+      "ygBdWater": null,
+      "ygP365Close": 55.38461538461539,
+      "ygSrc365": "D盘eu",
+      "ygN365": 4,
+      "ygNJc": 2,
+      "ygNBd": 0,
+      "ygDevJc365": 1.96,
+      "bookAudit": {
+        "tag": "等效赔率Δ0.02≤0.05·噪音区不解读(p6) / 低热55.4%：安全侧(p20) / 跨源偏差2.0pt·无异常",
+        "trend": "等效赔率Δ0.02≤0.05·噪音区不解读(p6)",
+        "heat": "低热55.4%：安全侧(p20)",
+        "cross": "跨源偏差2.0pt·无异常",
+        "oddsDrift": 0.02,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
+      },
+      "deep": false,
+      "lineSpread": 1.9,
+      "strongP": 55.4,
+      "blendP": 56.2,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "tierBasis": {
+        "baseP": 56.2,
+        "baseAgree": 2,
+        "bdBonus": 0,
+        "bdRole": "无北单让分参考",
+        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
+      },
+      "odds": {
+        "strong": 1.74,
+        "jcMnl": {
+          "home": 1.48,
+          "away": 1.99
+        },
+        "euMnl": {
+          "home": 1.74,
+          "away": 2.16
+        },
+        "bd": null
+      },
+      "line": -3.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "home",
+      "linePickKind": "让分方(追强队)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.65,
+        "away": 1.75
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
+      "lineDirection": "主 迈阿密热火(让分方(追强队))",
+      "capturedAt": "2026-12-12T14:56:40+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 55.4,
+          "hot": "home",
+          "via": "D盘快照"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 57.3,
+          "hot": "home",
+          "via": null
+        }
+      ],
+      "direction": "跟强队(主 迈阿密热火)·热度55.4%·洋哥三盘·低热55.4%<59·安全侧",
+      "advice": null,
+      "deepOddsRisk": false,
+      "strongOdds": 1.74,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢",
+      "hotFlag": true,
+      "heatScore": 1,
+      "overheatFade": {
+        "side": "away",
+        "team": "纽约尼克斯",
+        "text": "过热反向·站客 纽约尼克斯",
+        "sameAsOurs": false,
+        "heatScore": 1,
+        "verdict": "一盘大热主·仅一盘→站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": false,
+      "fundConfirm": false,
+      "anchorDisplay": false,
+      "heatGate": "洋哥三盘·低热55.4%<59·安全侧(低热安全侧·跟强队)",
+      "jcDrift": 1.53,
       "jcFlowTag": "竞彩走平",
       "jcFlowConfirm": "中性"
     },
