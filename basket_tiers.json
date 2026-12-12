@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-12T20:06:21.056Z",
+  "updated": "2026-12-12T21:07:22.455Z",
   "summary": {
     "total": 174,
     "byTier": {
@@ -1653,8 +1653,8 @@
           "frames": {
             "jc": 2,
             "eu": 4,
-            "bd": 50,
-            "t7": 7
+            "bd": 54,
+            "t7": 8
           },
           "raw": {
             "jcLast": {
@@ -1672,15 +1672,15 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-13T03:57:53+08:00",
-              "home": 2.07,
-              "away": 1.92,
+              "iso": "2026-12-13T04:58:35+08:00",
+              "home": 1.98,
+              "away": 2.01,
               "line": -8.5,
-              "strongWater": 2.07,
+              "strongWater": 1.98,
               "eligible": false
             },
             "t7Last": {
-              "iso": "2026-12-13T04:00:01+08:00",
+              "iso": "2026-12-13T04:30:01+08:00",
               "home": 1.28,
               "away": 3.8,
               "strongP": 74.8
@@ -1694,7 +1694,7 @@
           "product": {
             "p365close": 74.80314960629921,
             "drift365": -2.26,
-            "bdWater": 2.07,
+            "bdWater": 1.98,
             "pick": "away",
             "heatFade": true,
             "odds": 3.8,
@@ -1935,7 +1935,7 @@
           "frames": {
             "jc": 3,
             "eu": 4,
-            "bd": 46,
+            "bd": 49,
             "t7": 3
           },
           "raw": {
@@ -1954,7 +1954,7 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-13T03:57:53+08:00",
+              "iso": "2026-12-13T04:58:35+08:00",
               "home": 1.85,
               "away": 2.16,
               "line": 6.5,
@@ -5221,7 +5221,7 @@
           "heatFade": false,
           "signal": "cool",
           "triGrade": "A",
-          "p365": 56.3,
+          "p365": 56.5,
           "src365": "D盘eu",
           "mnlWin": null
         },
@@ -6374,7 +6374,7 @@
       },
       "counts": {
         "withAudit": 156,
-        "noise": 96,
+        "noise": 97,
         "trapRisk": 29,
         "standard": 25,
         "crossBuy": 58
@@ -7407,12 +7407,12 @@
       "ygSignal": "barca",
       "ygReason": "洋哥巴萨信号(强队临场反升赔-2.3pt·热出缺口)",
       "ygDrift365": -2.26,
-      "ygBdWater": 2.07,
+      "ygBdWater": 1.98,
       "ygP365Close": 74.80314960629921,
       "ygSrc365": "D盘eu",
       "ygN365": 4,
       "ygNJc": 2,
-      "ygNBd": 50,
+      "ygNBd": 54,
       "ygDevJc365": 2.28,
       "bookAudit": {
         "tag": "等效赔率Δ0.04≤0.05·噪音区不解读(p6) / 极热74.8%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差2.3pt·无异常",
@@ -7428,14 +7428,14 @@
       "strongP": 74.8,
       "blendP": 75.7,
       "nSrc": 2,
-      "agree": 2,
+      "agree": 3,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
         "baseP": 75.7,
         "baseAgree": 2,
         "bdBonus": 0,
-        "bdRole": "反侧不扣分(不计假分歧)",
+        "bdRole": "同向加分",
         "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
       },
       "odds": {
@@ -7449,8 +7449,8 @@
           "away": 3.8
         },
         "bd": {
-          "home": 2.07,
-          "away": 1.92,
+          "home": 1.98,
+          "away": 2.01,
           "line": "-8.5"
         }
       },
@@ -7497,8 +7497,8 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 48.1,
-          "hot": "away",
+          "homeP": 50.4,
+          "hot": "home",
           "via": null
         }
       ],
@@ -11558,7 +11558,7 @@
       "ygSrc365": "D盘eu",
       "ygN365": 4,
       "ygNJc": 3,
-      "ygNBd": 46,
+      "ygNBd": 49,
       "ygDevJc365": 1.78,
       "bookAudit": {
         "tag": "等效赔率Δ-0.02≤0.05·噪音区不解读(p6) / 高热66.6%：资金超覆盖疑点(p20) / 跨源偏差1.8pt·无异常",
@@ -22808,64 +22808,64 @@
       "hot": "home",
       "hotName": "费城76人",
       "pickSide": "home",
-      "directionRule": "洋哥三盘·低热56.3%<59·安全侧",
-      "markRule": "洋哥三盘·低热56.3%<59·安全侧",
+      "directionRule": "洋哥三盘·低热56.5%<59·安全侧",
+      "markRule": "洋哥三盘·低热56.5%<59·安全侧",
       "isMarked": true,
       "heatHigh": false,
       "lowHeatFollow": true,
       "triGrade": "A",
       "triGradeReason": "双独赢真同侧(365+竞彩末帧同队)，未达S",
-      "heatPct": 56.3,
+      "heatPct": 56.5,
       "heatFade": false,
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "cool",
-      "ygReason": "低热56.3%<59·安全侧",
-      "ygDrift365": -1.75,
-      "ygBdWater": 1.87,
-      "ygP365Close": 56.26598465473145,
+      "ygReason": "低热56.5%<59·安全侧",
+      "ygDrift365": -1.49,
+      "ygBdWater": 1.86,
+      "ygP365Close": 56.52173913043478,
       "ygSrc365": "D盘eu",
-      "ygN365": 11,
+      "ygN365": 12,
       "ygNJc": 5,
-      "ygNBd": 48,
-      "ygDevJc365": 7.49,
+      "ygNBd": 49,
+      "ygDevJc365": 7.24,
       "bookAudit": {
-        "tag": "临盘近初盘·沿初盘思路(p7) / 低热56.3%：安全侧(p20) / 竞彩较365超买强队+7.5pt(p5)",
-        "trend": "临盘近初盘·沿初盘思路(p7)",
-        "heat": "低热56.3%：安全侧(p20)",
-        "cross": "竞彩较365超买强队+7.5pt(p5)",
-        "oddsDrift": 0.054,
+        "tag": "等效赔率Δ0.05≤0.05·噪音区不解读(p6) / 低热56.5%：安全侧(p20) / 竞彩较365超买强队+7.2pt(p5)",
+        "trend": "等效赔率Δ0.05≤0.05·噪音区不解读(p6)",
+        "heat": "低热56.5%：安全侧(p20)",
+        "cross": "竞彩较365超买强队+7.2pt(p5)",
+        "oddsDrift": 0.046,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": false,
-      "lineSpread": 7.5,
-      "strongP": 56.3,
-      "blendP": 59.3,
+      "lineSpread": 7.3,
+      "strongP": 56.5,
+      "blendP": 59.4,
       "nSrc": 2,
       "agree": 3,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
-        "baseP": 59.3,
+        "baseP": 59.4,
         "baseAgree": 2,
         "bdBonus": 0,
         "bdRole": "同向加分",
         "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
       },
       "odds": {
-        "strong": 1.71,
+        "strong": 1.7,
         "jcMnl": {
           "home": 1.33,
           "away": 2.34
         },
         "euMnl": {
-          "home": 1.71,
-          "away": 2.2
+          "home": 1.7,
+          "away": 2.21
         },
         "bd": {
-          "home": 1.87,
-          "away": 2.13,
+          "home": 1.86,
+          "away": 2.15,
           "line": "-3.5"
         }
       },
@@ -22887,7 +22887,7 @@
       "lineStructuralSide": "away",
       "lineRiskTag": "让分方·历史ROI-39.5%(95场·高风险)",
       "lineDirection": "主 费城76人(让分方(追强队))",
-      "capturedAt": "2026-12-13T03:27:04+08:00",
+      "capturedAt": "2026-12-13T04:43:26+08:00",
       "locked": true,
       "settledByLine": null,
       "settleNote": null,
@@ -22900,7 +22900,7 @@
       "sources": [
         {
           "src": "365独赢",
-          "homeP": 56.3,
+          "homeP": 56.5,
           "hot": "home",
           "via": "D盘快照"
         },
@@ -22912,15 +22912,15 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 53.2,
+          "homeP": 53.6,
           "hot": "home",
           "via": null
         }
       ],
-      "direction": "跟强队(主 费城76人)·热度56.3%·洋哥三盘·低热56.3%<59·安全侧",
+      "direction": "跟强队(主 费城76人)·热度56.5%·洋哥三盘·低热56.5%<59·安全侧",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
-      "strongOdds": 1.71,
+      "strongOdds": 1.7,
       "anchorHighRisk": false,
       "isAnchor": false,
       "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
@@ -22938,7 +22938,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·低热56.3%<59·安全侧(低热安全侧·跟强队)",
+      "heatGate": "洋哥三盘·低热56.5%<59·安全侧(低热安全侧·跟强队)",
       "jcDrift": 3.2,
       "jcFlowTag": "竞彩升温",
       "jcFlowConfirm": "确认"
@@ -25893,12 +25893,12 @@
       "ygSignal": "cool",
       "ygReason": "低热57.0%<59·安全侧",
       "ygDrift365": -0.11,
-      "ygBdWater": 2.08,
+      "ygBdWater": 2.04,
       "ygP365Close": 57.03324808184143,
       "ygSrc365": "t7bb",
       "ygN365": 9,
       "ygNJc": 2,
-      "ygNBd": 50,
+      "ygNBd": 52,
       "ygDevJc365": -2.35,
       "bookAudit": {
         "tag": "等效赔率Δ0.00≤0.05·噪音区不解读(p6) / 低热57.0%：安全侧(p20) / 跨源偏差-2.4pt·无异常",
@@ -25935,8 +25935,8 @@
           "away": 2.24
         },
         "bd": {
-          "home": 2.08,
-          "away": 1.92,
+          "home": 2.04,
+          "away": 1.95,
           "line": "-3.5"
         }
       },
@@ -25983,7 +25983,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 48,
+          "homeP": 48.9,
           "hot": "away",
           "via": null
         }
