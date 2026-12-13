@@ -1,0 +1,263 @@
+{
+  "version": "combo_hitrate_v1_20261213",
+  "generated": "2026-12-13T02:06:17.389Z",
+  "source": {
+    "tiers": "CVM /opt/football/cloud_app/basket_tiers.json (2026-12-13 09:13)",
+    "result": "CVM /opt/football/cloud_app/basket_result.json (2026-12-13 10:00)",
+    "recvDir": "D盘逐帧自建 clean_features.recvClose（不用引擎 lineReceiver：t7bb/hdc 符号未归一）",
+    "odds": "竞彩SP lineOdds（>1.01 才进 ROI 分母）"
+  },
+  "note": "全量D盘逐场、只用权威verified赛果；六组合=S/A各三档。受让=镜像的组合无独立方向增益；唯一受让≠镜像的是A+优选。纯展示复盘，不进方向/阈值/账本/结算/ROI主账/S级判定，观察档非投注建议。命中率约50%是站对面高赔率结构，看ROI不看命中率。",
+  "coverage": {
+    "tiers": 174,
+    "withMnlResult": 132,
+    "withHdcResult": 134
+  },
+  "rows": [
+    {
+      "grade": "S",
+      "tier": "强推",
+      "games": 18,
+      "mnl": {
+        "n": 17,
+        "hit": 7,
+        "rate": 41.2,
+        "roiN": 17,
+        "roi": 76.6
+      },
+      "recv": {
+        "n": 17,
+        "hit": 11,
+        "rate": 64.7,
+        "roiN": 8,
+        "roi": 6.2
+      },
+      "mirror": {
+        "n": 17,
+        "hit": 11,
+        "rate": 64.7,
+        "roiN": 8,
+        "roi": 6.2
+      },
+      "recvVsMnl": 23.5,
+      "recvVsMirror": 0,
+      "diffGames": 0
+    },
+    {
+      "grade": "S",
+      "tier": "精选",
+      "games": 8,
+      "mnl": {
+        "n": 8,
+        "hit": 4,
+        "rate": 50,
+        "roiN": 8,
+        "roi": 27.4
+      },
+      "recv": {
+        "n": 8,
+        "hit": 5,
+        "rate": 62.5,
+        "roiN": 3,
+        "roi": 10
+      },
+      "mirror": {
+        "n": 8,
+        "hit": 5,
+        "rate": 62.5,
+        "roiN": 3,
+        "roi": 10
+      },
+      "recvVsMnl": 12.5,
+      "recvVsMirror": 0,
+      "diffGames": 0
+    },
+    {
+      "grade": "S",
+      "tier": "优选",
+      "games": 3,
+      "mnl": {
+        "n": 1,
+        "hit": 1,
+        "rate": 100,
+        "roiN": 1,
+        "roi": 151
+      },
+      "recv": {
+        "n": 1,
+        "hit": 1,
+        "rate": 100,
+        "roiN": 0,
+        "roi": null
+      },
+      "mirror": {
+        "n": 1,
+        "hit": 1,
+        "rate": 100,
+        "roiN": 0,
+        "roi": null
+      },
+      "recvVsMnl": 0,
+      "recvVsMirror": 0,
+      "diffGames": 0
+    },
+    {
+      "grade": "A",
+      "tier": "强推",
+      "games": 35,
+      "mnl": {
+        "n": 29,
+        "hit": 12,
+        "rate": 41.4,
+        "roiN": 29,
+        "roi": 67.2
+      },
+      "recv": {
+        "n": 29,
+        "hit": 18,
+        "rate": 62.1,
+        "roiN": 19,
+        "roi": 8.5
+      },
+      "mirror": {
+        "n": 29,
+        "hit": 18,
+        "rate": 62.1,
+        "roiN": 19,
+        "roi": 8.5
+      },
+      "recvVsMnl": 20.7,
+      "recvVsMirror": 0,
+      "diffGames": 0
+    },
+    {
+      "grade": "A",
+      "tier": "精选",
+      "games": 8,
+      "mnl": {
+        "n": 6,
+        "hit": 2,
+        "rate": 33.3,
+        "roiN": 6,
+        "roi": -19.7
+      },
+      "recv": {
+        "n": 6,
+        "hit": 4,
+        "rate": 66.7,
+        "roiN": 4,
+        "roi": 28.7
+      },
+      "mirror": {
+        "n": 6,
+        "hit": 4,
+        "rate": 66.7,
+        "roiN": 4,
+        "roi": 28.7
+      },
+      "recvVsMnl": 33.4,
+      "recvVsMirror": 0,
+      "diffGames": 0
+    },
+    {
+      "grade": "A",
+      "tier": "优选",
+      "games": 35,
+      "mnl": {
+        "n": 32,
+        "hit": 21,
+        "rate": 65.6,
+        "roiN": 32,
+        "roi": 27.2
+      },
+      "recv": {
+        "n": 32,
+        "hit": 19,
+        "rate": 59.4,
+        "roiN": 13,
+        "roi": -7.3
+      },
+      "mirror": {
+        "n": 32,
+        "hit": 17,
+        "rate": 53.1,
+        "roiN": 13,
+        "roi": -8.1
+      },
+      "recvVsMnl": -6.2,
+      "recvVsMirror": 6.3,
+      "diffGames": 12
+    }
+  ],
+  "byGrade": {
+    "S": {
+      "mnl": {
+        "n": 26,
+        "hit": 12,
+        "rate": 46.2,
+        "roiN": 26,
+        "roi": 64.3
+      },
+      "recv": {
+        "n": 26,
+        "hit": 17,
+        "rate": 65.4,
+        "roiN": 11,
+        "roi": 7.3
+      },
+      "mirror": {
+        "n": 26,
+        "hit": 17,
+        "rate": 65.4,
+        "roiN": 11,
+        "roi": 7.3
+      }
+    },
+    "A": {
+      "mnl": {
+        "n": 67,
+        "hit": 35,
+        "rate": 52.2,
+        "roiN": 67,
+        "roi": 40.3
+      },
+      "recv": {
+        "n": 67,
+        "hit": 41,
+        "rate": 61.2,
+        "roiN": 36,
+        "roi": 5
+      },
+      "mirror": {
+        "n": 67,
+        "hit": 39,
+        "rate": 58.2,
+        "roiN": 36,
+        "roi": 4.7
+      }
+    },
+    "N": {
+      "mnl": {
+        "n": 18,
+        "hit": 5,
+        "rate": 27.8,
+        "roiN": 18,
+        "roi": 7.4
+      },
+      "recv": {
+        "n": 20,
+        "hit": 10,
+        "rate": 50,
+        "roiN": 11,
+        "roi": -53.6
+      },
+      "mirror": {
+        "n": 20,
+        "hit": 6,
+        "rate": 30,
+        "roiN": 11,
+        "roi": -69.1
+      }
+    }
+  }
+}

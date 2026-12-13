@@ -66,7 +66,7 @@
     unsolved: '「双面模式」定义：全书正文（含 Word 版）仍无作者自述，只能从版式推测（正面理论+反面彩色问答/案例），诚实保留未解',
     boundary: 'Word 版读全只提升"看得清"，不改变"能不能用"：此前 v16 已用 D 盘 115 场逐帧证伪书册定量框架（净热度/临场三阶段/关注度分层全部显著劣于 v13 基线），书册只做定性解释。v5.2 已对 4 张关键原图逐张复核（胜率72.9%/标准盘37.5%/仓位1/10~1/12/变盘220.5→218.5，硬数字全对），四轮自检累计更正 4 处档案错误（p115实为四原则、旧PDF缺第5部分、第8~10章归属第3部分+"九项打分"实为22项指标+五维雷达+六条打分、标准盘37.5%属第7章非第9章）——文字层已通但不敢称完全弄通。本区块为纯展示层——S 级判定条件/阈值/方向/账本/结算/ROI/锁档/历史 S 回放全部零改动，不构成投注建议。',
   };
-  const state = { data: null, ledger: null, preset: null, overheat: null, tiers: null, recvView: null, day: '', market: 'mnl', keyword: '', selling: false, loading: false, focus: null };
+  const state = { data: null, ledger: null, preset: null, overheat: null, tiers: null, recvView: null, comboStats: null, day: '', market: 'mnl', keyword: '', selling: false, loading: false, focus: null };
   let modal;
   let observer;
   const scriptURL = document.currentScript && document.currentScript.src;
@@ -733,6 +733,41 @@
       '<p style="margin:4px 0;color:#fca5a5">纠错：此前「受让方训练/留出双正」用了 80%按日切分且把 eu 0.9x 贴水配到 jc 盘口方向，造成假低估；产品 lineOdds 实为竞彩SP 1.65~1.75，本面板统一以竞彩SP重算。</p>' +
       '<p class="bh-muted" style="margin-top:4px">' + esc(lst.note || '') + '</p>' +
       '</details>' : '';
+    // ★v41 六组合命中率面板（纯展示）：S/A × 强推/精选/优选，独赢/受让/镜像三口径 + 提升差值。
+    const cs = state.comboStats;
+    const csCell = (o, extra) => {
+      if (!o || !o.n) return '<td>—</td>';
+      const roi = (o.roi == null) ? '—' : (o.roi > 0 ? '+' : '') + o.roi + '%(n' + (o.roiN || 0) + ')';
+      return '<td>' + o.hit + '/' + o.n + '=' + o.rate + '%<br><small style="opacity:.8">ROI ' + roi + '</small>' + (extra || '') + '</td>';
+    };
+    const csPct = v => (v == null) ? '—' : ((v > 0 ? '+' : '') + v + 'pt');
+    const comboPanel = (cs && Array.isArray(cs.rows) && cs.rows.length) ? (() => {
+      const body = cs.rows.map(r => {
+        const gradeBg = r.grade === 'S' ? '#f59e0b' : '#2563eb';
+        const diffFlag = r.diffGames > 0
+          ? '<span style="color:#fbbf24">受让≠镜像 ' + r.diffGames + ' 场</span>'
+          : '<span style="opacity:.7">受让=镜像（无独立方向增益）</span>';
+        return '<tr>' +
+          '<td><span style="display:inline-block;padding:1px 7px;border-radius:9px;color:#fff;font-weight:800;background:' + gradeBg + '">' + esc(r.grade) + '</span> ' + esc(r.tier) + '<br><small style="opacity:.7">' + esc(r.games) + ' 场</small></td>' +
+          csCell(r.mnl) + csCell(r.recv) + csCell(r.mirror) +
+          '<td style="color:' + (r.recvVsMnl > 0 ? '#6ee7b7' : (r.recvVsMnl < 0 ? '#fca5a5' : '#9ca3af')) + ';font-weight:700">' + esc(csPct(r.recvVsMnl)) + '</td>' +
+          '<td style="color:' + (r.recvVsMirror > 0 ? '#6ee7b7' : '#9ca3af') + ';font-weight:700">' + esc(csPct(r.recvVsMirror)) + '<br><small style="font-weight:400">' + diffFlag + '</small></td>' +
+          '</tr>';
+      }).join('');
+      const cv = cs.coverage || {};
+      return '<details class="bh-reference" id="basketComboPanel" data-version="' + esc(cs.version || '') + '"' +
+        ' style="margin:10px 0;padding:10px 12px;border:1px solid rgba(16,185,129,.4);border-radius:10px;background:rgba(16,185,129,.06)">' +
+        '<summary style="font-weight:800;color:#6ee7b7">★★v41 六组合命中率对比（S/A × 强推/精选/优选 · 独赢 / 让分受让 / 让分镜像 · 提升差值）· 展开看逐场口径</summary>' +
+        '<div class="bh-scroll" tabindex="0"><table><thead><tr>' +
+        '<th>级别+档位</th><th>独赢命中率<br><small>主口径</small></th><th>让分受让方<br><small>D盘归一</small></th><th>让分镜像<br><small>linePick</small></th>' +
+        '<th>受让−独赢</th><th>受让−镜像</th>' +
+        '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+        '<p style="margin:6px 0;color:#6ee7b7"><b>读法</b>：受让/镜像命中率天然高于独赢，是<b>盘口结构</b>（让分赔率约1.7、独赢站对面3~10倍），不是同一信号变强——独赢看 ROI、让分看方向命中，两个盘口不能混读。' +
+        '五组「受让=镜像」只是把独赢方向平移到让分盘，<b>没有独立方向增益</b>；唯一受让≠镜像的是 <b>A+优选</b>（受让优于镜像，但 ROI 为负、样本小，仅观察）。</p>' +
+        '<p style="margin:4px 0;color:#fca5a5"><b>诚实边界</b>：全量 D 盘逐场、只用权威 verified 赛果；受让方向取 D 盘归一 <code>recvClose</code>（引擎 lineReceiver 因 t7bb/hdc 符号未归一是错的，不用）；赔率只用竞彩 SP（&gt;1.01 才进 ROI 分母）。S 级判定/方向/阈值/账本/结算/ROI 主账零改动，观察档、<b>不构成投注建议</b>。</p>' +
+        '<p class="bh-muted" style="margin-top:4px">覆盖：分档 ' + esc(cv.tiers || '') + ' 场 · 独赢赛果 ' + esc(cv.withMnlResult || '') + ' · 让分赛果 ' + esc(cv.withHdcResult || '') + ' · 版本 ' + esc(cs.version || '') + ' · 更新 ' + esc(cs.generated || '') + '。' + esc(cs.note || '') + '</p>' +
+        '</details>';
+    })() : '';
     // ★v20 S级算法自检面板：把「算法哪里错了/对的发扬」逐项固化，全部只读展示。
     const auditChecks = Array.isArray(aa.checks) ? aa.checks : [];
     const sAlgoAuditPanel = auditChecks.length ? '<details class="bh-reference" id="basketSAlgoAuditPanel" data-verdict="' + esc(aa.verdict || '') +
@@ -916,6 +951,7 @@
       '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       gradePanel +
       lineStructPanel +
+      comboPanel +
       sGradeFixPanel +
       jcFlowPanel +
       sProbePanel +
@@ -1439,6 +1475,19 @@
       if (d && typeof d === 'object' && Array.isArray(d.rows)) state.recvView = d;
     } catch (_) { /* 受让方视角数据缺失不影响主画面 */ }
   }
+  // ★v41 六组合命中率（纯展示·独立文件 basket_combo_stats.json）：S/A × 强推/精选/优选，
+  //   独赢/受让/镜像三口径 + 提升差值。全量D盘逐场、权威verified赛果、受让=D盘归一recvClose。
+  //   只读展示，不进方向/阈值/账本/结算/ROI主账/S级判定，缺文件不影响主画面。
+  async function loadComboStats(baseURL) {
+    try {
+      const url = new URL('basket_combo_stats.json', baseURL);
+      if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) return;
+      const response = await fetch(url.href, { cache: 'no-store', credentials: 'same-origin', mode: 'same-origin', redirect: 'error' });
+      if (!response.ok) return;
+      const d = await response.json();
+      if (d && typeof d === 'object' && Array.isArray(d.rows)) state.comboStats = d;
+    } catch (_) { /* 六组合数据缺失不影响主画面 */ }
+  }
   // ★v4 前瞻账本：两套方向（我方跟强队 vs 外部过热反向）按真实赔率滚动结算
   async function loadOverheatWatch(baseURL) {
     try {
@@ -1473,6 +1522,7 @@
       await loadOverheat(scriptURL || window.location.href);
       await loadTiers(scriptURL || window.location.href);
       await loadRecvView(scriptURL || window.location.href);
+      await loadComboStats(scriptURL || window.location.href);
       await loadOverheatWatch(scriptURL || window.location.href);
       try { render(); } catch (error) { state.data = previous; if (previous) render(); throw error; }
       notice.className = 'bh-notice';
