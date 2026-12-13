@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-13T20:06:24.329Z",
+  "updated": "2026-12-13T21:06:26.594Z",
   "summary": {
     "total": 184,
     "byTier": {
@@ -3365,8 +3365,8 @@
           "frames": {
             "jc": 3,
             "eu": 14,
-            "bd": 54,
-            "t7": 4
+            "bd": 55,
+            "t7": 5
           },
           "raw": {
             "jcLast": {
@@ -3384,18 +3384,18 @@
               "eligible": false
             },
             "bdLast": {
-              "iso": "2026-12-14T04:02:34+08:00",
-              "home": 1.97,
-              "away": 2.02,
+              "iso": "2026-12-14T04:17:41+08:00",
+              "home": 1.98,
+              "away": 2.01,
               "line": -4.5,
-              "strongWater": 1.97,
+              "strongWater": 1.98,
               "eligible": false
             },
             "t7Last": {
-              "iso": "2026-12-14T03:10:01+08:00",
-              "home": 1.6,
-              "away": 2.42,
-              "strongP": 60.2
+              "iso": "2026-12-14T04:25:01+08:00",
+              "home": 1.61,
+              "away": 2.39,
+              "strongP": 59.75
             },
             "pOpen": 62.01,
             "pClose": 59.75,
@@ -3406,7 +3406,7 @@
           "product": {
             "p365close": 59.75,
             "drift365": -2.26,
-            "bdWater": 1.97,
+            "bdWater": 1.98,
             "pick": "away",
             "heatFade": true,
             "odds": 2.39,
@@ -24702,12 +24702,12 @@
       "ygSignal": "barca",
       "ygReason": "洋哥巴萨信号(强队临场反升赔-2.3pt·热出缺口)",
       "ygDrift365": -2.26,
-      "ygBdWater": 1.97,
+      "ygBdWater": 1.98,
       "ygP365Close": 59.75,
       "ygSrc365": "D盘eu",
       "ygN365": 14,
       "ygNJc": 3,
-      "ygNBd": 54,
+      "ygNBd": 55,
       "ygDevJc365": -0.89,
       "bookAudit": {
         "tag": "等效赔率升0.06/强方概率跌-2.3pt·降盘升水诱盘风险(p108) / 高热59.8%：资金超覆盖疑点(p20) / 跨源偏差-0.9pt·无异常",
@@ -24744,8 +24744,8 @@
           "away": 2.39
         },
         "bd": {
-          "home": 1.97,
-          "away": 2.02,
+          "home": 1.98,
+          "away": 2.01,
           "line": "-4.5"
         }
       },
@@ -24792,7 +24792,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 50.6,
+          "homeP": 50.4,
           "hot": "home",
           "via": null
         }
