@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-15T17:06:56.055Z",
+  "updated": "2026-12-15T18:06:32.015Z",
   "summary": {
     "total": 195,
     "byTier": {
@@ -4900,7 +4900,7 @@
           "heatFade": true,
           "signal": "hot",
           "triGrade": "A",
-          "p365": 81,
+          "p365": 82,
           "src365": "D盘eu",
           "mnlWin": null
         },
@@ -16301,60 +16301,60 @@
       "hot": "home",
       "hotName": "博洛尼亚",
       "pickSide": "away",
-      "directionRule": "洋哥三盘·高热81.0%≥59·大热必死",
-      "markRule": "洋哥三盘·高热81.0%≥59·大热必死",
+      "directionRule": "洋哥三盘·高热82.0%≥59·大热必死",
+      "markRule": "洋哥三盘·高热82.0%≥59·大热必死",
       "isMarked": false,
       "heatHigh": true,
       "lowHeatFollow": false,
       "triGrade": "A",
       "triGradeReason": "双独赢真同侧(365+竞彩末帧同队)，未达S",
-      "heatPct": 81,
+      "heatPct": 82,
       "heatFade": true,
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "hot",
-      "ygReason": "高热81.0%≥59·大热必死",
-      "ygDrift365": 7.97,
+      "ygReason": "高热82.0%≥59·大热必死",
+      "ygDrift365": 8.96,
       "ygBdWater": null,
-      "ygP365Close": 81.03727714748786,
+      "ygP365Close": 82.03125,
       "ygSrc365": "D盘eu",
-      "ygN365": 2,
+      "ygN365": 3,
       "ygNJc": 5,
       "ygNBd": 0,
-      "ygDevJc365": -0.3,
+      "ygDevJc365": -1.3,
       "bookAudit": {
-        "tag": "等效赔率降-0.14/强方概率升8.0pt·标准变化(p76) / 极热81.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-0.3pt·无异常",
-        "trend": "等效赔率降-0.14/强方概率升8.0pt·标准变化(p76)",
-        "heat": "极热81.0%：须核战意/首发，防真强队与诱盘混淆(p84)",
-        "cross": "跨源偏差-0.3pt·无异常",
-        "oddsDrift": -0.135,
+        "tag": "等效赔率降-0.15/强方概率升9.0pt·标准变化(p76) / 极热82.0%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-1.3pt·无异常",
+        "trend": "等效赔率降-0.15/强方概率升9.0pt·标准变化(p76)",
+        "heat": "极热82.0%：须核战意/首发，防真强队与诱盘混淆(p84)",
+        "cross": "跨源偏差-1.3pt·无异常",
+        "oddsDrift": -0.15,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": true,
-      "lineSpread": 0.3,
-      "strongP": 81,
-      "blendP": 80.9,
+      "lineSpread": 1.3,
+      "strongP": 82,
+      "blendP": 81.5,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
-        "baseP": 80.9,
+        "baseP": 81.5,
         "baseAgree": 2,
         "bdBonus": 0,
         "bdRole": "无北单让分参考",
         "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
       },
       "odds": {
-        "strong": 1.17,
+        "strong": 1.15,
         "jcMnl": {
           "home": 1.05,
           "away": 4.4
         },
         "euMnl": {
-          "home": 1.17,
-          "away": 5
+          "home": 1.15,
+          "away": 5.25
         },
         "bd": null
       },
@@ -16376,7 +16376,7 @@
       "lineStructuralSide": "away",
       "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
       "lineDirection": "客 阿斯维尔(受让方(站让分线对面))",
-      "capturedAt": "2026-12-15T20:55:12+08:00",
+      "capturedAt": "2026-12-16T01:14:30+08:00",
       "locked": true,
       "settledByLine": null,
       "settleNote": null,
@@ -16389,7 +16389,7 @@
       "sources": [
         {
           "src": "365独赢",
-          "homeP": 81,
+          "homeP": 82,
           "hot": "home",
           "via": "D盘快照"
         },
@@ -16400,10 +16400,10 @@
           "via": null
         }
       ],
-      "direction": "站热队对面(客 阿斯维尔)·热度81%·洋哥三盘·高热81.0%≥59·大热必死",
+      "direction": "站热队对面(客 阿斯维尔)·热度82%·洋哥三盘·高热82.0%≥59·大热必死",
       "advice": null,
       "deepOddsRisk": false,
-      "strongOdds": 1.17,
+      "strongOdds": 1.15,
       "anchorHighRisk": false,
       "isAnchor": false,
       "plateLabel": "竞彩独赢+365独赢",
@@ -16421,7 +16421,7 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热81.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "heatGate": "洋哥三盘·高热82.0%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
       "jcDrift": 5.68,
       "jcFlowTag": "竞彩升温",
       "jcFlowConfirm": "分歧"
@@ -22721,7 +22721,7 @@
       "ygBdWater": null,
       "ygP365Close": 63.19612590799031,
       "ygSrc365": "t7bb",
-      "ygN365": 2,
+      "ygN365": 3,
       "ygNJc": 3,
       "ygNBd": 0,
       "ygDevJc365": -5.85,
