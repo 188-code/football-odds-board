@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-15T11:10:27.659Z",
+  "updated": "2026-12-15T12:06:22.795Z",
   "summary": {
     "total": 196,
     "byTier": {
@@ -5050,13 +5050,13 @@
         {
           "id": "2043505",
           "day": "2026-12-16",
-          "jcDrift": 2.03,
+          "jcDrift": 2.75,
           "tag": "竞彩升温",
           "confirm": "分歧",
           "heatFade": true,
           "signal": "hot",
           "triGrade": "N",
-          "p365": 77.1,
+          "p365": 77.8,
           "src365": "jcOnly",
           "mnlWin": null
         },
@@ -6166,19 +6166,6 @@
           "mnlWin": null
         },
         {
-          "id": "2043503",
-          "day": "2026-12-16",
-          "jcDrift": -3.14,
-          "tag": "竞彩降温",
-          "confirm": "确认",
-          "heatFade": true,
-          "signal": "barca",
-          "triGrade": "N",
-          "p365": 56.2,
-          "src365": "jcOnly",
-          "mnlWin": null
-        },
-        {
           "id": "2043476",
           "day": "2026-12-15",
           "jcDrift": 5.89,
@@ -6268,6 +6255,19 @@
           "p365": 56.3,
           "src365": "D盘eu",
           "mnlWin": "hit"
+        },
+        {
+          "id": "2043503",
+          "day": "2026-12-16",
+          "jcDrift": -4.99,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "N",
+          "p365": 54.4,
+          "src365": "jcOnly",
+          "mnlWin": null
         },
         {
           "id": "2043085",
@@ -17979,8 +17979,8 @@
       "hot": "home",
       "hotName": "博洛尼亚",
       "pickSide": "away",
-      "directionRule": "洋哥三盘·高热77.1%≥59·大热必死",
-      "markRule": "洋哥三盘·高热77.1%≥59·大热必死",
+      "directionRule": "洋哥三盘·高热77.8%≥59·大热必死",
+      "markRule": "洋哥三盘·高热77.8%≥59·大热必死",
       "isMarked": false,
       "heatHigh": true,
       "lowHeatFollow": false,
@@ -17991,34 +17991,34 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "hot",
-      "ygReason": "高热77.1%≥59·大热必死",
-      "ygDrift365": 2.03,
+      "ygReason": "高热77.8%≥59·大热必死",
+      "ygDrift365": 2.75,
       "ygBdWater": null,
-      "ygP365Close": 77.08333333333334,
+      "ygP365Close": 77.80040733197555,
       "ygSrc365": "jcOnly",
-      "ygN365": 2,
-      "ygNJc": 2,
+      "ygN365": 3,
+      "ygNJc": 3,
       "ygNBd": 0,
       "ygDevJc365": 0,
       "bookAudit": {
-        "tag": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6) / 极热77.1%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
-        "trend": "等效赔率Δ-0.04≤0.05·噪音区不解读(p6)",
-        "heat": "极热77.1%：须核战意/首发，防真强队与诱盘混淆(p84)",
+        "tag": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6) / 极热77.8%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差0.0pt·无异常",
+        "trend": "等效赔率Δ-0.05≤0.05·噪音区不解读(p6)",
+        "heat": "极热77.8%：须核战意/首发，防真强队与诱盘混淆(p84)",
         "cross": "跨源偏差0.0pt·无异常",
-        "oddsDrift": -0.035,
+        "oddsDrift": -0.047,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": true,
-      "lineSpread": 4,
+      "lineSpread": 4.7,
       "strongP": 73.1,
-      "blendP": 74.7,
+      "blendP": 75,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
-        "baseP": 74.7,
+        "baseP": 75,
         "baseAgree": 2,
         "bdBonus": 0,
         "bdRole": "无北单让分参考",
@@ -18027,8 +18027,8 @@
       "odds": {
         "strong": 1.29,
         "jcMnl": {
-          "home": 1.1,
-          "away": 3.7
+          "home": 1.09,
+          "away": 3.82
         },
         "euMnl": {
           "home": 1.29,
@@ -18036,20 +18036,20 @@
         },
         "bd": null
       },
-      "line": -8.5,
+      "line": -9.5,
       "lineSrc": "jc/hdc",
       "linePick": "away",
       "linePickKind": "受让方(站让分线对面)",
       "lineGiver": "home",
       "lineReceiver": "away",
       "lineOdds": {
-        "home": 1.65,
-        "away": 1.75
+        "home": 1.7,
+        "away": 1.7
       },
       "lineOddsSrc": "jc",
       "lineOddsClean": {
-        "home": 1.65,
-        "away": 1.75
+        "home": 1.7,
+        "away": 1.7
       },
       "lineStructuralSide": "away",
       "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
@@ -18073,12 +18073,12 @@
         },
         {
           "src": "竞彩独赢",
-          "homeP": 77.1,
+          "homeP": 77.8,
           "hot": "home",
           "via": null
         }
       ],
-      "direction": "站热队对面(客 阿斯维尔)·热度73.1%·洋哥三盘·高热77.1%≥59·大热必死",
+      "direction": "站热队对面(客 阿斯维尔)·热度73.1%·洋哥三盘·高热77.8%≥59·大热必死",
       "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.29,
@@ -18099,8 +18099,8 @@
       "resonant": false,
       "fundConfirm": false,
       "anchorDisplay": true,
-      "heatGate": "洋哥三盘·高热77.1%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
-      "jcDrift": 2.03,
+      "heatGate": "洋哥三盘·高热77.8%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": 2.75,
       "jcFlowTag": "竞彩升温",
       "jcFlowConfirm": "分歧"
     },
@@ -28878,142 +28878,6 @@
       "jcFlowConfirm": null
     },
     {
-      "id": "2043503",
-      "day": "2026-12-16",
-      "league": "欧洲篮球联赛",
-      "home": "伊斯坦布尔埃菲斯",
-      "away": "贝尔格莱德游击",
-      "kickTs": 1797354900,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "伊斯坦布尔埃菲斯",
-      "pickSide": "away",
-      "directionRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.1pt·热出缺口)",
-      "markRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.1pt·热出缺口)",
-      "isMarked": true,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "triGrade": "N",
-      "triGradeReason": "无真365独赢源·只观察",
-      "heatPct": 56.8,
-      "heatFade": true,
-      "heatThr": 59,
-      "heatSrc": "365独赢",
-      "ygSignal": "barca",
-      "ygReason": "洋哥巴萨信号(强队临场反升赔-3.1pt·热出缺口)",
-      "ygDrift365": -3.14,
-      "ygBdWater": null,
-      "ygP365Close": 56.231884057971,
-      "ygSrc365": "jcOnly",
-      "ygN365": 3,
-      "ygNJc": 3,
-      "ygNBd": 0,
-      "ygDevJc365": 0,
-      "bookAudit": {
-        "tag": "等效赔率升0.09/强方概率跌-3.1pt·降盘升水诱盘风险(p108) / 低热56.2%：安全侧(p20) / 跨源偏差0.0pt·无异常",
-        "trend": "等效赔率升0.09/强方概率跌-3.1pt·降盘升水诱盘风险(p108)",
-        "heat": "低热56.2%：安全侧(p20)",
-        "cross": "跨源偏差0.0pt·无异常",
-        "oddsDrift": 0.094,
-        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
-        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
-      },
-      "deep": false,
-      "lineSpread": 0.6,
-      "strongP": 56.8,
-      "blendP": 56.6,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "tierBasis": {
-        "baseP": 56.6,
-        "baseAgree": 2,
-        "bdBonus": 0,
-        "bdRole": "无北单让分参考",
-        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
-      },
-      "odds": {
-        "strong": 1.67,
-        "jcMnl": {
-          "home": 1.51,
-          "away": 1.94
-        },
-        "euMnl": {
-          "home": 1.67,
-          "away": 2.2
-        },
-        "bd": null
-      },
-      "line": -3.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "away",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.75,
-        "away": 1.65
-      },
-      "lineOddsSrc": "jc",
-      "lineOddsClean": {
-        "home": 1.75,
-        "away": 1.65
-      },
-      "lineStructuralSide": "away",
-      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
-      "lineDirection": "客 贝尔格莱德游击(受让方(站让分线对面))",
-      "capturedAt": "2026-12-15T19:00:01+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 56.8,
-          "hot": "home",
-          "via": "CVM t7bb备源"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 56.2,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(客 贝尔格莱德游击)·热度56.8%·洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.1pt·热出缺口)",
-      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
-      "deepOddsRisk": false,
-      "strongOdds": 1.67,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢",
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "贝尔格莱德游击",
-        "text": "过热反向·站客 贝尔格莱德游击",
-        "sameAsOurs": true,
-        "heatScore": 2,
-        "verdict": "两端合流(竞彩+365)·站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": true,
-      "anchorDisplay": false,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.1pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
-      "jcDrift": -3.14,
-      "jcFlowTag": "竞彩降温",
-      "jcFlowConfirm": "确认"
-    },
-    {
       "id": "2043476",
       "day": "2026-12-15",
       "league": "美国职业篮球联盟",
@@ -29947,6 +29811,142 @@
       "jcDrift": null,
       "jcFlowTag": "无竞彩趋势",
       "jcFlowConfirm": null
+    },
+    {
+      "id": "2043503",
+      "day": "2026-12-16",
+      "league": "欧洲篮球联赛",
+      "home": "伊斯坦布尔埃菲斯",
+      "away": "贝尔格莱德游击",
+      "kickTs": 1797354900,
+      "tier": "优选",
+      "hot": "home",
+      "hotName": "伊斯坦布尔埃菲斯",
+      "pickSide": "away",
+      "directionRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-5.0pt·热出缺口)",
+      "markRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-5.0pt·热出缺口)",
+      "isMarked": true,
+      "heatHigh": true,
+      "lowHeatFollow": false,
+      "triGrade": "N",
+      "triGradeReason": "无真365独赢源·只观察",
+      "heatPct": 56.8,
+      "heatFade": true,
+      "heatThr": 59,
+      "heatSrc": "365独赢",
+      "ygSignal": "barca",
+      "ygReason": "洋哥巴萨信号(强队临场反升赔-5.0pt·热出缺口)",
+      "ygDrift365": -4.99,
+      "ygBdWater": null,
+      "ygP365Close": 54.385964912280706,
+      "ygSrc365": "jcOnly",
+      "ygN365": 4,
+      "ygNJc": 4,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
+      "bookAudit": {
+        "tag": "等效赔率升0.15/强方概率跌-5.0pt·降盘升水诱盘风险(p108) / 低热54.4%：安全侧(p20) / 跨源偏差0.0pt·无异常",
+        "trend": "等效赔率升0.15/强方概率跌-5.0pt·降盘升水诱盘风险(p108)",
+        "heat": "低热54.4%：安全侧(p20)",
+        "cross": "跨源偏差0.0pt·无异常",
+        "oddsDrift": 0.154,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
+      },
+      "deep": false,
+      "lineSpread": 2.4,
+      "strongP": 56.8,
+      "blendP": 55.9,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "tierBasis": {
+        "baseP": 55.9,
+        "baseAgree": 2,
+        "bdBonus": 0,
+        "bdRole": "无北单让分参考",
+        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
+      },
+      "odds": {
+        "strong": 1.67,
+        "jcMnl": {
+          "home": 1.56,
+          "away": 1.86
+        },
+        "euMnl": {
+          "home": 1.67,
+          "away": 2.2
+        },
+        "bd": null
+      },
+      "line": -3.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
+      "lineDirection": "客 贝尔格莱德游击(受让方(站让分线对面))",
+      "capturedAt": "2026-12-15T19:00:01+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 56.8,
+          "hot": "home",
+          "via": "CVM t7bb备源"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 54.4,
+          "hot": "home",
+          "via": null
+        }
+      ],
+      "direction": "站热队对面(客 贝尔格莱德游击)·热度56.8%·洋哥三盘·洋哥巴萨信号(强队临场反升赔-5.0pt·热出缺口)",
+      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
+      "deepOddsRisk": false,
+      "strongOdds": 1.67,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢",
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "贝尔格莱德游击",
+        "text": "过热反向·站客 贝尔格莱德游击",
+        "sameAsOurs": true,
+        "heatScore": 2,
+        "verdict": "两端合流(竞彩+365)·站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-5.0pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -4.99,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
     },
     {
       "id": "2043085",
