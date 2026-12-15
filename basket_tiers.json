@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-15T18:06:32.015Z",
+  "updated": "2026-12-15T19:06:37.288Z",
   "summary": {
     "total": 195,
     "byTier": {
@@ -5550,7 +5550,7 @@
           "heatFade": true,
           "signal": "hot",
           "triGrade": "A",
-          "p365": 63.2,
+          "p365": 66.6,
           "src365": "t7bb",
           "mnlWin": null
         },
@@ -7041,9 +7041,9 @@
       },
       "counts": {
         "withAudit": 170,
-        "noise": 100,
+        "noise": 99,
         "trapRisk": 37,
-        "standard": 27,
+        "standard": 28,
         "crossBuy": 64
       },
       "conflicts": [
@@ -22704,8 +22704,8 @@
       "hot": "away",
       "hotName": "圣安东尼奥马刺",
       "pickSide": "home",
-      "directionRule": "洋哥三盘·高热63.2%≥59·大热必死",
-      "markRule": "洋哥三盘·高热63.2%≥59·大热必死",
+      "directionRule": "洋哥三盘·高热66.6%≥59·大热必死",
+      "markRule": "洋哥三盘·高热66.6%≥59·大热必死",
       "isMarked": true,
       "heatHigh": true,
       "lowHeatFollow": false,
@@ -22716,21 +22716,21 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "hot",
-      "ygReason": "高热63.2%≥59·大热必死",
-      "ygDrift365": 0.33,
+      "ygReason": "高热66.6%≥59·大热必死",
+      "ygDrift365": 3.72,
       "ygBdWater": null,
-      "ygP365Close": 63.19612590799031,
+      "ygP365Close": 66.58878504672897,
       "ygSrc365": "t7bb",
-      "ygN365": 3,
+      "ygN365": 4,
       "ygNJc": 3,
       "ygNBd": 0,
-      "ygDevJc365": -5.85,
+      "ygDevJc365": -9.24,
       "bookAudit": {
-        "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 高热63.2%：资金超覆盖疑点(p20) / 365较竞彩超买强队+5.8pt(p5)",
-        "trend": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6)",
-        "heat": "高热63.2%：资金超覆盖疑点(p20)",
-        "cross": "365较竞彩超买强队+5.8pt(p5)",
-        "oddsDrift": -0.008,
+        "tag": "等效赔率降-0.09/强方概率升3.7pt·标准变化(p76) / 高热66.6%：资金超覆盖疑点(p20) / 365较竞彩超买强队+9.2pt(p5)",
+        "trend": "等效赔率降-0.09/强方概率升3.7pt·标准变化(p76)",
+        "heat": "高热66.6%：资金超覆盖疑点(p20)",
+        "cross": "365较竞彩超买强队+9.2pt(p5)",
+        "oddsDrift": -0.089,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
@@ -22803,7 +22803,7 @@
           "via": null
         }
       ],
-      "direction": "站热队对面(主 克利夫兰骑士)·热度62.9%·洋哥三盘·高热63.2%≥59·大热必死",
+      "direction": "站热队对面(主 克利夫兰骑士)·热度62.9%·洋哥三盘·高热66.6%≥59·大热必死",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
       "strongOdds": 1.53,
@@ -22824,7 +22824,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热63.2%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "heatGate": "洋哥三盘·高热66.6%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
       "jcDrift": -3.21,
       "jcFlowTag": "竞彩降温",
       "jcFlowConfirm": "确认"
