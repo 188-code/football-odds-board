@@ -1390,6 +1390,17 @@
     modal.querySelector('#basketHeatDirTable').innerHTML = dirLedgerTableHTML();
     const presetSlot = modal.querySelector('#basketHeatPresetSlot');
     if (presetSlot) presetSlot.innerHTML = presetHTML();
+    // ★2026-12-15 顶部快捷日期条：把原本只在最下方账本/过热的日期胶囊挪到筛选栏下方，
+    // 打开即可一键切历史日期看精选/强推，不用再拉到最下方。纯展示：复用 quickDayBar + 全局 state.day，
+    // 与下拉/主列表/账本/过热四处联动，不触碰任何判定、账本、方向、阈值、ROI、锁档、回放。
+    const topDayBar = modal.querySelector('#basketHeatTopDayBar');
+    if (topDayBar) {
+      const dayPool = rows.map(r => r.day)
+        .concat(Object.values(object(object(state.ledger).items)).map(e => text(object(e).day)))
+        .concat(list(object(state.tiers).items).map(x => text(object(x).day)))
+        .concat(list(object(state.overheat).items).map(x => text(object(x).day)));
+      topDayBar.innerHTML = quickDayBar(dayPool);
+    }
     const tierSlot = modal.querySelector('#basketHeatTierSlot');
     if (tierSlot) tierSlot.innerHTML = tierHTML();
     const overheatSlot = modal.querySelector('#basketHeatOverheatSlot');
@@ -1630,6 +1641,7 @@
       '<label>市场 <select id="basketHeatMarket" data-basket-filter="market"><option value="mnl">mnl · 胜负 / 独赢</option><option value="hdc">hdc · 让分胜负</option><option value="hilo">hilo · 大小分</option></select></label>' +
       '<label>关键词 <input type="search" id="basketHeatKeyword" data-basket-filter="keyword" placeholder="队名 / 联赛 / 篮球 ID"></label>' +
       '<label><input type="checkbox" id="basketHeatSelling" data-basket-filter="selling">只看所选玩法赛前在售（排除旧行）</label></div>' +
+      '<div id="basketHeatTopDayBar"></div>' +
       '<div id="basketHeatTierSlot"></div>' +
       '<div id="basketHeatSummary" class="bh-summary"><p>总场数 / 结果生成时间：尚未读取，不用 0 代替未知。</p><p>胜率、ROI：尚未建立 / 待前向样本。</p></div>' +
       '<div id="basketHeatSourceStatus" class="bh-statuses"></div>' +
