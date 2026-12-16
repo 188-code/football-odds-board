@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-16T00:16:45.042Z",
+  "updated": "2026-12-16T01:16:44.561Z",
   "summary": {
     "total": 195,
     "byTier": {
@@ -5548,9 +5548,9 @@
           "tag": "竞彩降温",
           "confirm": "确认",
           "heatFade": true,
-          "signal": "hot",
+          "signal": "barca",
           "triGrade": "A",
-          "p365": 62.7,
+          "p365": 59.6,
           "src365": "t7bb",
           "mnlWin": null
         },
@@ -7041,10 +7041,10 @@
       },
       "counts": {
         "withAudit": 170,
-        "noise": 100,
-        "trapRisk": 37,
+        "noise": 99,
+        "trapRisk": 38,
         "standard": 27,
-        "crossBuy": 64
+        "crossBuy": 63
       },
       "conflicts": [
         "X1【与v13-②冲突】p66「80%的赔率变化是正常调整、返奖率没变化或略低于37.5%都正常，不代表庄家态度」+ p6「0.05级变化多为噪音」→ v13把 drift365<-2pt 赔率反升直接当反向信号，未经37.5%返奖率基线去噪，存在把正常调整当信号的可能。方向不动（v13为113场D盘逐帧标定 z=2.56），但此冲突必须显示。",
@@ -22704,8 +22704,8 @@
       "hot": "away",
       "hotName": "圣安东尼奥马刺",
       "pickSide": "home",
-      "directionRule": "洋哥三盘·高热62.7%≥59·大热必死",
-      "markRule": "洋哥三盘·高热62.7%≥59·大热必死",
+      "directionRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.2pt·热出缺口)",
+      "markRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.2pt·热出缺口)",
       "isMarked": true,
       "heatHigh": true,
       "lowHeatFollow": false,
@@ -22715,22 +22715,22 @@
       "heatFade": true,
       "heatThr": 59,
       "heatSrc": "365独赢",
-      "ygSignal": "hot",
-      "ygReason": "高热62.7%≥59·大热必死",
-      "ygDrift365": -0.18,
+      "ygSignal": "barca",
+      "ygReason": "洋哥巴萨信号(强队临场反升赔-3.2pt·热出缺口)",
+      "ygDrift365": -3.21,
       "ygBdWater": null,
-      "ygP365Close": 62.68292682926829,
+      "ygP365Close": 59.64912280701754,
       "ygSrc365": "t7bb",
-      "ygN365": 9,
+      "ygN365": 11,
       "ygNJc": 3,
       "ygNBd": 0,
-      "ygDevJc365": -5.33,
+      "ygDevJc365": -2.3,
       "bookAudit": {
-        "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 高热62.7%：资金超覆盖疑点(p20) / 365较竞彩超买强队+5.3pt(p5)",
-        "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
-        "heat": "高热62.7%：资金超覆盖疑点(p20)",
-        "cross": "365较竞彩超买强队+5.3pt(p5)",
-        "oddsDrift": 0.005,
+        "tag": "等效赔率升0.09/强方概率跌-3.2pt·降盘升水诱盘风险(p108) / 高热59.6%：资金超覆盖疑点(p20) / 跨源偏差-2.3pt·无异常",
+        "trend": "等效赔率升0.09/强方概率跌-3.2pt·降盘升水诱盘风险(p108)",
+        "heat": "高热59.6%：资金超覆盖疑点(p20)",
+        "cross": "跨源偏差-2.3pt·无异常",
+        "oddsDrift": 0.086,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
@@ -22803,7 +22803,7 @@
           "via": null
         }
       ],
-      "direction": "站热队对面(主 克利夫兰骑士)·热度62.9%·洋哥三盘·高热62.7%≥59·大热必死",
+      "direction": "站热队对面(主 克利夫兰骑士)·热度62.9%·洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.2pt·热出缺口)",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
       "strongOdds": 1.53,
@@ -22824,7 +22824,7 @@
       "resonant": true,
       "fundConfirm": true,
       "anchorDisplay": false,
-      "heatGate": "洋哥三盘·高热62.7%≥59·大热必死(v13标定:全+40.6%/留+43%/z2.56)",
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.2pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
       "jcDrift": -3.21,
       "jcFlowTag": "竞彩降温",
       "jcFlowConfirm": "确认"
