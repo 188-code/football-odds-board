@@ -1032,7 +1032,14 @@ def _update_overheat_history(bk, here):
     for _tid in list(hist.keys()):
         _e = hist[_tid]
         _v = abs(_e.get("heatExcess") if _e.get("heatExcess") is not None else _e.get("heatExcessEff") or 0)
-        if _v > 25 or _e.get("bdFlipSane") or (_e.get("heatSrc") not in ("beidan", "betfa")):
+        # ★ 2026-12-16 修「历史场被逐轮误删→复盘池全空」：老账本（10~11月早期条目）heatSrc
+        #   字段缺失(空/None)，旧条件 `not in ("beidan","betfa")` 把它们当"非真实源"每轮清掉，
+        #   1940条历史被逐轮吃光到68条 → _select_tri_elite 认领不到 S/A 场 → 复盘池全空。
+        #   真实坏源必须有【明确的非空值且非白名单】才删；字段缺失的历史场一律保留（它们本就是
+        #   早期真实登记、已结算的历史，只是当时还没 heatSrc 字段）。不碰 S/A 判定/方向/阈值/结算/ROI/锁档。
+        _hs_src = _e.get("heatSrc")
+        _bad_src = _hs_src not in (None, "", "beidan", "betfa")
+        if _v > 25 or _e.get("bdFlipSane") or _bad_src:
             del hist[_tid]; _purged += 1
     if _purged:
         print("overheat_history 内置清洗丢弃 %d 条脏条目（坏行/翻转/非真实源）" % _purged)
@@ -3901,7 +3908,12 @@ if _os.path.exists(_bk):
                 if _tr.get("watch"):
                     continue
                 _key = str(_tid)
-                if _key.startswith("T") and _key[1:].isdigit():
+                # ★2026-12-16 修「洋哥过热/破缺口/合流标签突然不见」：
+                # 时段推进后近场已统一用 T<tid> 单键(数字键只剩12-07及更早老场)，
+                # 原来无条件跳过所有 T 前缀 -> 今日窗口13场全被滤掉 -> tri_yg_live.js 恒 n=0
+                # -> 前端洋哥过热/破缺口角标全消失。改为：仅当同一 tid 的数字键【同时并存】
+                # (双键污染场景)才跳过 T 键；只有 T 单键时放行。纯显示回退源，不参与判定/方向/账本。
+                if _key.startswith("T") and _key[1:].isdigit() and (_key[1:] in TRI_TRAIL):
                     continue
                 if str(_tr.get("day") or "") not in _ly_days:
                     continue
@@ -4799,6 +4811,33 @@ if _os.path.exists(_bk):
                 print("tri_elite_live.js 外链: %d B (赛前候选实时刷新)" % len(_te_live_js))
         except Exception as e:
             print("WARN __TRI_ELITE__ 内联失败:", e)
+        # ★★ 2026-12-12 S 候选区（_build_s_candidate.cjs 隔离空锁复现产出），内联 gzip。
+        #    纯展示：按统一 S 判据应为 S、因赛前锁档暂列 A 的未开赛场。S 判据/锁档/账本/方向/ROI 一字未改。
+        #    只加展示数据，不并入 __TRI_ELITE__ 正式池、不进任何命中率/ROI 分母。
+        try:
+            _scp = _os.path.join(HERE, "s_candidate.json")
+            if _os.path.exists(_scp):
+                _sc = json.load(open(_scp, encoding="utf-8")) or {}
+                _sc_raw = json.dumps(_sc, ensure_ascii=False, separators=(",", ":"))
+                _sc_b64 = base64.b64encode(gzip.compress(_sc_raw.encode("utf-8"), 6)).decode("ascii")
+                bk_inject += ('\n<script>/* S候选区（内联 gzip，纯展示·非S池）*/\n'
+                              '(function(){var s="' + _sc_b64 + '";try{'
+                              'var bin=atob(s),n=bin.length,u=new Uint8Array(n);'
+                              'for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);'
+                              'new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip")))'
+                              '.arrayBuffer().then(function(buf){'
+                              'window.__S_CANDIDATE__=JSON.parse(new TextDecoder("utf-8").decode(new Uint8Array(buf)));'
+                              'window.dispatchEvent(new Event("s-candidate-ready"));'
+                              '}).catch(function(e){console.warn("S_CANDIDATE decompress",e);});'
+                              '}catch(e){console.warn("S_CANDIDATE",e);}})();\n</script>')
+                # 外链未压缩版：与 tri_elite_live.js 同频刷新，赛前候选 2 分钟内可见
+                _sc_live_js = "window.__S_CANDIDATE_LIVE__=" + json.dumps(_sc, ensure_ascii=False) + ";"
+                if "</" in _sc_live_js: _sc_live_js = _sc_live_js.replace("</", "<\\/")
+                with open(_os.path.join(HERE, "s_candidate_live.js"), "w", encoding="utf-8") as _scj:
+                    _scj.write(_sc_live_js)
+                print("__S_CANDIDATE__ 已内联：%d 场候选，gzip %.1fKB" % (len(_sc.get("items", [])), len(_sc_b64) / 1024.0))
+        except Exception as e:
+            print("WARN __S_CANDIDATE__ 内联失败:", e)
         # ★★ 2026-11-28 胜率80%选场（_build_sf80.cjs 本地采集产出），内联 gzip。
         #    澳客「胜负差指数」思维复刻：365欧赔冻结盘归一化隐含概率=指数、冻结−初盘=胜负差、
         #    取指数最高两项做双选预测。975场回测双选覆盖75.8%=数学覆盖非单场edge。
