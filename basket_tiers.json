@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_dir_v43_20261217",
-  "updated": "2026-12-17T09:49:46.682Z",
+  "updated": "2026-12-17T10:07:19.354Z",
   "summary": {
     "total": 205,
     "byTier": {
@@ -4047,6 +4047,19 @@
           "mnlWin": null
         },
         {
+          "id": "2043532",
+          "day": "2026-12-18",
+          "jcDrift": -3.39,
+          "tag": "竞彩降温",
+          "confirm": "确认",
+          "heatFade": true,
+          "signal": "barca",
+          "triGrade": "N",
+          "p365": 67.9,
+          "src365": "jcOnly",
+          "mnlWin": null
+        },
+        {
           "id": "2043379",
           "day": "2026-12-11",
           "jcDrift": 3.72,
@@ -4225,19 +4238,6 @@
           "signal": "barca",
           "triGrade": "N",
           "p365": 59.8,
-          "src365": "jcOnly",
-          "mnlWin": null
-        },
-        {
-          "id": "2043532",
-          "day": "2026-12-18",
-          "jcDrift": -3.39,
-          "tag": "竞彩降温",
-          "confirm": "确认",
-          "heatFade": true,
-          "signal": "barca",
-          "triGrade": "N",
-          "p365": 67.9,
           "src365": "jcOnly",
           "mnlWin": null
         },
@@ -9138,8 +9138,8 @@
       "hot": "home",
       "hotName": "费城76人",
       "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.48<2.00·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.48<2.00·两侧皆负区)",
+      "directionRule": "洋哥三盘·北单极热规避(水1.50<2.00·两侧皆负区)",
+      "markRule": "洋哥三盘·北单极热规避(水1.50<2.00·两侧皆负区)",
       "isMarked": false,
       "heatHigh": false,
       "lowHeatFollow": false,
@@ -9150,14 +9150,14 @@
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.48<2.00·两侧皆负区)",
+      "ygReason": "北单极热规避(水1.50<2.00·两侧皆负区)",
       "ygDrift365": 0.73,
-      "ygBdWater": 1.48,
+      "ygBdWater": 1.5,
       "ygP365Close": 72.61410788381743,
       "ygSrc365": "t7bb",
       "ygN365": 2,
       "ygNJc": 1,
-      "ygNBd": 22,
+      "ygNBd": 23,
       "ygDevJc365": -1.36,
       "bookAudit": {
         "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 极热72.6%：须核战意/首发，防真强队与诱盘混淆(p84) / 跨源偏差-1.4pt·无异常",
@@ -9194,8 +9194,8 @@
           "away": 3.5
         },
         "bd": {
-          "home": 1.48,
-          "away": 3.07,
+          "home": 1.5,
+          "away": 2.97,
           "line": "-5.5"
         }
       },
@@ -9242,12 +9242,12 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 67.5,
+          "homeP": 66.4,
           "hot": "home",
           "via": null
         }
       ],
-      "direction": "北单极热·规避观察·热度72.6%·洋哥三盘·北单极热规避(水1.48<2.00·两侧皆负区)",
+      "direction": "北单极热·规避观察·热度72.6%·洋哥三盘·北单极热规避(水1.50<2.00·两侧皆负区)",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
       "strongOdds": 1.32,
@@ -20039,6 +20039,142 @@
       "jcFlowConfirm": null
     },
     {
+      "id": "2043532",
+      "day": "2026-12-18",
+      "league": "美国职业篮球联盟",
+      "home": "丹佛掘金",
+      "away": "亚特兰大老鹰",
+      "kickTs": 1797559200,
+      "tier": "精选",
+      "hot": "home",
+      "hotName": "丹佛掘金",
+      "pickSide": "away",
+      "directionRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)",
+      "markRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)",
+      "isMarked": true,
+      "heatHigh": true,
+      "lowHeatFollow": false,
+      "triGrade": "N",
+      "triGradeReason": "无真365独赢源·只观察",
+      "heatPct": 63,
+      "heatFade": true,
+      "heatThr": 59,
+      "heatSrc": "365独赢",
+      "ygSignal": "barca",
+      "ygReason": "洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)",
+      "ygDrift365": -3.39,
+      "ygBdWater": null,
+      "ygP365Close": 67.86632390745501,
+      "ygSrc365": "jcOnly",
+      "ygN365": 3,
+      "ygNJc": 3,
+      "ygNBd": 0,
+      "ygDevJc365": 0,
+      "bookAudit": {
+        "tag": "等效赔率升0.07/强方概率跌-3.4pt·降盘升水诱盘风险(p108) / 高热67.9%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
+        "trend": "等效赔率升0.07/强方概率跌-3.4pt·降盘升水诱盘风险(p108)",
+        "heat": "高热67.9%：资金超覆盖疑点(p20)",
+        "cross": "跨源偏差0.0pt·无异常",
+        "oddsDrift": 0.07,
+        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
+        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
+      },
+      "deep": false,
+      "lineSpread": 4.9,
+      "strongP": 63,
+      "blendP": 64.9,
+      "nSrc": 2,
+      "agree": 2,
+      "disagree": 0,
+      "mainSrc": "365独赢",
+      "tierBasis": {
+        "baseP": 64.9,
+        "baseAgree": 2,
+        "bdBonus": 0,
+        "bdRole": "无北单让分参考",
+        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
+      },
+      "odds": {
+        "strong": 1.53,
+        "jcMnl": {
+          "home": 1.25,
+          "away": 2.64
+        },
+        "euMnl": {
+          "home": 1.53,
+          "away": 2.6
+        },
+        "bd": null
+      },
+      "line": -6.5,
+      "lineSrc": "jc/hdc",
+      "linePick": "away",
+      "linePickKind": "受让方(站让分线对面)",
+      "lineGiver": "home",
+      "lineReceiver": "away",
+      "lineOdds": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineOddsSrc": "jc",
+      "lineOddsClean": {
+        "home": 1.75,
+        "away": 1.65
+      },
+      "lineStructuralSide": "away",
+      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
+      "lineDirection": "客 亚特兰大老鹰(受让方(站让分线对面))",
+      "capturedAt": "2026-12-17T17:48:51+08:00",
+      "locked": true,
+      "settledByLine": null,
+      "settleNote": null,
+      "mnlWin": null,
+      "mnlResult": null,
+      "mnlScore": null,
+      "mnlResultSrc": null,
+      "scoreOrder": null,
+      "lineWinSide": null,
+      "sources": [
+        {
+          "src": "365独赢",
+          "homeP": 63,
+          "hot": "home",
+          "via": "D盘快照"
+        },
+        {
+          "src": "竞彩独赢",
+          "homeP": 67.9,
+          "hot": "home",
+          "via": null
+        }
+      ],
+      "direction": "站热队对面(客 亚特兰大老鹰)·热度63%·洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)",
+      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
+      "deepOddsRisk": false,
+      "strongOdds": 1.53,
+      "anchorHighRisk": false,
+      "isAnchor": false,
+      "plateLabel": "竞彩独赢+365独赢",
+      "hotFlag": true,
+      "heatScore": 2,
+      "overheatFade": {
+        "side": "away",
+        "team": "亚特兰大老鹰",
+        "text": "过热反向·站客 亚特兰大老鹰",
+        "sameAsOurs": true,
+        "heatScore": 2,
+        "verdict": "两端合流(竞彩+365)·站对面(客)"
+      },
+      "heatDowngraded": false,
+      "resonant": true,
+      "fundConfirm": true,
+      "anchorDisplay": false,
+      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
+      "jcDrift": -3.39,
+      "jcFlowTag": "竞彩降温",
+      "jcFlowConfirm": "确认"
+    },
+    {
       "id": "2043379",
       "day": "2026-12-11",
       "league": "美国职业篮球联盟",
@@ -21989,142 +22125,6 @@
       "anchorDisplay": false,
       "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-5.5pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
       "jcDrift": -5.47,
-      "jcFlowTag": "竞彩降温",
-      "jcFlowConfirm": "确认"
-    },
-    {
-      "id": "2043532",
-      "day": "2026-12-18",
-      "league": "美国职业篮球联盟",
-      "home": "丹佛掘金",
-      "away": "亚特兰大老鹰",
-      "kickTs": 1797559200,
-      "tier": "精选",
-      "hot": "home",
-      "hotName": "丹佛掘金",
-      "pickSide": "away",
-      "directionRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)",
-      "markRule": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)",
-      "isMarked": true,
-      "heatHigh": true,
-      "lowHeatFollow": false,
-      "triGrade": "N",
-      "triGradeReason": "无真365独赢源·只观察",
-      "heatPct": 63,
-      "heatFade": true,
-      "heatThr": 59,
-      "heatSrc": "365独赢",
-      "ygSignal": "barca",
-      "ygReason": "洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)",
-      "ygDrift365": -3.39,
-      "ygBdWater": null,
-      "ygP365Close": 67.86632390745501,
-      "ygSrc365": "jcOnly",
-      "ygN365": 3,
-      "ygNJc": 3,
-      "ygNBd": 0,
-      "ygDevJc365": 0,
-      "bookAudit": {
-        "tag": "等效赔率升0.07/强方概率跌-3.4pt·降盘升水诱盘风险(p108) / 高热67.9%：资金超覆盖疑点(p20) / 跨源偏差0.0pt·无异常",
-        "trend": "等效赔率升0.07/强方概率跌-3.4pt·降盘升水诱盘风险(p108)",
-        "heat": "高热67.9%：资金超覆盖疑点(p20)",
-        "cross": "跨源偏差0.0pt·无异常",
-        "oddsDrift": 0.07,
-        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
-        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
-      },
-      "deep": false,
-      "lineSpread": 4.9,
-      "strongP": 63,
-      "blendP": 64.9,
-      "nSrc": 2,
-      "agree": 2,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "tierBasis": {
-        "baseP": 64.9,
-        "baseAgree": 2,
-        "bdBonus": 0,
-        "bdRole": "无北单让分参考",
-        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
-      },
-      "odds": {
-        "strong": 1.53,
-        "jcMnl": {
-          "home": 1.25,
-          "away": 2.64
-        },
-        "euMnl": {
-          "home": 1.53,
-          "away": 2.6
-        },
-        "bd": null
-      },
-      "line": -6.5,
-      "lineSrc": "jc/hdc",
-      "linePick": "away",
-      "linePickKind": "受让方(站让分线对面)",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.75,
-        "away": 1.65
-      },
-      "lineOddsSrc": "jc",
-      "lineOddsClean": {
-        "home": 1.75,
-        "away": 1.65
-      },
-      "lineStructuralSide": "away",
-      "lineRiskTag": "受让方·历史ROI+9.8%(95场·观察)",
-      "lineDirection": "客 亚特兰大老鹰(受让方(站让分线对面))",
-      "capturedAt": "2026-12-17T17:48:51+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 63,
-          "hot": "home",
-          "via": "D盘快照"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 67.9,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "站热队对面(客 亚特兰大老鹰)·热度63%·洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)",
-      "advice": "用户主锚展示档：heat=1非资金确认，仅保留精选/优选展示，不作资金确认",
-      "deepOddsRisk": false,
-      "strongOdds": 1.53,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢",
-      "hotFlag": true,
-      "heatScore": 1,
-      "overheatFade": {
-        "side": "away",
-        "team": "亚特兰大老鹰",
-        "text": "过热反向·站客 亚特兰大老鹰",
-        "sameAsOurs": true,
-        "heatScore": 1,
-        "verdict": "一盘大热主·仅一盘→站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": false,
-      "fundConfirm": false,
-      "anchorDisplay": true,
-      "heatGate": "洋哥三盘·洋哥巴萨信号(强队临场反升赔-3.4pt·热出缺口)(v13标定:全+40.6%/留+43%/z2.56)",
-      "jcDrift": -3.39,
       "jcFlowTag": "竞彩降温",
       "jcFlowConfirm": "确认"
     },
