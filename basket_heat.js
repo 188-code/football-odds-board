@@ -549,6 +549,9 @@
     if (!t || !Array.isArray(t.items) || !t.items.length) return '';
     const s = t.summary || {};
     const all = t.items;
+    // ★v47 新增「过热方 / 最终赛果比分」两栏：只读权威产物，不新造方向、不改任何判定
+    const ovById = {};
+    for (const r of list(object(state.overheat).items)) ovById[text(r.id)] = r;
     const tgs = object(s.triGradeStat), ts = object(s.tierStat);
     // 分组（按已结算口径：mnlWin==='hit'|'miss'；未结算单列为待结算，不进命中率分母）
     const settled = x => x && (x.mnlWin === 'hit' || x.mnlWin === 'miss');
@@ -585,6 +588,19 @@
     const resBadge = x => x.mnlWin === 'hit' ? '<span style="color:#4ade80;font-weight:800">中</span>'
       : x.mnlWin === 'miss' ? '<span style="color:#f87171;font-weight:800">错</span>'
       : '<span style="color:#94a3b8">待结算</span>';
+    // ★v47 过热方：直接用赛前冻结 hotName（205/205 全覆盖），主/客由 hot 标注
+    const hotCell = x => '<td data-rp-hot="' + esc(x.hotName || '') + '"><b>' + esc(x.hotName || '未判') + '</b>' +
+      (x.hot === 'home' || x.hot === 'away' ? '<br><small>' + (x.hot === 'home' ? '主' : '客') + '</small>' : '') + '</td>';
+    // ★v47 最终赛果比分：tiers.mnlScore 优先，退 overheat.resultScore；比分顺序 主-客（scoreOrder）
+    const scoreCell = x => {
+      const o = object(ovById[text(x.id)]);
+      const sc = text(x.mnlScore) || text(o.resultScore);
+      const res = text(x.mnlResult) || text(o.result);
+      const winner = res === 'home' ? text(x.home) : res === 'away' ? text(x.away) : '';
+      return '<td data-rp-score="' + esc(sc) + '" data-rp-winner="' + esc(winner) + '">' +
+        (sc ? '<b class="bh-price">' + esc(sc) + '</b>' : '—') +
+        (winner ? '<br><small>胜 ' + esc(winner) + '</small>' : '') + '</td>';
+    };
     const rowsOf = arr => arr.map(x => {
       const ab = x.triGrade === 'A' ? (x.ygSignal === 'barca' && /受让方/.test(String(x.linePickKind || '')) ? 'A+' : 'A-') : (x.triGrade || '—');
       const gradeCol = x.triGrade === 'S' ? '#f59e0b' : /^A/.test(String(x.triGrade)) ? '#2563eb' : '#64748b';
@@ -593,11 +609,13 @@
         '<td>' + esc(x.day) + '<br><small style="color:#38bdf8">' + esc(kicker(x)) + '</small></td>' +
         '<td>' + esc(x.id) + '</td>' +
         '<td>' + esc(x.home) + ' vs ' + esc(x.away) + '</td>' +
+        hotCell(x) +
         '<td><small>' + esc(x.league || '—') + '</small></td>' +
         '<td><small>' + esc(String(x.direction || '').slice(0, 34)) + '</small></td>' +
         '<td>' + esc(x.blendP == null ? '—' : x.blendP + '%') + '<br><small>' + esc(x.nSrc) + '源·共振' + esc(x.agree) + '</small></td>' +
         '<td>' + (x.line !== null && x.line !== undefined ? '让 ' + esc(x.line) : '—') + '</td>' +
         '<td><small>' + esc(srcShort(x)) + '</small></td>' +
+        scoreCell(x) +
         '<td>' + resBadge(x) + '</td></tr>';
     }).join('');
     const tbl = (title, color, arr) => {
@@ -605,15 +623,15 @@
       const st = stats[key] || { n: 0, hit: 0, rate: '—', all: arr.length };
       return '<h4 style="margin:14px 0 6px;color:' + color + '">' + title + ' <small style="color:#94a3b8;font-weight:400">（已结算 ' + st.n + ' · 命中 ' + st.hit + '/' + st.n + '=' + st.rate + '% · 全部 ' + st.all + ' 场）</small></h4>' +
         '<div class="bh-scroll" tabindex="0"><table class="rp-tbl"><thead><tr>' +
-        '<th>档位</th><th>日期/开赛</th><th>tid</th><th>对阵</th><th>联赛</th><th>冻结方向(v13)</th><th>强度/共振</th><th>让分线</th><th>结算源</th><th>结果</th>' +
-        '</tr></thead><tbody>' + (rowsOf(arr) || '<tr><td colspan="10">无场次</td></tr>') + '</tbody></table></div>';
+        '<th>档位</th><th>日期/开赛</th><th>tid</th><th>对阵</th><th>过热方</th><th>联赛</th><th>冻结方向(v13)</th><th>强度/共振</th><th>让分线</th><th>结算源</th><th>最终赛果比分 <small style="font-weight:400">主-客</small></th><th>结果</th>' +
+        '</tr></thead><tbody>' + (rowsOf(arr) || '<tr><td colspan="12">无场次</td></tr>') + '</tbody></table></div>';
     };
     const mm = s.mnlMain || {};
     // 独立定义 badge（tierHTML 内的同名函数是局部的，此处访问不到）
     const rpRank = { 强推: '#e11d48', 精选: '#2563eb', 优选: '#16a34a' };
     const badge = tier => '<span style="display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-weight:800;background:' +
       (rpRank[tier] || '#64748b') + '">' + esc(tier) + '</span>';
-    return '<details class="bh-reference" id="basketReplayPool" data-replay-version="v45" data-replay-readonly="1" data-rp-s="' + stats.S.hit + '/' + stats.S.n +
+    return '<details class="bh-reference" id="basketReplayPool" data-replay-version="v47" data-replay-readonly="1" data-rp-s="' + stats.S.hit + '/' + stats.S.n +
       '" data-rp-a="' + stats.A.hit + '/' + stats.A.n + '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.4);border-radius:10px;background:rgba(245,158,11,.05)">' +
       '<summary style="font-weight:800;color:#fbbf24">★ 历史档位复盘池（只读回看 · S级 / A+ / A- / 精选 / 强推 / 优选 · 非推荐）</summary>' +
       '<p class="note" style="margin:8px 0;border-left:3px solid #86efac;padding-left:8px">' +
@@ -624,7 +642,7 @@
       '因此「这一场是精选级别」必须看 tier 字段本身，不能由证据等级推断。区内命中率 / ROI / 均赔为<b>历史复盘的权威统计</b>，' +
       '不是本板业绩、不构成投注建议；切片里的「站对面 / 跟强队」是历史分组标签，不是新方向输出。<br>' +
       '<b style="color:#7dd3fc">与主视图的关系</b>：上方热度分析给「过热方 + 问题盘」，下方复盘池给「这场当时被标成什么档、结算结果如何」，' +
-      '两者互不覆盖、互不产生新方向。区内文字提及 v13 / v43 的方向规则均为历史留痕，不代表本板仍在输出方向。</p>' +
+      '两者互不覆盖、互不产生新方向。<b style="color:#86efac">★v47 按用户要求新增「过热方」与「最终赛果比分」两栏</b>：过热方取赛前冻结 hotName，比分取 tiers.mnlScore 优先、退 overheat.resultScore（顺序 主-客，附胜方队名），均为权威产物原值只读展示，不重算、不改判定、不新造方向；未结算场比分留「—」，不用 0 冒充。区内文字提及 v13 / v43 的方向规则均为历史留痕，不代表本板仍在输出方向。</p>' +
       '<p class="note" style="margin:8px 0;border-left:3px solid #f59e0b;padding-left:8px">严格口径：方向赛前冻结 + 权威赛果结算（CVM basket_result.json + basket_dir_ledger.json，ESPN/球探已核验）。' +
       '<b>只作复盘池，不并入主账业绩、不据此放量</b>。命中率约 ' + esc(mm.rate || '50') + '% 是「站对面高赔率结构」，<b style="color:#fca5a5">看 ROI / 均赔，不看命中率</b>；' +
       '未结算场单列不进命中率分母。' +
