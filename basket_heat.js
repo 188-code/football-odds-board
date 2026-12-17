@@ -466,9 +466,71 @@
      盘口仍走独赢(路线对决P=96.9%胜让分)；档位仅展示优先级不决定方向。观察档、不构成投注建议。
      ★纠错：v7"+90.5%"、v8"让分主口径"、v9~v10、v11精选档位规则、v12纯静态阈值(焊死)均历史留痕。*/
   /* ★★ v28 复盘池（2026-12-11，纯展示层，仿足球「精选三盘合流强推·复盘池」）：
-     只读 state.tiers（basket_tiers.json 权威），按 S级精选 / A级优选 / 强推 / 精选 / 优选 分组出
+     只读 state.tiers（basket_tiers.json 权威），按 S/A 证据等级 + 强推 / 精选 / 优选 档位分组出
      「统计卡 + 逐场明细表」。命中/ROI 一律取权威 summary（triGradeStat/tierStat），不重算、不落盘；
+     ★v42(12-17) 消歧义：证据等级(S/A/N)与主表档位(强推/精选/优选)是两套独立口径，
+     旧「S级精选」「A级优选」与主表「精选/优选」撞词，造成"这场是精选级别"的误读 → 改「S级证据档」「A级证据档」。
      方向/阈值/账本/结算/ROI分母/S级判定条件一个字节不动。命中率约50%是站对面高赔率结构，卡上明示看 ROI 不看命中率。 */
+  /* ★v42 信号切片复盘（2026-12-17，纯展示层 · 观察档）
+     目的：把"命中率"按赔率结构拆开。大热高赔组(均赔>3)与低热低赔组(均赔<2)混算出的
+     总命中率天然偏低，看板盈亏口径是 ROI/均赔，不是命中率。洋哥资料中已实证的信号面
+     (巴萨信号 drift365 / 竞彩较365超买幅度 / 热度59)在此显性化，供复盘筛选，不产生新方向。
+     只读 state.tiers.items 的赛前冻结字段 + 权威 mnlWin；不改方向/阈值/S级判定/账本/
+     结算/ROI分母/锁档/历史回放；切片不并入主账业绩、不构成投注建议。*/
+  function signalSliceHTML() {
+    const t = state.tiers;
+    if (!t || !Array.isArray(t.items) || !t.items.length) return '';
+    const all = t.items;
+    const settled = x => x && (x.mnlWin === 'hit' || x.mnlWin === 'miss');
+    const drift = x => num(x.ygDrift365);
+    const dev = x => num(x.ygDevJc365);
+    const heat = x => num(x.heatPct);
+    const groups = [
+      { k: '全量基线', tip: '权威 mnlMain 口径', col: '#94a3b8', f: () => true },
+      { k: '巴萨信号', tip: 'drift365<-2pt · 强队临场赔率反升', col: '#f59e0b', f: x => drift(x) !== null && drift(x) < -2 },
+      { k: '竞彩超买≥5pt', tip: 'ygDevJc365≥5 · 赔率池差值', col: '#fb923c', f: x => dev(x) !== null && dev(x) >= 5 },
+      { k: '竞彩更冷', tip: 'ygDevJc365<0', col: '#64748b', f: x => dev(x) !== null && dev(x) < 0 },
+      { k: '站对面', tip: 'pickSide≠hot · 高赔率结构', col: '#e11d48', f: x => !!x.pickSide && !!x.hot && x.pickSide !== x.hot },
+      { k: '跟强队', tip: 'pickSide=hot', col: '#16a34a', f: x => !!x.pickSide && !!x.hot && x.pickSide === x.hot },
+      { k: '大热≥59', tip: 'heatPct≥59 · 大热必死', col: '#a855f7', f: x => heat(x) !== null && heat(x) >= 59 },
+      { k: '低热<59', tip: 'heatPct<59 · 低热安全侧', col: '#38bdf8', f: x => heat(x) !== null && heat(x) < 59 }
+    ];
+    const stat = arr => {
+      let n = 0, hit = 0, os = 0, oc = 0;
+      for (const x of arr) if (settled(x)) {
+        n++; if (x.mnlWin === 'hit') hit++;
+        const q = object(object(x.odds).jcMnl);
+        const o = odd(q[x.pickSide]);
+        if (o !== null) { os += o; oc++; }
+      }
+      return { n: n, hit: hit, rate: n ? (100 * hit / n).toFixed(1) : '—',
+               avg: oc ? (os / oc).toFixed(2) : '—', all: arr.length };
+    };
+    const base = stat(all);
+    const cards = groups.map(g => {
+      const st = stat(all.filter(g.f));
+      return '<div class="sl-card" data-sl-k="' + esc(g.k) + '" data-sl-n="' + st.n +
+        '" data-sl-hit="' + st.hit + '" data-sl-rate="' + st.rate + '" data-sl-avg="' + st.avg + '">' +
+        '<div class="sl-k" style="color:' + g.col + '">' + esc(g.k) + '</div>' +
+        '<div class="sl-n">' + st.hit + '/' + st.n + ' <small>=' + st.rate + '%</small></div>' +
+        '<div class="sl-m">均赔 ' + st.avg + ' · 共 ' + st.all + ' 场</div>' +
+        '<div class="sl-t">' + esc(g.tip) + '</div></div>';
+    }).join('');
+    const mm = object(object(t.summary).mnlMain);
+    const cmp = '<p class="note" style="margin:8px 0;border-left:3px solid #38bdf8;padding-left:8px">' +
+      '<b>命中率≠盈亏，混算口径才是"看着差"的根源</b>：全量 ' + esc(mm.n == null ? '—' : mm.n) +
+      ' 场命中 ' + esc(mm.rate == null ? '—' : mm.rate) + '% · 均赔 ' + base.avg +
+      ' · ROI' + (num(mm.roi) !== null && mm.roi > 0 ? '+' : '') + esc(mm.roi == null ? '—' : mm.roi) +
+      '% · z=' + esc(mm.z == null ? '—' : mm.z) + '（权威 mnlMain）。' +
+      '抛硬币 50% 命中但均赔≈2.00 → ROI≈0；本站站的是热门注码对面，命中率低是高赔结构的对价，不是失准。' +
+      '把"大热≥59"（高均赔）与"低热<59"（低均赔）分开看，命中率差异本就由赔率决定。</p>';
+    return '<details class="bh-reference" id="basketSignalSlice" open style="margin:10px 0;padding:10px 12px;border:1px solid rgba(56,189,248,.4);border-radius:10px;background:rgba(56,189,248,.05)">' +
+      '<summary style="font-weight:800;color:#7dd3fc">★v42 信号切片复盘（只读 · 按赔率结构拆命中率 · 观察档）</summary>' +
+      '<p class="note" style="margin:8px 0">划分只用赛前冻结字段与方向/阈值同源信号（drift365 / ygDevJc365 / heatPct / pickSide·hot），' +
+      '<b>不新增方向、不改阈值、不改 S 级判定、不进账本、不改结算与 ROI 分母、不并入主账业绩</b>。' +
+      '命中率按权威 mnlWin 统计（不含走水/待结算）；均赔取赛前冻结竞彩 mnl 赔率均值，仅供结构对照，不累计盈亏。</p>' +
+      cmp + '<div class="sl-cards">' + cards + '</div></details>';
+  }
   function replayPoolHTML() {
     const t = state.tiers;
     if (!t || !Array.isArray(t.items) || !t.items.length) return '';
@@ -492,8 +554,8 @@
     const card = (label, st, roi, col) => '<div class="rp-card"><div class="rp-n" style="color:' + col + '">' + st.hit + '/' + st.n +
       '</div><div class="rp-l">' + label + '命中</div><div class="rp-r">' + st.rate + '% · ' + st.all + '场 · ' + roi + '</div></div>';
     const cards = '<div class="rp-cards">' +
-      card('S级精选', stats.S, roiOf(tgs.S.mnl), '#f59e0b') +
-      card('A级优选', stats.A, roiOf(tgs.A.mnl), '#2563eb') +
+      card('S级证据档', stats.S, roiOf(tgs.S.mnl), '#f59e0b') +
+      card('A级证据档', stats.A, roiOf(tgs.A.mnl), '#2563eb') +
       card('强推', stats['强推'], roiOf(ts['强推'] && ts['强推'].mnl), '#e11d48') +
       card('精选', stats['精选'], roiOf(ts['精选'] && ts['精选'].mnl), '#7c3aed') +
       card('优选', stats['优选'], roiOf(ts['优选'] && ts['优选'].mnl), '#16a34a') +
@@ -523,7 +585,7 @@
         '<td>' + resBadge(x) + '</td></tr>';
     }).join('');
     const tbl = (title, color, arr) => {
-      const st = stats[title === 'S级精选' ? 'S' : title === 'A级优选' ? 'A' : title];
+      const st = stats[title === 'S级证据档' ? 'S' : title === 'A级证据档' ? 'A' : title];
       return '<h4 style="margin:14px 0 6px;color:' + color + '">' + title + ' <small style="color:#94a3b8;font-weight:400">（已结算 ' + st.n + ' · 命中 ' + st.hit + '/' + st.n + '=' + st.rate + '% · 全部 ' + st.all + ' 场）</small></h4>' +
         '<div class="bh-scroll" tabindex="0"><table class="rp-tbl"><thead><tr>' +
         '<th>档位</th><th>日期/开赛</th><th>tid</th><th>对阵</th><th>联赛</th><th>冻结方向(v13)</th><th>强度/共振</th><th>让分线</th><th>结算源</th><th>结果</th>' +
@@ -539,10 +601,13 @@
       '<summary style="font-weight:800;color:#fbbf24">★ 精选 / 强推 / 优选 / 等级复盘池（只读 · 全场次已结算 · 权威结算口径）</summary>' +
       '<p class="note" style="margin:8px 0;border-left:3px solid #f59e0b;padding-left:8px">严格口径：方向赛前冻结 + 权威赛果结算（CVM basket_result.json + basket_dir_ledger.json，ESPN/球探已核验）。' +
       '<b>只作复盘池，不并入主账业绩、不据此放量</b>。命中率约 ' + esc(mm.rate || '50') + '% 是「站对面高赔率结构」，<b style="color:#fca5a5">看 ROI / 均赔，不看命中率</b>；' +
-      '未结算场单列不进命中率分母。纯展示：方向 / 阈值 / 账本 / 结算 / ROI分母 / S级判定条件均未改动。</p>' +
+      '未结算场单列不进命中率分母。' +
+      '<b style="color:#7dd3fc">两套口径勿混：「S级证据档 / A级证据档」是证据等级(triGrade)，「强推 / 精选 / 优选」是主表档位(tier)，同一场可同时属于两者，互不等价。</b>' +
+      '纯展示：方向 / 阈值 / 账本 / 结算 / ROI分母 / S级判定条件均未改动。</p>' +
+      signalSliceHTML() +
       cards +
-      tbl('S级精选', '#f59e0b', grp.S) +
-      tbl('A级优选', '#2563eb', grp.A) +
+      tbl('S级证据档', '#f59e0b', grp.S) +
+      tbl('A级证据档', '#2563eb', grp.A) +
       tbl('强推', '#e11d48', grp['强推']) +
       tbl('精选', '#7c3aed', grp['精选']) +
       tbl('优选', '#16a34a', grp['优选']) +
@@ -1596,6 +1661,15 @@
 #basketHeatModal .rp-card .rp-r{font-size:10px;color:var(--mut,#8b9bab);margin-top:4px;line-height:1.4}
 #basketHeatModal .rp-tbl th{background:var(--card2,rgba(127,127,127,.08));white-space:nowrap}
 #btnBasketHeat{color:var(--fg,var(--txt,#e6edf3));border-color:var(--line,#2c3848)}
+/* ★v42 信号切片卡（纯展示层） */
+#basketHeatModal .sl-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media(max-width:900px){#basketHeatModal .sl-cards{grid-template-columns:repeat(2,1fr)}}
+#basketHeatModal .sl-card{background:var(--card2,rgba(127,127,127,.08));border:1px solid var(--line,#2c3848);border-radius:10px;padding:9px}
+#basketHeatModal .sl-card .sl-k{font-size:12px;font-weight:800}
+#basketHeatModal .sl-card .sl-n{font-size:19px;font-weight:800;margin-top:2px}
+#basketHeatModal .sl-card .sl-n small{font-size:11px;color:var(--mut,#8b9bab);font-weight:600}
+#basketHeatModal .sl-card .sl-m{font-size:10px;color:var(--mut,#8b9bab);margin-top:2px}
+#basketHeatModal .sl-card .sl-t{font-size:10px;color:var(--mut,#8b9bab);margin-top:4px;line-height:1.4}
 @media(max-width:900px){#basketHeatModal .bh-three,#basketHeatModal .bh-statuses{grid-template-columns:1fr}#basketHeatModal .mbox{margin:8px;padding:12px}#basketHeatModal .bh-match{padding:10px}#basketHeatModal .bh-filters label{flex-wrap:wrap}#basketHeatModal #basketHeatKeyword{max-width:100%;width:190px}}
 `;
     document.head.appendChild(style);
