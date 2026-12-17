@@ -552,6 +552,10 @@
     // ★v47 新增「过热方 / 最终赛果比分」两栏：只读权威产物，不新造方向、不改任何判定
     const ovById = {};
     for (const r of list(object(state.overheat).items)) ovById[text(r.id)] = r;
+    // ★v48 结果拆两栏：受让方方向结果取独立权威文件 basket_recv_view.json（v40 D盘归一受让方+权威赛果），
+    //   只读 hit / settled / recv / L，不重算、不改方向/阈值/账本/结算/ROI分母；缺记录就如实留空，不拿别的口径冒充。
+    const recvById = {};
+    for (const r of list(object(state.recvView).rows)) recvById[text(r.id)] = r;
     const tgs = object(s.triGradeStat), ts = object(s.tierStat);
     // 分组（按已结算口径：mnlWin==='hit'|'miss'；未结算单列为待结算，不进命中率分母）
     const settled = x => x && (x.mnlWin === 'hit' || x.mnlWin === 'miss');
@@ -588,6 +592,29 @@
     const resBadge = x => x.mnlWin === 'hit' ? '<span style="color:#4ade80;font-weight:800">中</span>'
       : x.mnlWin === 'miss' ? '<span style="color:#f87171;font-weight:800">错</span>'
       : '<span style="color:#94a3b8">待结算</span>';
+    // ★v48 把单一「结果」拆成「独赢结果」与「受让方方向结果」两栏，各自只取权威字段原值
+    const mnlResCell = x => '<td data-rp-mnl="' + esc(x.mnlWin || '') + '">' + resBadge(x) + '</td>';
+    const recvResCell = x => {
+      const r = object(recvById[text(x.id)]);
+      const recv = r.recv === 'home' || r.recv === 'away' ? r.recv : '';
+      const L = num(r.L);
+      const sideName = recv === 'home' ? text(x.home) : recv === 'away' ? text(x.away) : '';
+      let mark, col, attr;
+      if (r.settled === true && (r.hit === true || r.hit === false)) {
+        mark = r.hit ? '受让✓' : '受让✗';
+        col = r.hit ? '#4ade80' : '#f87171';
+        attr = r.hit ? 'hit' : 'miss';
+      } else if (recv) { mark = '待结算'; col = '#94a3b8'; attr = 'pending'; }
+      else { mark = '—'; col = '#94a3b8'; attr = 'none'; }
+      const tip = recv
+        ? 'D盘归一让分线判受让方（basket_recv_view.json）+权威赛果；仅只读展示，不进方向/账本/ROI分母'
+        : '无受让方权威记录（该文件仅覆盖有D盘归一让分线的场次），不以让分方向或其它口径冒充';
+      return '<td data-rp-recv="' + attr + '" data-rp-recv-side="' + esc(recv) + '" data-rp-recv-line="' + esc(L === null ? '' : L) + '">' +
+        '<span style="color:' + col + ';font-weight:800" title="' + tip + '">' + mark + '</span>' +
+        (recv ? '<br><small>受让方 ' + (recv === 'home' ? '主' : '客') + (sideName ? ' ' + esc(sideName) : '') +
+          (L === null ? '' : ' · ' + esc(L)) + '</small>' : '<br><small style="color:#64748b">无受让方记录</small>') +
+        (x.linePickKind ? '<br><small style="color:#64748b">' + esc(String(x.linePickKind)) + '</small>' : '') + '</td>';
+    };
     // ★v47 过热方：直接用赛前冻结 hotName（205/205 全覆盖），主/客由 hot 标注
     const hotCell = x => '<td data-rp-hot="' + esc(x.hotName || '') + '"><b>' + esc(x.hotName || '未判') + '</b>' +
       (x.hot === 'home' || x.hot === 'away' ? '<br><small>' + (x.hot === 'home' ? '主' : '客') + '</small>' : '') + '</td>';
@@ -616,22 +643,22 @@
         '<td>' + (x.line !== null && x.line !== undefined ? '让 ' + esc(x.line) : '—') + '</td>' +
         '<td><small>' + esc(srcShort(x)) + '</small></td>' +
         scoreCell(x) +
-        '<td>' + resBadge(x) + '</td></tr>';
+        mnlResCell(x) + recvResCell(x) + '</tr>';
     }).join('');
     const tbl = (title, color, arr) => {
       const key = title === 'S级证据档' ? 'S' : title === 'A级证据档' ? 'A' : String(title).replace(/\s*\/.*$/, '');
       const st = stats[key] || { n: 0, hit: 0, rate: '—', all: arr.length };
       return '<h4 style="margin:14px 0 6px;color:' + color + '">' + title + ' <small style="color:#94a3b8;font-weight:400">（已结算 ' + st.n + ' · 命中 ' + st.hit + '/' + st.n + '=' + st.rate + '% · 全部 ' + st.all + ' 场）</small></h4>' +
         '<div class="bh-scroll" tabindex="0"><table class="rp-tbl"><thead><tr>' +
-        '<th>档位</th><th>日期/开赛</th><th>tid</th><th>对阵</th><th>过热方</th><th>联赛</th><th>冻结方向(v13)</th><th>强度/共振</th><th>让分线</th><th>结算源</th><th>最终赛果比分 <small style="font-weight:400">主-客</small></th><th>结果</th>' +
-        '</tr></thead><tbody>' + (rowsOf(arr) || '<tr><td colspan="12">无场次</td></tr>') + '</tbody></table></div>';
+        '<th>档位</th><th>日期/开赛</th><th>tid</th><th>对阵</th><th>过热方</th><th>联赛</th><th>冻结方向(v13)</th><th>强度/共振</th><th>让分线</th><th>结算源</th><th>最终赛果比分 <small style="font-weight:400">主-客</small></th><th>独赢结果</th><th>受让方方向结果</th>' +
+        '</tr></thead><tbody>' + (rowsOf(arr) || '<tr><td colspan="13">无场次</td></tr>') + '</tbody></table></div>';
     };
     const mm = s.mnlMain || {};
     // 独立定义 badge（tierHTML 内的同名函数是局部的，此处访问不到）
     const rpRank = { 强推: '#e11d48', 精选: '#2563eb', 优选: '#16a34a' };
     const badge = tier => '<span style="display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-weight:800;background:' +
       (rpRank[tier] || '#64748b') + '">' + esc(tier) + '</span>';
-    return '<details class="bh-reference" id="basketReplayPool" data-replay-version="v47" data-replay-readonly="1" data-rp-s="' + stats.S.hit + '/' + stats.S.n +
+    return '<details class="bh-reference" id="basketReplayPool" data-replay-version="v48" data-replay-readonly="1" data-rp-s="' + stats.S.hit + '/' + stats.S.n +
       '" data-rp-a="' + stats.A.hit + '/' + stats.A.n + '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.4);border-radius:10px;background:rgba(245,158,11,.05)">' +
       '<summary style="font-weight:800;color:#fbbf24">★ 历史档位复盘池（只读回看 · S级 / A+ / A- / 精选 / 强推 / 优选 · 非推荐）</summary>' +
       '<p class="note" style="margin:8px 0;border-left:3px solid #86efac;padding-left:8px">' +
@@ -642,7 +669,13 @@
       '因此「这一场是精选级别」必须看 tier 字段本身，不能由证据等级推断。区内命中率 / ROI / 均赔为<b>历史复盘的权威统计</b>，' +
       '不是本板业绩、不构成投注建议；切片里的「站对面 / 跟强队」是历史分组标签，不是新方向输出。<br>' +
       '<b style="color:#7dd3fc">与主视图的关系</b>：上方热度分析给「过热方 + 问题盘」，下方复盘池给「这场当时被标成什么档、结算结果如何」，' +
-      '两者互不覆盖、互不产生新方向。<b style="color:#86efac">★v47 按用户要求新增「过热方」与「最终赛果比分」两栏</b>：过热方取赛前冻结 hotName，比分取 tiers.mnlScore 优先、退 overheat.resultScore（顺序 主-客，附胜方队名），均为权威产物原值只读展示，不重算、不改判定、不新造方向；未结算场比分留「—」，不用 0 冒充。区内文字提及 v13 / v43 的方向规则均为历史留痕，不代表本板仍在输出方向。</p>' +
+      '两者互不覆盖、互不产生新方向。<b style="color:#86efac">★v47 按用户要求新增「过热方」与「最终赛果比分」两栏</b>：过热方取赛前冻结 hotName，比分取 tiers.mnlScore 优先、退 overheat.resultScore（顺序 主-客，附胜方队名），均为权威产物原值只读展示，不重算、不改判定、不新造方向；未结算场比分留「—」，不用 0 冒充。' +
+      '<b style="color:#86efac">★v48 按用户要求把「结果」拆成「独赢结果」与「受让方方向结果」两栏</b>：' +
+      '独赢结果取 tiers.mnlWin 权威结算（中 / 错 / 待结算），只判断独赢盘；受让方方向结果取独立权威文件 basket_recv_view.json 的 ' +
+      'D 盘归一受让方（recv）与权威赛果命中（hit / settled），显示「受让✓ / 受让✗ / 待结算」并附受让方主客、归一让分线；' +
+      '该文件只覆盖有 D 盘归一让分线的场次，未覆盖场如实显示「—·无受让方记录」，<b>不拿让分方向、镜像或其它口径冒充</b>。' +
+      '两栏彼此独立、互不等价：同一场完全可能独赢错而受让方向中（或相反），可逐场对照；' +
+      '均为只读回看，不重算、不改方向 / 阈值 / 账本 / 结算 / ROI 分母 / 锁档，不产生新推荐。区内文字提及 v13 / v43 的方向规则均为历史留痕，不代表本板仍在输出方向。</p>' +
       '<p class="note" style="margin:8px 0;border-left:3px solid #f59e0b;padding-left:8px">严格口径：方向赛前冻结 + 权威赛果结算（CVM basket_result.json + basket_dir_ledger.json，ESPN/球探已核验）。' +
       '<b>只作复盘池，不并入主账业绩、不据此放量</b>。命中率约 ' + esc(mm.rate || '50') + '% 是「站对面高赔率结构」，<b style="color:#fca5a5">看 ROI / 均赔，不看命中率</b>；' +
       '未结算场单列不进命中率分母。' +
