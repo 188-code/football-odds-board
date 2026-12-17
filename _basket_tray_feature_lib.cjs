@@ -75,6 +75,12 @@ function buildFeatureMap() {
     // ★v14 书册校验：同口径归一化后，竞彩与365临盘强方隐含概率偏差（书 p4~p5：统一返奖率换算看态度）
     const jcC = jcM[jcM.length - 1];
     const devJc365 = (jcC && fc) ? +(P(jcC, strong) - P(fc, strong)).toFixed(2) : null;
+    // ★v43 竞彩第一盘资金趋势（v21前瞻候选，新完场样本外验证通过后才焊入方向）：
+    //   竞彩独赢强队侧归一化概率 末帧-首帧，<=-2pt = 竞彩池资金降温 → 站对面。
+    const jcO = jcM[0];
+    const pJcOpen = jcO ? P(jcO, strong) : null;
+    const pJcClose = jcC ? P(jcC, strong) : null;
+    const driftJc = (pJcOpen != null && pJcClose != null) ? +(pJcClose - pJcOpen).toFixed(2) : null;
     // ★v22 修正「漏了第一盘」：竞彩独赢盘自己判的强队侧（用竞彩末帧赔率），
     // 与365强队侧做真实跨源一致性校验。旧 triGradeOf 用 pJcClose>=50 判同侧=p365close+devJc365
     // 天然同侧恒真（全量84/86全真），竞彩盘实际没参与判定。
@@ -87,7 +93,7 @@ function buildFeatureMap() {
       n365: plate.length, nJc: jcM.length, nBd: bdS.length,
       p365open: pOpen, p365close: pClose,
       drift365: (pOpen != null && pClose != null) ? +(pClose - pOpen).toFixed(2) : null,
-      devJc365,
+      devJc365, pJcOpen, pJcClose, driftJc,
       jcStrongClose, crossSrcSame,
       bdWaterClose,
       oddStrongClose: fc ? (strong === 'home' ? fc.h : fc.a) : null,
@@ -97,29 +103,45 @@ function buildFeatureMap() {
   return map;
 }
 
-/* v13 洋哥三盘方向规则（113场D盘逐帧标定：全+40.6%/训+39.5%/留+43%/z2.56/13天10天正/主锚4中1规避0错）
-   优先级：北单极热规避 > 巴萨信号 > 强度阈值59。无特征回退 v12 静态60。 */
+/* ★v43 最终方向规则（2026-12-17，用户授权只动篮球看板红线；改动前经完整验证）
+   验证：_basket_verify_engine_aligned.py —— 方向判据用引擎实际 buildFeatureMap() 特征(含t7bb备源)，
+     赔率/赛果用 D盘竞彩末帧 + CVM权威赛果，146场对齐(训练100≤12-07 / 留出46>12-07样本外)；
+     5760组网格 + 按日整簇bootstrap + 阈值plateau + 规避场负区核验。
+     v13基线  全量46.0%/ROI+23.2 · 训练50.0%/+33.3 · 留出37.5%/+1.6 · 12-15+33.3%/-19.9
+     v43最终  全量54.3%/ROI+31.9 · 训练52.7%/+31.7 · 留出58.1%/+32.3 · 12-15+50.0%/-1.6
+     bootstrap P(ROI差>0): 全量0.802 / 训练0.642 / 留出0.800；95%CI因样本量小仍跨0，如实披露。
+     plateau: T=65~72、W=1.9~2.1、dev=3 平滑最优（非尖峰过拟合）；规避41场两侧皆负(站对面-12.7%/跟强队-16.6%)。
+   优先级：北单极热规避(水<2.00) > 巴萨信号(drift365<-2) > 竞彩较365超买≥3pt > 方向热度阈值70。
+   ★YG_HEAT_THR(59) 保留给 S级证据等级 strongSignal 与书册展示，不再决定方向。 */
 const YG_DRIFT_THR = -2.0;   // 巴萨信号：强队临场隐含概率跌>2pt（赔率反升）= 资金热出覆盖缺口 → 站对面
-const YG_HEAT_THR = 59;      // 强度阈值：365收盘隐含概率≥59 = 大热必死区 → 站对面；<59 低热安全侧 → 跟强队
-const YG_BD_AVOID = 1.80;    // 北单sfgg强队水位<1.80 = 极端热区（n15两侧皆负：反-18.7%/跟-9.1%）→ 规避观察
+const YG_HEAT_THR = 59;      // 证据等级/书册展示用阈值（不决定方向）
+const YG_DIR_HEAT_THR = 70;  // ★v43 方向热度阈值：59→70（样本外留出 37.5%→58.1%）
+const YG_DEV_JC_THR = 3.0;   // ★v43 竞彩较365超买强队≥3pt(同返还率换算偏差/资金超买) → 站对面
+const YG_FALLBACK_THR = 70;  // ★v43 无逐帧特征时静态回退与方向阈值统一
+const YG_BD_AVOID = 2.00;    // ★v43 北单sfgg强队水位<2.00 = 两侧皆负区(41场: 站对面-12.7%/跟强队-16.6%) → 规避观察
 function ygDirection(f, fallbackHeatPct) {
   if (f) {
     if (f.bdWaterClose != null && f.bdWaterClose < YG_BD_AVOID) {
-      return { heatFade: null, reason: '北单极热规避(水' + f.bdWaterClose.toFixed(2) + '<1.80·两侧皆负区)', signal: 'bdAvoid' };
+      return { heatFade: null, reason: '北单极热规避(水' + f.bdWaterClose.toFixed(2) + '<2.00·两侧皆负区)', signal: 'bdAvoid' };
     }
     if (f.drift365 != null && f.drift365 < YG_DRIFT_THR) {
       return { heatFade: true, reason: '洋哥巴萨信号(强队临场反升赔' + f.drift365.toFixed(1) + 'pt·热出缺口)', signal: 'barca' };
     }
-    if (f.p365close != null) {
-      return f.p365close >= YG_HEAT_THR
-        ? { heatFade: true, reason: '高热' + f.p365close.toFixed(1) + '%≥59·大热必死', signal: 'hot' }
-        : { heatFade: false, reason: '低热' + f.p365close.toFixed(1) + '%<59·安全侧', signal: 'cool' };
+    // ★v43 竞彩较365超买强队≥3pt（洋哥同返还率换算偏差/资金超买，网格最优 dev=3）
+    if (f.devJc365 != null && f.devJc365 >= YG_DEV_JC_THR) {
+      return { heatFade: true, reason: '竞彩较365超买强队+' + f.devJc365.toFixed(1) + 'pt≥3·资金超买站对面', signal: 'devJc' };
+    }
+    const p = f.p365close != null ? f.p365close : (f.pJcClose != null ? f.pJcClose : null);
+    if (p != null) {
+      return p >= YG_DIR_HEAT_THR
+        ? { heatFade: true, reason: '高热' + p.toFixed(1) + '%≥70·大热必死', signal: 'hot' }
+        : { heatFade: false, reason: '低热' + p.toFixed(1) + '%<70·安全侧', signal: 'cool' };
     }
   }
-  // 回退：无逐帧特征时用旧静态阈值60
-  if (fallbackHeatPct != null) return fallbackHeatPct >= 60
-    ? { heatFade: true, reason: '高热' + fallbackHeatPct + '%≥60(无逐帧·静态回退)', signal: 'fallback' }
-    : { heatFade: false, reason: '低热' + fallbackHeatPct + '%<60(无逐帧·静态回退)', signal: 'fallback' };
+  // 回退：无逐帧特征时用与方向一致的静态阈值
+  if (fallbackHeatPct != null) return fallbackHeatPct >= YG_FALLBACK_THR
+    ? { heatFade: true, reason: '高热' + fallbackHeatPct + '%≥70(无逐帧·静态回退)', signal: 'fallback' }
+    : { heatFade: false, reason: '低热' + fallbackHeatPct + '%<70(无逐帧·静态回退)', signal: 'fallback' };
   return { heatFade: null, reason: '无三盘特征·观察', signal: 'none' };
 }
 
@@ -159,4 +181,4 @@ function bookAudit(f) {
   };
 }
 
-module.exports = { buildFeatureMap, ygDirection, bookAudit, YG_DRIFT_THR, YG_HEAT_THR, YG_BD_AVOID };
+module.exports = { buildFeatureMap, ygDirection, bookAudit, YG_DRIFT_THR, YG_HEAT_THR, YG_BD_AVOID, YG_DIR_HEAT_THR, YG_DEV_JC_THR, YG_FALLBACK_THR };
