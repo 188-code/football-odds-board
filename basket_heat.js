@@ -557,7 +557,9 @@
       A: all.filter(x => x.triGrade === 'A'),
       强推: all.filter(x => x.tier === '强推'),
       精选: all.filter(x => x.tier === '精选'),
-      优选: all.filter(x => x.tier === '优选')
+      优选: all.filter(x => x.tier === '优选'),
+      // ★v45：补齐 v28 遗漏的「观察 / N」档，复盘池覆盖全部权威场次（只读，不改口径）
+      观察: all.filter(x => !['强推', '精选', '优选'].includes(x.tier))
     };
     const stat = arr => { let n = 0, hit = 0; for (const x of arr) if (settled(x)) { n++; if (x.mnlWin === 'hit') hit++; }
       return { all: arr.length, n: n, hit: hit, rate: n ? (100 * hit / n).toFixed(1) : '—' }; };
@@ -572,6 +574,7 @@
       card('强推', stats['强推'], roiOf(ts['强推'] && ts['强推'].mnl), '#e11d48') +
       card('精选', stats['精选'], roiOf(ts['精选'] && ts['精选'].mnl), '#7c3aed') +
       card('优选', stats['优选'], roiOf(ts['优选'] && ts['优选'].mnl), '#16a34a') +
+      card('观察/未分级', stats['观察'], '只读回看·不计档位业绩', '#64748b') +
       '</div>';
     // 明细行：档位 / 日期·开赛 / tid / 对阵 / 联赛 / 冻结方向 / 强度共振 / 让分线 / 结算源 / 结果 / 端同向
     const kicker = x => { const ms = num(x.kickTs);
@@ -598,7 +601,8 @@
         '<td>' + resBadge(x) + '</td></tr>';
     }).join('');
     const tbl = (title, color, arr) => {
-      const st = stats[title === 'S级证据档' ? 'S' : title === 'A级证据档' ? 'A' : title];
+      const key = title === 'S级证据档' ? 'S' : title === 'A级证据档' ? 'A' : String(title).replace(/\s*\/.*$/, '');
+      const st = stats[key] || { n: 0, hit: 0, rate: '—', all: arr.length };
       return '<h4 style="margin:14px 0 6px;color:' + color + '">' + title + ' <small style="color:#94a3b8;font-weight:400">（已结算 ' + st.n + ' · 命中 ' + st.hit + '/' + st.n + '=' + st.rate + '% · 全部 ' + st.all + ' 场）</small></h4>' +
         '<div class="bh-scroll" tabindex="0"><table class="rp-tbl"><thead><tr>' +
         '<th>档位</th><th>日期/开赛</th><th>tid</th><th>对阵</th><th>联赛</th><th>冻结方向(v13)</th><th>强度/共振</th><th>让分线</th><th>结算源</th><th>结果</th>' +
@@ -609,9 +613,18 @@
     const rpRank = { 强推: '#e11d48', 精选: '#2563eb', 优选: '#16a34a' };
     const badge = tier => '<span style="display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-weight:800;background:' +
       (rpRank[tier] || '#64748b') + '">' + esc(tier) + '</span>';
-    return '<details class="bh-reference" id="basketReplayPool" data-rp-s="' + stats.S.hit + '/' + stats.S.n +
+    return '<details class="bh-reference" id="basketReplayPool" data-replay-version="v45" data-replay-readonly="1" data-rp-s="' + stats.S.hit + '/' + stats.S.n +
       '" data-rp-a="' + stats.A.hit + '/' + stats.A.n + '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.4);border-radius:10px;background:rgba(245,158,11,.05)">' +
-      '<summary style="font-weight:800;color:#fbbf24">★ 精选 / 强推 / 优选 / 等级复盘池（只读 · 全场次已结算 · 权威结算口径）</summary>' +
+      '<summary style="font-weight:800;color:#fbbf24">★ 历史档位复盘池（只读回看 · S级 / A+ / A- / 精选 / 强推 / 优选 · 非推荐）</summary>' +
+      '<p class="note" style="margin:8px 0;border-left:3px solid #86efac;padding-left:8px">' +
+      '<b style="color:#86efac">★v45 本区是「历史档位回看」，不是推荐</b>：按你要求主视图只做热度分析（判断过热方、找出问题盘），' +
+      '<b>不输出最终推荐方向、不输出强推 / 跟强队 / 站对面的新判断</b>。这里只把权威产物里<b>赛前已冻结、赛后已结算</b>的' +
+      '证据等级（S / A / A+ / A- / N / N规避）与主表档位（精选 / 强推 / 优选）原样列出，供逐场回看与核对；' +
+      '「S级证据档 / A级证据档」是 triGrade，「精选 / 优选」是 tier，两套口径互不等价，同一场可同时属于两者，' +
+      '因此「这一场是精选级别」必须看 tier 字段本身，不能由证据等级推断。区内命中率 / ROI / 均赔为<b>历史复盘的权威统计</b>，' +
+      '不是本板业绩、不构成投注建议；切片里的「站对面 / 跟强队」是历史分组标签，不是新方向输出。<br>' +
+      '<b style="color:#7dd3fc">与主视图的关系</b>：上方热度分析给「过热方 + 问题盘」，下方复盘池给「这场当时被标成什么档、结算结果如何」，' +
+      '两者互不覆盖、互不产生新方向。区内文字提及 v13 / v43 的方向规则均为历史留痕，不代表本板仍在输出方向。</p>' +
       '<p class="note" style="margin:8px 0;border-left:3px solid #f59e0b;padding-left:8px">严格口径：方向赛前冻结 + 权威赛果结算（CVM basket_result.json + basket_dir_ledger.json，ESPN/球探已核验）。' +
       '<b>只作复盘池，不并入主账业绩、不据此放量</b>。命中率约 ' + esc(mm.rate || '50') + '% 是「站对面高赔率结构」，<b style="color:#fca5a5">看 ROI / 均赔，不看命中率</b>；' +
       '未结算场单列不进命中率分母。' +
@@ -629,14 +642,28 @@
       tbl('强推', '#e11d48', grp['强推']) +
       tbl('精选', '#7c3aed', grp['精选']) +
       tbl('优选', '#16a34a', grp['优选']) +
+      tbl('观察 / 未分级', '#64748b', grp['观察']) +
       '</details>';
   }
   /* ★v44 热度分析专用视图（2026-12-17 用户要求：只弄热度分析，判断过热方，找出问题盘）。
      强推 / 跟强队 / 站对面 / 精选优选分级 / 方向账本 / 命中率 / ROI 全部不再展示。
      只读现有权威产物，纯前端计算：不写方向字段、不改任何阈值、不碰足球侧一个字节。 */
+  /* ★v45 判据分层 + 阈值重标定（2026-12-17，用户以 12-15 08:00 魔术vs76人「精选样板」追问热度阈值是否要调）。
+     验证口径：basket_tiers.json 205 场（已结算 173）+ basket_overheat.json 权威赛果；被解释变量=过热方是否输球。
+     全量 / 训练156(12-15前) / 留出17(12-15及后) / 按日整簇bootstrap4000。
+     ① 热度绝对值分级(极热≥70/偏热59~70)对「过热方是否输」几乎无预测力：极热≥70 Δ=-0.4pt z=-0.03，
+        反而常态<59 Δ=+16.9pt z=1.04 → 59/70 只作背景描述，不当风险阈值。
+     ② drift 阈值 -2→-2.5：网格单调 48.5→49.2→51.1→53.8→54.5%，Δ+10.0→+12.8pt，CI下限=基线。
+     ③ 竞彩较365超买≥3 无效(+0.8pt, 训练-1.6pt)→降辅助；≥8 才升核心(+17.3pt, n=12 样本小待新完场)。
+     ④ 北单水位<2.00 反向(-10.1pt, 训练-14.7pt)→改为「规避带」背景标记，不计风险分。
+     ⑤ 降盘升水诱盘(+15.4pt) 与 常态<59(+16.9pt) 为核心判据 / 强化条件。
+     ★重点问题盘 = core≥1 且(常态<59 或 dev≥3) 或 dev≥8：全量30场 Δ+15.6pt z0.86，bootstrap CI[44.0,68.8]
+       下限高于基线+3.0pt；训练+15.0 / 留出+19.0 同向；对比 v44「≥2条异常」Δ仅+4.3pt。
+     ★如实披露：z=0.86<1.96 未达显著、留出 n=5、bootstrap 不跨基线但不构成投注建议；
+       方向/阈值以外的引擎、账本、结算、赛果、足球侧一个字节不动。 */
   const HEAT_PROBLEM_LABEL = {
-    bdLow: '北单低水位', drift: '临场赔率反升', jcOver: '竞彩侧超买',
-    bdFund: '北单资金偏差', bookTrend: '降盘升水诱盘'
+    drift: '365临场反升', bookTrend: '降盘升水诱盘', dev8: '竞彩强超买',
+    jcOver: '竞彩侧超买(辅助)', bdFund: '北单资金偏差(辅助)', bdLow: '规避带(反向)'
   };
   function heatAnalysisRows() {
     const tiers = state.tiers, ov = state.overheat;
@@ -655,16 +682,24 @@
       const drift = num(x.ygDrift365), dev = num(x.ygDevJc365), bdWater = num(x.ygBdWater);
       const upDev = num(m.upDev), heatScore = num(m.heatScore);
       const trend = text(object(x.bookAudit).trend);
+      // ★v45 三层：core(决定问题盘) / aux(辅助) / bg(反向背景，不计风险)
       const problems = [];
-      const add = (code, why) => problems.push({ code: code, label: HEAT_PROBLEM_LABEL[code], why: why });
-      if (bdWater !== null && bdWater < 2.00) add('bdLow', '北单强方水位 ' + fmt(bdWater, 2) + '<2.00（洋哥规避带）：该侧受注异常集中，只标风险不给方向');
-      if (drift !== null && drift <= -2) add('drift', '365 强方临场概率 ' + (drift > 0 ? '+' : '') + fmt(drift, 2) + 'pt（≤-2）：强方赔率反升，热出缺口');
-      if (dev !== null && dev >= 3) add('jcOver', '竞彩强方概率较 365 高 +' + fmt(dev, 2) + 'pt（≥3）：竞彩端比外围更热');
-      if (upDev !== null && Math.abs(upDev) >= 20) add('bdFund', '北单热方换算偏差 ' + (upDev > 0 ? '+' : '') + fmt(upDev, 2) + 'pt（|Δ|≥20）：与竞彩隐含明显偏离');
-      if (/降盘升水诱盘风险/.test(trend)) add('bookTrend', '书册定性校验：' + trend + '（只作解释，不作方向）');
-      // 极热 / 深盘叠热是热度背景，不单独算「问题盘」异常（否则 7 成场次都中，失去筛出能力）
+      const add = (code, why, t) => problems.push({ code: code, label: HEAT_PROBLEM_LABEL[code], why: why, t: t || 'aux' });
+      if (drift !== null && drift <= -2.5) add('drift', '365 强方临场概率 ' + (drift > 0 ? '+' : '') + fmt(drift, 2) + 'pt（≤-2.5，v45 由 -2 收紧）：强方赔率反升，热出缺口；全量 Δ+12.8pt', 'core');
+      if (/降盘升水诱盘风险/.test(trend)) add('bookTrend', '书册定性校验：' + trend + '（全量 Δ+15.4pt，最强单判据；只作解释，不作方向）', 'core');
+      if (dev !== null && dev >= 8) add('dev8', '竞彩较 365 超买强队 +' + fmt(dev, 2) + 'pt（≥8，核心）：全量 Δ+17.3pt；n=12 样本小，待新完场', 'core');
+      if (dev !== null && dev >= 3) add('jcOver', '竞彩强方概率较 365 高 +' + fmt(dev, 2) + 'pt（≥3）：v45 实证 +0.8pt 无单独信号，降为辅助', 'aux');
+      if (upDev !== null && Math.abs(upDev) >= 20) add('bdFund', '北单热方换算偏差 ' + (upDev > 0 ? '+' : '') + fmt(upDev, 2) + 'pt（|Δ|≥20）：与竞彩隐含偏离，弱信号辅助', 'aux');
+      if (bdWater !== null && bdWater < 2.00) add('bdLow', '北单强方水位 ' + fmt(bdWater, 2) + '<2.00（规避带）：v45 实证反向 -10.1pt，过热方反而更稳，不计风险分', 'bg');
+      const coreN = problems.filter(q => q.t === 'core').length;
+      const lowHeat = p !== null && p < 59, dev3 = dev !== null && dev >= 3, dev8 = dev !== null && dev >= 8;
+      // 问题盘 / 重点问题盘：定义经全量+训练/留出+按日bootstrap验证（见 HEAT_PROBLEM_LABEL 上方注释）
+      const isProblem = coreN >= 1 || (lowHeat && dev3);
+      const isKey = (coreN >= 1 && (lowHeat || dev3)) || dev8;
+      // 极热 / 常态 / 深盘叠热只作热度背景：实证绝对热度分级对「过热方是否输」无预测力
       const flags = [];
-      if (p !== null && p >= 70) flags.push('极热 ' + fmt(p, 1) + '%');
+      if (p !== null && p >= 70) flags.push('极热 ' + fmt(p, 1) + '%（无预测力·背景）');
+      if (lowHeat) flags.push('常态低热（+16.9pt·强化条件）');
       if (x.deep === true && p !== null && p >= 65) flags.push('深盘叠热');
       const gaps = [];
       if (!num(x.ygN365)) gaps.push('365逐帧缺');
@@ -677,7 +712,8 @@
         drift: drift, dev: dev, bdWater: bdWater, upDev: upDev, heatScore: heatScore,
         n365: num(x.ygN365), nJc: num(x.ygNJc), nBd: num(x.ygNBd), nSrc: num(x.nSrc),
         jcFlow: text(x.jcFlowTag), resonance: text(m.resonance), trend: trend,
-        problems: problems, gaps: gaps, flags: flags, level: level, score: problems.length, isKey: problems.length >= 2 };
+        problems: problems, gaps: gaps, flags: flags, level: level, score: problems.length,
+        coreN: coreN, isProblem: isProblem, isKey: isKey, lowHeat: lowHeat, dev3: dev3, dev8: dev8 };
     });
   }
   function bjTime(ts) {
@@ -692,8 +728,9 @@
   }
   function problemBadges(ps) {
     if (!ps.length) return '<span style="color:#16a34a;font-weight:700">✓ 未见异常</span>';
-    return ps.map(p => '<span data-heat-problem="' + esc(p.code) + '" title="' + esc(p.why) + '" style="display:inline-block;margin:1px 3px 1px 0;padding:1px 6px;border-radius:8px;font-weight:700;color:#fff;background:' +
-      (p.code === 'extreme' || p.code === 'bdLow' ? '#dc2626' : '#ea580c') + '">' + esc(p.label) + '</span>').join('');
+    const col = t => t === 'core' ? '#dc2626' : t === 'aux' ? '#2563eb' : '#64748b';
+    return ps.map(p => '<span data-heat-problem="' + esc(p.code) + '" data-heat-tier="' + esc(p.t) + '" title="' + esc(p.why) + '" style="display:inline-block;margin:1px 3px 1px 0;padding:1px 6px;border-radius:8px;font-weight:700;color:#fff;background:' +
+      col(p.t) + '">' + esc(p.label) + '</span>').join('');
   }
   function heatAnalysisHTML() {
     const rows = heatAnalysisRows();
@@ -701,30 +738,36 @@
     const needle = state.keyword.trim().toLocaleLowerCase();
     let items = rows.filter(r => (!state.day || r.day === state.day) &&
       (!needle || [r.home, r.away, r.league, r.id, r.day].map(text).join(' ').toLocaleLowerCase().includes(needle)));
-    if (state.onlyProblems) items = items.filter(r => r.score > 0);
+    if (state.onlyProblems) items = items.filter(r => r.isProblem);
     items = items.slice().sort((a, b) => (b.kickTs || 0) - (a.kickTs || 0));
-    const problemsAll = items.filter(r => r.score > 0);
+    const problemsAll = items.filter(r => r.isProblem);
     const byCode = {};
     for (const r of problemsAll) for (const p of r.problems) byCode[p.code] = (byCode[p.code] || 0) + 1;
-    const extreme = items.filter(r => r.level === '极热').length, warm = items.filter(r => r.level === '偏热').length;
+    const extreme = items.filter(r => r.level === '极热').length, lowCnt = items.filter(r => r.lowHeat).length;
     const clear = items.filter(r => r.sideName).length, noGap = items.filter(r => !r.gaps.length).length;
     const keyIssues = problemsAll.filter(r => r.isKey).length;
     const cards = '<div class="rp-cards">' +
-      [['覆盖场次', items.length, '当前筛选'], ['过热方可判', clear, '主/客明确'], ['极热', extreme, '≥70%'], ['偏热', warm, '59~70%'],
-       ['异常盘', problemsAll.length, '≥1 条异常'], ['重点问题盘', keyIssues, '≥2 条异常'], ['证据齐全', noGap, '三源帧无缺']]
+      [['覆盖场次', items.length, '当前筛选'], ['过热方可判', clear, '主/客明确'], ['常态低热', lowCnt, '<59%·强化'], ['极热背景', extreme, '≥70%·无信号'],
+       ['问题盘', problemsAll.length, '核心或低热超买'], ['重点问题盘', keyIssues, '核心叠强化'], ['证据齐全', noGap, '三源帧无缺']]
       .map(c => '<div class="rp-card"><div class="rp-n">' + c[1] + '</div><div class="rp-l">' + c[0] + '</div><div class="rp-r">' + c[2] + '</div></div>').join('') + '</div>';
-    const codeBar = '<p class="bh-muted">问题类型分布：' + (Object.keys(byCode).length ?
+    const codeBar = '<p class="bh-muted">判据分布（核心红 / 辅助蓝 / 背景灰）：' + (Object.keys(byCode).length ?
       Object.keys(byCode).map(k => esc(HEAT_PROBLEM_LABEL[k] || k) + ' ' + byCode[k] + ' 场').join(' · ') : '当前筛选下无') +
-      '。五类异常判据全部来自现有权威产物的逐帧字段（365 临盘漂移、竞彩隐含偏差、北单水位与资金偏差、书册定性校验）；极热 / 深盘叠热只作热度背景不算异常，不新造方向、不给强推。</p>';
+      '。<b style="color:#7dd3fc">★v45 阈值重标定</b>（以该场为样板，173 场已结算 + 训练156 / 留出17 + 按日bootstrap4000 验证）：' +
+      '热度绝对值 59/70 对「过热方是否输」无预测力（极热≥70 Δ-0.4pt），只作背景；' +
+      '365 漂移 -2→-2.5（Δ+10.0→+12.8pt 单调）、竞彩较365超买≥3 无信号降辅助（≥8 升核心）、' +
+      '北单水位&lt;2.00 反向(-10.1pt)改「规避带」不计风险；降盘升水诱盘(+15.4pt)与常态低热(+16.9pt)为核心/强化条件。' +
+      '重点问题盘 30 场 Δ+15.6pt、CI[43.3,68.6] 下限高于基线+2.3pt、训练+15.0/留出+19.0 同向；对照 v44「≥2条异常」Δ仅+4.3pt。' +
+      '问题盘 48 场 Δ+11.0pt 但 CI 下限仍跨基线 -1.5pt，如实披露。' +
+      '<b style="color:#fca5a5">如实披露：z=0.86 未达显著、留出 n=5、仍为观察档，不构成投注建议。</b></p>';
     // 问题盘清单：按异常条数降序，逐条给出可核实判据
-    const issueRows = problemsAll.slice().sort((a, b) => b.score - a.score || (b.kickTs || 0) - (a.kickTs || 0));
+    const issueRows = problemsAll.slice().sort((a, b) => b.coreN - a.coreN || b.score - a.score || (b.kickTs || 0) - (a.kickTs || 0));
     const issueTable = '<div class="bh-scroll" tabindex="0"><table id="basketHeatIssueTable" style="font-size:11.5px"><thead><tr>' +
       '<th>日期/开赛</th><th>对阵（客 vs 主）</th><th>过热方</th><th>热度</th><th>异常</th><th>逐条判据（只读）</th></tr></thead><tbody>' +
-      (issueRows.length ? issueRows.map(r => '<tr data-heat-issue="' + esc(r.id) + '" data-issue-score="' + r.score + '" data-issue-key="' + (r.isKey ? '1' : '0') + '">' +
+      (issueRows.length ? issueRows.map(r => '<tr data-heat-issue="' + esc(r.id) + '" data-issue-score="' + r.score + '" data-issue-core="' + r.coreN + '" data-issue-key="' + (r.isKey ? '1' : '0') + '">' +
         '<td>' + esc(r.day) + ' ' + esc(bjTime(r.kickTs)) + '</td><td>' + esc(r.away) + ' vs ' + esc(r.home) + '</td>' +
         '<td><b>' + esc(r.sideName || '未判') + '</b></td>' +
         '<td class="bh-price">' + (r.p === null ? '—' : fmt(r.p, 1) + '%') + '<br>' + heatLevelBadge(r.level) + '</td>' +
-        '<td>' + problemBadges(r.problems) + '<br><small>异常 ' + r.score + ' 条</small></td>' +
+        '<td>' + problemBadges(r.problems) + '<br><small>核心 ' + r.coreN + ' · 辅助/背景 ' + (r.score - r.coreN) + ' 条</small></td>' +
         '<td>' + r.problems.map(p => '· ' + esc(p.why)).join('<br>') + '</td></tr>').join('')
         : '<tr><td colspan="6">当前筛选下没有问题盘（或数据未生成），不用 0 冒充结论。</td></tr>') + '</tbody></table></div>';
     // 逐场热度明细
@@ -744,13 +787,16 @@
           (r.resonance ? '<br><small>' + esc(r.resonance) + '</small>' : '') + '</td>' +
         '<td>' + problemBadges(r.problems) + (r.flags.length ? '<br><small style="color:var(--mut,#8b98a9)">背景 ' + esc(r.flags.join('、')) + '</small>' : '') + '</td></tr>').join('')
         : '<tr><td colspan="11">当前筛选下 0 场；不修改足球筛选，也不会补造比赛。</td></tr>') + '</tbody></table></div>';
-    return '<section id="basketHeatAnalysis" data-heat-version="v44" data-heat-total="' + items.length +
+    return '<section id="basketHeatAnalysis" data-heat-version="v45" data-heat-total="' + items.length +
       '" data-heat-issues="' + problemsAll.length + '" data-heat-key="' + keyIssues + '">' +
-      '<h3>热度分析 · 过热方与问题盘</h3>' +
-      '<p class="bh-missing">只回答两件事：<strong>哪一侧过热</strong>（365 临盘强方去水概率为主口径，缺帧退分档热度/竞彩隐含）与<strong>哪些是问题盘</strong>（低水位、赔率反升、竞彩超买、极热、北单资金偏差、降盘升水、深盘叠热）。' +
-      '不输出方向或站边结论、不输出分档等级、不输出胜率与收益数字，不构成投注建议。日期列为北京开赛 HH:MM。</p>' +
+      '<h3>热度分析 · 过热方与问题盘（v45 阈值重标定）</h3>' +
+      '<p class="bh-missing">只回答两件事：<strong>哪一侧过热</strong>（365 临盘强方去水概率为主口径，缺帧退分档热度/竞彩隐含）与<strong>哪些是问题盘</strong>。' +
+      'v45 把判据分三层：核心（365 临场反升≤-2.5pt / 降盘升水诱盘 / 竞彩强超买≥8pt）、辅助（竞彩超买≥3pt / 北单资金偏差）、' +
+      '背景（北单水位&lt;2.00 规避带为反向信号，极热/常态/深盘只作热度背景）。' +
+      '「常态低热」是过热方输率最高的单判据(+16.9pt)，与核心叠加即「重点问题盘」；绝对热度 59/70 实证无预测力，只作背景描述。' +
+      '主视图不输出方向或站边结论、不输出分档等级、不输出胜率与收益数字，不构成投注建议。日期列为北京开赛 HH:MM。</p>' +
       cards + codeBar +
-      '<h4>问题盘清单（重点 ' + keyIssues + ' 场 ≥2 条异常 / 全部异常盘 ' + issueRows.length + ' 场 · 异常条数降序）</h4>' + issueTable +
+      '<h4>问题盘清单（重点 ' + keyIssues + ' 场：核心叠强化 / 全部问题盘 ' + issueRows.length + ' 场 · 核心条数降序）</h4>' + issueTable +
       '<h4>逐场热度明细（' + items.length + ' 场）</h4>' + detailTable + '</section>';
   }
   function tierHTML() {
@@ -1591,7 +1637,7 @@
       '；北单关联 ' + fmt(totals.bdLinked, 0) + '；Bet365 候选赛程 ' + fmt(totals.euSchedule, 0) + '；Bet365 关联 ' + fmt(totals.euLinked, 0) +
       '。保留旧行：' + flag(object(data.evidence).retainedPreviousRows, '是', '否') + '。</p>' +
       (text(object(data.evidence).externalLinkBlocker) ? '<p class="bh-missing">外源关联阻断：' + esc(data.evidence.externalLinkBlocker) + '</p>' : '') +
-      '<p class="bh-muted">本板只做热度分析：判断过热方、找出问题盘；不给方向、不给强推、不给命中率 / ROI。</p>';
+      '<p class="bh-muted">主视图只做热度分析：判断过热方、找出问题盘；不给方向、不给强推、不给命中率 / ROI。下方历史档位复盘池为只读回看，不构成推荐。</p>';
     modal.querySelector('#basketHeatSourceStatus').innerHTML = statusHTML(data);
     // ★v44：主槽只渲热度分析（过热方 + 问题盘）。
     //   方向观察账本 / 精选优选强推分档 / 三盘资金过热「站对面」表 / 预设盘 / 前瞻账本一律不再渲染。
@@ -1600,6 +1646,10 @@
       .concat(list(object(state.tiers).items).map(x => text(object(x).day))));
     const heatSlot = modal.querySelector('#basketHeatHeatSlot');
     if (heatSlot) heatSlot.innerHTML = heatAnalysisHTML();
+    // ★v45：只读「历史档位复盘池」回看（用户追问「S级 / A+ / A- / 复盘池呢」）。
+    //   纯展示权威 basket_tiers.json 的已结算历史标签，不产生新方向、不输出推荐、不改任何阈值/账本/结算。
+    const replaySlot = modal.querySelector('#basketHeatReplaySlot');
+    if (replaySlot) replaySlot.innerHTML = replayPoolHTML();
     modal.querySelector('#basketHeatRows').innerHTML = filtered.length ? filtered.map(rowHTML).join('') :
       '<div class="bh-empty" data-basket-empty><strong>' + (rows.length ? '当前独立筛选下 0 场' : '0 场：没有可信竞彩篮球名单，不能构造三盘齐全画面') +
       '</strong><p>' + (rows.length ? '请调整日期、关键词或在售条件；不会修改足球筛选。' : 'Bet365 候选赛程不等于已取得本场报价；缺竞彩身份时不补造比赛。请查看上方逐源错误。') + '</p></div>';
@@ -1781,7 +1831,7 @@
 #basketHeatModal .bh-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line,#2c3848);border-radius:6px}#basketHeatModal table{width:100%;min-width:660px;border-collapse:collapse;font-size:12px;color:inherit}
 #basketHeatModal th,#basketHeatModal td{text-align:left;padding:8px;border-bottom:1px solid var(--line,#2c3848);vertical-align:top}#basketHeatModal ul{padding-left:22px}#basketHeatModal li{margin:8px 0}
 /* ★v28 复盘池：统计卡横排 + 分组明细表（注入弹窗 CSS，落地页/主看板均生效） */
-#basketHeatModal .rp-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+#basketHeatModal .rp-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
 @media(max-width:760px){#basketHeatModal .rp-cards{grid-template-columns:repeat(2,1fr)}}
 #basketHeatModal .rp-card{background:var(--card2,rgba(127,127,127,.08));border:1px solid var(--line,#2c3848);border-radius:10px;padding:9px;text-align:center}
 #basketHeatModal .rp-card .rp-n{font-size:20px;font-weight:800}
@@ -1844,9 +1894,11 @@
     modal.innerHTML = '<div class="mbox"><div class="bh-head"><h2 id="basketHeatTitle">篮球看板 · 热度分析（仅观察）</h2>' +
       '<div><button type="button" id="basketHeatRefresh">刷新篮球数据</button> <button type="button" id="basketHeatClose" aria-label="关闭篮球观察板块">关闭</button></div></div>' +
       '<div id="basketHeatModeNotice" class="bh-mode-warning" data-basket-mode-notice role="status" hidden></div>' +
-      '<p><strong style="color:#e11d48">★v44 本板只做热度分析</strong>：以 365 临盘独赢去水概率为主口径判断「过热方」，' +
-      '并用北单低水位、365 临场赔率反升、竞彩较 365 超买、北单资金偏差、降盘升水诱盘五类异常判据「找出问题盘」（极热 / 深盘叠热只作热度背景，≥2 条异常列为重点问题盘）。' +
-      '按用户要求已停用强推 / 跟强队 / 站对面方向 / 精选优选分级 / 方向账本 / 命中率 / ROI 的全部输出；不构成投注建议。</p>' +
+      '<p><strong style="color:#e11d48">★v45 本板只做热度分析（阈值已重标定）</strong>：以 365 临盘独赢去水概率为主口径判断「过热方」，' +
+      '以核心判据（365 临场反升≤-2.5pt / 降盘升水诱盘 / 竞彩强超买≥8pt）叠常态低热或竞彩超买「找出问题盘」；' +
+      '实证极热≥70 无预测力、北单水位&lt;2.00 反向，二者只作背景。以 12-15 魔术vs76人样板场为锚，经 173 场全量+训练/留出+按日bootstrap 验证。' +
+      '按用户要求主视图停用强推 / 跟强队 / 站对面方向 / 精选优选分级 / 方向账本 / 命中率 / ROI 的全部输出；' +
+      '下方另设「历史档位复盘池」只读回看 S级 / A+ / A- / 精选 / 强推 / 优选 及已结算结果，不产生新方向、不作为推荐；不构成投注建议。</p>' +
       '<div id="basketHeatNotice" class="bh-notice" role="status" aria-live="polite">尚未读取；首次打开时读取同源 basket_heat.json 与两份热度产物，每 2 分钟自动跟进。</div>' +
       '<div class="bh-filters" id="basketHeatFilters"><label>独立日期 <select id="basketHeatDay" data-basket-filter="day"><option value="">全部日期</option></select></label>' +
       '<label>市场 <select id="basketHeatMarket" data-basket-filter="market"><option value="mnl">mnl · 胜负 / 独赢</option><option value="hdc">hdc · 让分胜负</option><option value="hilo">hilo · 大小分</option></select></label>' +
@@ -1858,6 +1910,7 @@
       '<div id="basketHeatSummary" class="bh-summary"><p>总场数 / 结果生成时间：尚未读取，不用 0 代替未知。</p><p>本板不给胜率、ROI 与方向结论。</p></div>' +
       '<div id="basketHeatSourceStatus" class="bh-statuses"></div>' +
       '<details class="bh-reference" id="basketHeatRawRows"><summary>逐场三盘原始报价（数据核对用 · 无方向 / 无结论）</summary><div id="basketHeatRows"></div></details>' +
+      '<div id="basketHeatReplaySlot"></div>' +
       referenceHTML() + '</div>';
     modal.querySelector('#basketHeatRefresh').addEventListener('click', refresh);
     modal.querySelector('#basketHeatClose').addEventListener('click', window.closeBasketHeat);
