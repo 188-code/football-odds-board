@@ -496,15 +496,15 @@
     const all = t.items;
     const settled = x => x && (x.mnlWin === 'hit' || x.mnlWin === 'miss');
     const drift = x => num(x.ygDrift365);
-    const dev = x => num(x.ygDevJc365);
+    const dev = x => { const g = num(x.ygDevGiver); return g !== null ? g : num(x.ygDevJc365); };
     const heat = x => num(x.heatPct);
     const groups = [
       { k: '全量基线', tip: '权威 mnlMain 口径', col: '#94a3b8', f: () => true },
-      { k: '巴萨信号', tip: 'drift365<-2pt · 强队临场赔率反升', col: '#f59e0b', f: x => drift(x) !== null && drift(x) < -2 },
-      { k: '竞彩超买≥5pt', tip: 'ygDevJc365≥5 · 赔率池差值', col: '#fb923c', f: x => dev(x) !== null && dev(x) >= 5 },
-      { k: '竞彩更冷', tip: 'ygDevJc365<0', col: '#64748b', f: x => dev(x) !== null && dev(x) < 0 },
-      { k: '站对面', tip: 'pickSide≠hot · 高赔率结构', col: '#e11d48', f: x => !!x.pickSide && !!x.hot && x.pickSide !== x.hot },
-      { k: '跟强队', tip: 'pickSide=hot', col: '#16a34a', f: x => !!x.pickSide && !!x.hot && x.pickSide === x.hot },
+      { k: '让方过热≥4pt', tip: 'ygDevGiver≥4 · 竞彩超买让方（S 门槛之一）', col: '#f59e0b', f: x => dev(x) !== null && dev(x) >= 4 },
+      { k: '让方过热≥6pt', tip: 'ygDevGiver≥6', col: '#fb923c', f: x => dev(x) !== null && dev(x) >= 6 },
+      { k: '让方大热≥65%', tip: 'ygPGiver≥65 · 大热让方（A+ 门槛之一）', col: '#2563eb', f: x => num(x.ygPGiver) !== null && num(x.ygPGiver) >= 65 },
+      { k: 'S级', tip: 'triGrade=S', col: '#e11d48', f: x => text(x.triGrade) === 'S' },
+      { k: 'A+级', tip: 'triGrade=A+', col: '#0ea5e9', f: x => text(x.triGrade) === 'A+' },
       { k: '大热≥59', tip: 'heatPct≥59 · 大热必死', col: '#a855f7', f: x => heat(x) !== null && heat(x) >= 59 },
       { k: '低热<59', tip: 'heatPct<59 · 低热安全侧', col: '#38bdf8', f: x => heat(x) !== null && heat(x) < 59 }
     ];
@@ -539,7 +539,7 @@
       '把"大热≥59"（高均赔）与"低热<59"（低均赔）分开看，命中率差异本就由赔率决定。</p>';
     return '<details class="bh-reference" id="basketSignalSlice" open style="margin:10px 0;padding:10px 12px;border:1px solid rgba(56,189,248,.4);border-radius:10px;background:rgba(56,189,248,.05)">' +
       '<summary style="font-weight:800;color:#7dd3fc">★v42 信号切片复盘（只读 · 按赔率结构拆命中率 · 观察档）</summary>' +
-      '<p class="note" style="margin:8px 0">划分只用赛前冻结字段与方向/阈值同源信号（drift365 / ygDevJc365 / heatPct / pickSide·hot），' +
+      '<p class="note" style="margin:8px 0">划分只用赛前冻结字段与方向/阈值同源信号（ygDevGiver/ygPGiver 让方过热 · heatPct · pickSide·hot · triGrade），' +
       '<b>不新增方向、不改阈值、不改 S 级判定、不进账本、不改结算与 ROI 分母、不并入主账业绩</b>。' +
       '命中率按权威 mnlWin 统计（不含走水/待结算）；均赔取赛前冻结竞彩 mnl 赔率均值，仅供结构对照，不累计盈亏。</p>' +
       cmp + '<div class="sl-cards">' + cards + '</div></details>';
@@ -651,30 +651,30 @@
       const st = stats[key] || { n: 0, hit: 0, rate: '—', all: arr.length };
       return '<h4 style="margin:14px 0 6px;color:' + color + '">' + title + ' <small style="color:#94a3b8;font-weight:400">（已结算 ' + st.n + ' · 命中 ' + st.hit + '/' + st.n + '=' + st.rate + '% · 全部 ' + st.all + ' 场 · 按开赛时间倒序）</small></h4>' +
         '<div class="bh-scroll" tabindex="0"><table class="rp-tbl"><thead><tr>' +
-        '<th>分级</th><th>日期/开赛</th><th>tid</th><th>对阵</th><th>过热方</th><th>联赛</th><th>冻结方向(v13)</th><th>强度/共振</th><th>让分线</th><th>结算源</th><th>最终赛果比分 <small style="font-weight:400">主-客</small></th><th>独赢结果</th><th>受让方方向结果</th>' +
+        '<th>分级</th><th>日期/开赛</th><th>tid</th><th>对阵</th><th>过热方</th><th>联赛</th><th>冻结方向(v53受让方)</th><th>强度/共振</th><th>让分线</th><th>结算源</th><th>最终赛果比分 <small style="font-weight:400">主-客</small></th><th>独赢结果</th><th>受让方方向结果</th>' +
         '</tr></thead><tbody>' + (rowsOf(arr) || '<tr><td colspan="13">无场次</td></tr>') + '</tbody></table></div>';
     };
     const mm = s.mnlMain || {};
-    return '<details class="bh-reference" id="basketReplayPool" data-replay-version="v51" data-replay-readonly="1" data-rp-s="' + stats.S.hit + '/' + stats.S.n +
+    return '<details class="bh-reference" id="basketReplayPool" data-replay-version="v53" data-replay-readonly="1" data-rp-s="' + stats.S.hit + '/' + stats.S.n +
       '" data-rp-ap="' + stats['A+'].hit + '/' + stats['A+'].n + '" data-rp-am="' + stats['A-'].hit + '/' + stats['A-'].n +
       '" data-rp-n="' + stats.N.hit + '/' + stats.N.n +
       '" data-rp-a="' + (stats['A+'].hit + stats['A-'].hit) + '/' + (stats['A+'].n + stats['A-'].n) + '"' +
       ' style="margin:10px 0;padding:10px 12px;border:1px solid rgba(245,158,11,.4);border-radius:10px;background:rgba(245,158,11,.05)">' +
-      '<summary style="font-weight:800;color:#fbbf24">★ 历史分级复盘池（只读回看 · S级 / A+ / A- · 非推荐）</summary>' +
+      '<summary style="font-weight:800;color:#fbbf24">★ 历史分级复盘池（只读回看 · v53 受让方双信号 S/A+/A- · 非推荐）</summary>' +
       '<p class="note" style="margin:8px 0;border-left:3px solid #86efac;padding-left:8px">' +
-      '<b style="color:#86efac">★v50 按用户要求已撤掉「精选 / 优选 / 强推」档位规则，只保留 S / A+ / A- 分级</b>（未达级单列为 N）。' +
+      '<b style="color:#86efac">★v53 按用户口径「先贴标签、再用标签+D盘三盘数据反推门槛」重定 S / A+ 门槛（v50 已撤掉精选/优选/强推档位）</b>（未达级单列为 A- / N）。' +
       '这里只把权威产物里<b>赛前已冻结、赛后已结算</b>的分级与结果原样列出，供逐场回看与核对，' +
       '<b>不输出最终推荐方向、不输出跟强队 / 站对面的新判断</b>；区内命中率 / ROI / 均赔为<b>历史复盘的权威统计</b>，' +
       '不是本板业绩、不构成投注建议；切片里的「站对面 / 跟强队」是历史分组标签，不是新方向输出。<br>' +
-      '<b style="color:#7dd3fc">分级口径</b>：S = 双独赢真同侧 + 洋哥强信号 + 北单盘口完整度；A+ = A级且洋哥巴萨信号(drift365&lt;-2) + 让分方向为受让方；' +
-      'A- = 其余 A级；N = 未达级（仅观察）。分级只取权威字段，不在前端重算，不改方向 / 阈值 / 账本 / 结算 / ROI 分母。<br>' +
+      '<b style="color:#7dd3fc">分级口径（★v53 用户定稿·受让方双信号）</b>：以「让方(让分线让分方)」过热度定级——标签先定：受让方独赢+受让分双中=S、受让方独赢不中+受让分命中=A+；再用标签反推门槛：S = 让方极度过热（竞彩较365超买让方 devGiver≥4pt 且 365让方独赢概率 pGiver≤56% 且 让方概率未升温 driftGiver≤0）；A+ = 让方大热赢球输盘（pGiver≥65% 且 盘口|L|≥5.5 且 北单让方水位<1.90，只在让分盘出受让方口径）；' +
+      'A- = 次过热/走冷观察（不进命中/ROI 分母）；N = 未达级（仅观察）。实证 188 场（S标签76/A+33/不中79，整体受让命中58%）：S 门槛 24 场 → 真S 71%（训练62%/留出82%）、受让命中 83%；A+ 门槛 18 场 → 真A+ 44%、受让命中 61%（单看 pGiver≥65&|L|≥5.5 只有 29%，北单低水是关键拼图）。分级取权威字段，不在前端重算。<br>' +
       '<b style="color:#86efac">★v47 起新增「过热方」与「最终赛果比分」两栏</b>：过热方取赛前冻结 hotName，比分取 tiers.mnlScore 优先、退 overheat.resultScore（顺序 主-客，附胜方队名）；未结算场比分留「—」，不用 0 冒充。' +
       '<b style="color:#86efac">★v48 起把「结果」拆成「独赢结果」与「受让方方向结果」两栏</b>：独赢结果取 tiers.mnlWin 权威结算（中 / 错 / 待结算）；' +
       '受让方方向结果取独立权威文件 basket_recv_view.json 的 D 盘归一受让方（recv）与权威赛果命中（hit / settled），显示「受让✓ / 受让✗ / 待结算」并附受让方主客、归一让分线；' +
       '该文件只覆盖有 D 盘归一让分线的场次，未覆盖场如实显示「—·无受让方记录」，<b>不拿让分方向、镜像或其它口径冒充</b>。两栏彼此独立、互不等价，可逐场对照。</p>' +
       '<p class="note" style="margin:8px 0;border-left:3px solid #f59e0b;padding-left:8px">严格口径：方向赛前冻结 + 权威赛果结算（CVM basket_result.json + basket_dir_ledger.json，ESPN/球探已核验）。' +
       '<b>只作复盘池，不并入主账业绩、不据此放量</b>。命中率约 ' + esc(mm.rate || '50') + '% 是「站对面高赔率结构」，<b style="color:#fca5a5">看 ROI / 均赔，不看命中率</b>；' +
-      '未结算场单列不进命中率分母。方向/阈值沿用 v43（热度阈值 70 / 北单规避 2.00 / 竞彩超买≥3pt），本轮只撤档位规则、只保留 S / A+ / A- 分级，足球侧一切红线零改动。</p>' +
+      '未结算场单列不进命中率分母。★v53 起 S 级方向=受让方独赢+让分双信号、A+ 级只在让分盘出受让方（定义即「受让方独赢不中」，故 A+ 不进独赢命中/ROI 分母），未达级(A-/N)不进任何分母；分级不受旧 blendP 覆盖门槛限制（否则会丢掉 14 场真正 S 级，含 devGiver 16.5 的 2043173）；足球侧一切红线零改动。</p>' +
       signalSliceHTML() +
       cards +
       tbl('S级', '#f59e0b', grp.S, 'S') +
@@ -742,6 +742,9 @@
       const p = p365 !== null ? p365 : (pTier !== null ? pTier : pJc);
       const src = p365 !== null ? '365独赢临盘' : (pTier !== null ? (text(x.heatSrc) || '分档热度') : '竞彩独赢隐含');
       const drift = num(x.ygDrift365), dev = num(x.ygDevJc365), bdWater = num(x.ygBdWater);
+      // ★v52：让方视角过热度（S/A+ 门槛依据）
+      const gdev = num(x.ygDevGiver), gpg = num(x.ygPGiver), gdrift = num(x.ygDriftGiver), gside = text(x.ygGiver);
+      const tg = text(x.triGrade);
       const upDev = num(m.upDev), heatScore = num(m.heatScore);
       const trend = text(object(x.bookAudit).trend);
       // ★v46 资金/受注热维度的权威字段（用于热度分档，不改 v45 问题盘判据）
@@ -776,13 +779,16 @@
       if (!num(x.ygNJc)) gaps.push('竞彩帧缺');
       if (!num(x.ygNBd)) gaps.push('北单让分缺');
       if (m.bdComparable === false && ox.bd) gaps.push('北单让分≠独赢口径');
-      // ★v46 热度分档改多源：极度过热=热信号≥3 且含核心热；偏热=≥2 项或 365概率≥59；其余常态
-      const level = p === null && !heatSignals.length ? '数据不足'
-        : (heatSignals.length >= 3 && heatCore) ? '极度过热'
-        : (heatSignals.length >= 2 || (p !== null && p >= 59)) ? '偏热' : '常态';
+      // ★v52 热度档改由受让方双信号口径的 triGrade 驱动（与复盘池同源，不再两套口径）：
+      //   S=让方极度过热 / A+=让方大热未超买 / A-或N=未达级（常态）；无逐帧特征=数据不足
+      const level = (!x.ygGiver && p === null && !heatSignals.length) ? '数据不足'
+        : tg === 'S' ? '极度过热'
+        : tg === 'A+' ? '偏热'
+        : (p === null && !heatSignals.length) ? '数据不足' : '常态';
       return { id: text(x.id), day: text(x.day), league: text(x.league), home: text(x.home), away: text(x.away),
         kickTs: num(x.kickTs), side: side, sideName: sideName, p: p, p365: p365, pJc: pJc, src: src,
-        drift: drift, dev: dev, bdWater: bdWater, upDev: upDev, heatScore: heatScore,
+        drift: drift, dev: dev, gdev: gdev, gpg: gpg, gdrift: gdrift, gside: gside, triGrade: tg,
+        bdWater: bdWater, upDev: upDev, heatScore: heatScore,
         n365: num(x.ygN365), nJc: num(x.ygNJc), nBd: num(x.ygNBd), nSrc: num(x.nSrc),
         jcFlow: jcFlow, resonance: resonance, jcDrift: jcDrift, shareMax: shareMax, trend: trend,
         heatSignals: heatSignals, heatCore: heatCore, signalN: heatSignals.length,
@@ -821,13 +827,13 @@
     const clear = items.filter(r => r.sideName).length, noGap = items.filter(r => !r.gaps.length).length;
     const keyIssues = problemsAll.filter(r => r.isKey).length;
     const cards = '<div class="rp-cards">' +
-      [['覆盖场次', items.length, '当前筛选'], ['过热方可判', clear, '主/客明确'], ['极度过热', extreme, '资金热≥3且核心'], ['365常态低热', lowCnt, '<59%·强化'],
+      [['覆盖场次', items.length, '当前筛选'], ['过热方可判', clear, '主/客明确'], ['极度过热', extreme, 'S级门槛'], ['365常态低热', lowCnt, '<59%·强化'],
        ['问题盘', problemsAll.length, '核心或低热超买'], ['重点问题盘', keyIssues, '核心叠强化'], ['证据齐全', noGap, '三源帧无缺']]
       .map(c => '<div class="rp-card"><div class="rp-n">' + c[1] + '</div><div class="rp-l">' + c[0] + '</div><div class="rp-r">' + c[2] + '</div></div>').join('') + '</div>';
-    const codeBar = '<p class="bh-muted">判据分布（核心红 / 辅助蓝 / 极端热区紫）：' + (Object.keys(byCode).length ?
+    const codeBar = '<p class="bh-muted">★v53 热度档已改由 triGrade(S/A+/A-/N) 驱动；下列 v46 五类资金热信号现仅作问题盘参考。判据分布（核心红 / 辅助蓝 / 极端热区紫）：' + (Object.keys(byCode).length ?
       Object.keys(byCode).map(k => esc(HEAT_PROBLEM_LABEL[k] || k) + ' ' + byCode[k] + ' 场').join(' · ') : '当前筛选下无') +
-      '。<b style="color:#fca5a5">★v46 口径纠错</b>：用户以 2043476（12-15 魔术vs76人）质疑「精选场竟然是常态、不是极度过热」，核查属实——' +
-      '权威引擎该场 ygSignal=bdAvoid / heatGate「北单极热规避(两侧皆负区·不下注)」 / 北单资金份额 61.5% / 两端合流 / 竞彩升温 / 竞彩较365超买+6.68pt，5 类资金热信号全中；' +
+      '。<b style="color:#fca5a5">★v46 口径纠错</b>：用户以 2043476（12-15 魔术vs76人）质疑「样板场竟然是常态、不是极度过热」，核查属实——' +
+      '权威引擎该场 365强队概率53.9%、竞彩较365超买强方+6.68pt；v53 复核：让方(主)超买 devGiver=+6.68pt≥4 且 让方概率 pGiver=53.89%≤56% 且 drift=-2.64pt≤0 → 判 S 级（极度过热）；' +
       'v44/v45 错把「热度」窄化成 365 独赢去水概率单口径（53.9%&lt;59 → 常态），漏掉资金/受注过热维度。' +
       'v46 改多源分档：北单规避带、北单资金份额≥60%、两端合流、竞彩升温、竞彩超买≥3pt 五类计分，' +
       '<b>极度过热</b>=≥3 项且含核心热（规避带或份额≥60%），偏热=≥2 项或 365概率≥59，其余常态；样板场 5/5 判极度过热。' +
@@ -850,12 +856,16 @@
         : '<tr><td colspan="6">当前筛选下没有问题盘（或数据未生成），不用 0 冒充结论。</td></tr>') + '</tbody></table></div>';
     // 逐场热度明细
     const detailTable = '<div class="bh-scroll" tabindex="0"><table id="basketHeatDetailTable" style="font-size:11.5px"><thead><tr>' +
-      '<th>日期/开赛</th><th>对阵（客 vs 主）</th><th>过热方</th><th>热度口径</th><th>365漂移pt</th><th>竞彩-365pt</th>' +
+      '<th>日期/开赛</th><th>对阵（客 vs 主）</th><th>过热方</th><th>让方过热(v53门槛)</th><th>热度</th><th>365漂移pt</th><th>竞彩-365pt(强方)</th>' +
       '<th>北单水位</th><th>北单资金偏差</th><th>三源帧(365/竞彩/北单)</th><th>证据完整度</th><th>问题盘</th></tr></thead><tbody>' +
       (items.length ? items.map(r => '<tr data-heat-row="' + esc(r.id) + '" data-heat-level="' + esc(r.level) +
+        '" data-heat-grade="' + esc(r.triGrade) + '" data-heat-giver="' + esc(r.gside) + '" data-heat-gdev="' + esc(r.gdev == null ? '' : r.gdev) +
         '" data-heat-signals="' + esc(r.heatSignals.join(',')) + '" data-heat-core="' + (r.heatCore ? '1' : '0') + '">' +
         '<td>' + esc(r.day) + ' ' + esc(bjTime(r.kickTs)) + '</td><td>' + esc(r.away) + ' vs ' + esc(r.home) + '</td>' +
         '<td><b>' + esc(r.sideName || '未判') + '</b></td>' +
+        '<td><small>' + (r.gside ? ('让方' + (r.gside === 'home' ? '主' : '客') + '<br>超买 ' + (r.gdev === null ? '—' : (r.gdev > 0 ? '+' : '') + fmt(r.gdev, 2) + 'pt') +
+          '<br>让方概率 ' + (r.gpg === null ? '—' : fmt(r.gpg, 1) + '%')) : '—') +
+          '<br><b style="color:' + ({ S: '#f59e0b', 'A+': '#2563eb', 'A-': '#0ea5e9', N: '#64748b' }[r.triGrade] || '#64748b') + '">' + esc(r.triGrade || 'N') + '</b></small></td>' +
         '<td class="bh-price">' + (r.p === null ? '—' : fmt(r.p, 1) + '%') + '<br>' + heatLevelBadge(r.level) + '<br><small>' + esc(r.src) + '</small><br><small>资金热 ' + r.signalN + '/5</small></td>' +
         '<td class="bh-price">' + (r.drift === null ? '—' : (r.drift > 0 ? '+' : '') + fmt(r.drift, 2)) + '</td>' +
         '<td class="bh-price">' + (r.dev === null ? '—' : (r.dev > 0 ? '+' : '') + fmt(r.dev, 2)) + '</td>' +
@@ -867,18 +877,18 @@
         '<td>' + problemBadges(r.problems) +
           (r.heatSignals.length ? '<br><small style="color:#a78bfa">资金热信号 ' + r.heatSignals.length + '/5：' + esc(r.heatSignals.map(c => HEAT_SIGNAL_LABEL[c] || c).join('、')) + '</small>' : '') +
           (r.flags.length ? '<br><small style="color:var(--mut,#8b98a9)">背景 ' + esc(r.flags.join('、')) + '</small>' : '') + '</td></tr>').join('')
-        : '<tr><td colspan="11">当前筛选下 0 场；不修改足球筛选，也不会补造比赛。</td></tr>') + '</tbody></table></div>';
-    return '<section id="basketHeatAnalysis" data-heat-version="v46" data-heat-total="' + items.length +
+        : '<tr><td colspan="12">当前筛选下 0 场；不修改足球筛选，也不会补造比赛。</td></tr>') + '</tbody></table></div>';
+    return '<section id="basketHeatAnalysis" data-heat-version="v53" data-heat-total="' + items.length +
       '" data-heat-issues="' + problemsAll.length + '" data-heat-key="' + keyIssues + '" data-heat-extreme="' + extreme + '">' +
-      '<h3>热度分析 · 过热方与问题盘（v46 资金热口径纠错）</h3>' +
+      '<h3>热度分析 · 过热方与问题盘（v53 受让方双信号门槛）</h3>' +
       '<p class="bh-missing">只回答两件事：<strong>哪一侧过热、热到什么程度</strong> 与 <strong>哪些是问题盘</strong>。' +
-      '<b style="color:#fca5a5">v46 纠正：热度不再只看 365 独赢概率</b>（该口径把资金极端过热的样板场误判为「常态」）；' +
-      '改为五类可核实资金/受注信号计分——北单规避带、北单资金份额≥60%、两端合流、竞彩升温、竞彩超买≥3pt，' +
-      '分档为 <b>极度过热</b>（≥3 项且含规避带或份额≥60%）/ 偏热 / 常态；365 概率数字仍逐场列出，只作背景（实证无预测力）。' +
-      '极度过热＝极端热区，是「须核战意与首发、防真强队与诱盘混淆、规避不下注」的<b>热度档</b>，不是给方向或站边结论。' +
-      '问题盘判据沿用 v45 已验证分层：核心（365 临场反升≤-2.5pt / 降盘升水诱盘 / 竞彩强超买≥8pt）、辅助（竞彩超买≥3pt / 北单资金偏差）、' +
-      '极端热区紫标（北单水位&lt;2.00 规避带，不计风险分）；核心叠强化即「重点问题盘」。' +
-      '主视图不输出方向或站边结论、不输出分档等级、不输出胜率与收益数字，不构成投注建议。日期列为北京开赛 HH:MM。</p>' +
+      '<b>★v53 受让方双信号口径（用户定稿：先贴标签，再反推门槛）</b>：S = 让方极度过热（竞彩较365超买让方 devGiver≥4pt 且 让方独赢概率 pGiver≤56% 且 driftGiver≤0）——对应「受让方独赢+受让命中」双中；' +
+      'A+ = 让方大热赢球输盘（pGiver≥65% 且 盘口|L|≥5.5 且 北单让方水位<1.90，仅让分盘口径）——对应「受让方独赢不中+受让命中」；A- = 次过热/走冷观察；N = 未达级。' +
+      '实证 188 场（标签 S76/A+33/不中79，整体受让命中 58%）：S 门槛 24 场 真S 71%/受让命中 83%（训练62%/留出82%），A+ 门槛 18 场 真A+ 44%/受让命中 61%；' +
+      '热度绝对值越高越准被证伪（pGiver 分箱无单调），真正有效的是「竞彩对让方的超买幅度」；A+ 的关键拼图是北单让方低水（缺北单的场次判不了 A+）。' +
+      '本表「热度」档直接取自级（极度过热=S / 偏热=A+ / 常态=未达级），与下方复盘池同源，不再两套口径；' +
+      '问题盘判据仍沿用 v45 分层（核心：365 临场反升≤-2.5pt / 降盘升水诱盘 / 竞彩强超买≥8pt），只作背景提示。' +
+      '主视图不输出方向或站边结论、不输出胜率与收益数字，不构成投注建议。日期列为北京开赛 HH:MM。</p>' +
       cards + codeBar +
       '<h4>问题盘清单（重点 ' + keyIssues + ' 场：核心叠强化 / 全部问题盘 ' + issueRows.length + ' 场 · 核心条数降序）</h4>' + issueTable +
       '<h4>逐场热度明细（' + items.length + ' 场）</h4>' + detailTable + '</section>';
@@ -1454,8 +1464,8 @@
     modal.innerHTML = '<div class="mbox"><div class="bh-head"><h2 id="basketHeatTitle">篮球看板 · 热度分析（仅观察）</h2>' +
       '<div><button type="button" id="basketHeatRefresh">刷新篮球数据</button> <button type="button" id="basketHeatClose" aria-label="关闭篮球观察板块">关闭</button></div></div>' +
       '<div id="basketHeatModeNotice" class="bh-mode-warning" data-basket-mode-notice role="status" hidden></div>' +
-      '<p><strong style="color:#e11d48">★v46 本板只做热度分析（资金热口径纠错）</strong>：热度不再只看 365 独赢概率，' +
-      '改由五类资金/受注信号（北单规避带 / 北单资金份额≥60% / 两端合流 / 竞彩升温 / 竞彩超买≥3pt）分档为极度过热 / 偏热 / 常态；' +
+      '<p><strong style="color:#e11d48">★v53 本板只做热度分析（受让方双信号门槛）</strong>：先把历史场次按赛果贴标签（受让方独赢+受让分双中=S / 受让独赢不中+受让分命中=A+），再用标签+D盘三盘数据反推门槛：S=让方极度过热（竞彩超买让方≥4pt 且 让方概率≤56% 且 未升温），A+=让方大热赢球输盘（让方≥65% 且 |L|≥5.5 且 北单让方水位<1.90）。' +
+      '五类资金/受注信号（北单规避带 / 北单资金份额≥60% / 两端合流 / 竞彩升温 / 竞彩超买≥3pt）降为问题盘参考，热度档改由 triGrade(S/A+/A-/N) 驱动；' +
       '以 12-15 魔术vs76人样板场为锚纠错：该场 5/5 信号全中，权威引擎本就标「北单极热规避·两侧皆负区·不下注」，此前被 365 概率单口径误判为常态。' +
       '找出问题盘沿用 v45 已验证核心判据（365 临场反升≤-2.5pt / 降盘升水诱盘 / 竞彩强超买≥8pt）叠常态低热或竞彩超买；' +
       '经 173 场全量 + 训练/留出 + 按日bootstrap 验证。' +

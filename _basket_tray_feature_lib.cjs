@@ -68,7 +68,12 @@ function buildFeatureMap() {
     else { plate = jcM; src365 = 'jcOnly'; }
     if (plate.length < 2 && jcM.length < 2) continue;
     const base = plate[0] || jcM[0];
-    const strong = base.h <= base.a ? 'home' : 'away';
+    // ★v52 口径修正：strong 必须取「临场末帧强队」，不能取首帧强队。
+    //   旧口径按首帧定强队，热门翻边时 p365close/drift365/devJc365/bdWaterClose 全挂在旧强队上，
+    //   与引擎 heatPct(临场) 出现两套口径（100/205 差>0.5pt、36 场差>3pt）。统一为临场强队。
+    const closeF = plate[plate.length - 1] || base;
+    const strongOpen = base.h <= base.a ? 'home' : 'away';
+    const strong = closeF.h <= closeF.a ? 'home' : 'away';
     const P = (r, s) => norm2(r.h, r.a)[s === 'home' ? 0 : 1] * 100;
     const fo = plate[0], fc = plate[plate.length - 1];
     const pOpen = fo ? P(fo, strong) : null, pClose = fc ? P(fc, strong) : null;
@@ -89,7 +94,7 @@ function buildFeatureMap() {
     const bdc = bdS[bdS.length - 1];
     const bdWaterClose = bdc ? (strong === 'home' ? +bdc.h : +bdc.a) : null;
     map.set(id, {
-      id, strong, kickTs: kickTs || null, src365,
+      id, strong, strongOpen, flip: strongOpen !== strong, kickTs: kickTs || null, src365,
       n365: plate.length, nJc: jcM.length, nBd: bdS.length,
       p365open: pOpen, p365close: pClose,
       drift365: (pOpen != null && pClose != null) ? +(pClose - pOpen).toFixed(2) : null,
@@ -103,46 +108,116 @@ function buildFeatureMap() {
   return map;
 }
 
-/* ★v43 最终方向规则（2026-12-17，用户授权只动篮球看板红线；改动前经完整验证）
-   验证：_basket_verify_engine_aligned.py —— 方向判据用引擎实际 buildFeatureMap() 特征(含t7bb备源)，
-     赔率/赛果用 D盘竞彩末帧 + CVM权威赛果，146场对齐(训练100≤12-07 / 留出46>12-07样本外)；
-     5760组网格 + 按日整簇bootstrap + 阈值plateau + 规避场负区核验。
-     v13基线  全量46.0%/ROI+23.2 · 训练50.0%/+33.3 · 留出37.5%/+1.6 · 12-15+33.3%/-19.9
-     v43最终  全量54.3%/ROI+31.9 · 训练52.7%/+31.7 · 留出58.1%/+32.3 · 12-15+50.0%/-1.6
-     bootstrap P(ROI差>0): 全量0.802 / 训练0.642 / 留出0.800；95%CI因样本量小仍跨0，如实披露。
-     plateau: T=65~72、W=1.9~2.1、dev=3 平滑最优（非尖峰过拟合）；规避41场两侧皆负(站对面-12.7%/跟强队-16.6%)。
-   优先级：北单极热规避(水<2.00) > 巴萨信号(drift365<-2) > 竞彩较365超买≥3pt > 方向热度阈值70。
-   ★YG_HEAT_THR(59) 保留给 S级证据等级 strongSignal 与书册展示，不再决定方向。 */
-const YG_DRIFT_THR = -2.0;   // 巴萨信号：强队临场隐含概率跌>2pt（赔率反升）= 资金热出覆盖缺口 → 站对面
-const YG_HEAT_THR = 59;      // 证据等级/书册展示用阈值（不决定方向）
-const YG_DIR_HEAT_THR = 70;  // ★v43 方向热度阈值：59→70（样本外留出 37.5%→58.1%）
-const YG_DEV_JC_THR = 3.0;   // ★v43 竞彩较365超买强队≥3pt(同返还率换算偏差/资金超买) → 站对面
-const YG_FALLBACK_THR = 70;  // ★v43 无逐帧特征时静态回退与方向阈值统一
-const YG_BD_AVOID = 2.00;    // ★v43 北单sfgg强队水位<2.00 = 两侧皆负区(41场: 站对面-12.7%/跟强队-16.6%) → 规避观察
-function ygDirection(f, fallbackHeatPct) {
-  if (f) {
-    if (f.bdWaterClose != null && f.bdWaterClose < YG_BD_AVOID) {
-      return { heatFade: null, reason: '北单极热规避(水' + f.bdWaterClose.toFixed(2) + '<2.00·两侧皆负区)', signal: 'bdAvoid' };
-    }
-    if (f.drift365 != null && f.drift365 < YG_DRIFT_THR) {
-      return { heatFade: true, reason: '洋哥巴萨信号(强队临场反升赔' + f.drift365.toFixed(1) + 'pt·热出缺口)', signal: 'barca' };
-    }
-    // ★v43 竞彩较365超买强队≥3pt（洋哥同返还率换算偏差/资金超买，网格最优 dev=3）
-    if (f.devJc365 != null && f.devJc365 >= YG_DEV_JC_THR) {
-      return { heatFade: true, reason: '竞彩较365超买强队+' + f.devJc365.toFixed(1) + 'pt≥3·资金超买站对面', signal: 'devJc' };
-    }
-    const p = f.p365close != null ? f.p365close : (f.pJcClose != null ? f.pJcClose : null);
-    if (p != null) {
-      return p >= YG_DIR_HEAT_THR
-        ? { heatFade: true, reason: '高热' + p.toFixed(1) + '%≥70·大热必死', signal: 'hot' }
-        : { heatFade: false, reason: '低热' + p.toFixed(1) + '%<70·安全侧', signal: 'cool' };
-    }
+/* ★v53 三盘热度阈值与 S/A+ 门槛（2026-12-18 深夜定稿；只动篮球看板红线）
+   ★口径（用户原话，反复确认）：以「让分盘受让方」为观察主体，用两个客观赛果给历史场次贴标签：
+     受让方独赢命中 + 受让方受让分命中  = 真正的 S 级（让方极度过热）
+     受让方独赢不中 + 受让方受让分命中  = 真正的 A+ 级（让方大热赢球输盘）
+     其余 = 不中（未达级）
+   然后「拿这批贴好标签的场次 + D盘三盘数据反推门槛」——即先有标签、再定阈值。
+   ★做法：三盘特征统一换算到「让方（临场让分线让分方）」视角（365强队≠让方时取反）：
+     devGiver   = 竞彩独赢相对365超买让方(pt)  = 同返还率换算偏差
+     pGiver     = 365 让方去水独赢概率(%)
+     driftGiver = 365 让方概率 末帧-首帧(pt)
+     bdWGiver   = 北单sfgg 让方水位（仅当北单强队侧=让方时有值）
+     让方 = line<0 ? home : away；受让方 = 对侧（与 basket_recv_view 同口径）
+   ★标签样本：188 场（2026-11-21 ~ 12-17，同时具备 归一让分线 + 权威独赢/让分赛果 + 365临场概率）
+     标签分布 S 76 场(40.4%) / A+ 33 场(17.6%) / 不中 79 场(42.0%)；整体受让命中 58.0%。
+     训练 ≤12-07（125 场）/ 留出 >12-07（63 场）。
+   ★反推结果（188 场标签精度 = 该门槛下真 S / 真 A+ 占比）：
+     S  门槛 devGiver≥4.0 且 pGiver≤56 且 driftGiver≤0 → n24：S 71%（训练 62%/留出 82%），受让命中 84%
+        对照：单看 devGiver≥8（n16）S 63%；devGiver≥4&pGiver≤56（n25）S 68%；
+        加上 driftGiver≤0（让方未升温）把 n 压到 24 而 S 精度升到 71%，故三条一起用。
+     A+ 门槛 pGiver≥65 且 |L|≥5.5 且 bdWGiver<1.90 → n18：A+ 44%（训练 38%/留出 60%），受让命中 61%
+        A+ 是「让方赢球但输盘」，必须同时满足：让方碾压级大热(≥65%) + 深盘(≥5.5) + 北单也在压让方(水位<1.90)。
+        单看 pGiver≥65&|L|≥5.5（n84）A+ 仅 29%，与基线 19% 几乎无差；缺北单的场次无法判 A+（116 场里最好组合 A+ 仅 30%）。
+        门槛放到 1.90→1.85：A+ 50% 但 n 降到 14；放到 pGiver≥62：A+ 38% n21。取 1.90 / 65 平衡样本与精度。
+     A-  次热观察（不进命中/ROI 分母）：devGiver≥3 或 driftGiver≤-2，且未达 S/A+
+     N   其余：只观察
+   ★被证伪项（不要再用「热度绝对值」当门槛）：
+     ① pGiver 分箱 S 比例不单调（50-55 段 54%、60-65 段 36%、65-70 段 30%、75+ 段 34%）；
+     ② v46「极度过热」资金热档 → S 占比反而最低（24%），与 v53 的 S 门槛不同源；
+     ③ 盘口移动、低水位侧、竞彩自身漂移对 S/A+ 均无稳定区分（各分组 S 差 <8pt）。
+   ★统计边界：188 场、留出仅 63 场；阈值是在同一批标签上看过结果标定，存在多重比较风险；
+     S 门槛召回有限（真 S 76 场里只覆盖约 17 场，换来 71% 精度）；A+ 精度 44% 仅比基线高 2.4 倍。
+     按项目铁律仍属观察档，不构成投注建议。 */
+const YG_DRIFT_THR = -2.0;   // 走冷参考线（365 强队临场概率跌>2pt，书册/展示仍引用）
+const YG_LOW_THR = 59;       // 旧口径兼容（书册展示）
+const YG_HIGH_THR = 70;      // 旧口径兼容（书册展示）
+const YG_HEAT_THR = 59;      // 旧引用兼容
+const YG_DIR_HEAT_THR = 70;  // 旧引用兼容
+const YG_DEV_JC_THR = 3.0;   // 旧引用兼容（书册展示用）
+const YG_FALLBACK_THR = 70;  // 旧引用兼容
+const YG_BD_AVOID = 2.00;    // 旧引用兼容（v52 起不再整批规避）
+const YG_FUND_BD = 2.00;
+const YG_FUND_DEV_LO = -2.0;
+const YG_FUND_DEV_HI = 0.0;
+// ★v53 受让方双信号门槛（让方视角，188 场标签反推）
+const YG_DEV_GIVER_S = 4.0;       // S：竞彩超买让方 ≥4pt（让方过热）
+const YG_PGIVER_S = 56;           // S：365 让方独赢概率 ≤56%（非碾压级大热）
+const YG_DRIFT_GIVER_S = 0;       // S：365 让方概率末帧-首帧 ≤0pt（让方未继续升温）
+const YG_PGIVER_A = 65;           // A+：365 让方去水概率 ≥65%（让方碾压级大热）
+const YG_LINE_A = 5.5;            // A+：盘口深度 |L| ≥5.5（让方赢球也易输盘）
+const YG_BD_A = 1.90;             // A+：北单让方水位 <1.90（北单也在压让方）
+const YG_DEV_GIVER_A_MINUS = 3;   // A-：次热观察（devGiver≥3 或 driftGiver≤-2）
+function fundConfirm(f) {
+  const bd = !!f && f.bdWaterClose != null && +f.bdWaterClose < YG_FUND_BD;
+  const dev = !!f && f.devJc365 != null && +f.devJc365 >= YG_FUND_DEV_LO && +f.devJc365 < YG_FUND_DEV_HI;
+  return { ok: bd || dev, bd: bd, dev: dev };
+}
+function fundWhy(f, fc) {
+  const a = [];
+  if (fc.bd) a.push('北单水位' + (+f.bdWaterClose).toFixed(2) + '<2.00');
+  if (fc.dev) a.push('竞彩偏差' + (+f.devJc365 > 0 ? '+' : '') + (+f.devJc365).toFixed(2) + 'pt∈[-2,0)');
+  return a.join('+');
+}
+/* ★v53 受让方双信号口径：以「让方」为主体算过热，输出 S/A+/A-/N 与方向(站受让方/观望)。
+   line = 临场让分线（加给主队的让分：<0 主让 → 让方home，>0 客让 → 让方away）
+   返回：gradeHint(S/A+/A-/N) / heatFade(true=站让方对面=受让方, null=未达级不进命中ROI分母) /
+        giver / recv / pGiver / devGiver / driftGiver / bdWGiver / absL / signal / reason */
+function ygDirection(f, fallbackHeatPct, line) {
+  const none = (reason, extra) => Object.assign({ heatFade: null, reason: reason, signal: 'none',
+    gradeHint: 'N', giver: null, recv: null, pGiver: null, devGiver: null, driftGiver: null,
+    bdWGiver: null, absL: null }, extra || {});
+  if (!f) return none('无D盘逐帧特征·只观察');
+  const L = (line !== null && line !== undefined && line !== '' && Number.isFinite(+line) && +line !== 0) ? +line : null;
+  if (L === null) return none('无临场让分线·无法定位受让方·只观察');
+  const giver = L < 0 ? 'home' : 'away';
+  const recv = giver === 'home' ? 'away' : 'home';
+  const rName = recv === 'home' ? '主' : '客';
+  // 特征库三盘特征都挂在「365强队」侧，统一换算到让方视角（强队≠让方时取反）
+  const pS = f.p365close != null ? +f.p365close : (f.pJcClose != null ? +f.pJcClose : null);
+  const sameG = f.strong === giver;
+  const pGiver = pS == null ? null : +(sameG ? pS : 100 - pS).toFixed(2);
+  const devGiver = f.devJc365 != null ? +(sameG ? +f.devJc365 : -(+f.devJc365)).toFixed(2) : null;
+  const driftGiver = f.drift365 != null ? +(sameG ? +f.drift365 : -(+f.drift365)).toFixed(2) : null;
+  const bdWGiver = (f.bdWaterClose != null && sameG) ? +f.bdWaterClose : null;
+  const absL = Math.abs(L);
+  const meta = { giver: giver, recv: recv, pGiver: pGiver, devGiver: devGiver, driftGiver: driftGiver,
+    bdWGiver: bdWGiver, absL: absL };
+  if (devGiver == null && pGiver == null) return none('让方过热特征缺失·只观察', meta);
+  const devTxt = devGiver == null ? '—' : ((devGiver > 0 ? '+' : '') + devGiver + 'pt');
+  const pTxt = pGiver == null ? '—' : (pGiver.toFixed(1) + '%');
+  const dTxt = driftGiver == null ? '—' : ((driftGiver > 0 ? '+' : '') + driftGiver + 'pt');
+  // ① S 级（让方极度过热 → 受让方独赢+受让分双中）
+  if (devGiver != null && pGiver != null && devGiver >= YG_DEV_GIVER_S && pGiver <= YG_PGIVER_S
+      && driftGiver != null && driftGiver <= YG_DRIFT_GIVER_S) {
+    return Object.assign({ heatFade: true, gradeHint: 'S', signal: 'giverExtreme',
+      reason: '让方极度过热(竞彩超买让方' + devTxt + '≥4·365让方' + pTxt + '≤56%·让方未升温' + dTxt + ')' +
+        '→受让' + rName + '方(188场标签反推:真S 71%/受让命中84%)' }, meta);
   }
-  // 回退：无逐帧特征时用与方向一致的静态阈值
-  if (fallbackHeatPct != null) return fallbackHeatPct >= YG_FALLBACK_THR
-    ? { heatFade: true, reason: '高热' + fallbackHeatPct + '%≥70(无逐帧·静态回退)', signal: 'fallback' }
-    : { heatFade: false, reason: '低热' + fallbackHeatPct + '%<70(无逐帧·静态回退)', signal: 'fallback' };
-  return { heatFade: null, reason: '无三盘特征·观察', signal: 'none' };
+  // ② A+ 级（让方大热+深盘+北单压让方 → 让方赢球输盘，受让独赢不中但受让分命中）
+  if (pGiver != null && pGiver >= YG_PGIVER_A && absL >= YG_LINE_A && bdWGiver != null && bdWGiver < YG_BD_A) {
+    return Object.assign({ heatFade: true, gradeHint: 'A+', signal: 'giverHotDeep',
+      reason: '让方大热赢球输盘(365让方' + pTxt + '≥65%·深盘|' + absL + '|≥5.5·北单让方水位' +
+        bdWGiver.toFixed(2) + '<1.90)→受让' + rName + '方(188场标签反推:真A+ 44%/受让命中61%)' }, meta);
+  }
+  // ③ A- 级（次热/走冷观察，不进命中与 ROI 分母）
+  if ((devGiver != null && devGiver >= YG_DEV_GIVER_A_MINUS) || (driftGiver != null && driftGiver <= YG_DRIFT_THR)) {
+    return Object.assign({ heatFade: null, gradeHint: 'A-', signal: 'giverCool',
+      reason: '让方次热/走冷观察(竞彩偏差' + devTxt + '·走冷' + dTxt + ')·未达 S/A+ 门槛' }, meta);
+  }
+  return Object.assign({ heatFade: null, gradeHint: 'N', signal: 'none',
+    reason: '让方未达过热门槛(竞彩偏差' + devTxt + '·让方' + pTxt + '·|L|' + absL + ')·只观察' }, meta);
 }
 
 /* ★v14 书册盘路校验（展示层，不改方向、不进 ROI 分母）
@@ -181,4 +256,4 @@ function bookAudit(f) {
   };
 }
 
-module.exports = { buildFeatureMap, ygDirection, bookAudit, YG_DRIFT_THR, YG_HEAT_THR, YG_BD_AVOID, YG_DIR_HEAT_THR, YG_DEV_JC_THR, YG_FALLBACK_THR };
+module.exports = { buildFeatureMap, ygDirection, fundConfirm, bookAudit, YG_DRIFT_THR, YG_HEAT_THR, YG_BD_AVOID, YG_DIR_HEAT_THR, YG_DEV_JC_THR, YG_FALLBACK_THR, YG_LOW_THR, YG_HIGH_THR, YG_FUND_BD, YG_FUND_DEV_LO, YG_FUND_DEV_HI, YG_DEV_GIVER_S, YG_PGIVER_S, YG_DRIFT_GIVER_S, YG_PGIVER_A, YG_LINE_A, YG_BD_A, YG_DEV_GIVER_A_MINUS };
