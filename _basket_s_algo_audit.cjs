@@ -85,7 +85,7 @@ function build(items, opts) {
   ];
   return {
     version: 'basket_s_algo_audit_v2_20261204',
-    verdict: checks.every(c => c.pass) ? '判定链无可执行bug；v24 修正自检旧判据后六项全通过' : '存在可执行bug，需修',
+    verdict: checks.every(c => c.pass) ? '判定链无可执行bug；v25 分档只加不减后六项全通过（方向/阈值/结算零漂移）' : '存在可执行bug，需修',
     checks, hotChecked, hotMismatch, dirChecked, dirMismatch, sideChecked, sideMismatch,
     bd, gap, bdBandFix, promote: { hot: sHot, barca: sBarca },
     honest: '以上仅为展示层自检：不改 v13 方向、pickSide、mnlWin、ROI 主分母，也不调任何阈值。barca n=4、帧新鲜度分层训练/留出打架，均不得外推为固定阈值；命中率约50%是站对面高赔结构，看 ROI 不看命中率。',

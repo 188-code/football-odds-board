@@ -117,7 +117,7 @@ function build(items, opts) {
   const slices = {
     signal: sliceBy(x => x.ygSignal || '未知'),
     src365: sliceBy(x => x.ygSrc365 || '未知'),
-    tier: sliceBy(x => x.tier || '观察'),
+    grade: sliceBy(x => x.triGrade || 'N'),
     oddsBucket: sliceBy(x => { const o = oddsForPick(x); return o < 3 ? '低于3.00' : o < 4 ? '3.00-3.99' : o < 5 ? '4.00-4.99' : '5.00以上'; }),
     p365Bucket: sliceBy(x => { const p = x.ygP365Close; return p == null ? '无值' : p < 70 ? '60-69' : p < 80 ? '70-79' : '80以上'; }),
     driftBucket: sliceBy(x => { const d = x.ygDrift365; return d == null ? '无值' : d < -2 ? 'drift<-2' : d < 0 ? '-2~0' : '>=0'; })
@@ -136,7 +136,7 @@ function build(items, opts) {
   ].map(sc => Object.assign({ key: sc.key, shadow: sc.key !== '当前生产S' }, stats(done.filter(sc.filter))));
 
   const context = {
-    Aonly: stats(items.filter(x => x.triGrade === 'A')),
+    Aonly: stats(items.filter(x => /^A/.test(String(x.triGrade)))),
     N: stats(items.filter(x => x.triGrade === 'N')),
     allSettled: stats(items.filter(x => x.mnlWin === 'hit' || x.mnlWin === 'miss'))
   };
