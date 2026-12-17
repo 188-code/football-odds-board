@@ -1,12 +1,12 @@
 {
   "version": "basket_tier_linestruct_v25_20261205",
-  "updated": "2026-12-17T00:41:46.793Z",
+  "updated": "2026-12-17T01:08:37.077Z",
   "summary": {
-    "total": 202,
+    "total": 201,
     "byTier": {
       "强推": 90,
       "精选": 38,
-      "优选": 74
+      "优选": 73
     },
     "byDay": {
       "2026-12-07": 7,
@@ -26,7 +26,7 @@
       "2026-12-14": 9,
       "2026-12-02": 8,
       "2026-11-28": 13,
-      "2026-12-17": 8,
+      "2026-12-17": 7,
       "2026-12-08": 5,
       "2026-12-12": 7,
       "2026-12-16": 5,
@@ -37,13 +37,13 @@
       "2026-12-10": 2,
       "2026-11-27": 1
     },
-    "withLine": 202,
+    "withLine": 201,
     "settledByLine": 129,
     "resultSource": "CVM权威 basket_result.json + basket_dir_ledger.json（本地只读拉回；ESPN/球探已核验比分，含 home-away 比分与胜方）",
     "mnlSettled": 127,
     "deepOddsGuard": 0,
-    "withOverheatFade": 183,
-    "overheatConflict": 33,
+    "withOverheatFade": 182,
+    "overheatConflict": 32,
     "tierStat": {
       "强推": {
         "n": 90,
@@ -86,7 +86,7 @@
         }
       },
       "优选": {
-        "n": 74,
+        "n": 73,
         "mnl": {
           "n": 48,
           "hit": 26,
@@ -225,8 +225,8 @@
         }
       },
       "N规避": {
-        "n": 21,
-        "avoid": 21,
+        "n": 20,
+        "avoid": 20,
         "mnl": {
           "n": 0,
           "hit": 0,
@@ -3915,7 +3915,7 @@
         {
           "key": "强队侧一致性",
           "pass": false,
-          "detail": "主源末帧 vs 特征首帧：177 场核对，不一致 1"
+          "detail": "主源末帧 vs 特征首帧：176 场核对，不一致 1"
         },
         {
           "key": "站对面执行",
@@ -3943,7 +3943,7 @@
           "detail": "旧文案「2中2」错误→按权威数据改为 S 级 1.80~1.90 3中6"
         }
       ],
-      "hotChecked": 177,
+      "hotChecked": 176,
       "hotMismatch": 1,
       "dirChecked": 156,
       "dirMismatch": 1,
@@ -6292,19 +6292,6 @@
           "mnlWin": "hit"
         },
         {
-          "id": "2043527",
-          "day": "2026-12-17",
-          "jcDrift": 0,
-          "tag": "竞彩走平",
-          "confirm": null,
-          "heatFade": null,
-          "signal": "bdAvoid",
-          "triGrade": "N规避",
-          "p365": 56.5,
-          "src365": "D盘eu",
-          "mnlWin": null
-        },
-        {
           "id": "2043518",
           "day": "2026-12-17",
           "jcDrift": -2.67,
@@ -6826,7 +6813,7 @@
         }
       ],
       "integrity": {
-        "rows": 202,
+        "rows": 201,
         "settled": 127,
         "fadeWithJc": 79,
         "sRows": 35
@@ -7348,8 +7335,8 @@
         "note": "每张跨页=左白底正文+右彩色竖条纹底文字；章首页右半为纯色章名；右半为系统性低对比区"
       },
       "counts": {
-        "withAudit": 177,
-        "noise": 102,
+        "withAudit": 176,
+        "noise": 101,
         "trapRisk": 40,
         "standard": 28,
         "crossBuy": 64
@@ -28117,152 +28104,6 @@
       "jcDrift": 3.2,
       "jcFlowTag": "竞彩升温",
       "jcFlowConfirm": "分歧"
-    },
-    {
-      "id": "2043527",
-      "day": "2026-12-17",
-      "league": "美国职业篮球联盟",
-      "home": "明尼苏达森林狼",
-      "away": "洛杉矶湖人",
-      "kickTs": 1797474600,
-      "tier": "优选",
-      "hot": "home",
-      "hotName": "明尼苏达森林狼",
-      "pickSide": null,
-      "directionRule": "洋哥三盘·北单极热规避(水1.70<1.80·两侧皆负区)",
-      "markRule": "洋哥三盘·北单极热规避(水1.70<1.80·两侧皆负区)",
-      "isMarked": true,
-      "heatHigh": false,
-      "lowHeatFollow": false,
-      "triGrade": "N规避",
-      "triGradeReason": "北单极热水位<1.80·两侧皆负区·不进分母",
-      "heatPct": 56.5,
-      "heatFade": null,
-      "heatThr": 59,
-      "heatSrc": "365独赢",
-      "ygSignal": "bdAvoid",
-      "ygReason": "北单极热规避(水1.70<1.80·两侧皆负区)",
-      "ygDrift365": -0.26,
-      "ygBdWater": 1.7,
-      "ygP365Close": 56.52173913043478,
-      "ygSrc365": "D盘eu",
-      "ygN365": 5,
-      "ygNJc": 3,
-      "ygNBd": 60,
-      "ygDevJc365": 2.34,
-      "bookAudit": {
-        "tag": "等效赔率Δ0.01≤0.05·噪音区不解读(p6) / 低热56.5%：安全侧(p20) / 跨源偏差2.3pt·无异常",
-        "trend": "等效赔率Δ0.01≤0.05·噪音区不解读(p6)",
-        "heat": "低热56.5%：安全侧(p20)",
-        "cross": "跨源偏差2.3pt·无异常",
-        "oddsDrift": 0.008,
-        "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
-        "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
-      },
-      "deep": false,
-      "lineSpread": 2.4,
-      "strongP": 56.5,
-      "blendP": 57.7,
-      "nSrc": 2,
-      "agree": 3,
-      "disagree": 0,
-      "mainSrc": "365独赢",
-      "tierBasis": {
-        "baseP": 57.5,
-        "baseAgree": 2,
-        "bdBonus": 0.21,
-        "bdRole": "同向加分",
-        "rule": "v25: 北单让分盘只加分不扣分；强推只由两独赢源判定"
-      },
-      "odds": {
-        "strong": 1.7,
-        "jcMnl": {
-          "home": 1.44,
-          "away": 2.06
-        },
-        "euMnl": {
-          "home": 1.7,
-          "away": 2.21
-        },
-        "bd": {
-          "home": 1.7,
-          "away": 2.42,
-          "line": "-2.5"
-        }
-      },
-      "line": -3.5,
-      "lineSrc": "jc/hdc",
-      "linePick": null,
-      "linePickKind": "规避观察",
-      "lineGiver": "home",
-      "lineReceiver": "away",
-      "lineOdds": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineOddsSrc": "jc",
-      "lineOddsClean": {
-        "home": 1.7,
-        "away": 1.7
-      },
-      "lineStructuralSide": "away",
-      "lineRiskTag": "规避观察",
-      "lineDirection": "客 洛杉矶湖人(规避观察)",
-      "capturedAt": "2026-12-17T08:32:48+08:00",
-      "locked": true,
-      "settledByLine": null,
-      "settleNote": null,
-      "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
-      "sources": [
-        {
-          "src": "365独赢",
-          "homeP": 56.5,
-          "hot": "home",
-          "via": "D盘快照"
-        },
-        {
-          "src": "竞彩独赢",
-          "homeP": 58.9,
-          "hot": "home",
-          "via": null
-        },
-        {
-          "src": "北单sfgg",
-          "homeP": 58.7,
-          "hot": "home",
-          "via": null
-        }
-      ],
-      "direction": "北单极热·规避观察·热度56.5%·洋哥三盘·北单极热规避(水1.70<1.80·两侧皆负区)",
-      "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
-      "deepOddsRisk": false,
-      "strongOdds": 1.7,
-      "anchorHighRisk": false,
-      "isAnchor": false,
-      "plateLabel": "竞彩独赢+365独赢+北单让分参考(非独赢第三盘)",
-      "hotFlag": true,
-      "heatScore": 2,
-      "overheatFade": {
-        "side": "away",
-        "team": "洛杉矶湖人",
-        "text": "过热反向·站客 洛杉矶湖人",
-        "sameAsOurs": false,
-        "heatScore": 2,
-        "verdict": "两端合流(竞彩+365)·站对面(客)"
-      },
-      "heatDowngraded": false,
-      "resonant": true,
-      "fundConfirm": true,
-      "anchorDisplay": false,
-      "heatGate": "北单极热规避(水位<1.80·两侧皆负区·不下注)",
-      "jcDrift": 0,
-      "jcFlowTag": "竞彩走平",
-      "jcFlowConfirm": null
     },
     {
       "id": "2043518",
