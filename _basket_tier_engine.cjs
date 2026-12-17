@@ -344,7 +344,10 @@ function main() {
     const heatHigh = heatFade === true;
     const markRule = '洋哥三盘·' + _yg.reason;
     let pickSide = heatFade === null ? null : (heatFade ? (hotSide === 'home' ? 'away' : 'home') : hotSide);
-    const pickName = pickSide === null ? '规避观察' : (pickSide === 'home' ? x.home : x.away);
+    // ★v54 展示文案纠偏：pickSide 在下方被 lineReceiver 覆盖后，pickName 必须同步，
+    //   否则 direction 会出现「客 主队名」这类主客/队名错配（例 2043530 显示「客 印第安那步行者」实为主队）。
+    //   只改展示文案，不动 pickSide 判定、分级、阈值、账本、结算与 ROI 分母。
+    let pickName = pickSide === null ? '规避观察' : (pickSide === 'home' ? x.home : x.away);
 
     // 让分盘只读辅助展示（不主导方向）：算让分方/受让方供结果列对照，结算仍按独赢 pickSide。
     // line<0 = 主队让分 → 受让方=away、让分方=home；line>0 = 客队让分 → 受让方=home、让分方=away。
@@ -356,7 +359,10 @@ function main() {
     // ★v53：A+ 的定义就是「受让方独赢不中 + 受让分命中」——只在让分盘出方向(受让方受让分)，
     //   不进独赢命中/ROI 分母（否则等于自相矛盾：明知独赢不中还算独赢推荐）。S 才双信号都出。
     const _aPlusOnly = _triGrade.grade === 'A+';
-    if (_gradedPick && line !== null) pickSide = lineReceiver;
+    if (_gradedPick && line !== null) {
+      pickSide = lineReceiver;
+      pickName = pickSide === null ? '规避观察' : (pickSide === 'home' ? x.home : x.away);
+    }
     // 辅助展示：按用户答案的方向(pickSide)落在让分盘的哪一侧（让分方/受让方）
     const linePick = pickSide;               // 跟随独赢方向，只作展示口径（规避场=null）
     const linePickKind = pickSide === null ? '未达级·观望' : (linePick === lineGiver ? '让分方(追强队)' : '受让方(站让分线对面)');

@@ -893,6 +893,101 @@
       '<h4>问题盘清单（重点 ' + keyIssues + ' 场：核心叠强化 / 全部问题盘 ' + issueRows.length + ' 场 · 核心条数降序）</h4>' + issueTable +
       '<h4>逐场热度明细（' + items.length + ' 场）</h4>' + detailTable + '</section>';
   }
+  /* ★v54 未开赛场次「最终等级与方向」栏（用户要求：未开赛的场次把最终等级、方向单独弄一栏展示）。
+     只读权威 basket_tiers.json 的赛前冻结字段：triGrade（最终等级）、pickMarket / direction / lineReceiver（最终方向）、
+     ygGradeThr 与 ygDevGiver/ygPGiver/ygDriftGiver/ygAbsL/ygBdWGiver（门槛依据）、odds / line / locked / capturedAt。
+     不新造方向、不改分级/阈值/账本/结算/ROI 分母；未开赛判定=kickTs>当前时间且无赛果，不把历史待结算场混进来。
+     与独立日期 / 关键词筛选联动，按开赛时间倒序（与主视图一致）；主视图热度分析仍不输出方向。 */
+  function preMatchHTML() {
+    const t = state.tiers;
+    if (!t || !Array.isArray(t.items)) return '';
+    const now = Date.now() / 1000;
+    const gradeColor = { S: '#f59e0b', 'A+': '#2563eb', 'A-': '#0ea5e9', N: '#64748b' };
+    const gradeLabel = { S: 'S级 · 让方极度过热', 'A+': 'A+级 · 让方大热赢球输盘', 'A-': 'A-级 · 次热/走冷观察', N: 'N · 未达级' };
+    const needle = state.keyword.trim().toLocaleLowerCase();
+    let arr = t.items.filter(x => {
+      const k = num(x.kickTs);
+      return k !== null && k > now && !text(x.mnlWin) && !text(x.mnlScore) && !text(x.settleNote);
+    }).filter(x => (!state.day || text(x.day) === state.day) &&
+      (!needle || [x.home, x.away, x.league, x.id, x.day, x.triGrade].map(text).join(' ').toLocaleLowerCase().includes(needle)));
+    arr = arr.slice().sort((a, b) => (num(b.kickTs) || 0) - (num(a.kickTs) || 0) || text(a.id).localeCompare(text(b.id)));
+    const cnt = { S: 0, 'A+': 0, 'A-': 0, N: 0 };
+    for (const x of arr) { const g = text(x.triGrade) || 'N'; if (Object.prototype.hasOwnProperty.call(cnt, g)) cnt[g]++; }
+    const frozen = arr.filter(x => x.locked === true).length;
+    const withOdds = arr.filter(x => object(object(x.odds).jcMnl).home && object(object(x.odds).jcMnl).away).length;
+    const nb = (v, d, suf) => { const n = num(v); return n === null ? '—' : (n > 0 ? '+' : '') + n.toFixed(d === undefined ? 2 : d) + (suf || ''); };
+    const sideOf = x => ['home', 'away'].includes(text(x.lineReceiver)) ? text(x.lineReceiver)
+      : (['home', 'away'].includes(text(x.ygRecv)) ? text(x.ygRecv) : '');
+    const nameOf = (x, s) => s === 'home' ? text(x.home) : s === 'away' ? text(x.away) : '';
+    const gradeCell = x => {
+      const g = text(x.triGrade) || 'N', c = gradeColor[g] || '#64748b';
+      return '<td><span data-pm-grade-badge="' + esc(g) + '" style="display:inline-block;padding:1px 8px;border-radius:10px;color:#fff;font-weight:800;background:' + c + '">' + esc(g) + '</span>' +
+        '<br><small>' + esc(gradeLabel[g] || '未达级') + '</small></td>';
+    };
+    const dirCell = x => {
+      const g = text(x.triGrade) || 'N', m = text(x.pickMarket), side = sideOf(x), nm = nameOf(x, side);
+      const full = text(x.direction);
+      if (g === 'S' || g === 'A+') {
+        const lead = g === 'S' ? '受让方' : '受让方受让分';
+        return '<td data-pm-market="' + esc(m) + '" data-pm-side="' + esc(side) + '" title="' + esc(full) + '">' +
+          '<b style="color:' + (gradeColor[g] || '#64748b') + '">' + esc(lead) + ' · ' + (side === 'home' ? '主' : '客') + ' ' + esc(nm) + '</b>' +
+          '<br><small>' + esc(m || (g === 'S' ? '独赢+让分盘·受让方' : '让分盘·受让方受让分(A+仅此口径)')) + '</small></td>';
+      }
+      return '<td data-pm-market="" data-pm-side="" title="' + esc(full) + '"><span style="color:#94a3b8">观望（未达级 · 不出方向）</span></td>';
+    };
+    const thrCell = x => {
+      const th = object(x.ygGradeThr);
+      const lines = [
+        '竞彩超买让方 ' + nb(x.ygDevGiver, 2, 'pt') + ' · 让方概率 ' + nb(x.ygPGiver, 1, '%') + ' · 让方漂移 ' + nb(x.ygDriftGiver, 2, 'pt'),
+        '盘深 |L| ' + (num(x.ygAbsL) === null ? '—' : num(x.ygAbsL).toFixed(1)) + ' · 北单让方水位 ' + (num(x.ygBdWGiver) === null ? '—' : num(x.ygBdWGiver).toFixed(2)),
+      ];
+      return '<td><small>' + esc(lines.join(' / ')) + '<br><span style="color:#94a3b8">门槛 S dev≥' + esc(th.S_dev) + ' · p≤' + esc(th.S_pMax) +
+        ' · drift≤' + esc(th.S_driftMax) + ' ｜ A+ p≥' + esc(th.A_pMin) + ' · |L|≥' + esc(th.A_lineMin) +
+        ' · 北单&lt;' + esc(th.A_bdMax) + '</span></small></td>';
+    };
+    const oddsCell = x => {
+      const jc = object(object(x.odds).jcMnl), eu = object(object(x.odds).euMnl), lo = object(x.lineOdds);
+      return '<td><small>竞彩 ' + (num(jc.home) === null ? '—' : num(jc.home).toFixed(2)) + '/' + (num(jc.away) === null ? '—' : num(jc.away).toFixed(2)) +
+        ' · 365 ' + (num(eu.home) === null ? '—' : num(eu.home).toFixed(2)) + '/' + (num(eu.away) === null ? '—' : num(eu.away).toFixed(2)) +
+        '<br>让分线 ' + (num(x.line) === null ? '—' : esc(x.line)) + ' · 让分SP ' +
+        (num(lo.home) === null ? '—' : num(lo.home).toFixed(2)) + '/' + (num(lo.away) === null ? '—' : num(lo.away).toFixed(2)) + '</small></td>';
+    };
+    const rows = arr.map(x => {
+      const g = text(x.triGrade) || 'N';
+      return '<tr data-pm-row="' + esc(x.id) + '" data-pm-grade="' + esc(g) + '" data-pm-direction="' + esc(text(x.direction)) +
+        '" data-pm-market="' + esc(text(x.pickMarket)) + '" data-pm-side="' + esc(sideOf(x)) + '" data-pm-locked="' + (x.locked === true ? '1' : '0') + '">' +
+        gradeCell(x) +
+        '<td>' + esc(x.day) + '<br><small style="color:#38bdf8">' + esc(bjTime(x.kickTs)) + '</small></td>' +
+        '<td>' + esc(x.away) + ' vs ' + esc(x.home) + '<br><small style="color:#94a3b8">' + esc(x.league || '—') + ' · ' + esc(x.id) + '</small></td>' +
+        dirCell(x) +
+        '<td><b>' + esc(x.hotName || '未判') + '</b><br><small>' + (x.hot === 'home' ? '主' : x.hot === 'away' ? '客' : '—') + ' · 热度 ' + nb(x.heatPct, 1, '%') + '</small></td>' +
+        thrCell(x) + oddsCell(x) +
+        '<td><small>' + (x.locked === true ? '<span style="color:#4ade80">已冻结</span>' : '<span style="color:#f87171">未锁</span>') +
+        ' · ' + esc(String(x.capturedAt || '—').replace('T', ' ').slice(0, 16)) + '<br>三盘帧 ' +
+        [x.ygN365, x.ygNJc, x.ygNBd].map(v => num(v) === null ? '—' : num(v)).join('/') + '（365/竞彩/北单）</small></td>' +
+        '<td><small>' + esc(text(x.triGradeReason)) + '</small></td></tr>';
+    }).join('');
+    const cards = '<div class="rp-cards">' +
+      [['未开赛场次', arr.length, '当前筛选'], ['S级', cnt.S, '独赢+让分双信号'], ['A+级', cnt['A+'], '仅让分盘受让分'],
+       ['A-级', cnt['A-'], '观望'], ['未达级 N', cnt.N, '观望'], ['赛前已冻结', frozen, 'locked=true'], ['竞彩独赢报价', withOdds, '双边有效']]
+      .map(c => '<div class="rp-card"><div class="rp-n">' + c[1] + '</div><div class="rp-l">' + c[0] + '</div><div class="rp-r">' + c[2] + '</div></div>').join('') + '</div>';
+    const tbl = '<div class="bh-scroll" tabindex="0"><table id="basketPreMatchTable" class="rp-tbl" style="font-size:11.5px"><thead><tr>' +
+      '<th>最终等级</th><th>日期/开赛</th><th>对阵（客 vs 主）</th><th>最终方向（赛前冻结）</th><th>过热方 / 热度</th>' +
+      '<th>三盘门槛信号（v53 权威值）</th><th>报价 / 让分线</th><th>冻结状态 / 三盘帧</th><th>分级理由</th>' +
+      '</tr></thead><tbody>' + (rows || '<tr><td colspan="9">当前筛选下无未开赛场次；不用 0 或历史待结算场冒充。</td></tr>') + '</tbody></table></div>';
+    return '<section id="basketPreMatch" data-prematch-version="v54" data-prematch-total="' + arr.length +
+      '" data-prematch-s="' + cnt.S + '" data-prematch-ap="' + cnt['A+'] + '" data-prematch-am="' + cnt['A-'] + '" data-prematch-n="' + cnt.N +
+      '" style="margin:10px 0;padding:10px 12px;border:1px solid rgba(56,189,248,.4);border-radius:10px;background:rgba(56,189,248,.05)">' +
+      '<h3 style="color:#7dd3fc">★ 未开赛场次 · 最终等级与方向（v54 只读展示）</h3>' +
+      '<p class="note" style="margin:8px 0">按用户要求把<b>尚未开赛</b>的场次单独成栏，直接展示引擎已冻结的<b>最终等级</b>与<b>最终方向</b>，' +
+      '逐场给出门槛依据、报价、让分线与冻结状态，便于赛前核对。判定「未开赛」= 开赛时刻晚于当前时间且无权威赛果；' +
+      '历史「已开赛待结算」场不混入本栏，仍在下方复盘池按原口径回看。' +
+      '<b>等级取 triGrade、方向取 pickMarket / direction / lineReceiver（与 ygRecv、basket_recv_view.json 的受让方已核一致）、门槛取 ygGradeThr + yg* 赛前冻结值</b>；' +
+      'S = 受让方独赢+让分双信号、A+ = 仅让分盘受让分（定义即受让独赢不中，不进独赢分母）、A-/N = 观望不出方向。' +
+      '本栏<b>只读权威产物、不新造方向、不改分级/阈值/账本/结算/ROI 分母</b>；主视图热度分析仍不输出方向。' +
+      '与独立日期 / 关键词筛选联动，按开赛时间倒序（与主视图一致，最新在前）；日期列为北京开赛 HH:MM。不构成投注建议。</p>' +
+      cards + tbl + '</section>';
+  }
   /* ★v4 前瞻账本：我方方向 vs 外部过热反向 两套 ROI 逐日滚动对照 */
   function overheatWatchHTML() {
     const w = state.overheatWatch;
@@ -1216,6 +1311,9 @@
       .concat(list(object(state.tiers).items).map(x => text(object(x).day))));
     const heatSlot = modal.querySelector('#basketHeatHeatSlot');
     if (heatSlot) heatSlot.innerHTML = heatAnalysisHTML();
+    // ★v54：未开赛场次的最终等级与方向单列一栏（只读权威 tiers 产物，不产生新方向）。
+    const preMatchSlot = modal.querySelector('#basketHeatPreMatchSlot');
+    if (preMatchSlot) preMatchSlot.innerHTML = preMatchHTML();
     // ★v45：只读「历史档位复盘池」回看（用户追问「S级 / A+ / A- / 复盘池呢」）。
     //   纯展示权威 basket_tiers.json 的已结算历史标签，不产生新方向、不输出推荐、不改任何阈值/账本/结算。
     const replaySlot = modal.querySelector('#basketHeatReplaySlot');
@@ -1470,7 +1568,8 @@
       '找出问题盘沿用 v45 已验证核心判据（365 临场反升≤-2.5pt / 降盘升水诱盘 / 竞彩强超买≥8pt）叠常态低热或竞彩超买；' +
       '经 173 场全量 + 训练/留出 + 按日bootstrap 验证。' +
       '按用户要求主视图停用强推 / 跟强队 / 站对面方向 / 精选优选分级 / 方向账本 / 命中率 / ROI 的全部输出；' +
-      '下方另设「历史分级复盘池」只读回看 S级 / A+ / A- 及已结算结果（v50 已撤掉精选 / 优选 / 强推档位规则），不产生新方向、不作为推荐；不构成投注建议。</p>' +
+      '下方另设「历史分级复盘池」只读回看 S级 / A+ / A- 及已结算结果（v50 已撤掉精选 / 优选 / 强推档位规则），不产生新方向、不作为推荐；' +
+      '<b style="color:#7dd3fc">★v54 新增「未开赛场次 · 最终等级与方向」栏</b>：把尚未开赛的场次单独成栏，只读展示权威产物已冻结的 triGrade / pickMarket / direction / 受让方与门槛值，不新造方向、不改分级与阈值；不构成投注建议。</p>' +
       '<div id="basketHeatNotice" class="bh-notice" role="status" aria-live="polite">尚未读取；首次打开时读取同源 basket_heat.json 与两份热度产物，每 2 分钟自动跟进。</div>' +
       '<div class="bh-filters" id="basketHeatFilters"><label>独立日期 <select id="basketHeatDay" data-basket-filter="day"><option value="">全部日期</option></select></label>' +
       '<label>市场 <select id="basketHeatMarket" data-basket-filter="market"><option value="mnl">mnl · 胜负 / 独赢</option><option value="hdc">hdc · 让分胜负</option><option value="hilo">hilo · 大小分</option></select></label>' +
@@ -1479,6 +1578,7 @@
       '<label><input type="checkbox" id="basketHeatSelling" data-basket-filter="selling">只看所选玩法赛前在售（排除旧行）</label></div>' +
       '<div id="basketHeatTopDayBar"></div>' +
       '<div id="basketHeatHeatSlot"></div>' +
+      '<div id="basketHeatPreMatchSlot"></div>' +
       '<div id="basketHeatSummary" class="bh-summary"><p>总场数 / 结果生成时间：尚未读取，不用 0 代替未知。</p><p>本板不给胜率、ROI 与方向结论。</p></div>' +
       '<div id="basketHeatSourceStatus" class="bh-statuses"></div>' +
       '<details class="bh-reference" id="basketHeatRawRows"><summary>逐场三盘原始报价（数据核对用 · 无方向 / 无结论）</summary><div id="basketHeatRows"></div></details>' +
