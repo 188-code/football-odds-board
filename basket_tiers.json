@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_grade_v53_20261218",
-  "updated": "2026-12-19T15:08:32.529Z",
+  "updated": "2026-12-19T16:06:53.332Z",
   "summary": {
     "total": 306,
     "byGrade": {
@@ -18380,17 +18380,17 @@
         "A_lineMin": 5.5,
         "A_bdMax": 1.9
       },
-      "ygBdWGiver": 2.47,
+      "ygBdWGiver": 2.42,
       "ygAbsL": 5.5,
       "ygSignal": "giverCool",
       "ygReason": "让方次热/走冷观察(竞彩偏差+1.98pt·走冷-2.66pt)·未达 S/A+ 门槛",
       "ygDrift365": -2.66,
-      "ygBdWater": 2.47,
+      "ygBdWater": 2.42,
       "ygP365Close": 65.88235294117646,
       "ygSrc365": "D盘eu",
       "ygN365": 7,
       "ygNJc": 1,
-      "ygNBd": 37,
+      "ygNBd": 39,
       "ygDevJc365": 1.98,
       "bookAudit": {
         "tag": "等效赔率升0.06/强方概率跌-2.7pt·降盘升水诱盘风险(p108) / 高热65.9%：资金超覆盖疑点(p20) / 跨源偏差2.0pt·无异常",
@@ -18427,8 +18427,8 @@
           "away": 2.8
         },
         "bd": {
-          "home": 2.47,
-          "away": 1.67,
+          "home": 2.42,
+          "away": 1.7,
           "line": "-6.5"
         }
       },
@@ -18475,7 +18475,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 40.3,
+          "homeP": 41.3,
           "hot": "away",
           "via": null
         }
@@ -32341,22 +32341,22 @@
       "hot": "away",
       "hotName": "波特兰开拓者",
       "pickSide": null,
-      "directionRule": "洋哥三盘·让方未达过热门槛(竞彩偏差+0.07pt·让方62.3%·|L|4.5)·只观察",
-      "markRule": "洋哥三盘·让方未达过热门槛(竞彩偏差+0.07pt·让方62.3%·|L|4.5)·只观察",
+      "directionRule": "洋哥三盘·让方未达过热门槛(竞彩偏差-0.02pt·让方62.4%·|L|4.5)·只观察",
+      "markRule": "洋哥三盘·让方未达过热门槛(竞彩偏差-0.02pt·让方62.4%·|L|4.5)·只观察",
       "isMarked": false,
       "heatHigh": false,
       "lowHeatFollow": false,
       "triGrade": "N",
-      "triGradeReason": "让方未达过热门槛(竞彩偏差+0.07pt·让方62.3%·|L|4.5)·只观察",
+      "triGradeReason": "让方未达过热门槛(竞彩偏差-0.02pt·让方62.4%·|L|4.5)·只观察",
       "heatPct": 62.3,
       "heatFade": null,
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygGiver": "away",
       "ygRecv": "home",
-      "ygPGiver": 62.25,
-      "ygDevGiver": 0.07,
-      "ygDriftGiver": 0.25,
+      "ygPGiver": 62.35,
+      "ygDevGiver": -0.02,
+      "ygDriftGiver": 0.34,
       "ygGradeThr": {
         "S_dev": 4,
         "S_pMax": 56,
@@ -32368,21 +32368,21 @@
       "ygBdWGiver": null,
       "ygAbsL": 4.5,
       "ygSignal": "none",
-      "ygReason": "让方未达过热门槛(竞彩偏差+0.07pt·让方62.3%·|L|4.5)·只观察",
-      "ygDrift365": 0.25,
+      "ygReason": "让方未达过热门槛(竞彩偏差-0.02pt·让方62.4%·|L|4.5)·只观察",
+      "ygDrift365": 0.34,
       "ygBdWater": null,
-      "ygP365Close": 62.254901960784316,
+      "ygP365Close": 62.34718826405869,
       "ygSrc365": "D盘eu",
-      "ygN365": 5,
+      "ygN365": 6,
       "ygNJc": 5,
       "ygNBd": 0,
-      "ygDevJc365": 0.07,
+      "ygDevJc365": -0.02,
       "bookAudit": {
-        "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 高热62.3%：资金超覆盖疑点(p20) / 跨源偏差0.1pt·无异常",
+        "tag": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6) / 高热62.3%：资金超覆盖疑点(p20) / 跨源偏差-0.0pt·无异常",
         "trend": "等效赔率Δ-0.01≤0.05·噪音区不解读(p6)",
         "heat": "高热62.3%：资金超覆盖疑点(p20)",
-        "cross": "跨源偏差0.1pt·无异常",
-        "oddsDrift": -0.006,
+        "cross": "跨源偏差-0.0pt·无异常",
+        "oddsDrift": -0.009,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
@@ -32408,7 +32408,7 @@
           "away": 1.36
         },
         "euMnl": {
-          "home": 2.54,
+          "home": 2.55,
           "away": 1.54
         },
         "bd": null
@@ -32431,7 +32431,7 @@
       "lineStructuralSide": "home",
       "lineRiskTag": "规避观察",
       "lineDirection": "客 波特兰开拓者(未达级·观望)",
-      "capturedAt": "2026-12-19T22:01:03+08:00",
+      "capturedAt": "2026-12-20T00:05:11+08:00",
       "locked": true,
       "settledByLine": null,
       "settleNote": null,
@@ -32456,7 +32456,7 @@
         }
       ],
       "pickMarket": null,
-      "direction": "未达级·观望·N·洋哥三盘·让方未达过热门槛(竞彩偏差+0.07pt·让方62.3%·|L|4.5)·只观察",
+      "direction": "未达级·观望·N·洋哥三盘·让方未达过热门槛(竞彩偏差-0.02pt·让方62.4%·|L|4.5)·只观察",
       "advice": "产品口径资金确认(heat≥2且强方>1.25)，但全量复盘n=55 ROI-15.1%、留出-9.9%未通过，仅展示不进投注引擎",
       "deepOddsRisk": false,
       "strongOdds": 1.54,
