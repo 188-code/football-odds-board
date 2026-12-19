@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_grade_v53_20261218",
-  "updated": "2026-12-19T17:07:32.136Z",
+  "updated": "2026-12-19T18:07:40.255Z",
   "summary": {
     "total": 306,
     "byGrade": {
@@ -4422,7 +4422,7 @@
           "heatFade": null,
           "signal": "giverCool",
           "triGrade": "A-",
-          "p365": 61.6,
+          "p365": 61.5,
           "src365": "D盘eu",
           "mnlWin": null
         },
@@ -18380,17 +18380,17 @@
         "A_lineMin": 5.5,
         "A_bdMax": 1.9
       },
-      "ygBdWGiver": 2.67,
+      "ygBdWGiver": 2.04,
       "ygAbsL": 5.5,
       "ygSignal": "giverCool",
       "ygReason": "让方次热/走冷观察(竞彩偏差+1.98pt·走冷-2.66pt)·未达 S/A+ 门槛",
       "ygDrift365": -2.66,
-      "ygBdWater": 2.67,
+      "ygBdWater": 2.04,
       "ygP365Close": 65.88235294117646,
       "ygSrc365": "D盘eu",
       "ygN365": 7,
       "ygNJc": 1,
-      "ygNBd": 43,
+      "ygNBd": 46,
       "ygDevJc365": 1.98,
       "bookAudit": {
         "tag": "等效赔率升0.06/强方概率跌-2.7pt·降盘升水诱盘风险(p108) / 高热65.9%：资金超覆盖疑点(p20) / 跨源偏差2.0pt·无异常",
@@ -18427,8 +18427,8 @@
           "away": 2.8
         },
         "bd": {
-          "home": 2.67,
-          "away": 1.59,
+          "home": 2.04,
+          "away": 1.95,
           "line": "-6.5"
         }
       },
@@ -18475,7 +18475,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 37.3,
+          "homeP": 48.9,
           "hot": "away",
           "via": null
         }
@@ -24860,22 +24860,22 @@
       "hot": "home",
       "hotName": "亚特兰大老鹰",
       "pickSide": null,
-      "directionRule": "洋哥三盘·让方次热/走冷观察(竞彩偏差+4.21pt·走冷+1.03pt)·未达 S/A+ 门槛",
-      "markRule": "洋哥三盘·让方次热/走冷观察(竞彩偏差+4.21pt·走冷+1.03pt)·未达 S/A+ 门槛",
+      "directionRule": "洋哥三盘·让方次热/走冷观察(竞彩偏差+4.3pt·走冷+0.94pt)·未达 S/A+ 门槛",
+      "markRule": "洋哥三盘·让方次热/走冷观察(竞彩偏差+4.3pt·走冷+0.94pt)·未达 S/A+ 门槛",
       "isMarked": false,
       "heatHigh": false,
       "lowHeatFollow": false,
       "triGrade": "A-",
-      "triGradeReason": "让方次热/走冷观察(竞彩偏差+4.21pt·走冷+1.03pt)·未达 S/A+ 门槛",
-      "heatPct": 61.6,
+      "triGradeReason": "让方次热/走冷观察(竞彩偏差+4.3pt·走冷+0.94pt)·未达 S/A+ 门槛",
+      "heatPct": 61.5,
       "heatFade": null,
       "heatThr": 59,
       "heatSrc": "365独赢",
       "ygGiver": "home",
       "ygRecv": "away",
-      "ygPGiver": 61.58,
-      "ygDevGiver": 4.21,
-      "ygDriftGiver": 1.03,
+      "ygPGiver": 61.48,
+      "ygDevGiver": 4.3,
+      "ygDriftGiver": 0.94,
       "ygGradeThr": {
         "S_dev": 4,
         "S_pMax": 56,
@@ -24887,34 +24887,34 @@
       "ygBdWGiver": null,
       "ygAbsL": 5.5,
       "ygSignal": "giverCool",
-      "ygReason": "让方次热/走冷观察(竞彩偏差+4.21pt·走冷+1.03pt)·未达 S/A+ 门槛",
-      "ygDrift365": 1.03,
+      "ygReason": "让方次热/走冷观察(竞彩偏差+4.3pt·走冷+0.94pt)·未达 S/A+ 门槛",
+      "ygDrift365": 0.94,
       "ygBdWater": null,
-      "ygP365Close": 61.57635467980296,
+      "ygP365Close": 61.48148148148148,
       "ygSrc365": "D盘eu",
-      "ygN365": 10,
+      "ygN365": 11,
       "ygNJc": 4,
       "ygNBd": 0,
-      "ygDevJc365": 4.21,
+      "ygDevJc365": 4.3,
       "bookAudit": {
-        "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 高热61.6%：资金超覆盖疑点(p20) / 竞彩较365超买强队+4.2pt(p5)",
+        "tag": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6) / 高热61.5%：资金超覆盖疑点(p20) / 竞彩较365超买强队+4.3pt(p5)",
         "trend": "等效赔率Δ-0.03≤0.05·噪音区不解读(p6)",
-        "heat": "高热61.6%：资金超覆盖疑点(p20)",
-        "cross": "竞彩较365超买强队+4.2pt(p5)",
-        "oddsDrift": -0.028,
+        "heat": "高热61.5%：资金超覆盖疑点(p20)",
+        "cross": "竞彩较365超买强队+4.3pt(p5)",
+        "oddsDrift": -0.025,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": false,
-      "lineSpread": 4.2,
-      "strongP": 61.6,
-      "blendP": 63.3,
+      "lineSpread": 4.3,
+      "strongP": 61.5,
+      "blendP": 63.2,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
-        "baseP": 63.3,
+        "baseP": 63.2,
         "baseAgree": 2,
         "bdBonus": 0,
         "bdRole": "无北单让分参考",
@@ -24928,7 +24928,7 @@
         },
         "euMnl": {
           "home": 1.56,
-          "away": 2.5
+          "away": 2.49
         },
         "bd": null
       },
@@ -24950,7 +24950,7 @@
       "lineStructuralSide": "away",
       "lineRiskTag": "规避观察",
       "lineDirection": "客 奥兰多魔术(未达级·观望)",
-      "capturedAt": "2026-12-19T22:01:04+08:00",
+      "capturedAt": "2026-12-20T01:21:57+08:00",
       "locked": true,
       "settledByLine": null,
       "settleNote": null,
@@ -24963,7 +24963,7 @@
       "sources": [
         {
           "src": "365独赢",
-          "homeP": 61.6,
+          "homeP": 61.5,
           "hot": "home",
           "via": "D盘快照"
         },
@@ -24975,7 +24975,7 @@
         }
       ],
       "pickMarket": null,
-      "direction": "未达级·观望·A-·洋哥三盘·让方次热/走冷观察(竞彩偏差+4.21pt·走冷+1.03pt)·未达 S/A+ 门槛",
+      "direction": "未达级·观望·A-·洋哥三盘·让方次热/走冷观察(竞彩偏差+4.3pt·走冷+0.94pt)·未达 S/A+ 门槛",
       "advice": "用户主锚（仅观察）：heat=1非资金确认，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.56,
