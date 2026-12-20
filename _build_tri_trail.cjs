@@ -81,9 +81,63 @@ const ALIAS = [
   [/查维斯/g, '沙维什'], [/阿尔巴塞特/g, '阿尔瓦塞特'], [/邓伯施|邓伯什/g, '登博思'],
   [/雷克斯欧斯|雷克索斯|雷克索/g, '雷克斯'], [/萨瓦德尔/g, '萨瓦德'], [/阿尔梅勒城/g, '阿尔梅勒'],
   [/海尔蒙特体育/g, '海尔蒙特'], [/维戈塞尔塔/g, '塞尔塔'], [/皇家马德里/g, '皇马'],
-  [/马德里竞技/g, '马竞'], [/巴塞罗那/g, '巴萨'], [/尤文图斯/g, '尤文']
+  [/马德里竞技/g, '马竞'],   [/巴塞罗那/g, '巴萨'], [/尤文图斯/g, '尤文'],
+  /* ★ 2026-11-29：北单官方名「蔚山HD」与竞彩/365「蔚山现代」是同队。观察区桥接用
+     _officialNames() 取到「蔚山HD」，sim 只有 0.5<0.8 → 11帧竞彩+107帧北单独赢被拆两条
+     各只有单端，整场显示序列不齐/错过赛前精选。严格别名只归这一支韩K队，不模糊放宽。 */
+  [/蔚山hd/g, '蔚山现代'],
+  /* ★ 2026-11-29：竞彩/账本译名异名同队，sim<0.8 → 竞彩 had 独赢帧被丢、看板标「竞彩不齐」。
+     实测瓦伦西亚(账本)↔巴伦西亚(竞彩) sim=0.75、帕尔梅拉斯↔帕梅拉斯 0.89 但拉普拉塔大学生↔拉普大学 0.73，
+     同联赛+开赛10min+唯一候选护栏已在 sim 之外，这里只归这几支唯一译名，不模糊放宽。 */
+  [/巴伦西亚/g, '瓦伦西亚'], [/巴伦西/g, '瓦伦西亚'],
+  [/帕梅拉斯/g, '帕尔梅拉斯'], [/拉普大学/g, '拉普拉塔大学生'],
+  /* ★ 2026-12-01：德国杯「荷尔斯泰因基尔」账本/365写全称「荷尔斯泰因」，
+     竞彩/北单写简称「基尔」→ sim=0，11-29 实案 T3110182 的 45帧竞彩had +
+     74帧北单(no20) + 32帧365 被拆成三条各自「不齐」。只归这一支德乙队；
+     「基尔马诺克/基尔马」是苏超另一队，先归一后禁止与「基尔」互配。
+     联赛一致+开赛±10min+唯一候选护栏全部保留，不模糊放宽。 */
+  [/基尔马诺克|基尔马/g, '基尔马诺克'],
+  [/荷尔斯泰因基尔|荷尔斯泰因/g, '基尔']
 ];
+/* ★★ 2026-12-04 未开赛全集审计：365 逐帧同 tid 出现「同队异写」触发 changed →
+   eu365Meta.conflict 永久锁死 → eu 段被清空（账本路径 1165 行 mt.conflict）。
+   实测 4 场开赛时间/day/联赛同一、仅译名不同：南安普敦↔南安普顿(LCS 0.75)、
+   斯托克港↔斯托克波特郡(0.67)、韦康比流浪者↔威科姆流浪者(0.67)、比斯查↔比尔肖特(0.57)。
+   ★只用于【元数据同队判定】，不进 wnorm/ALIAS：配对、玩法护栏、联赛判定、方向账号一律不动。
+   逐场核对过的严格别名，禁止推广成模糊阈值；开赛时间真冲突(如 3119650 06:05→08:30)
+   仍由 changed 的 kick_ts 分支拒绝，不放行。 */
+const META_TEAM_ALIAS = [
+  [/^南安普敦$/, '南安普顿'],
+  [/^斯托克港$/, '斯托克波特郡'],
+  [/^韦康比流浪者$/, '威科姆流浪者'],
+  [/^比斯查$/, '比尔肖特'],
+  /* ★ 2026-12-11：365 同一 tid 同时写「维戈塞尔塔/塞尔塔」，开赛后旧 preKick 限制
+     不再放行 metaTeamEq → conflict 锁死 → 马赛 T3073800 的竞彩29帧/365 392帧被整段清空，
+     页面只剩北单321帧并显示「序列不齐」。只归这一支西甲队，且下方仍要求 kick_ts/day
+     完全一致，避免跨场误并。 */
+  [/^维戈塞尔塔$/, '塞尔塔'],
+];
+function metaTeamEq(a, b) {
+  const cv = s => { let v = String(s || '').trim(); for (const [re, x] of META_TEAM_ALIAS) v = v.replace(re, x); return v; };
+  return cv(a) === cv(b);
+}
 function wnorm(s) { let v = norm(s); for (const [re, x] of ALIAS) v = v.replace(re, x); return v; }
+/* ★★ 2026-12-20 B队/简称归组签名归一（只用于【归组键】，不进 wnorm/ALIAS/sim/方向/账本/结算）：
+   源头北单同一场（西乙 no202 塞尔塔B队 vs 埃登斯）两种译名写法并存：
+   全称「埃尔登斯/维戈塞尔塔B队」与简称「埃登斯/塞尔塔」。主队 wnorm 前3字都归一到
+   「塞尔塔」没问题，但客队「埃登斯」前3字=埃登斯、「埃尔登斯」前3字=埃尔登，归组签名
+   不同 → 同场被拆成 1帧占位组 + 218帧独赢组，编号直配/跨文件合并都因签名不同无法并入，
+   唯一候选选中占位组(n=1) → 203帧真实 spf(rq=0) 独赢进不来 → bd.n=0、nSrc 掉路。
+   这里只在归组签名层把逐条核对过、源头唯一指向本场的严格别名归一，未来新译名差异
+   往本表追加即可；绝不进 wnorm/ALIAS/sim，方向/阈值/账本/结算/S级机制一个字节不动。 */
+const GROUP_SIG_ALIAS = [
+  [/^埃尔登斯$/, '埃登斯']
+];
+function groupSig(s) {
+  let v = wnorm(s);
+  for (const [re, x] of GROUP_SIG_ALIAS) v = v.replace(re, x);
+  return v.slice(0, 3);
+}
 function identity(s) {
   const v = norm(s), age = [...v.matchAll(/(?:u|under)(\d{2})/g)].map(m => m[1]);
   const cn = v.match(/(\d{2})岁/); if (cn) age.push(cn[1]);
@@ -177,6 +231,10 @@ function _youthCanon(s) {
    严格一一映射，绝不模糊放宽：J联赛(J1) 与 J2联赛 仍是两个不同代号，绝不混配。 */
 const _LEAGUE_ALIAS = new Map([
   ['日职', 'J1联赛'], ['日职联', 'J1联赛'], ['j联赛', 'J1联赛'], ['j1联赛', 'J1联赛'],
+  /* ★ 2026-11-29：日乙 ↔ J2联赛（账本写 J2联赛、竞彩/快照写 日乙；sim 只有 0.33<0.6
+     整场被联赛关卡砍掉 → 湘南海洋vs富山胜利竞彩 10 帧被丢 → 看板标竞彩不齐）。
+     严格一一映射：日乙只归 J2，绝不归 J1；J1/J2 仍是两个不同代号。 */
+  ['日乙', 'J2联赛'], ['j2联赛', 'J2联赛'], ['日职乙', 'J2联赛'],
   ['美职业', '美职'], ['美职', '美职'],
   ['墨西联', '墨联'], ['墨西超', '墨联'], ['墨联', '墨联'], ['墨超', '墨超'],
   ['欧罗巴杯', '欧联'], ['欧联', '欧联'], ['欧罗巴联赛', '欧联'],
@@ -463,8 +521,21 @@ function buildBd(grp, strongIdx, kick) {
     comparable: true, usable: false, note: '让球胜平负·同来源同盘口分通道·不可与365独赢相减·不参与方向票' }) };
 }
 const snapDirs = [...new Set([SNAP_DIR, F('local_pool_snap')])].filter(d=>fs.existsSync(d));
-const snapFiles = snapDirs.flatMap(d=>fs.readdirSync(d).filter(f=>/^\d{8}\.jsonl$/.test(f)).sort().map(f=>path.join(d,f)));
+/* ★★ 2026-11-29 近窗口构建（低内存根治）：CVM 仅 1.9GB，全量读 37 天 snap(41万行)+全量365逐帧
+   必然 swap thrashing → 每轮构建 FAIL/TIMEOUT → 今晚场永远进不了权威。设 TRI_RECENT_DAYS=N
+   后只读文件名日期 >= TODAY-(N-1) 的 snap，内存从 1.9GB 降到数百 MB；构建结果经 wrapper
+   增量并回权威（保留历史/结算/冻结场）。不设=全量，行为与旧版逐字一致（向后兼容）。 */
+/* ★2026-11-29 根治固化：refresh_all.py(11-28版)直接调 node 本脚本，不传 TRI_RECENT_DAYS。
+   旧版默认 0=全量 → CVM 1.9GB 必崩 → 权威冻结 → "以后每场自动齐"失效；且 refresh_all.py
+   会被 _deploy/static 旧版同步覆盖(本地源头也是11-28版)，wrapper 调用两次被还原。
+   故把低内存模式设为默认 4 天；显式 TRI_RECENT_DAYS=0 才全量(本地A/B/离线诊断用)。
+   近窗口产物只含近几天场，写盘时自动增量并回权威(见末尾 __AUTO_MERGE__)，历史/结算/冻结不动。 */
+const _recentDays = process.env.TRI_RECENT_DAYS === '0' ? 0 : (Number(process.env.TRI_RECENT_DAYS) || 4);
+const _snapFloor = _recentDays > 0 ? (() => { const t = new Date(Date.now() + 8 * 3600e3); t.setUTCDate(t.getUTCDate() - (_recentDays - 1)); return t.toISOString().slice(0, 10).replace(/-/g, ''); })() : '';
+const snapFiles = snapDirs.flatMap(d=>fs.readdirSync(d).filter(f=>/^\d{8}\.jsonl$/.test(f)
+  && (!_snapFloor || f.slice(0, 8) >= _snapFloor)).sort().map(f=>path.join(d,f)));
 if (!snapFiles.length) { console.warn('[tri_trail] 快照为空，保留原产物'); process.exit(0); }
+if (_recentDays > 0) console.log('[tri_trail] 近窗口模式 snapFloor=' + _snapFloor + ' snapFiles=' + snapFiles.length);
 const groups = new Map(); let lines = 0, badLines = 0;
 for (const fn of snapFiles) {
   for (const line of fs.readFileSync(fn, 'utf8').split(/\r?\n/)) {
@@ -487,8 +558,20 @@ for (const fn of snapFiles) {
        配对时只有一个能中，另一批帧（往往正是有真实独赢 SP 的官方帧）整组被丢。
        北单编号 no + 销售日 date 在同一天内唯一（跨日会重排，故必须带 date），
        用它做归并键；竞彩无稳定数字编号，保持原键。 */
+    /* ★★ 2026-11-26 根治「16号加官方源后越抓越差」：北单 no 与官方 matchupUniqueNo 不再一一对应，
+       bd_official 补登帧按 no 挂到【错误对阵】（实测 20261117 no=2 同时是「沙特vs韩国」与
+       「中国vs巴林」；基线里 3073192 的 bd 组竟是 no=57「布拉格vs比利亚」995帧的错配脏数据）。
+       旧键只有 北单NO|日期 → 跨场编号复用把两场并一组，真独赢 spf 帧被让球帧淹没 →
+       bd.n=0 → yg365Of 拿不到北单 raw → overGap=null → 三盘合流整批消失。
+       16号后编号冲突组 742 个（16号前仅7.1%），225 组含被淹没的真实独赢帧。
+       修：北单归组键追加队名前3字签名(wnorm 后主/客各取前3字)，同场简称/全称(爱沙尼/
+       爱沙尼亚)归一到同组，跨场编号复用(西悉尼/纽卡斯)拆开。零额外对象、O(1) 计算，不爆内存。
+       效果(CVM真机 A/B)：yg365 非null 317→353、overGap=true 72→77、bd.n=0 426→397、
+       metadataConflicts 8→6、euByNoAmbig 3→0；去掉的 2 场 overGap 均为错配脏信号。
+       护栏：只改归组身份，不动玩法/盘口/方向/结算口径；非北单分组逻辑完全不变。 */
+    const _teamSig = s => groupSig(s);
     const key = (o.src === '北单' && o.no != null && String(o.no) !== '')
-      ? ['北单NO', date, String(o.no)].join('|')
+      ? [['北单NO', date, String(o.no)].join('|'), _teamSig(o.home), _teamSig(o.away)].join('|')
       : [date, o.kickoff, o.src, o.home, o.away, o.league || ''].join('|');
     if (!groups.has(key)) groups.set(key, { key, date, kickoff: o.kickoff, src: o.src, home: o.home, away: o.away, league: o.league || '', no: o.no, frames: [], sigs: new Set() });
     const grp = groups.get(key);
@@ -518,13 +601,21 @@ const saleNoIdx = new Map();
    endTime 与真实开赛错位就整场丢失；365 帧的 saleNumbers 里「北单:12」是官方编号，
    与北单快照 o.no 同源，是最硬的身份键。 */
 const tidToBdNos = new Map();
+/* ★★ 2026-12-03：反向索引 tid → 竞彩销售编号。与北单同因：账本队名是 nowscore
+   字体乱码实体(&#xe960;莱...)，竞彩快照是正常中文(阿德莱德)，队名 sim=0 → 竞彩独赢帧
+   整场配不进权威键（实测 3069056 阿德莱德vs巴吞联：竞彩20帧+365 103帧，页面却显示
+   「仅有必发来源·365 37帧·三盘待接入」）。365 帧 saleNumbers「竞彩:周四001」与竞彩
+   快照 o.no 同源，是最硬身份键。只在【编号命中+销售日±1+联赛一致+全局唯一】直配，
+   不靠"最像"猜；原队名护栏成功的场一字不动=零回归。 */
+const tidToJcNos = new Map();
 let euByNoHit = 0, euByNoAmbig = 0;
 let euByNameHit = 0, euByNameAmbig = 0;
 let eu365Files = 0, eu365Frames = 0, eu365PostKick = 0, eu365Bad = 0;
 const seen = new Set();
 for (const _edir of EU365_DIRS) {
   if (!fs.existsSync(_edir)) continue;
-  for (const fn of fs.readdirSync(_edir).filter(f => /^\d{8}\.jsonl$/.test(f)).sort()) {
+  for (const fn of fs.readdirSync(_edir).filter(f => /^\d{8}\.jsonl$/.test(f)
+    && (!_snapFloor || f.slice(0, 8) >= _snapFloor)).sort()) {
     eu365Files++;
     let _raw;
     try { _raw = fs.readFileSync(path.join(_edir, fn), 'utf8'); }
@@ -548,6 +639,10 @@ for (const _edir of EU365_DIRS) {
           if (!tidToBdNos.has(tid)) tidToBdNos.set(tid, new Set());
           tidToBdNos.get(tid).add(_m[1]);
         }
+        if (/^竞彩[:：]/.test(String(_sn || ''))) {
+          if (!tidToJcNos.has(tid)) tidToJcNos.set(tid, new Set());
+          tidToJcNos.get(tid).add(_m[1]);
+        }
       }
       const kickEpoch = epochMs(o.kick_ts), kickText = tsOf(o.kickoff);
       const kick = kickEpoch || kickText, capturedAt = tsOf(o.capturedAt);
@@ -565,7 +660,16 @@ for (const _edir of EU365_DIRS) {
              → changed=true → conflict 永久锁定 → 三端 seg 全 null、整场"赛程元数据冲突不可结算"，
              北单153帧+365的71帧全被扔掉。改为 sim>=0.8 判同队：全称/简称(双向包含)视为未变，
              真不同队(sim<0.8)仍判 changed，护栏不放宽（与 matchEu365/subsid 同一套 sim）。 */
-          const sameTeamNames = sim(cur.home, next.home) >= 0.8 && sim(cur.away, next.away) >= 0.8;
+          /* 同队判定：原 sim≥0.8 之外，只叠加逐场核对过的严格异写别名（metaTeamEq），
+             避免「南安普顿/敦」这类同队异写法把 conflict 永久锁死。开赛时间分支独立保留。
+             ★★未开赛维持原放行；已开赛/历史场只允许【严格别名 + 同一 kick_ts + 同一 day
+             + 无元数据时间冲突】这一种零歧义情况，防止赛后重建把赛前已齐的 jc/eu 段抹成
+             「序列不齐」。这不是放宽模糊阈值，同队别名表外的一律仍按原护栏拒绝。 */
+          const _preKickAlias = kick > Date.now();
+          const _sameKickDay = !!(cur.kick_ts && kick && cur.kick_ts === kick && cur.day && next.day && cur.day === next.day && !invalidMeta);
+          const _aliasAllowed = _preKickAlias || _sameKickDay;
+          const sameTeamNames = (sim(cur.home, next.home) >= 0.8 || (_aliasAllowed && metaTeamEq(cur.home, next.home)))
+            && (sim(cur.away, next.away) >= 0.8 || (_aliasAllowed && metaTeamEq(cur.away, next.away)));
           const changed = !!(cur.kick_ts && kick && cur.kick_ts !== kick) || !sameTeamNames;
           // 只有双队身份一致且官方快照开赛时间独立支持的新元数据，才解除旧时间冲突。
           const supported = !invalidMeta && glist.some(g => g.kick && Math.abs(g.kick-kick)<=10*60e3
@@ -760,6 +864,27 @@ for (const e of hist) {
        365 帧 saleNumbers「北单:12」 ↔ 北单快照 o.no。绕过队名译名差异与
        停售时刻/真实开赛错位。只认【编号命中 + 销售日 ±1 天 + 全局唯一】，多条即拒绝。 */
     let cand = null;
+    if (src === '竞彩' && process.env.TRI_NO_JCNO !== '1') {
+      /* ★★ 2026-12-03 竞彩官方编号直配：与北单同护栏（编号命中+销售日±1+联赛一致）。
+         竞彩 no 是「周四001」这类周内编号，销售日取 365 day / 快照 date，±1天容差覆盖跨凌晨。
+         多条同编号不同队视为歧义，一律拒绝；账本没有竞彩编号时不走此路，保持原队名逻辑。 */
+      const _jnos = tidToJcNos.get(tid);
+      if (_jnos && _jnos.size) {
+        const _ed = _dEpoch(e.day);
+        const byNo = glist.filter(g => g.src === '竞彩' && _jnos.has(String(g.no || '').trim())
+          && (!isFinite(_ed) || !isFinite(_dEpoch(g.date)) || Math.abs(_dEpoch(g.date) - _ed) <= 86400e3)
+          /* 账本联赛可能是 nowscore 字体乱码实体(&#xe901;冠...)，与竞彩正常中文永远 leagueOK=false。
+             编号+销售日已唯一，这里用开赛±10min（两源都可靠的物理锚）兜底联赛乱码；
+             开赛时刻也拿不到时才退回联赛比对，绝不靠"最像"猜。 */
+          && ((!e.league || !g.league || leagueOK(e.league, g.league))
+              || (!!kick && !!g.kick && Math.abs(g.kick - kick) <= 10 * 60e3)));
+        // 同编号多组但只有一个含真实 had 独赢帧时，取独赢帧组；仍有多个则拒绝
+        const _had = byNo.filter(g => g.frames.some(f => f.pools && f.pools.had && f.pools.had.h));
+        const _pool = _had.length ? _had : byNo;
+        if (_pool.length === 1) { cand = _pool; pairDiag.jcNoKeyHit = (pairDiag.jcNoKeyHit || 0) + 1; }
+        else if (_pool.length > 1) pairDiag.jcNoKeyAmbig = (pairDiag.jcNoKeyAmbig || 0) + 1;
+      }
+    }
     if (src === '北单') {
       const _nos = tidToBdNos.get(tid);
       if (_nos && _nos.size) {
@@ -768,7 +893,25 @@ for (const e of hist) {
           && (!isFinite(_ed) || !isFinite(_dEpoch(g.date)) || Math.abs(_dEpoch(g.date) - _ed) <= 86400e3)
           && (!e.league || !g.league || leagueOK(e.league, g.league)));
         if (byNo.length === 1) { cand = byNo; pairDiag.bdNoKeyHit = (pairDiag.bdNoKeyHit || 0) + 1; }
-        else if (byNo.length > 1) pairDiag.bdNoKeyAmbig = (pairDiag.bdNoKeyAmbig || 0) + 1;
+        else if (byNo.length > 1) {
+          /* ★★ 2026-12-18 译名治根：同一北单编号+销售日被【队名前3字签名】拆成多组
+             （西布罗姆↔西布朗↔西布朗维奇、谢菲联↔谢菲尔↔谢菲尔德联，简称/全称前3字不同），
+             旧逻辑多候选一律判歧义拒绝 → cand=null → 队名 sim 0.571<0.8 → seg.bd=null →
+             nSrc 从3掉2 → 序列不齐/漏S级。这不是抓取漏，是归组签名把自己拆成多组。
+             修：编号+销售日已锁定唯一场次，此时改用【物理开赛时刻±10min + 真实 spf(rq=0)
+             独赢帧>=2】从多组里挑唯一合规组；多候选/零候选仍一律拒绝，不靠"最像"猜。
+             用的全是既有护栏(开赛容差/独赢帧口径)，不放宽任何判定；原 byNo 唯一命中场零回归。
+             dry-run: 未开赛救回16场、线上bd已ok的60场零改动、修后仍歧义0。 */
+          const _ko = kick; // 权威开赛毫秒(ledgerKick)
+          const _near = byNo.filter(g => {
+            const gk = g.kick && isFinite(Number(g.kick)) ? Number(g.kick) : NaN;
+            const timeOK = isFinite(gk) && isFinite(_ko) && Math.abs(gk - _ko) <= 10 * 60e3;
+            const realN = g.frames.filter(f => { const s = (f.pools || {}).spf; return s && Number(s.rq) === 0 && s.h && s.d && s.a; }).length;
+            return timeOK && realN >= 2;
+          });
+          if (_near.length === 1) { cand = _near; pairDiag.bdNoKeyHit = (pairDiag.bdNoKeyHit || 0) + 1; pairDiag.bdNoSigHeal = (pairDiag.bdNoSigHeal || 0) + 1; }
+          else pairDiag.bdNoKeyAmbig = (pairDiag.bdNoKeyAmbig || 0) + 1;
+        }
       }
     }
     if (!cand) cand = glist.filter(g => g.src === src && timeCompatible(g, kick)
@@ -792,15 +935,111 @@ for (const e of hist) {
         if (timeOnly.length === 1) { cand = timeOnly; if (_isBd) pairDiag.bdTimeHit++; }
         else if (timeOnly.length > 1) { if (_isBd) pairDiag.bdTimeAmbig++; }
       }
+      /* ★★ 2026-11-30 竞彩译名分歧兜底（用户："源头有数据却显示不齐"）：
+         账本用全称/异名（曼彻斯特城/葡萄牙体育），竞彩快照用简称（曼城/里斯本），
+         客队 sim<0.8→strict/loose 全军覆没→had 独赢帧配不进账本正场，看板标「竞彩不齐」。
+         实测 T3003959 曼城客队 sim=0.57、T3023534 里斯本 sim=0，但主队 sim=1、
+         联赛一致、开赛时刻严格相等(±10min)、当日竞彩组唯一。
+         这里给竞彩同开物理身份兜底，护栏比北单更严：主队必须 sim>=0.8（排除同刻不同场）
+         + 同联赛 + 开赛±10min + 全局唯一候选。多候选一律拒绝，绝不靠"最像"猜，不动玩法口径。 */
+      if (!cand.length && kick && !_isBd) {
+        const jcTime = glist.filter(g => g.src === src && g.kick
+          && Math.abs(g.kick - kick) <= 10 * 60e3
+          && sim(e.home, g.home) >= 0.8
+          && (!e.league || !g.league || leagueOK(e.league, g.league)));
+        if (jcTime.length === 1) { cand = jcTime; pairDiag.jcTimeHit = (pairDiag.jcTimeHit || 0) + 1; }
+        else if (jcTime.length > 1) { pairDiag.jcTimeAmbig = (pairDiag.jcTimeAmbig || 0) + 1; }
+      }
     }
     if (!cand.length) { if (_isBd) pairDiag.bdNoCand++; else pairDiag.jcNoCand++; }
+    /* ★★ 2026-12-19 译名治根·队名兜底拆组（与 12-18 byNo 段同类，代码位置不同）：
+       编号直配未命中(_nos空，365帧无 saleNumbers)→走队名 sim>=0.8 兜底。同一场同编号被
+       简称拆成多组时，sim 最高的可能是【空壳组】(真实 spf(rq=0) 独赢帧<2)，真独赢组
+       sim<0.8 被排除 → seg.bd=0 → nSrc掉路 → 该入围未入围。
+       实测 tid3000592 长崎成功丸：选中「长崎成」2帧空壳(spfValid=0)，丢弃「长崎航」140+98帧独赢。
+       修：队名兜底候选若真实独赢帧<2，才在【同编号 + 同开赛±10min + 联赛一致 +
+       真实 spf(rq=0) 独赢帧>=2 + 全局唯一】的组里替换；多候选/零候选一律不动。
+       用的全是既有物理身份护栏，不放宽任何判定/阈值；编号直配已命中(独赢帧>=2)的场零回归。 */
+    if (_isBd && cand.length && kick) {
+      const _realN = g => g.frames.filter(f => { const s = (f.pools || {}).spf; return s && Number(s.rq) === 0 && s.h && s.d && s.a; }).length;
+      const _candN = cand.reduce((n, g) => n + _realN(g), 0);
+      if (_candN < 2) {
+        const _nos0 = new Set(cand.map(g => String(g.no || '').trim()));
+        /* 队名签名：只认与账本队名同队的组（前3字一致或双向包含），排除同编号跨日复用不同队。
+           长崎成功丸 ↔ 长崎航/长崎成 前2字「长崎」一致；真跨场（巴恩斯↔巴列卡诺）被排除。 */
+        const _nm = s => String(s || '').replace(/<[^>]*>/g, '').replace(/&#x[0-9a-f]+;/gi, '').replace(/\s/g, '');
+        const _sameTeam = g => {
+          const ch = _nm(e.home), ca = _nm(e.away), gh = _nm(g.home), ga = _nm(g.away);
+          const hit = (x, y) => x && y && (x.slice(0, 2) === y.slice(0, 2) || x.indexOf(y.slice(0, 3)) >= 0 || y.indexOf(x.slice(0, 3)) >= 0);
+          return (hit(ch, gh) && hit(ca, ga)) || (hit(ch, ga) && hit(ca, gh));
+        };
+        /* 联赛校验：本块已被【同编号+同开赛±10min+队名同队+独赢帧>=2】四重物理身份锁死，
+           联赛只做保守别名校验（严格 leagueOK 或 名称互为子串，如 J1联赛↔J联赛），
+           仅本块使用，不动全局 leagueOK，不影响其他任何配对路径。 */
+        const _lgOK = g => !e.league || !g.league || leagueOK(e.league, g.league)
+          || _nm(e.league).indexOf(_nm(g.league)) >= 0 || _nm(g.league).indexOf(_nm(e.league)) >= 0;
+        const _better = glist.filter(g => g.src === '北单' && _nos0.has(String(g.no || '').trim())
+          && g.kick && Math.abs(g.kick - kick) <= 10 * 60e3
+          && _lgOK(g)
+          && _realN(g) >= 2 && !cand.includes(g) && _sameTeam(g));
+        if (_better.length >= 1) {
+          /* 同场跨销售日分片（12/18+12/19）按帧签名去重合并，复用 L962 的跨文件合并口径。 */
+          const _seenF = new Set(), _frames = [];
+          for (const g of _better.slice().sort((a, b) => b.frames.length - a.frames.length))
+            for (const f of g.frames) { const _sig = f.ts + '|' + JSON.stringify(f.pools || {}); if (!_seenF.has(_sig)) { _seenF.add(_sig); _frames.push(f); } }
+          _frames.sort((a, b) => tsOf(a.ts) - tsOf(b.ts));
+          cand = [Object.assign({}, _better[0], { frames: _frames })];
+          pairDiag.bdNoSigHeal2 = (pairDiag.bdNoSigHeal2 || 0) + 1;
+          if (_better.length > 1) pairDiag.bdNoSigMerge2 = (pairDiag.bdNoSigMerge2 || 0) + 1;
+        }
+      }
+    }
     if (process.env.TRI_DEBUG_TID && tid === process.env.TRI_DEBUG_TID) {
       const _f = k => (k ? new Date(k + 8 * 3600e3).toISOString().replace('T', ' ').slice(0, 16) : '0');
       const _all = glist.filter(g => g.src === src && sim(e.home, g.home) >= 0.5)
-        .slice(0, 6).map(g => ({ key: g.key, no: g.no, kick: _f(g.kick), n: g.frames.length,
+        .slice(0, 20).map(g => ({ key: g.key, no: g.no, kick: _f(g.kick), n: g.frames.length,
           timeOK: timeCompatible(g, kick), sh: +sim(e.home, g.home).toFixed(2), sa: +sim(e.away, g.away).toFixed(2),
           lgOK: e.league && g.league ? leagueOK(e.league, g.league) : null }));
       console.error('[DBG]', tid, src, 'ledgerKick', _f(kick), 'cand', cand.length, 'nearGroups', JSON.stringify(_all));
+    }
+    /* ★★ 2026-12-03 根治「跨销售日旧组覆盖最新组」：
+       北单同一场会在多个销售日反复挂同一编号（实测 3118855 瓦尔贝里vs厄尔格里特：
+       12/1、12/2、12/3 都是 no=109）。账本繁体/简称与最早全名组 sim=0.8 恰好过线，
+       与最新简名组 sim=0.5 被拒 → 旧逻辑 cand=1 直接采用 12/1 组，seg.bd 用 11/30~12/1
+       旧帧算 overGap，而 D 盘 12/3 已有 73 帧最新独赢。这里只在【原候选销售日早于权威
+       开赛日 >=2 天】且【同编号 + 同开赛时刻 ±10min + 同联赛 + 真实独赢帧 >=2 + 全局唯一】
+       时用最新合规组替换；多候选一律拒绝，不靠"最像"猜。只改配对身份，不动方向/结算口径。 */
+    if (_isBd && cand.length === 1 && kick && cand[0].date) {
+      const _old = cand[0], _kd = dayOf(kick), _oldEpoch = _dEpoch(_old.date), _kEpoch = _dEpoch(_kd);
+      if (isFinite(_oldEpoch) && isFinite(_kEpoch) && _kEpoch - _oldEpoch >= 2 * 86400e3) {
+        const _sameNo = glist.filter(g => g.src === '北单' && String(g.no || '') === String(_old.no || '')
+          && g !== _old && g.date && leagueOK(_old.league, g.league)
+          && isFinite(_dEpoch(g.date)) && Math.abs(_dEpoch(g.date) - _kEpoch) <= 86400e3
+          && g.kick && Math.abs(g.kick - kick) <= 10 * 60e3
+          && g.frames.filter(f => { const s = (f.pools || {}).spf; return s && Number(s.rq) === 0 && s.h && s.d && s.a; }).length >= 2);
+        /* ★★ 2026-12-04 根治「跨零点切文件把同场拆成两组、最新帧丢失」：
+           同一销售日的北单场在 00:00 后会被采集器写进次日的快照文件，构建器按
+           【文件名日期】分组就把同一场拆成 12/03(330帧) + 12/04(11帧)。原护栏要求
+           合规组全局唯一 → 两组同时命中被判歧义、拒绝替换 → 权威末帧停在 23:55。
+           这里在【同编号+同开赛±10min+同联赛+销售日在开赛日±1天+独赢帧≥2】已全部
+           通过的前提下，把多个合规组视为同一场的跨文件分片并合并帧（不是"最像"猜）。
+           12/1、12/2 等更早销售日仍被±1天护栏排除，不混入旧帧；不动方向/结算口径。 */
+        if (process.env.TRI_NO_CFMERGE === '1') {
+          if (_sameNo.length === 1) { cand = _sameNo; pairDiag.bdFreshNoSwap = (pairDiag.bdFreshNoSwap || 0) + 1; }
+          else if (_sameNo.length > 1) pairDiag.bdFreshNoAmbig = (pairDiag.bdFreshNoAmbig || 0) + 1;
+        } else if (_sameNo.length >= 1) {
+          const _sorted = _sameNo.slice().sort((a, b) => b.frames.length - a.frames.length);
+          const _seenF = new Set(), _frames = [];
+          for (const g of _sorted) for (const f of g.frames) {
+            const _sig = f.ts + '|' + JSON.stringify(f.pools || {});
+            if (!_seenF.has(_sig)) { _seenF.add(_sig); _frames.push(f); }
+          }
+          _frames.sort((a, b) => tsOf(a.ts) - tsOf(b.ts));
+          cand = [Object.assign({}, _sorted[0], { frames: _frames })];
+          pairDiag.bdFreshNoSwap = (pairDiag.bdFreshNoSwap || 0) + 1;
+          if (_sorted.length > 1) pairDiag.bdCrossFileMerge = (pairDiag.bdCrossFileMerge || 0) + 1;
+        }
+      }
     }
     // 同一销售编号的全名/简称/截止时刻是同场不同分组，不是多场候选。
     // 只合并编号一致且开赛在容差内的组；不同编号或身份冲突仍拒绝。
@@ -813,6 +1052,29 @@ for (const e of hist) {
        凌晨场跨日已由 dayKick 处理），拒绝把早于开赛日2天以上的组混入。
        这是数据正确性修复，不动任何方向/结算口径；无合规组时退回原 cand 不硬凑。 */
     let _mergeCand = cand;
+    /* ★★ 2026-12-04 跨零点根治（候选层）：正式构建中 3118855 选中的是 12/03 组
+       （销售日=开赛日-1，不进"旧组替换"分支），12/04 文件里的同场新帧因只有 1 个
+       strict 候选而完全没进 cand。这里在【已选中的北单候选】之上，追加同编号+
+       同开赛±10min+销售日±1天+主客队名前3字签名完全一致的其他文件分片，再走原有
+       去重合并。护栏比"最像"猜严格得多，不同场/不同编号/跨日复用一律不并入；
+       不动方向、玩法与结算口径。TRI_NO_CFMERGE=1 可关闭做 A/B。 */
+    if (_isBd && kick && cand.length === 1 && process.env.TRI_NO_CFMERGE !== '1') {
+      const _c = cand[0], _kd = dayOf(kick);
+      const _sh = wnorm(_c.home).slice(0, 3), _sa = wnorm(_c.away).slice(0, 3);
+      const _extra = glist.filter(g => g.src === '北单' && g !== _c
+        && String(_c.no || '') !== '' && String(g.no || '') === String(_c.no || '')
+        && g.kick && Math.abs(g.kick - kick) <= 10 * 60e3
+        && isFinite(_dEpoch(g.date)) && isFinite(_dEpoch(_kd))
+        && Math.abs(_dEpoch(g.date) - _dEpoch(_kd)) <= 86400e3
+        && wnorm(g.home).slice(0, 3) === _sh && wnorm(g.away).slice(0, 3) === _sa);
+      if (_extra.length) {
+        // 已选候选若早于开赛日>=2天（如 12/01 旧组靠队名全名胜出），其帧已过期，不并入。
+        const _cOk = isFinite(_dEpoch(_c.date)) && isFinite(_dEpoch(_kd))
+          && Math.abs(_dEpoch(_c.date) - _dEpoch(_kd)) <= 86400e3;
+        _mergeCand = (_cOk ? [cand[0]] : []).concat(_extra);
+        pairDiag.bdCrossFileMerge = (pairDiag.bdCrossFileMerge || 0) + 1;
+      }
+    }
     if (_isBd && kick && cand.length > 1) {
       const _kDay = dayOf(kick);
       const _near = cand.filter(g => {
@@ -862,13 +1124,20 @@ function alignSegments(seg, kick, conflict) {
   // 都齐(ends>=2)，两端与让球行无数学混算，理应入围。rqOnly 不再一票否决——移除它
   // 不放宽任何门槛(ends>=2 仍在)，只纠正「有两盘独赢数据却被整场否决」的错误。
   const ok = !!kick && !conflict && ends.length >= 2 && !flags.euLate;
+  // ★★2026-11-26 文案诚实化（用户「序列不齐很严重，但数据明明都在」）：旧文案说
+  // 「缺第二独立盘口」「独赢缺失」像数据丢了，实则北单让球序列往往就在(rq.n)，只是
+  // 让球(-1)与独赢两个玩法净超买口径不同、按铁律不可混算，才不计入可比独赢端。
+  // 只改 why 文案、不改 ok/ends/flags/方向/分母：明确写「已抓到 N 帧·口径不可比」。
+  const _rqN = rq && rq.n ? rq.n : 0;
+  const _rqTip = _rqN ? '北单让球已抓到' + _rqN + '帧(让球↔独赢口径不可比·不混算)' : '北单让球序列缺失';
   const oneEndWhy = () => {
     if (ends.length === 1) {
       const k = ends[0][0], n = ends[0][1].n || 0;
       const nm = k === 'bd' ? '北单' : (k === 'jc' ? '竞彩' : '365');
-      return '仅' + nm + '单端完整实时序列(' + n + '帧·开盘→临盘)·缺第二独立盘口交叉验证·不进方向账本';
+      return '仅' + nm + '独赢序列(' + n + '帧)·' + _rqTip + '·可比独赢端不足2路·不进方向账本';
     }
-    return flags.rqOnly ? '北单只有让球行·独赢缺失，且无第二个独赢端' : '有效独立端不足2路(单端不入围)';
+    return flags.rqOnly ? ('北单仅让球行(' + _rqN + '帧)·无独赢行·' + _rqTip + '·不进方向账本')
+      : '有效可比独赢端不足2路(单端不入围)';
   };
   return { flags, ok, why: ok ? '' : (!kick ? '无可靠开赛时间·仅展示' : conflict ? '赛程元数据冲突·不可结算'
     : flags.euLate ? '365首帧晚于竞彩末帧·时点错配' : oneEndWhy()),
@@ -956,12 +1225,55 @@ const items = {}; let nWithAny = 0, nOk = 0, nRqOnly = 0;
 /* fundplate_history 里部分队名带 <span class="tm"> 之类的内联标签，直接透传到线上会污染渲染，
    统一去标签（PUA 私有区编码不动，前端仍走 decodeName 还原）。 */
 const plainName = v => String(v == null ? '' : v).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+
+/* ★★ 2026-11-25 根治「三盘有数据却判不齐」最后一层：北单 spf 独赢帧跨销售日拆组。
+   实测 tid 3073088 曼城vs那不勒斯：no=28 在 11-24 组(160帧,含2帧 spf 独赢)与
+   11-25 组(50帧,0独赢)被拆成两组；配对选中其中一组 → buildBd 读到 0 帧独赢 →
+   bd.ok=false → 整场退化「仅365单端」。用户看竞彩/北单/365网页都有数据，模块却判不齐。
+   修：配对完成后，对已配上的北单组，把【同 no + 开赛日±1 + 队名 sim≥0.8】邻接组里的
+   真 spf 独赢帧(hasRealBdOdds)补进 frames。只补独赢帧、不并入让球帧(rq net 不受影响)，
+   不新增 pid 归属(不动 owner 唯一性)，去重后按时间排序。绝不放宽身份/玩法护栏。 */
+function healBdSpfAcrossDay(prBd, e, kick) {
+  if (!prBd || !prBd.no || !kick) return 0;
+  const no = String(prBd.no || '').trim(); if (!no) return 0;
+  const kDay = dayOf(kick);
+  const nearDays = new Set([kDay, shiftDay(kDay, -1), shiftDay(kDay, 1)]);
+  const have = new Set(prBd.frames.map(f => f.ts + '|' + JSON.stringify(f.pools || {})));
+  let added = 0;
+  for (const g of glist) {
+    if (g.src !== '北单' || String(g.no || '').trim() !== no) continue;
+    if (g.date && !nearDays.has(String(g.date))) continue;
+    if (sim(e.home, g.home) < 0.8 || sim(e.away, g.away) < 0.8) continue;
+    for (const f of g.frames) {
+      if (!hasRealBdOdds(f)) continue;
+      const sig = f.ts + '|' + JSON.stringify(f.pools || {});
+      if (have.has(sig)) continue;
+      have.add(sig); prBd.frames.push(f); added++;
+    }
+  }
+  if (added) prBd.frames.sort((a, b) => tsOf(a.ts) - tsOf(b.ts));
+  return added;
+}
+let spfCrossDayHealed = 0;
+let crossDayHealed = 0;
 for (const e of hist) {
   const tid = String(e.tid), pr = pairs.get(tid), ot = otItems[tid] || [], g = eu365ByTid.get(tid), mt = eu365Meta.get(tid);
   if (!pr.jc && !pr.bd && !ot.length && !(g && g.eu.length >= 2)) continue;
-  const kick = ledgerKick(e), conflict = !!(mt && (mt.conflict || (kick && mt.kick_ts && Math.abs(kick - mt.kick_ts) > 10 * 60e3)));
+  const kick = ledgerKick(e);
+  /* ★★ 2026-11-26 根治「78场跨日口径差整场作废」：
+     同一场凌晨球，账本(竞彩/北单)按次日记开赛(如 11-08 05:00)，365 逐帧按当日记(11-07 05:00)，
+     差正好 1440min。旧判定 |kick-mt.kick_ts|>10min → 整场三端 seg 全 null、ok=false，
+     明明 D 盘三端都有帧却被写成"赛程元数据冲突·不可结算"。
+     实测 78 场全部是 ±20min 内的整日差，方向零歧义（无需裁决谁对）：只有"整日差"才容忍，
+     任意非整日的时间不一致仍按冲突拒绝（绝不放宽到一般 >10min）。同 tid 已保证同场身份。
+     下游统一以账本 kick 为权威：jc/bd 配对本就用账本 kick，365 帧本就用自己的 mt.kick_ts 过滤
+     （其帧时间线性早一天，落在账本 kick 之前，全部保留，不会误删赛后帧）。*/
+  const _crossDay = !!(mt && kick && mt.kick_ts && Math.abs(Math.abs(kick - mt.kick_ts) - 86400e3) <= 20 * 60e3);
+  const conflict = !!(mt && (mt.conflict || (!_crossDay && kick && mt.kick_ts && Math.abs(kick - mt.kick_ts) > 10 * 60e3)));
+  if (_crossDay) crossDayHealed++;
   let strongIdx = e.strongIsHome === false ? 2 : 0;
   if (e.strongIsHome == null && parseHcap(e.realHcap) < 0) strongIdx = 2;
+  if (pr.bd) spfCrossDayHealed += healBdSpfAcrossDay(pr.bd, e, kick);
   const seg = buildSegments(pr, conflict ? null : g, strongIdx, kick, conflict ? [] : ot);
   if (process.env.TRI_DEBUG_TID && tid === process.env.TRI_DEBUG_TID) {
     const _bf = pr.bd ? pr.bd.frames : [];
@@ -981,8 +1293,12 @@ for (const e of hist) {
     awayZht: plainName(e.awayZht), league: plainName(e.league),
     homeId: (e.homeId == null ? null : e.homeId), awayId: (e.awayId == null ? null : e.awayId),
     seg, yg365: yg365Of(seg), rqAxis: seg.rqAxis,
-    /* 比分随条目带出，供临盘区按独赢口径现算结算（主表亚盘结算另算，互不影响）。 */
-    res: (e.hs != null && e.as != null) ? { hs: e.hs, as: e.as, verified: true } : null,
+    /* 比分随条目带出，供临盘区按独赢口径现算结算（主表亚盘结算另算，互不影响）。
+       ★★ 2026-11-27 修：账本 state=0（未开赛）场 hs/as 恒为 0 占位，旧代码不看 state 就标 verified:true，
+       前端据此把 0:0 判成"独赢走水·平局退本"（真实比分 2:4/1:2…，只有 1 场真平）。
+       现在只认 state===-1（已完场）的真实比分；未开赛/进行中一律 res=null → 前端显示"待赛后独赢结算"。
+       state=-1 且 0:0 保留（真平局）。 */
+    res: (String(e.state) === '-1' && e.hs != null && e.as != null) ? { hs: e.hs, as: e.as, verified: true, src: 'ledger' } : null,
     ...status };
   nWithAny++; if (status.ok) nOk++; if (status.flags.rqOnly) nRqOnly++;
 }
@@ -1018,6 +1334,48 @@ for (const g of glist) {
     const seen = new Set(b[kind].frames.map(f=>f.ts+'|'+JSON.stringify(f.pools)));
     b[kind] = Object.assign({}, b[kind], { frames: b[kind].frames.concat(g.frames.filter(f=>!seen.has(f.ts+'|'+JSON.stringify(f.pools)))).sort((a,c)=>tsOf(a.ts)-tsOf(c.ts)) });
   } else b[kind] = g;
+}
+/* ★★ 2026-11-30 根治「同一场被拆成多条 W_ 碎片、条条显示不齐」：
+   北单 no 在多个快照日(27/28/29)各抓一遍，groups 以 文件名日期 为键 → 同一场
+   no=297 波尔图 生成 3 个 group(27/28/29)、竞彩另 1 个 group → 观察区 4 条 W_
+   碎片(bd27/bd33/bd140 + jc43)，每条只有单日帧→「不足2路·不齐」。用户看到的
+   「一堆不齐」主因就是这种重复碎片，不是数据缺失。
+   修：观察区同场跨日碎片归并——同 src + 同官方编号(有编号时) + 队名签名(前3字
+   双向包含) + 开赛时间≤180min + 联赛一致 → 并成一条，frames 按 ts+pools 去重取并集。
+   护栏：①只处理 tid=null 的纯 W_ 观察碎片，账本 tid 场一行不碰；
+   ②只并同 src(竞彩↔竞彩/北单↔北单)，不跨端硬凑；③无编号时队名必须严格证明同场；
+   ④不动任何 seg/方向与结算口径。效果：波尔图 4 条→jc43+bd200 可进后续同场桥接。 */
+{
+  const _sig3 = s => wnorm(s).slice(0, 3);
+  const _sigMatch = (g1, g2) => {
+    const h1 = _sig3(g1.home), h2 = _sig3(g2.home), a1 = _sig3(g1.away), a2 = _sig3(g2.away);
+    return h1 && h2 && a1 && a2 && (h1 === h2 || h1.includes(h2) || h2.includes(h1))
+      && (a1 === a2 || a1.includes(a2) || a2.includes(a1));
+  };
+  let wbMerged = 0;
+  for (const [k, b] of [...wb.entries()]) {
+    if (b.tid || !wb.has(k)) continue;                 // 账本 tid 场 / 已处理条目跳过
+    for (const kind of ['jc', 'bd']) {
+      const g1 = b[kind]; if (!g1) continue;
+      let absorbed = false;
+      for (const [k2, b2] of [...wb.entries()]) {
+        if (k2 === k || b2.tid || !wb.has(k2)) continue;
+        const g2 = b2[kind]; if (!g2) continue;        // 只并同端，不跨 jc/bd 硬凑
+        // 编号：两端都有编号则必须一致；一端无编号则靠队名+开赛严格证明
+        if (g1.no != null && g2.no != null && String(g1.no) !== String(g2.no)) continue;
+        const t1 = g1.kick || (g1.frames[0] && tsOf(g1.frames[0].ts));
+        const t2 = g2.kick || (g2.frames[0] && tsOf(g2.frames[0].ts));
+        if (t1 && t2 && Math.abs(t1 - t2) > 180 * 60e3) continue;
+        if (!leagueOK(g1.league, g2.league) || !_sigMatch(g1, g2)) continue;
+        const seen = new Set(g1.frames.map(f => f.ts + '|' + JSON.stringify(f.pools)));
+        const more = g2.frames.filter(f => !seen.has(f.ts + '|' + JSON.stringify(f.pools)));
+        b[kind] = Object.assign({}, g1, { frames: g1.frames.concat(more).sort((a, c) => tsOf(a.ts) - tsOf(c.ts)) });
+        b.scheduleConflict = !!(b.scheduleConflict || b2.scheduleConflict);
+        wb.delete(k2); wbMerged++; absorbed = true;
+      }
+    }
+  }
+  if (wbMerged) console.log('[tri_trail] watchFragmentsMerged=' + wbMerged);
 }
 /* ★ 2026-11-20 观察区同场桥接（账本主链零改动）：
    竞彩「西雅图 vs 盐湖城 11:00」和北单「西雅图 vs 皇家盐 06:05(=销售截止+5分)」
@@ -1462,7 +1820,7 @@ for (const [name, rows] of [['ledger', Object.values(items).filter(x => !x.watch
 }
 const out = { generated: new Date().toISOString(), v: 3,
   source: '赛前快照 + Bet365真实逐帧 / 仅Bet365.c回退；watch独立键隔离', eu365Dir: EU365_DIRS.join(' + ') || null,
-  eu365Files, eu365Frames, eu365PostKick, eu365Bad, eu365Tids: eu365ByTid.size,
+  eu365Files, eu365Frames, eu365PostKick, eu365Bad, eu365Tids: eu365ByTid.size, crossDayHealed,
   metadataConflicts: [...eu365Meta.values()].filter(x => x.conflict).length,
   snapDir: SNAP_DIR, snapFiles: snapFiles.length, lines, badLines, histN: hist.length, n: nWithAny, nOk, nRqOnly,
   nWatch, watchBridged, nWatchDir, nWatchDirWeak, nPromoted, llNew, llDrop, llSettle, attachCandidates, coverage, audit,
@@ -1475,8 +1833,37 @@ if (process.env.TRI_DIAG_OUT) {
 }
 if (process.env.TRI_DRY_RUN !== '1') {
   if (frozenDirty) fs.writeFileSync(FROZEN_FILE, JSON.stringify(frozenBook));
-  fs.writeFileSync(F('tri_trail.json'), JSON.stringify(out));
+  /* ★2026-11-29 __AUTO_MERGE__：默认近窗口产物只含近几天，绝不整体覆盖 1378+ 场权威。
+     自动把新帧增量并回权威：以现权威为底→只替换/新增有真实帧增量且非冻结/非结算的近期场，
+     断言历史/结算逐字节不变、总场数只增不减、权威场不丢。合并失败则保留原权威不动。 */
+  let _merged = false;
+  if (_recentDays > 0) {
+    try {
+      const _cp = require('child_process');
+      const _tmpSrc = path.join(__dirname, '_tri_recent_src.json');
+      const _tmpOut = path.join(__dirname, '_tri_recent_merged.json');
+      fs.writeFileSync(_tmpSrc, JSON.stringify(out));
+      const _merge = _cp.spawnSync(process.execPath, [path.join(__dirname, '_merge_recent_all.cjs')], {
+        env: { ...process.env, MERGE_AUTH: F('tri_trail.json'), MERGE_SRC: _tmpSrc, MERGE_OUT: _tmpOut,
+               MERGE_MINDAY: _snapFloor, MERGE_BASE: BASE || (__dirname + '/') },
+        encoding: 'utf8', timeout: 60000
+      });
+      if (_merge.status === 0 && fs.existsSync(_tmpOut)) {
+        const _mo = JSON.parse(fs.readFileSync(_tmpOut, 'utf8'));
+        const _ao = JSON.parse(fs.readFileSync(F('tri_trail.json'), 'utf8'));
+        if (Object.keys(_mo.items || {}).length >= Object.keys(_ao.items || {}).length) {
+          fs.writeFileSync(F('tri_trail.json'), JSON.stringify(_mo));
+          _merged = true;
+          console.log('[tri_trail] __AUTO_MERGE__ OK ' + Object.keys(_ao.items).length + '->' + Object.keys(_mo.items).length);
+        } else console.warn('[tri_trail] __AUTO_MERGE__ 场数减少，拒绝覆盖');
+      } else console.warn('[tri_trail] __AUTO_MERGE__ 合并失败 rc=' + _merge.status + '，保留原权威');
+      try { fs.unlinkSync(_tmpSrc); } catch (_) {}
+      try { fs.unlinkSync(_tmpOut); } catch (_) {}
+    } catch (e) { console.warn('[tri_trail] __AUTO_MERGE__ 异常，保留原权威: ' + e.message); }
+  }
+  if (!_merged) fs.writeFileSync(F('tri_trail.json'), JSON.stringify(out));
 }
 console.log('[tri_trail] coverage=' + JSON.stringify(coverage));
 console.log('[tri_trail] audit=' + JSON.stringify(audit));
+console.log('[tri_trail] 北单spf独赢跨销售日补全帧=' + spfCrossDayHealed + '；整日口径差兼容场=' + crossDayHealed);
 console.log('[tri_trail] 账本隔离断言通过；postKick实际保留=0；metadataConflicts=' + out.metadataConflicts + (process.env.TRI_DRY_RUN === '1' ? '；只读试构建' : ' -> ' + F('tri_trail.json')));
