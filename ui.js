@@ -12012,9 +12012,10 @@ function loadHcLogStat(){
    fetch 失败只降级文案，不影响看板；拉取到的 items 同时填入 window._LL_CACHE 供逐场状态显示。 */
 let _LL_FETCHED = false;
 function loadLinpanLedgerStat(){
-  const el = document.getElementById('linpanLedgerStat');
-  if (!el) return;
+  if (!document.getElementById('linpanLedgerStat')) return;
   const paint = (d) => {
+    const el = document.getElementById('linpanLedgerStat');   // 渲染时重取，避免递归重绘后写到旧 DOM
+    if (!el) return;
     try { window._LL_CACHE = d || {items:{}}; } catch(_){}
     const s = (d && d.summary) || {};
     const a = s.all || {};
@@ -12046,12 +12047,15 @@ function loadLinpanLedgerStat(){
   if (_LL_FETCHED && window._LL_CACHE) { paint(window._LL_CACHE); return; }
   fetch('linpan_ledger.json', { cache:'no-store' }).then(r=>r.json()).then(d=>{
     _LL_FETCHED = true; paint(d);
-  }).catch(()=>{ el.innerHTML = '🎯 <b style="color:#6ee7b7">临盘方向账本</b>：读取中/暂不可用（权威账本由 CVM 定时链维护，公网板为部署快照）'; });
+  }).catch(()=>{ const el=document.getElementById('linpanLedgerStat'); if(el) el.innerHTML = '🎯 <b style="color:#6ee7b7">临盘方向账本</b>：读取中/暂不可用（权威账本由 CVM 定时链维护，公网板为部署快照）'; });
 }
+let _DIR_CACHE = null;   // ★2026-12-21 断电恢复：缓存账本，避免 openFundPlate 递归重入时重复 fetch 被 abort 卡在"读取中"
 function loadDirLedgerStat(){
-  const el = document.getElementById('dirLedgerStat');
-  if (!el) return;
-  fetch('dir_ledger.json', { cache:'no-store' }).then(r=>r.json()).then(d=>{
+  if (!document.getElementById('dirLedgerStat')) return;
+  const render = (d) => {
+    _DIR_CACHE = d;
+    const el = document.getElementById('dirLedgerStat');   // 渲染时重取：DOM 可能被递归重绘替换
+    if (!el) return;
     const s = (d && d.summary) || {};
     const pct = (h,n) => (n ? Math.round(h/n*1000)/10 + '%' : '—');
     const a = s.all || {};
@@ -12086,7 +12090,11 @@ function loadDirLedgerStat(){
       + '<div style="margin-top:2px;font-size:10.2px;opacity:.62">账本更新：<b>' + upd + '</b> ｜ 数据源：' + String(s.srcUsed || '—')
       + ' ｜ 权威写入方：本地 8080 定时链（每 15 分钟）；公网板为最近一次部署的只读快照，以上面时刻为准。</div>';
     el.innerHTML = html;
-  }).catch(()=>{ el.innerHTML = '🎯 <b style="color:#6ee7b7">方向推荐·赛前样本外业绩</b>：日志读取失败（权威账本由本地 8080 定时链维护，公网板为部署快照）'; });
+  };
+  if (_DIR_CACHE) { render(_DIR_CACHE); return; }
+  fetch('dir_ledger.json', { cache:'no-store' }).then(r=>r.json()).then(d=>{
+    render(d);
+  }).catch(()=>{ const el=document.getElementById('dirLedgerStat'); if(el) el.innerHTML = '🎯 <b style="color:#6ee7b7">方向推荐·赛前样本外业绩</b>：日志读取失败（权威账本由本地 8080 定时链维护，公网板为部署快照）'; });
 }
 let _hcLogTimer = null;
 function startHcLogTimer(){
