@@ -843,8 +843,8 @@
       '365 漂移 -2.5 / 降盘升水诱盘 / 竞彩强超买≥8 为核心，竞彩超买≥3、北单资金偏差为辅助；' +
       '重点问题盘 30 场 Δ+15.6pt、CI[43.3,68.6]、训练+15.0/留出+19.0 同向，对照 v44「≥2条异常」Δ仅+4.3pt。' +
       '<b style="color:#fca5a5">如实披露：z=0.86 未达显著、留出 n=5、极度过热档留出仅个位数样本，仍为观察档，不构成投注建议。</b></p>';
-    // 问题盘清单：按异常条数降序，逐条给出可核实判据
-    const issueRows = problemsAll.slice().sort((a, b) => b.coreN - a.coreN || b.score - a.score || (b.kickTs || 0) - (a.kickTs || 0));
+    // ★v55 问题盘清单：改为按开赛时间倒序（最新在前），与主视图/未开赛场次排序一致；同时间再按核心条数、异常条数兜底
+    const issueRows = problemsAll.slice().sort((a, b) => (b.kickTs || 0) - (a.kickTs || 0) || b.coreN - a.coreN || b.score - a.score);
     const issueTable = '<div class="bh-scroll" tabindex="0"><table id="basketHeatIssueTable" style="font-size:11.5px"><thead><tr>' +
       '<th>日期/开赛</th><th>对阵（客 vs 主）</th><th>过热方</th><th>热度</th><th>异常</th><th>逐条判据（只读）</th></tr></thead><tbody>' +
       (issueRows.length ? issueRows.map(r => '<tr data-heat-issue="' + esc(r.id) + '" data-issue-score="' + r.score + '" data-issue-core="' + r.coreN + '" data-issue-key="' + (r.isKey ? '1' : '0') + '">' +
@@ -890,7 +890,7 @@
       '问题盘判据仍沿用 v45 分层（核心：365 临场反升≤-2.5pt / 降盘升水诱盘 / 竞彩强超买≥8pt），只作背景提示。' +
       '主视图不输出方向或站边结论、不输出胜率与收益数字，不构成投注建议。日期列为北京开赛 HH:MM。</p>' +
       cards + codeBar +
-      '<h4>问题盘清单（重点 ' + keyIssues + ' 场：核心叠强化 / 全部问题盘 ' + issueRows.length + ' 场 · 核心条数降序）</h4>' + issueTable +
+      '<h4>问题盘清单（重点 ' + keyIssues + ' 场：核心叠强化 / 全部问题盘 ' + issueRows.length + ' 场 · 按开赛时间倒序）</h4>' + issueTable +
       '<h4>逐场热度明细（' + items.length + ' 场）</h4>' + detailTable + '</section>';
   }
   /* ★v54 未开赛场次「最终等级与方向」栏（用户要求：未开赛的场次把最终等级、方向单独弄一栏展示）。
