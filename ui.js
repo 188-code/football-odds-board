@@ -8156,7 +8156,7 @@ function openStructDown(){
         : '<div style="font-weight:700;color:#64748b;margin:16px 0 4px">🏁 已完赛复盘（暂无已完赛且符合口径的结构下盘场次——完赛后自动逐场对账）</div>')
     + '<div id="sdHistPanel" style="margin-top:18px;padding-top:8px;border-top:1px solid #2a3b50">'
     + '<div style="font-weight:700;color:#f59e0b;margin:10px 0 4px;font-size:14px">📜 精选优选 · 入围分级历史比赛（按开赛时间升序 · D盘实时归档）</div>'
-    + '<div style="font-size:11px;color:var(--mut);margin-bottom:6px;line-height:1.7">数据来源 <b>D:/机构下盘专区/精选优选入围分级历史.jsonl</b>（每 2 分钟动态抓取）：入围池按「🟢临场确认 → pan_gap 深区 → 开赛时间」登记，已完赛场次按当日同口径回溯还原（标「回溯还原」），严格按 <b>S / A+ / A-</b> 分级，不放宽、不降格凑数；赛果与下盘结算随完场自动更新，供逐场复盘。下方时间选择可按日期筛选。</div>'
+    + '<div style="font-size:11px;color:var(--mut);margin-bottom:6px;line-height:1.7">数据来源 <b>D:/机构下盘专区</b>（每 2 分钟动态抓取，<b>抓至比赛开始截止</b>）：每场取<b>开赛前最后一帧</b>判 <b>S / A+ / A-</b> 档次，并在开赛时间点全量锁定到 <b>赛前锁定/YYYYMMDD.jsonl</b>（一次写入、永不回写），历史面板标「🔒开赛锁定」；采集器启用前已开赛的旧场按当日同口径回溯还原（标「回溯还原」），不放宽、不降格凑数；赛果与下盘结算仅作展示层回填，不改写锁定档。下方时间选择可按日期筛选。</div>'
     + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 8px;padding:8px 10px;background:#0f1b2a;border:1px solid #24354a;border-radius:8px">'
     + '<label for="sdHistDate" style="font-size:12px;color:#cbd5e1;font-weight:700">⏰ 时间选择：</label>'
     + '<input type="date" id="sdHistDate" style="background:#162436;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12px">'
@@ -8217,7 +8217,7 @@ function _initSdHistPanel(_settleCell, GRADE_META){
       if (meta) meta.textContent = '';
       return;
     }
-    if (meta) meta.textContent = '归档更新 ' + esc(H.updated||'') + ' · 共 ' + H.rows.length + ' 场 · ' + (H.days||[]).length + ' 天';
+    if (meta) meta.textContent = '归档更新 ' + esc(H.updated||'') + ' · 共 ' + H.rows.length + ' 场 · ' + (H.days||[]).length + ' 天 · 🔒开赛锁定 ' + (H.lockedCount != null ? H.lockedCount : H.rows.filter(r=>r.locked).length) + ' 场';
     const d = dateEl ? String(dateEl.value||'').replace(/-/g,'') : '';
     const g = gradeEl ? gradeEl.value : '';
     const rs = H.rows.filter(r => (!d || String(r.day||'')===d) && (!g || r.grade===g))
@@ -8234,11 +8234,14 @@ function _initSdHistPanel(_settleCell, GRADE_META){
       + '<span>筛选结果 <b style="color:#f59e0b">'+rs.length+'</b> 场</span>'
       + '<span>S <b style="color:#f59e0b">'+st.S+'</b> · A+ <b style="color:#2563eb">'+st['A+']+'</b> · A- <b style="color:#0ea5e9">'+st['A-']+'</b></span>'
       + '<span>已结算 <b>'+st.settled+'</b> 场 · 下盘命中 <b style="color:#2faa6a">'+rate+'%</b> · ROI <b style="color:'+(st.pl>=0?'#2faa6a':'#e54545')+'">'+roi+'%</b> <span style="color:#64748b">(观察档统计·非下注建议)</span></span>'
+      + '<span>🔒开赛锁定 <b style="color:#f59e0b">'+rs.filter(r=>r.source==='lock'||r.locked).length+'</b> 场</span>'
       + '</div>';
     if (!rs.length){ body.innerHTML = hdr + '<p class="note">所选日期/等级暂无入围分级历史比赛（不放宽、不降格凑数）。</p>'; return; }
     const trs = rs.map(r=>{
       const gm = GRADE_META[r.grade] || GRADE_META['A-'];
-      const src = r.source==='live' ? '<span style="color:#2faa6a;font-weight:700">实时登记</span>' : '<span style="color:#94a3b8">回溯还原</span>';
+      const src = (r.source==='lock' || r.locked)
+        ? '<span style="color:#f59e0b;font-weight:700" title="开赛前最后一帧定档'+(r.lockedAt ? ' · '+esc(r.lockedAt) : '')+'">🔒开赛锁定</span>'
+        : (r.source==='live' ? '<span style="color:#2faa6a;font-weight:700">实时登记</span>' : '<span style="color:#94a3b8">回溯还原</span>');
       const vd = r.verdict==='strong' ? '<span style="color:#2faa6a;font-weight:700">🟢确认</span>' : (r.verdict==='pending' ? '<span style="color:#94a3b8">⏳待确认</span>' : '<span style="color:#94a3b8">⚪维持</span>');
       const ts = String(r.ts||'');
       const tsTxt = ts.length===12 ? (ts.slice(4,6)+'-'+ts.slice(6,8)+' '+ts.slice(8,10)+':'+ts.slice(10,12)) : (r.day||'—');
