@@ -665,11 +665,27 @@ function _tryPendingReload(){ /* 软刷新就地换数据，无需关闭面板�
    · 用户点「更新」→ captureViewState 保存现场 → 重载 → restoreViewState 自动回到同一板块；
    · 用户把页面切到后台超过 8 秒 → 静默更新（同样恢复现场），回来即新版；
    · 点「稍后」只收起提示，数据继续刷新，永不打断。 */
-function offerShellUpdate(ts){
+/* ★ 2026-12-24 修「界面有新版本」提示条反复弹：
+   旧实现按数据时间戳 ts 记「稍后」，而后台每轮刷新 ts 都变 → 15 秒后必再弹。
+   改为按【外壳指纹 appHash】记忆并持久化 sessionStorage：同一外壳版本点过「稍后」后，
+   无论后台数据怎么刷新、ts 怎么变都不再弹；只有真正发布了新外壳指纹才重新提示。 */
+function _shellPostponeKey(shellHash, ts){
+  return shellHash ? ('shell:' + shellHash) : ('ts:' + (ts || 0));
+}
+function _shellPostponedNow(){
+  try{
+    const cur = window.__shellUpdatePostponedKey || '';
+    if (cur) return cur;
+    return sessionStorage.getItem('__shellUpdatePostponed') || '';
+  }catch(e){ return ''; }
+}
+function offerShellUpdate(ts, shellHash){
   const _ts = ts || Date.now();
-  if (window.__shellUpdatePostponed === _ts) return false;   // 用户已对这一版点过「稍后」
+  const _key = _shellPostponeKey(shellHash, _ts);
+  if (_shellPostponedNow() === _key) return false;   // 用户已对这一版外壳点过「稍后」
   try{
     window.__shellUpdateTs = _ts;
+    window.__shellUpdatePostponedKey = _key;
     let t = document.getElementById('shellUpdateToast');
     if (!t){
       t = document.createElement('div'); t.id = 'shellUpdateToast';
@@ -695,12 +711,18 @@ function offerShellUpdate(ts){
 function hideShellUpdateOffer(userPostponed){
   try{
     const t = document.getElementById('shellUpdateToast'); if (t) t.style.display = 'none';
-    if (userPostponed) window.__shellUpdatePostponed = window.__shellUpdateTs || 0;
+    if (userPostponed){
+      const key = window.__shellUpdatePostponedKey || _shellPostponeKey('', window.__shellUpdateTs);
+      window.__shellUpdatePostponed = key;
+      window.__shellUpdatePostponedKey = key;
+      try{ sessionStorage.setItem('__shellUpdatePostponed', key); }catch(e){}
+    }
   }catch(e){}
 }
 function clearShellUpdateOffer(){
   try{
-    window.__shellUpdateTs = 0; window.__shellUpdatePostponed = 0;
+    window.__shellUpdateTs = 0; window.__shellUpdatePostponed = 0; window.__shellUpdatePostponedKey = '';
+    try{ sessionStorage.removeItem('__shellUpdatePostponed'); }catch(e){}
     const t = document.getElementById('shellUpdateToast'); if (t) t.style.display = 'none';
   }catch(e){}
 }
@@ -718,8 +740,10 @@ function scheduleShellReload(ts){ return offerShellUpdate(ts); }
 try{
   document.addEventListener('visibilitychange', function(){
     if (!document.hidden || !window.__shellUpdateTs) return;
+    if (_shellPostponedNow() === (window.__shellUpdatePostponedKey || '')) return; // 已点「稍后」→ 不静默重载
     setTimeout(function(){
-      if (document.hidden && window.__shellUpdateTs) applyShellUpdate();
+      if (document.hidden && window.__shellUpdateTs
+          && _shellPostponedNow() !== (window.__shellUpdatePostponedKey || '')) applyShellUpdate();
     }, 8000);
   });
 }catch(e){}
@@ -853,7 +877,7 @@ function startVersionWatch(){
          数据软刷新必须继续照常跑，否则用户点「稍后」期间连比赛数据都不更新了。 */
       /* 已是最新时不做任何清理：CDN 边缘偶尔回旧 version.json，若这里主动清提示，
          会出现「提示闪一下又没」的抖动；页面重载后本来就没有提示，无需清。 */
-      if (shellOutdated) offerShellUpdate(ts || Date.now());
+      if (shellOutdated) offerShellUpdate(ts || Date.now(), remoteShell);
       if (ts && ts > seen + 3000){ maybeReload(ts, false); }
     }catch(e){}
   };
@@ -886,7 +910,7 @@ async function forceRefreshNow(){
     /* 2026-11-07：不再整页重载外壳。数据继续按下面流程刷新，
        界面新版用右下角提示条，用户点「更新」才重载（自动恢复现场）。 */
     _shellMsg = ' ｜ 界面有新版本，点右下角「更新」加载（不会打断当前页面）';
-    offerShellUpdate(remoteTs || Date.now());
+    offerShellUpdate(remoteTs || Date.now(), remoteShell);
   }
   if (remoteTs && remoteTs > seenTs + 3000){
     __verSeenSet(remoteTs);
