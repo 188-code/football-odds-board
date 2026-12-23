@@ -7891,6 +7891,24 @@ function panluTrailHtml(a){
     + '<span style="display:inline-block;padding:1px 6px;border-radius:6px;font-weight:700;color:#fff;background:'+t.color+';font-size:10.5px">'+t.label+'</span> '
     + '<span style="color:#64748b">'+(moved?('盘'+fmtH(t.hcapFrom)+'→'+fmtH(t.hcapTo)+'·水'+t.waterFrom.toFixed(2)+'→'+t.waterTo.toFixed(2)):'盘路未动')+'</span></td>';
 }
+/* ★ 2026-12-23：结构下盘·精选优选入围分级历史档（D:/机构下盘专区 实时归档）。
+   按需外链加载 struct_down_hist.js，带时间戳破缓存；不进账本/ROI/不改任何判据。 */
+let _SD_HIST_CACHE = null, _SD_HIST_LOADING = null;
+function _loadSdHist(force){
+  if (force) _SD_HIST_CACHE = null;
+  if (_SD_HIST_CACHE) return Promise.resolve(_SD_HIST_CACHE);
+  if (_SD_HIST_LOADING) return _SD_HIST_LOADING;
+  _SD_HIST_LOADING = new Promise(res=>{
+    try{
+      const s=document.createElement('script');
+      s.src='struct_down_hist.js?t='+Date.now();
+      s.onload=()=>{ _SD_HIST_LOADING=null; _SD_HIST_CACHE=(typeof window!=='undefined'&&window.__SD_HIST__)||null; res(_SD_HIST_CACHE); };
+      s.onerror=()=>{ _SD_HIST_LOADING=null; res(null); };
+      (document.head||document.getElementsByTagName('head')[0]).appendChild(s);
+    }catch(e){ _SD_HIST_LOADING=null; res(null); }
+  });
+  return _SD_HIST_LOADING;
+}
 function openStructDown(){
   try{ _htAbort = false; resolvePredictions(); }catch(e){}
   const todo = MATCHES.filter(m => !m.analysis && (hasPackOdds(m.tid) || jcHasOdds(m) || m.odds || t7HasOdds(m)));
@@ -7979,15 +7997,30 @@ function openStructDown(){
       || (x.pg - y.pg)
       || String(x.ts||'').localeCompare(String(y.ts||''))
     ).slice(0, 8);
+  /* ★ 2026-12-23 展示层分级（零判据变更）：入围池内按已标定字段严格划 S / A+ / A-。
+     S  = 平手盘真边(|p1|<0.01，标定 63.6%/+21.3%·唯一扛住样本外检验) 且 🟢临场确认；
+     A+ = B2 深区(pan_gap<-0.38，标定 +21.1%) 且 🟢临场确认；
+     A- = 其余入围观察(B1 区[-0.38,-0.13] / 临场维持或待确认)。
+     不放宽、不凑数；三级均属观察档，与主线 S/A 判据无关，不进账本/ROI/不碰 t1 终局门。 */
+  const sdGrade = r => (Math.abs(r.p1) < 1e-6 && r.verdict === 'strong') ? 'S'
+                    : (r.pg < -0.38 && r.verdict === 'strong') ? 'A+' : 'A-';
+  const GRADE_META = {
+    S:  { col:'#f59e0b', name:'S级',  tip:'观察档·真边最高档：平手盘真边(|盘口|<0.01，标定 63.6%命中/+21.3%ROI·唯一扛住样本外检验) + 🟢临场确认' },
+    'A+':{ col:'#2563eb', name:'A+级', tip:'观察档·深区确认档：B2 深区 pan_gap<-0.38(标定 +21.1%) + 🟢临场确认(留出 75.7%/+50.4%)' },
+    'A-':{ col:'#0ea5e9', name:'A-级', tip:'观察档·次选观察档：B1 区[-0.38,-0.13](标定 18.3%) 或 临场维持/待确认；仅跟踪不下注' }
+  };
+  const preferG = { S:[], 'A+':[], 'A-':[] };
+  for (const r of prefer) preferG[sdGrade(r)].push(r);
   const starTxt = s => s>=3 ? '★★★' : s===2 ? '★★' : '★';
   const _ljCell = r => {
     if (!r.verdict || r.verdict === 'pending') return '<td style="font-size:10.5px;white-space:nowrap"><span style="display:inline-block;padding:1px 5px;border-radius:6px;font-weight:700;color:#94a3b8;background:#1e2a3a;border:1px solid #64748b;font-size:10px" title="'+esc(r.ljReason||'临场数据未齐·维持基础判定')+'">⏳待确认</span></td>';
     const _m = (r.ljDp!=null || r.ljDh!=null) ? ('｜dp='+(r.ljDp!=null?r.ljDp.toFixed(2):'—')+'｜dh='+(r.ljDh!=null?r.ljDh.toFixed(2):'—')) : '';
     return '<td style="font-size:10.5px;white-space:nowrap"><span style="display:inline-block;padding:1px 5px;border-radius:6px;font-weight:700;color:#fff;background:'+r.ljColor+';font-size:10px" title="'+esc(r.ljReason||'')+_m+'">'+(r.verdict==='strong'?'🟢确认':'⚪维持')+'</span></td>';
   };
-  const _rowHtml = (r, showStar) => '<tr onclick="closeStructDown();jumpToMatch(\''+r.tid+'\')" style="cursor:pointer" title="点击定位到主看板该场实时盘口">'
+  const _rowHtml = (r, showStar, showGrade) => '<tr onclick="closeStructDown();jumpToMatch(\''+r.tid+'\')" style="cursor:pointer" title="点击定位到主看板该场实时盘口">'
              + '<td>'+_sdFmtTs(r.ts)+'</td><td>'+esc(r.league)+'</td><td>'+esc(r.home)+'</td><td>'+esc(r.away)+'</td>'
-             + (showStar ? '<td style="color:#f59e0b;font-weight:800;letter-spacing:1px">'+starTxt(r.star)+'</td>' : '<td>—</td>')
+             + (showGrade ? (()=>{ const g=sdGrade(r), gm=GRADE_META[g]; return '<td style="font-weight:800;color:'+gm.col+'" title="'+esc(gm.tip)+'">'+gm.name+'</td>'; })()
+                : (showStar ? '<td style="color:#f59e0b;font-weight:800;letter-spacing:1px">'+starTxt(r.star)+'</td>' : '<td>—</td>'))
              + '<td style="color:#2faa6a;font-weight:700">'+r.pg.toFixed(2)+'</td>'
              + '<td>'+(r.p1>0?'主让':'客让')+Math.abs(r.p1).toFixed(2).replace(/0$/,'')+'</td>'
              + '<td>'+(r.h1!=null?r.h1.toFixed(2):'—')+'</td>'
@@ -7996,10 +8029,10 @@ function openStructDown(){
              + '<td style="color:#2faa6a;font-weight:700">'+esc(r.bet)+'</td>'
              + '<td style="vertical-align:top;font-size:10px">'+_comboTierCell(r)+'</td>'
              + '</tr>';
-  const _tbl = (list, showStar) => '<table class="tbl" style="width:100%"><thead><tr>'
-             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>星级</th><th>盘分差</th><th>让球</th><th>上盘水</th><th>盘路演变(初→临)</th><th>临场重判</th><th>推荐(下盘/受让)</th><th>系统方向<br><span style="font-size:9px;font-weight:400">赛前冻结·下盘方向·A强推/B精选/C0观望</span></th>'
+  const _tbl = (list, showStar, showGrade) => '<table class="tbl" style="width:100%"><thead><tr>'
+             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>'+(showGrade?'等级':'星级')+'</th><th>盘分差</th><th>让球</th><th>上盘水</th><th>盘路演变(初→临)</th><th>临场重判</th><th>推荐(下盘/受让)</th><th>系统方向<br><span style="font-size:9px;font-weight:400">赛前冻结·下盘方向·A强推/B精选/C0观望</span></th>'
              + '</tr></thead><tbody>'
-             + list.map(r=>_rowHtml(r, showStar)).join('')
+             + list.map(r=>_rowHtml(r, showStar, showGrade)).join('')
              + '</tbody></table>';
   // ★ 复盘行：多两列——赛果(实际比分) + 下盘结算(赢/走/输 + 本注盈亏)
   const _settleCell = r => {
@@ -8039,6 +8072,9 @@ function openStructDown(){
     +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px">'
     + _sdStatCard('精选', picks.length+' 场', '#2faa6a')
     + _sdStatCard('精选优选·入围池', prefer.length+' 场', '#f59e0b')
+    + _sdStatCard('入围·S级', preferG.S.length+' 场', '#f59e0b')
+    + _sdStatCard('入围·A+级', preferG['A+'].length+' 场', '#2563eb')
+    + _sdStatCard('入围·A-级', preferG['A-'].length+' 场', '#0ea5e9')
     + _sdStatCard('候选池', pool.length+' 场', '#64748b')
     + _sdStatCard('精选命中', (pickBt ? pickBt.rate : '63.7')+'%', '#2faa6a')
     + _sdStatCard('精选 ROI', '+'+(pickBt ? pickBt.roi : '28.9')+'%', '#2faa6a')
@@ -8057,9 +8093,13 @@ function openStructDown(){
            + _tbl(picks, true))
         : '<p class="note">当前没有符合「盘口判下盘 + 排除反向必死段」的<b>即将开赛</b> PICK 级结构下盘精选；下方<b>「精选优选 · 入围池」</b>已从候选池按临场确认与 pan_gap 深区筛出入围场次，与候选池分栏展示，均为盘口观望档，仅观察不下注。</p>')
     + (prefer.length
-        ? ('<div style="font-weight:700;color:#f59e0b;margin:10px 0 4px">🟡 精选优选 · 入围池（'+prefer.length+' 场 · 从候选池按「🟢临场确认 → pan_gap 深区 → 开赛时间」入围）</div>'
-           + '<div style="font-size:11px;color:var(--mut);margin-bottom:4px">入围池为<b>观察档</b>，与上方 PICK 级精选严格分开：已过结构提质门禁、已排除 dirCode=W / t1 终局门两段反向必死，但<b>未达到 PICK 精选（盘口判下盘）门槛</b>，<b>不是下注信号、不进账本、不计 ROI、不碰 t1 终局门 0.72</b>；仅作临场跟踪与升级观察。若后续盘中升到「盘口判下盘」，会自动移入上方 PICK 精选。</div>'
-           + _tbl(prefer, false))
+        ? ('<div style="font-weight:700;color:#f59e0b;margin:10px 0 4px">🟡 精选优选 · 入围池（'+prefer.length+' 场 · 按 S级 / A+级 / A-级 划分 · 从候选池按「🟢临场确认 → pan_gap 深区 → 开赛时间」入围）</div>'
+           + '<div style="font-size:11px;color:var(--mut);margin-bottom:4px">入围池为<b>观察档</b>，与上方 PICK 级精选严格分开：已过结构提质门禁、已排除 dirCode=W / t1 终局门两段反向必死，但<b>未达到 PICK 精选（盘口判下盘）门槛</b>，<b>不是下注信号、不进账本、不计 ROI、不碰 t1 终局门 0.72</b>；等级只用页面已标定字段严格划分（S=平手盘真边+🟢确认 / A+=B2深区pan_gap&lt;-0.38+🟢确认 / A-=其余），不放宽、不凑数，仅作临场跟踪与升级观察。</div>'
+           + ['S','A+','A-'].map(g=>{
+               const gm=GRADE_META[g], list=preferG[g];
+               return '<div style="font-weight:700;color:'+gm.col+';margin:10px 0 4px">'+gm.name+'（'+list.length+' 场）<span style="font-weight:400;font-size:11px;color:var(--mut)"> · '+gm.tip+'</span></div>'
+                 + (list.length ? _tbl(list, false, true) : '<p class="note">当前入围池无符合 '+gm.name+' 严格口径的场次（不放宽、不降格凑数）。</p>');
+             }).join(''))
         : '')
     + (pool.length
         ? ('<div style="font-weight:700;color:#64748b;margin:10px 0 4px">⚪ 候选池（结构偏浅 · 盘口观望 · 已排除反向必死段 · 仅观察不下注 · 未入围 '+(pool.length-prefer.length)+' 场 / 候选池全量 '+pool.length+' 场）</div>' + _tbl(pool.filter(r=>!prefer.includes(r)), false))
@@ -8079,12 +8119,92 @@ function openStructDown(){
                   + _finTbl(finPicks))
                : ''))
         : '<div style="font-weight:700;color:#64748b;margin:16px 0 4px">🏁 已完赛复盘（暂无已完赛且符合口径的结构下盘场次——完赛后自动逐场对账）</div>')
+    + '<div id="sdHistPanel" style="margin-top:18px;padding-top:8px;border-top:1px solid #2a3b50">'
+    + '<div style="font-weight:700;color:#f59e0b;margin:10px 0 4px;font-size:14px">📜 精选优选 · 入围分级历史比赛（按开赛时间升序 · D盘实时归档）</div>'
+    + '<div style="font-size:11px;color:var(--mut);margin-bottom:6px;line-height:1.7">数据来源 <b>D:/机构下盘专区/精选优选入围分级历史.jsonl</b>（每 2 分钟动态抓取）：入围池按「🟢临场确认 → pan_gap 深区 → 开赛时间」登记，已完赛场次按当日同口径回溯还原（标「回溯还原」），严格按 <b>S / A+ / A-</b> 分级，不放宽、不降格凑数；赛果与下盘结算随完场自动更新，供逐场复盘。下方时间选择可按日期筛选。</div>'
+    + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 8px;padding:8px 10px;background:#0f1b2a;border:1px solid #24354a;border-radius:8px">'
+    + '<label for="sdHistDate" style="font-size:12px;color:#cbd5e1;font-weight:700">⏰ 时间选择：</label>'
+    + '<input type="date" id="sdHistDate" style="background:#162436;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12px">'
+    + '<button id="sdHistAllBtn" type="button" style="background:#1e3a5f;color:#e2e8f0;border:1px solid #3b82f6;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;font-weight:700">全部日期</button>'
+    + '<select id="sdHistGrade" style="background:#162436;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12px"><option value="">全部等级</option><option value="S">S级</option><option value="A+">A+级</option><option value="A-">A-级</option></select>'
+    + '<button id="sdHistReloadBtn" type="button" style="background:#1e3a5f;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer">刷新归档</button>'
+    + '<span id="sdHistMeta" style="font-size:11px;color:#94a3b8;margin-left:auto"></span>'
+    + '</div>'
+    + '<div id="sdHistBody"><p class="note">历史归档载入中…</p></div>'
+    + '</div>'
     + '<p class="note" style="margin-top:12px">📊 精选口径：pan_gap∈[-0.4,-0.13) 且 pan_predict==="下盘" 且 dirCode≠"W" 且 tier≠1 + 提质门禁(欧赔分歧≥0.2 或 浅盘|h|<0.5)；标定回溯池 '+finN+' 场（bake 真实完场），与「建议层战绩·结构下盘标定战绩」一致。本列表为<b>实时</b>信号，赛果需临场验证，<b>本金 1/4 · 不碰 t1 终局门 0.72</b>。</p>'
     + '<p class="note" style="margin-top:8px;color:#0ea5e9">⚡ <b>临场重判</b>（据《足球财富》盘路演变，实时捕捉）：初盘(a0/h0)→临场(p1/h1)盘路实质变动(｜盘口｜≥0.05 或 ｜水位｜≥0.05) → <b style="color:#2faa6a">🟢临场确认</b>（CVM权威583样本·留出集 75.7%/+50.4% n=111）；无变动 → <b>⚪临场维持</b>（61.5%/+19.5% n=123，仍正）。所有方向桶(升/降/升水/降水)留出 71~83%/+36~+72% <b>无一为负</b>，故<b>不做"撤"</b>（书"降水就撤下盘"在数据上不成立，撤会误杀好单）。逐帧轨迹见场次明细「赔率/让盘轨迹」。</p>';
   $('structDownContent').innerHTML = html;
   $('structDownModal').classList.add('show');
+  _initSdHistPanel(_settleCell, GRADE_META);
 }
 function closeStructDown(){ const _m=$('structDownModal'); if(_m)_m.classList.remove('show'); }
+/* ★ 2026-12-23：精选优选·入围分级历史比赛（D盘实时归档 · 按开赛时间升序 · 时间/等级筛选） */
+function _initSdHistPanel(_settleCell, GRADE_META){
+  const body = $('sdHistBody'); if (!body) return;
+  const dateEl = $('sdHistDate'), allBtn = $('sdHistAllBtn'), gradeEl = $('sdHistGrade'),
+        reloadBtn = $('sdHistReloadBtn'), meta = $('sdHistMeta');
+  function render(){
+    const H = _SD_HIST_CACHE;
+    if (!H || !Array.isArray(H.rows)){
+      body.innerHTML = '<p class="note">历史归档载入失败（D盘每2分钟落盘并推送；请点「刷新归档」重试）。</p>';
+      if (meta) meta.textContent = '';
+      return;
+    }
+    if (meta) meta.textContent = '归档更新 ' + esc(H.updated||'') + ' · 共 ' + H.rows.length + ' 场 · ' + (H.days||[]).length + ' 天';
+    const d = dateEl ? String(dateEl.value||'').replace(/-/g,'') : '';
+    const g = gradeEl ? gradeEl.value : '';
+    const rs = H.rows.filter(r => (!d || String(r.day||'')===d) && (!g || r.grade===g))
+                     .slice().sort((x,y)=> String(x.ts||'').localeCompare(String(y.ts||'')));
+    const st = { S:0, 'A+':0, 'A-':0, win:0, lose:0, push:0, pl:0, settled:0 };
+    for (const r of rs){
+      if (st[r.grade] != null) st[r.grade]++;
+      if (r.settle){ st.settled++; if (r.settle.u > 0) st.win++; else if (r.settle.u < 0) st.lose++; else st.push++; st.pl += (+r.settle.pl || 0); }
+    }
+    const dec = st.win + st.lose;
+    const rate = dec ? (st.win/dec*100).toFixed(1) : '—';
+    const roi = st.settled ? ((st.pl/st.settled*100)>=0?'+':'') + (st.pl/st.settled*100).toFixed(1) : '—';
+    const hdr = '<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:#cbd5e1;margin-bottom:6px">'
+      + '<span>筛选结果 <b style="color:#f59e0b">'+rs.length+'</b> 场</span>'
+      + '<span>S <b style="color:#f59e0b">'+st.S+'</b> · A+ <b style="color:#2563eb">'+st['A+']+'</b> · A- <b style="color:#0ea5e9">'+st['A-']+'</b></span>'
+      + '<span>已结算 <b>'+st.settled+'</b> 场 · 下盘命中 <b style="color:#2faa6a">'+rate+'%</b> · ROI <b style="color:'+(st.pl>=0?'#2faa6a':'#e54545')+'">'+roi+'%</b> <span style="color:#64748b">(观察档统计·非下注建议)</span></span>'
+      + '</div>';
+    if (!rs.length){ body.innerHTML = hdr + '<p class="note">所选日期/等级暂无入围分级历史比赛（不放宽、不降格凑数）。</p>'; return; }
+    const trs = rs.map(r=>{
+      const gm = GRADE_META[r.grade] || GRADE_META['A-'];
+      const src = r.source==='live' ? '<span style="color:#2faa6a;font-weight:700">实时登记</span>' : '<span style="color:#94a3b8">回溯还原</span>';
+      const vd = r.verdict==='strong' ? '<span style="color:#2faa6a;font-weight:700">🟢确认</span>' : (r.verdict==='pending' ? '<span style="color:#94a3b8">⏳待确认</span>' : '<span style="color:#94a3b8">⚪维持</span>');
+      const ts = String(r.ts||'');
+      const tsTxt = ts.length===12 ? (ts.slice(4,6)+'-'+ts.slice(6,8)+' '+ts.slice(8,10)+':'+ts.slice(10,12)) : (r.day||'—');
+      const p1 = +r.p1 || 0;
+      return '<tr onclick="closeStructDown();jumpToMatch(\''+r.tid+'\')" style="cursor:pointer" title="点击定位到主看板该场">'
+        + '<td style="white-space:nowrap">'+esc(tsTxt)+'</td>'
+        + '<td>'+esc(r.league)+'</td><td>'+esc(r.home)+'</td><td>'+esc(r.away)+'</td>'
+        + '<td style="font-weight:800;color:'+gm.col+'" title="'+esc(gm.tip)+'">'+gm.name+'</td>'
+        + '<td style="color:#2faa6a;font-weight:700">'+(r.pg!=null?(+r.pg).toFixed(2):'—')+'</td>'
+        + '<td>'+(p1>0?'主让':'客让')+Math.abs(p1).toFixed(2).replace(/0$/,'')+'</td>'
+        + '<td>'+vd+'</td><td>'+src+'</td>'
+        + '<td style="font-size:12px;white-space:nowrap">'+(r.hs!=null&&r.as!=null?('<b>'+r.hs+':'+r.as+'</b>'):'—')+'</td>'
+        + _settleCell(r)
+        + '<td style="vertical-align:top;font-size:10px">'+_comboTierCell(r)+'</td></tr>';
+    }).join('');
+    body.innerHTML = hdr + '<table class="tbl" style="width:100%"><thead><tr>'
+      + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>等级</th><th>盘分差</th><th>让球</th><th>临场重判</th><th>入围来源</th><th>赛果</th><th>下盘结算·本注盈亏</th><th>系统方向</th>'
+      + '</tr></thead><tbody>' + trs + '</tbody></table>';
+  }
+  if (allBtn) allBtn.onclick = function(){ if(dateEl) dateEl.value=''; render(); };
+  if (dateEl) dateEl.onchange = render;
+  if (gradeEl) gradeEl.onchange = render;
+  if (reloadBtn) reloadBtn.onclick = function(){ _loadSdHist(true).then(render); };
+  _loadSdHist(false).then(function(H){
+    if (H && H.days && H.days.length && dateEl){
+      const a=H.days[0], b=H.days[H.days.length-1];
+      dateEl.min = a.slice(0,4)+'-'+a.slice(4,6)+'-'+a.slice(6,8);
+      dateEl.max = b.slice(0,4)+'-'+b.slice(4,6)+'-'+b.slice(6,8);
+    }
+    render();
+  });
+}
 /* ═══════════ 三盘资金 · 过热板（★ 与参考软件 1:1：强队 | 判定「正式过热 +N」| 结果） ═══════════
    ★ 2026-10-28 口径终定（用户截图实证）：参考软件里尔 +7 / 兰斯 +6 / 毕尔巴鄂 +4，全是【强队】、数字都是个位数。
      ⇒ 判定数 N = 北单占比 − 公平胜率 − 返还率缺口（超出门槛的点数），**不是绝对偏差**。
