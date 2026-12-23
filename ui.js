@@ -7971,6 +7971,14 @@ function openStructDown(){
   rows.sort((x,y)=> (y.pick?1:0)-(x.pick?1:0) || (y.star-x.star) || String(x.ts||'').localeCompare(String(y.ts||'')));
   const picks = rows.filter(r=>r.pick);
   const pool  = rows.filter(r=>!r.pick);
+  /* ★ 2026-12-23 展示层新增（零判据变更）：精选优选 · 入围池（观察档）。
+     仅从已过全部护栏的 pool 中按已标定字段排序取前 8 场：🟢临场确认优先 → pan_gap 深区(越接近-0.4越优先) → 开赛时间近。
+     明确仅观察不下注，不进账本、不改 PICK 精选口径、不碰 t1 终局门 0.72。 */
+  const prefer = pool.slice().sort((x,y)=>
+      (y.verdict==='strong'?1:0)-(x.verdict==='strong'?1:0)
+      || (x.pg - y.pg)
+      || String(x.ts||'').localeCompare(String(y.ts||''))
+    ).slice(0, 8);
   const starTxt = s => s>=3 ? '★★★' : s===2 ? '★★' : '★';
   const _ljCell = r => {
     if (!r.verdict || r.verdict === 'pending') return '<td style="font-size:10.5px;white-space:nowrap"><span style="display:inline-block;padding:1px 5px;border-radius:6px;font-weight:700;color:#94a3b8;background:#1e2a3a;border:1px solid #64748b;font-size:10px" title="'+esc(r.ljReason||'临场数据未齐·维持基础判定')+'">⏳待确认</span></td>';
@@ -8030,6 +8038,7 @@ function openStructDown(){
     +'</div>'
     +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px">'
     + _sdStatCard('精选', picks.length+' 场', '#2faa6a')
+    + _sdStatCard('精选优选·入围池', prefer.length+' 场', '#f59e0b')
     + _sdStatCard('候选池', pool.length+' 场', '#64748b')
     + _sdStatCard('精选命中', (pickBt ? pickBt.rate : '63.7')+'%', '#2faa6a')
     + _sdStatCard('精选 ROI', '+'+(pickBt ? pickBt.roi : '28.9')+'%', '#2faa6a')
@@ -8046,9 +8055,14 @@ function openStructDown(){
         ? ('<div style="font-weight:700;color:#2faa6a;margin:6px 0 4px">🟢 结构下盘·精选优选（PICK级 · 明确下盘方向 · 与洋哥"受让"主线同侧 · 本金 1/4）</div>'
            + '<div style="font-size:11px;color:var(--mut);margin-bottom:4px">精选 = 盘口判下盘 且 排除「模型挺让球方(dirCode=W·回测44%)」与「t1终局门已触发(tier=1·回测28%)」两段反向必死（即"不碰t1终局门"铁律的实证）。真实完场回测 n='+(pickBt?pickBt.n:'80')+' 命中 '+(pickBt?pickBt.rate:'63.7')+'% / ROI +'+(pickBt?pickBt.roi:'28.9')+'%（全窗口基线仅 58.1%/+19.2%，精选提升 +5.6pt 命中 +9.7pt ROI）。</div>'
            + _tbl(picks, true))
-        : '<p class="note">当前没有符合「盘口判下盘 + 排除反向必死段」的<b>即将开赛</b>结构下盘精选；下方候选池为盘口观望且同样排除反向段的结构偏浅场，仅观察不下注。</p>')
+        : '<p class="note">当前没有符合「盘口判下盘 + 排除反向必死段」的<b>即将开赛</b> PICK 级结构下盘精选；下方<b>「精选优选 · 入围池」</b>已从候选池按临场确认与 pan_gap 深区筛出入围场次，与候选池分栏展示，均为盘口观望档，仅观察不下注。</p>')
+    + (prefer.length
+        ? ('<div style="font-weight:700;color:#f59e0b;margin:10px 0 4px">🟡 精选优选 · 入围池（'+prefer.length+' 场 · 从候选池按「🟢临场确认 → pan_gap 深区 → 开赛时间」入围）</div>'
+           + '<div style="font-size:11px;color:var(--mut);margin-bottom:4px">入围池为<b>观察档</b>，与上方 PICK 级精选严格分开：已过结构提质门禁、已排除 dirCode=W / t1 终局门两段反向必死，但<b>未达到 PICK 精选（盘口判下盘）门槛</b>，<b>不是下注信号、不进账本、不计 ROI、不碰 t1 终局门 0.72</b>；仅作临场跟踪与升级观察。若后续盘中升到「盘口判下盘」，会自动移入上方 PICK 精选。</div>'
+           + _tbl(prefer, false))
+        : '')
     + (pool.length
-        ? ('<div style="font-weight:700;color:#64748b;margin:10px 0 4px">⚪ 候选池（结构偏浅 · 盘口观望 · 已排除反向必死段 · 仅观察不下注）</div>' + _tbl(pool, false))
+        ? ('<div style="font-weight:700;color:#64748b;margin:10px 0 4px">⚪ 候选池（结构偏浅 · 盘口观望 · 已排除反向必死段 · 仅观察不下注 · 未入围 '+(pool.length-prefer.length)+' 场 / 候选池全量 '+pool.length+' 场）</div>' + _tbl(pool.filter(r=>!prefer.includes(r)), false))
         : '')
     + (finRows.length
         ? ('<div style="font-weight:700;color:#e54545;margin:16px 0 4px">🏁 已完赛复盘（'+finRows.length+' 场 · 逐场对账：推荐→赛果→下盘结算）</div>'
