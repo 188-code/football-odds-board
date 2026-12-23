@@ -8005,12 +8005,42 @@ function openStructDown(){
   const sdGrade = r => (Math.abs(r.p1) < 1e-6 && r.verdict === 'strong') ? 'S'
                     : (r.pg < -0.38 && r.verdict === 'strong') ? 'A+' : 'A-';
   const GRADE_META = {
-    S:  { col:'#f59e0b', name:'S级',  tip:'观察档·真边最高档：平手盘真边(|盘口|<0.01，标定 63.6%命中/+21.3%ROI·唯一扛住样本外检验) + 🟢临场确认' },
-    'A+':{ col:'#2563eb', name:'A+级', tip:'观察档·深区确认档：B2 深区 pan_gap<-0.38(标定 +21.1%) + 🟢临场确认(留出 75.7%/+50.4%)' },
-    'A-':{ col:'#0ea5e9', name:'A-级', tip:'观察档·次选观察档：B1 区[-0.38,-0.13](标定 18.3%) 或 临场维持/待确认；仅跟踪不下注' }
+    S:  { col:'#f59e0b', name:'S级',  baseHit:'63.6%', baseNote:'平手盘真边标定 99注·+21.3%ROI', tip:'观察档·真边最高档：平手盘真边(|盘口|<0.01，标定 63.6%命中/+21.3%ROI·唯一扛住样本外检验) + 🟢临场确认' },
+    'A+':{ col:'#2563eb', name:'A+级', baseHit:'75.7%', baseNote:'🟢临场确认留出 n=111·+50.4%ROI（B2深区+21.1%ROI）', tip:'观察档·深区确认档：B2 深区 pan_gap<-0.38(标定 +21.1%) + 🟢临场确认(留出 75.7%/+50.4%)' },
+    'A-':{ col:'#0ea5e9', name:'A-级', baseHit:'57.1%', baseNote:'全窗口标定基线 n=819·+17.5%ROI（B1区偏弱）', tip:'观察档·次选观察档：B1 区[-0.38,-0.13](标定 18.3%) 或 临场维持/待确认；仅跟踪不下注' }
   };
   const preferG = { S:[], 'A+':[], 'A-':[] };
   for (const r of prefer) preferG[sdGrade(r)].push(r);
+  for (const g of ['S','A+','A-']) GRADE_META[g].preferN = preferG[g].length;
+  /* ★ 2026-12-23 展示层：S/A+/A- 分级命中率（双口径，零判据变更）
+     ① 实盘归档命中率 = D:/机构下盘专区 入围分级历史中该等级已结算场的 赢盘/(赢盘+输盘)（走水不计分母），与历史面板口径一致；
+     ② 标定基线命中率 = 页面已标定数字（S 平手盘真边 / A+ 临场确认留出 / A- 全窗口基线），归档暂无结算时展示。
+     三级均属观察档，命中率仅供复盘对照，非下注战绩。 */
+  const _sdGradeHitStat = g => {
+    const H = _SD_HIST_CACHE;
+    if (!H || !Array.isArray(H.rows)) return null;
+    const rs = H.rows.filter(r => r.grade === g && r.settle);
+    if (!rs.length) return null;
+    let w=0,l=0,p=0,pl=0;
+    for (const r of rs){ if (r.settle.u > 0) w++; else if (r.settle.u < 0) l++; else p++; pl += (+r.settle.pl || 0); }
+    return { n:rs.length, w, l, p, dec:w+l, rate:(w+l)?(w/(w+l)*100).toFixed(1):null,
+             roi:(pl/rs.length*100), roiTxt:(pl/rs.length*100>=0?'+':'')+(pl/rs.length*100).toFixed(1) };
+  };
+  const _sdGradeHitBadge = g => {
+    const gm = GRADE_META[g], st = _sdGradeHitStat(g);
+    if (st && st.rate != null)
+      return '<span style="display:inline-block;padding:1px 8px;border-radius:6px;background:'+gm.col+'22;border:1px solid '+gm.col+';font-size:11px;font-weight:800;color:'+gm.col+'">'
+        + '实盘命中 '+st.rate+'% <span style="font-weight:400;color:#cbd5e1">('+st.w+'胜'+st.l+'负'+st.p+'走 · 已结算'+st.n+'场 · ROI '+st.roiTxt+'%)</span></span>';
+    return '<span style="display:inline-block;padding:1px 8px;border-radius:6px;background:'+gm.col+'22;border:1px solid '+gm.col+';font-size:11px;font-weight:800;color:'+gm.col+'">'
+      + '标定命中 '+gm.baseHit+' <span style="font-weight:400;color:#cbd5e1">('+esc(gm.baseNote)+' · 归档待结算)</span></span>';
+  };
+  const _sdGradeHitCard = g => {
+    const gm = GRADE_META[g], st = _sdGradeHitStat(g);
+    return gm.name+' '+(gm.preferN != null ? gm.preferN : 0)+' 场'
+      + '<div style="font-size:11px;font-weight:600;color:'+gm.col+';margin-top:2px">'
+      + (st && st.rate != null ? ('实盘命中 '+st.rate+'% · '+st.w+'胜'+st.l+'负'+st.p+'走') : ('标定命中 '+gm.baseHit))
+      + '</div>';
+  };
   const starTxt = s => s>=3 ? '★★★' : s===2 ? '★★' : '★';
   const _ljCell = r => {
     if (!r.verdict || r.verdict === 'pending') return '<td style="font-size:10.5px;white-space:nowrap"><span style="display:inline-block;padding:1px 5px;border-radius:6px;font-weight:700;color:#94a3b8;background:#1e2a3a;border:1px solid #64748b;font-size:10px" title="'+esc(r.ljReason||'临场数据未齐·维持基础判定')+'">⏳待确认</span></td>';
@@ -8072,9 +8102,9 @@ function openStructDown(){
     +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px">'
     + _sdStatCard('精选', picks.length+' 场', '#2faa6a')
     + _sdStatCard('精选优选·入围池', prefer.length+' 场', '#f59e0b')
-    + _sdStatCard('入围·S级', preferG.S.length+' 场', '#f59e0b')
-    + _sdStatCard('入围·A+级', preferG['A+'].length+' 场', '#2563eb')
-    + _sdStatCard('入围·A-级', preferG['A-'].length+' 场', '#0ea5e9')
+    + _sdStatCard('入围·S级', '<span id="sdHitCard_S">'+_sdGradeHitCard('S')+'</span>', '#f59e0b')
+    + _sdStatCard('入围·A+级', '<span id="sdHitCard_A+">'+_sdGradeHitCard('A+')+'</span>', '#2563eb')
+    + _sdStatCard('入围·A-级', '<span id="sdHitCard_A-">'+_sdGradeHitCard('A-')+'</span>', '#0ea5e9')
     + _sdStatCard('候选池', pool.length+' 场', '#64748b')
     + _sdStatCard('精选命中', (pickBt ? pickBt.rate : '63.7')+'%', '#2faa6a')
     + _sdStatCard('精选 ROI', '+'+(pickBt ? pickBt.roi : '28.9')+'%', '#2faa6a')
@@ -8095,9 +8125,14 @@ function openStructDown(){
     + (prefer.length
         ? ('<div style="font-weight:700;color:#f59e0b;margin:10px 0 4px">🟡 精选优选 · 入围池（'+prefer.length+' 场 · 按 S级 / A+级 / A-级 划分 · 从候选池按「🟢临场确认 → pan_gap 深区 → 开赛时间」入围）</div>'
            + '<div style="font-size:11px;color:var(--mut);margin-bottom:4px">入围池为<b>观察档</b>，与上方 PICK 级精选严格分开：已过结构提质门禁、已排除 dirCode=W / t1 终局门两段反向必死，但<b>未达到 PICK 精选（盘口判下盘）门槛</b>，<b>不是下注信号、不进账本、不计 ROI、不碰 t1 终局门 0.72</b>；等级只用页面已标定字段严格划分（S=平手盘真边+🟢确认 / A+=B2深区pan_gap&lt;-0.38+🟢确认 / A-=其余），不放宽、不凑数，仅作临场跟踪与升级观察。</div>'
+           + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 4px;padding:6px 10px;background:#0f1b2a;border:1px solid #24354a;border-radius:8px">'
+           + '<span style="font-size:11px;font-weight:800;color:#e2e8f0">📈 各等级命中率：</span>'
+           + ['S','A+','A-'].map(g=>'<span id="sdHitRow_'+g+'">'+_sdGradeHitBadge(g)+'</span>').join('')
+           + '<span style="font-size:10.5px;color:#64748b">实盘=归档已结算 赢/(赢+输)·走水不计分母；标定=页面已标定基线（观察档·非下注战绩）</span>'
+           + '</div>'
            + ['S','A+','A-'].map(g=>{
                const gm=GRADE_META[g], list=preferG[g];
-               return '<div style="font-weight:700;color:'+gm.col+';margin:10px 0 4px">'+gm.name+'（'+list.length+' 场）<span style="font-weight:400;font-size:11px;color:var(--mut)"> · '+gm.tip+'</span></div>'
+               return '<div style="font-weight:700;color:'+gm.col+';margin:10px 0 4px">'+gm.name+'（'+list.length+' 场）<span id="sdHitBadge_'+g+'">'+_sdGradeHitBadge(g)+'</span><span style="font-weight:400;font-size:11px;color:var(--mut)"> · '+gm.tip+'</span></div>'
                  + (list.length ? _tbl(list, false, true) : '<p class="note">当前入围池无符合 '+gm.name+' 严格口径的场次（不放宽、不降格凑数）。</p>');
              }).join(''))
         : '')
@@ -8144,7 +8179,38 @@ function _initSdHistPanel(_settleCell, GRADE_META){
   const body = $('sdHistBody'); if (!body) return;
   const dateEl = $('sdHistDate'), allBtn = $('sdHistAllBtn'), gradeEl = $('sdHistGrade'),
         reloadBtn = $('sdHistReloadBtn'), meta = $('sdHistMeta');
+  /* ★ 归档异步到达后，把 S/A+/A- 实盘命中率回填到统计卡、总览条与分组标题（零判据变更） */
+  function refreshGradeHit(){
+    const H = _SD_HIST_CACHE;
+    if (!H || !Array.isArray(H.rows)) return;
+    const byG = {};
+    for (const r of H.rows){
+      if (!r.settle) continue;
+      const g = r.grade, s = byG[g] || (byG[g] = {w:0,l:0,p:0,pl:0,n:0});
+      s.n++;
+      if (r.settle.u > 0) s.w++; else if (r.settle.u < 0) s.l++; else s.p++;
+      s.pl += (+r.settle.pl || 0);
+    }
+    for (const g of ['S','A+','A-']){
+      const gm = GRADE_META[g], s = byG[g], col = gm.col;
+      const dec = s ? s.w + s.l : 0;
+      const badge = (s && dec)
+        ? ('<span style="display:inline-block;padding:1px 8px;border-radius:6px;background:'+col+'22;border:1px solid '+col+';font-size:11px;font-weight:800;color:'+col+'">'
+          + '实盘命中 '+(s.w/dec*100).toFixed(1)+'% <span style="font-weight:400;color:#cbd5e1">('+s.w+'胜'+s.l+'负'+s.p+'走 · 已结算'+s.n+'场 · ROI '+((s.pl/s.n*100)>=0?'+':'')+(s.pl/s.n*100).toFixed(1)+'%)</span></span>')
+        : ('<span style="display:inline-block;padding:1px 8px;border-radius:6px;background:'+col+'22;border:1px solid '+col+';font-size:11px;font-weight:800;color:'+col+'">'
+          + '标定命中 '+gm.baseHit+' <span style="font-weight:400;color:#cbd5e1">('+esc(gm.baseNote)+' · 归档待结算)</span></span>');
+      const e1 = $('sdHitRow_'+g), e2 = $('sdHitBadge_'+g);
+      if (e1) e1.innerHTML = badge;
+      if (e2) e2.innerHTML = badge;
+      const card = $('sdHitCard_'+g);
+      if (card) card.innerHTML = gm.name+' '+(gm.preferN != null ? gm.preferN : 0)+' 场'
+        + '<div style="font-size:11px;font-weight:600;color:'+col+';margin-top:2px">'
+        + ((s && dec) ? ('实盘命中 '+(s.w/dec*100).toFixed(1)+'% · '+s.w+'胜'+s.l+'负'+s.p+'走') : ('标定命中 '+gm.baseHit))
+        + '</div>';
+    }
+  }
   function render(){
+    refreshGradeHit();
     const H = _SD_HIST_CACHE;
     if (!H || !Array.isArray(H.rows)){
       body.innerHTML = '<p class="note">历史归档载入失败（D盘每2分钟落盘并推送；请点「刷新归档」重试）。</p>';
