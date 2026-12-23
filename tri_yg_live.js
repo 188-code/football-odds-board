@@ -1,1 +1,1 @@
-window.__TRI_YG_LIVE__={"generated": "2026-12-24 02:13:08", "n": 0, "items": {}};
+window.__TRI_YG_LIVE__={"generated": "2026-12-24 02:49:44", "n": 1, "items": {"3023869": {"heatSrc": "beidan", "bdDirOk": true, "src": "tri365-live", "exp_hcap": 0.5, "heatSide": "W", "ygDiff": {"max": 12.06, "gap": 10.69, "overGap": false, "hotSide": "W", "R365": 0.8931}, "netJc": null, "netBd": -9.14, "netEu": -4.16, "day": "20261224"}}};
