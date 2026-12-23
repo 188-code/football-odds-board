@@ -10914,6 +10914,11 @@ function fundplateHistoryHTML(){
       var tDays = Array.from(new Set(tAll.map(function(x){ return String(x.it.day||''); }).filter(Boolean)));
       var aDays = Array.from(new Set(_allDays.concat(tDays))).sort().reverse();
       var tItems = tAll.slice();
+      /* ★2026-12-24 同场去重（纯展示）：同一场的 365 单端主项(tid键,ok=false) 与已桥接齐的观察行(W_键,ok=true,nSrc>=2)
+         并存会显示成"一行不齐一行齐"。这里只隐藏被桥接的同场主项重复行，判定/方向/账本一字未动。 */
+      var _bridgedTid = {};
+      tAll.forEach(function(x){ if (x.it && x.it.watch === true && x.it.bridgeEuTid && x.it.ok) _bridgedTid[String(x.it.bridgeEuTid)] = 1; });
+      if (Object.keys(_bridgedTid).length) tItems = tItems.filter(function(x){ return !(_bridgedTid[String(x.k)] && x.it.watch !== true); });
       if (VIEW.day !== 'all') tItems = tItems.filter(function(x){ return String(x.it.day||'') === VIEW.day; });
       else if (VIEW.range !== 'all'){
         var _nT = VIEW.range === 'latest' ? 1 : (VIEW.range === '3d' ? 3 : 7);
