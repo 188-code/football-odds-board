@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_grade_v53_20261218",
-  "updated": "2026-12-24T08:06:30.450Z",
+  "updated": "2026-12-24T09:06:52.650Z",
   "summary": {
     "total": 362,
     "byGrade": {
@@ -7436,8 +7436,8 @@
         {
           "id": "2043676",
           "day": "2026-12-26",
-          "jcDrift": 1.51,
-          "tag": "竞彩走平",
+          "jcDrift": 3.21,
+          "tag": "竞彩升温",
           "confirm": null,
           "heatFade": null,
           "signal": "none",
@@ -8377,7 +8377,7 @@
         "noise": 155,
         "trapRisk": 61,
         "standard": 73,
-        "crossBuy": 108
+        "crossBuy": 107
       },
       "conflicts": [
         "X1【与v13-②冲突】p66「80%的赔率变化是正常调整、返奖率没变化或略低于37.5%都正常，不代表庄家态度」+ p6「0.05级变化多为噪音」→ v13把 drift365<-2pt 赔率反升直接当反向信号，未经37.5%返奖率基线去噪，存在把正常调整当信号的可能。方向不动（v13为113场D盘逐帧标定 z=2.56），但此冲突必须显示。",
@@ -58779,13 +58779,13 @@
       "hot": "away",
       "hotName": "圣安东尼奥马刺",
       "pickSide": null,
-      "directionRule": "洋哥三盘·让方未达过热门槛(竞彩偏差-3.83pt·让方62.7%·|L|4.5)·只观察",
-      "markRule": "洋哥三盘·让方未达过热门槛(竞彩偏差-3.83pt·让方62.7%·|L|4.5)·只观察",
+      "directionRule": "洋哥三盘·让方未达过热门槛(竞彩偏差-2.12pt·让方62.7%·|L|4.5)·只观察",
+      "markRule": "洋哥三盘·让方未达过热门槛(竞彩偏差-2.12pt·让方62.7%·|L|4.5)·只观察",
       "isMarked": false,
       "heatHigh": false,
       "lowHeatFollow": false,
       "triGrade": "N",
-      "triGradeReason": "让方未达过热门槛(竞彩偏差-3.83pt·让方62.7%·|L|4.5)·只观察",
+      "triGradeReason": "让方未达过热门槛(竞彩偏差-2.12pt·让方62.7%·|L|4.5)·只观察",
       "heatPct": 62.7,
       "heatFade": null,
       "heatThr": 59,
@@ -58793,7 +58793,7 @@
       "ygGiver": "away",
       "ygRecv": "home",
       "ygPGiver": 62.68,
-      "ygDevGiver": -3.83,
+      "ygDevGiver": -2.12,
       "ygDriftGiver": 3.84,
       "ygGradeThr": {
         "S_dev": 4,
@@ -58806,34 +58806,34 @@
       "ygBdWGiver": null,
       "ygAbsL": 4.5,
       "ygSignal": "none",
-      "ygReason": "让方未达过热门槛(竞彩偏差-3.83pt·让方62.7%·|L|4.5)·只观察",
+      "ygReason": "让方未达过热门槛(竞彩偏差-2.12pt·让方62.7%·|L|4.5)·只观察",
       "ygDrift365": 3.84,
       "ygBdWater": null,
       "ygP365Close": 62.68292682926829,
       "ygSrc365": "D盘eu",
       "ygN365": 5,
-      "ygNJc": 2,
+      "ygNJc": 3,
       "ygNBd": 0,
-      "ygDevJc365": -3.83,
+      "ygDevJc365": -2.12,
       "bookAudit": {
-        "tag": "等效赔率降-0.10/强方概率升3.8pt·标准变化(p76) / 高热62.7%：资金超覆盖疑点(p20) / 365较竞彩超买强队+3.8pt(p5)",
+        "tag": "等效赔率降-0.10/强方概率升3.8pt·标准变化(p76) / 高热62.7%：资金超覆盖疑点(p20) / 跨源偏差-2.1pt·无异常",
         "trend": "等效赔率降-0.10/强方概率升3.8pt·标准变化(p76)",
         "heat": "高热62.7%：资金超覆盖疑点(p20)",
-        "cross": "365较竞彩超买强队+3.8pt(p5)",
+        "cross": "跨源偏差-2.1pt·无异常",
         "oddsDrift": -0.104,
         "refs": "p5/p6/p7/p20/p66/p76/p84/p108",
         "caution": "书册规则仅作展示校验；不改 v13 方向、不进 ROI 分母，不构成投注建议"
       },
       "deep": false,
-      "lineSpread": 3.8,
+      "lineSpread": 2.1,
       "strongP": 62.7,
-      "blendP": 61.2,
+      "blendP": 61.8,
       "nSrc": 2,
       "agree": 2,
       "disagree": 0,
       "mainSrc": "365独赢",
       "tierBasis": {
-        "baseP": 61.2,
+        "baseP": 61.8,
         "baseAgree": 2,
         "bdBonus": 0,
         "bdRole": "无北单让分参考",
@@ -58842,8 +58842,8 @@
       "odds": {
         "strong": 1.53,
         "jcMnl": {
-          "home": 2.06,
-          "away": 1.44
+          "home": 2.15,
+          "away": 1.4
         },
         "euMnl": {
           "home": 2.57,
@@ -58888,13 +58888,13 @@
         },
         {
           "src": "竞彩独赢",
-          "homeP": 41.1,
+          "homeP": 39.4,
           "hot": "away",
           "via": null
         }
       ],
       "pickMarket": null,
-      "direction": "未达级·观望·N·洋哥三盘·让方未达过热门槛(竞彩偏差-3.83pt·让方62.7%·|L|4.5)·只观察",
+      "direction": "未达级·观望·N·洋哥三盘·让方未达过热门槛(竞彩偏差-2.12pt·让方62.7%·|L|4.5)·只观察",
       "advice": "用户主锚（仅观察）：heat=1非资金确认，不作资金确认",
       "deepOddsRisk": false,
       "strongOdds": 1.53,
@@ -58916,8 +58916,8 @@
       "fundConfirm": false,
       "anchorDisplay": true,
       "heatGate": "未达级·观望(不进命中/ROI分母)",
-      "jcDrift": 1.51,
-      "jcFlowTag": "竞彩走平",
+      "jcDrift": 3.21,
+      "jcFlowTag": "竞彩升温",
       "jcFlowConfirm": null
     },
     {
