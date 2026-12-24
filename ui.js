@@ -2459,6 +2459,42 @@ function mergeJingcai(dayScope){
     return { tagged: tagged, injected: injected, total: getJingcaiRows().length };
   }catch(e){ console.warn('mergeJingcai err:', e && e.message); return { tagged:0, injected:0, total:(getJingcaiRows()||[]).length }; }
 }
+/* ★ 2026-12-25 系统方向动态重算队列（零网络、分帧 60ms 预算，不顶主线程）：
+   只在实时盘口签名变化 + 赛前未锁定时入队；用本轮最新 m.odds 重跑引擎与 _applyComboTier。 */
+let _comboQ = null, _comboQBusy = false;
+function _recalcLiveComboMatch(m){
+  const a0 = m.analysis;
+  if (a0 && a0.comboLocked) return;      // 赛前已锁定 → 绝不再算
+  let a = null;
+  if (m.odds && ((m.odds.asia&&m.odds.asia.length) || (m.odds.eu&&m.odds.eu.length) || (m.odds.bs&&m.odds.bs.length))){
+    try{
+      const agg = aggregate(m.odds.asia, m.odds.eu, m.state==='-1');
+      const aggBs = aggregateBs(m.odds.bs, m.state==='-1');
+      const zy = autoZy(m.tid, m.league, m.home, m.away);
+      a = analyze(agg, zy, aggBs, loadPPI(m.tid), m.tid, m.home, m.away, leagueName(m));
+      ensureFused(a, m, agg, aggBs);
+      m._liveOdds = true; m.offline = false;
+    }catch(e){}
+  }
+  if (!a){ const off = offlineAnalyze(m); if (off && off.a) a = off.a; }
+  if (a){ m.analysis = a; _applyComboTier(a, m); }
+}
+function _scheduleComboRefresh(list){
+  _comboQ = (_comboQ || []).concat(list);
+  if (_comboQBusy) return;
+  _comboQBusy = true;
+  const step = () => {
+    const q = _comboQ;
+    if (!q || !q.length){ _comboQBusy = false; _comboQ = null; return; }
+    const t0 = Date.now();
+    while (q.length && Date.now() - t0 < 60){
+      const m = q.shift(); try { _recalcLiveComboMatch(m); } catch(e){}
+    }
+    if (q.length) setTimeout(step, 60);
+    else { _comboQBusy = false; _comboQ = null; }
+  };
+  setTimeout(step, 60);
+}
 async function loadMatches(){
   const days = dayList();
   /* "全部"模式 days=null：过滤层不过滤，但实时拉取仍需一个合理窗口（今天-1~+3），
@@ -2524,7 +2560,24 @@ async function loadMatches(){
     const prev = new Map(MATCHES.filter(x=>x.analysis||x._manual).map(x=>[x.tid,x]));
     // 注意：_manual（用户手点过）与 offline 必须一并继承——否则 60s 定时刷新重建对象后
     // "手点过的场次"标记丢失，又会被置信门槛吃掉（表现为"点了就不见"复现）
-    for (const m of all){ const p=prev.get(m.tid); if (p){ m.odds=p.odds; m.analysis=p.analysis; m.info=p.info; m.pred=p.pred; m._manual=p._manual; m.offline=p.offline; m._liveOdds=p._liveOdds; } }
+    for (const m of all){ const p=prev.get(m.tid); if (p){ m.odds=p.odds; m.analysis=p.analysis; m.info=p.info; m.pred=p.pred; m._manual=p._manual; m.offline=p.offline; m._liveOdds=p._liveOdds; m._oddsSig=p._oddsSig; } }
+    /* ★ 2026-12-25 系统方向随实时数据动态更新：盘口签名变了（庄家移线/变水）→ 赛前场次零网络重算，
+       方向需要变动就变动；开赛后 comboLocked=true，永不重算（赛前锁定、防马后炮）。 */
+    const _oddsSig = od => {
+      if (!od) return '';
+      const f = arr => (Array.isArray(arr)?arr.slice(0,4).map(r=>Array.isArray(r)?r.slice(0,6).join(','):'').join(';'):'');
+      return (od.asia?od.asia.length:0)+'|'+(od.eu?od.eu.length:0)+'|'+(od.bs?od.bs.length:0)+'|'+f(od.asia)+'|'+f(od.eu)+'|'+f(od.bs);
+    };
+    const _comboChanged = [];
+    for (const m of all){
+      const sig = _oddsSig(m.odds);
+      if (m.analysis){
+        _applyComboTier(m.analysis, m);
+        if (sig && sig !== m._oddsSig && !m.analysis.comboLocked) _comboChanged.push(m);
+      }
+      m._oddsSig = sig;
+    }
+    if (_comboChanged.length) _scheduleComboRefresh(_comboChanged);
     /* 保护合并：以【上一轮列表 + 烘焙快照】为底，本次实时拉到的覆盖/补充，拉不到的永久保留，绝不丢场。
        关键修正：之前仅在"首轮且上轮为空"才用快照兜底，导致实时分片被限速/源站抖动拉空时，
        那些场次被静默丢弃且后续再也补不回（用户侧表现="点拉取盘口后比赛消失/很多场看不到"）。
@@ -2932,6 +2985,7 @@ async function analyzeMatch(m, force){
     if (m.info) a = applyInfoPrior(a, m.info, dayMs(m));   // 信息面先验(伤停/状态/排名/交锋)
     else { const hi = _h2hInfo(m); if (hi){ a = applyInfoPrior(a, hi, dayMs(m)); m.info = hi; } }   // 回退：7m 真实交锋
     m.analysis = a;
+    _applyComboTier(a, m);   // 系统方向：赛前随实时盘口动态重算，开赛即锁
     if (m.info){ m.info.summary = summarizeInfo(m.info, agg, zy, {model:null, aggBs, a}); }
     if ((m.state==='0'||isLive(m.state)) && m.pred){ const pick=finalAnswerDir(a); m.pred.dir=pick; m.pred.conf=Math.round(a.conf||0); m.pred.value=Math.round(a.value_score||0); m.pred.signals={flow:a.s_flow,pan:a.s_pan,kb:a.s_pan_kb,he:a.s_he,combined:a.dir,final:pick}; m.pred.gn=a.grade_net; m.pred.gt=a.grade_tier; m.pred.day=m.day||null; recordPrediction(m.pred); }
     return {a, info:m.info, pred:m.pred};
@@ -3000,6 +3054,7 @@ async function analyzeMatch(m, force){
     }
   }catch(e){}
   m.odds=od; m.analysis=a; m.info=info;
+  _applyComboTier(a, m);   // 系统方向：赛前随实时盘口动态重算，开赛即锁
   /* 必须清掉"离线·缓存"标记：该场可能先被 offlineBatchAnalyze 用快照算过(offline=true)，
      此时走了实时盘口就要纠正标记，否则卡片一直挂着"离线·缓存"误导用户（实测发现）。 */
   m.offline=false; m._liveOdds=true; m._aErr=null;
@@ -3116,6 +3171,7 @@ function offlineAnalyze(m){
       const nh = cleanTeamName(m.homeId), na = cleanTeamName(m.awayId);
       if (nh) m.home = nh; if (na) m.away = na;
     }
+    _applyComboTier(a, m);   // 系统方向：赛前随盘口动态重算，开赛即锁
     return { a, info };
   }
   // 竞彩官方赔率兜底：gqj2 盘口包缺失时，用官方胜平负直接进引擎（修复「竞彩卡100%缺赔率·不可分析」）
@@ -3127,6 +3183,7 @@ function offlineAnalyze(m){
     /* 自我纠错功能已按用户要求下线（浏览器端纠偏样本永远<10，原逻辑本就是空转） */
     a._jcOfficial = true;   // 标记：分析基于竞彩官方赔率（非 gqj2 欧洲盘），展示时注明来源
     ensureFused(a, m, jagg, null);
+    _applyComboTier(a, m);
     return { a, info:null, _jcOfficial:true };
   }
   /* ③ 球探(titan007) vip 盘口兜底（2026-09-24 新建，治用户核心投诉「球探场没法分析」）：
@@ -3139,6 +3196,7 @@ function offlineAnalyze(m){
     a._t7vip = true;                       // 标记来源，卡片明示「球探vip·反解」
     a._t7Co = (m.t7 && m.t7.asia && m.t7.asia.companies) || 0;
     ensureFused(a, m, t7g.agg, t7g.aggBs);
+    _applyComboTier(a, m);
     return { a, info:null, _t7vip:true };
   }
   return null;
@@ -3201,7 +3259,7 @@ async function offlineBatchAnalyze(){
   let i = 0;
   const analyzeOne = (m) => {
     const off = offlineAnalyze(m);          // ① 盘口包 / ② 竞彩官方赔率回退
-    if (off){ m.analysis = off.a; m.info = off.info; m.offline = true; m._jcOfficial = !!off._jcOfficial; }
+    if (off){ m.analysis = off.a; m.info = off.info; m.offline = true; m._jcOfficial = !!off._jcOfficial; _applyComboTier(m.analysis, m); }
     // ③ 列表已带实时盘口(m.odds，移动端 c 字段)→ 直接进引擎（零网络，批量即实时）
     else if (m.odds){
       try{
@@ -3212,6 +3270,7 @@ async function offlineBatchAnalyze(){
         /* 自我纠错功能已按用户要求下线（浏览器端纠偏样本永远<10，原逻辑本就是空转） */
         ensureFused(a, m, agg, aggBs);        // 直播场次也挂三段融合面板（轻量直连）
         m.analysis = a; m.offline = false; m._liveOdds = true; m._aErr = null;
+        _applyComboTier(a, m);                 // 系统方向：赛前随实时盘口动态重算，开赛即锁
       }catch(e){ m._aErr = '实时盘口分析失败: ' + e.message; }
     }
     // ★ 完场自动复盘补全：烘焙已为完场抓赔率（含初/中/临三段），赛后必须也把模型预测快照固化进 predLog，
@@ -7941,6 +8000,7 @@ function openStructDown(){
   const rows = [];
   for (const m of MATCHES){
     const a = m.analysis || (packAnalysis(m.tid) || {});
+    _applyComboTier(a, m);   // 系统方向：打开弹窗即按当前赛前数据现算；已锁定则保留锁定值
     if (!a || a.pan_gap == null || !isFinite(+a.pan_gap)) continue;
     const g = +a.pan_gap;
     if (!(g >= -0.4 && g < -0.13 && (a.pan_predict === '下盘' || a.pan_predict === '观望') && _sdQualityGate(a))) continue;
@@ -7966,7 +8026,8 @@ function openStructDown(){
       home:displayTeam(m,'home'), away:displayTeam(m,'away'),
       pg:g, p1:line, h1:h1, a0:num(a.a0), h0:num(a.h0), downW, recvTeam, bet, pick, star, dirCode:_dc, tier:String(_t1),
       verdict:(lj && lj.verdict)||'pending', ljTag:(lj && lj.tag)||'临场待确认', ljColor:(lj && lj.color)||'#94a3b8',
-      ljReason:(lj && lj.reason)||'', ljDp:(lj && lj.dp), ljDh:(lj && lj.dh) });
+      ljReason:(lj && lj.reason)||'', ljDp:(lj && lj.dp), ljDh:(lj && lj.dh),
+      comboTier:a.comboTier||null, comboLive:!!a.comboLive, comboLocked:!!a.comboLocked });
   }
   // ★ 2026-11-02 下注复盘段：把「已完赛 + 符合结构下盘口径」的场次逐场结算下盘输赢，
   //   让每条推荐打完都能对账（推荐→实际比分→下盘结算）。与实时段同源（同口径同护栏）。
@@ -8084,7 +8145,7 @@ function openStructDown(){
              + '<td style="vertical-align:top;font-size:10px">'+_comboTierCell(r)+'</td>'
              + '</tr>';
   const _tbl = (list, showStar, showGrade) => '<table class="tbl" style="width:100%"><thead><tr>'
-             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>'+(showGrade?'等级':'星级')+'</th><th>盘分差</th><th>让球</th><th>上盘水</th><th>盘路演变(初→临)</th><th>临场重判</th><th>推荐(下盘/受让)</th><th>系统方向<br><span style="font-size:9px;font-weight:400">赛前冻结·下盘方向·A强推/B精选/C0观望</span></th>'
+             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>'+(showGrade?'等级':'星级')+'</th><th>盘分差</th><th>让球</th><th>上盘水</th><th>盘路演变(初→临)</th><th>临场重判</th><th>推荐(下盘/受让)</th><th>系统方向<br><span style="font-size:9px;font-weight:400">实时动态·赛前锁定·下盘方向·A强推/B精选/C0观望</span></th>'
              + '</tr></thead><tbody>'
              + list.map(r=>_rowHtml(r, showStar, showGrade)).join('')
              + '</tbody></table>';
@@ -19241,20 +19302,89 @@ function _eaPanluActionCell(x){
   }catch(err){ return '<span style="font-size:10px;color:var(--mut)">—</span>'; }
 }
 
-/* ★ 2026-11-03 合成方向分级单元格（赛前冻结）：把「模型方向 + 庄家视角 + 盘路」合成结论做成每场一列。
-   与判读/口诀列并列：判读=怎么读盘、口诀=怎么用、本列=系统最终给的下注动作（A强推/B减仓/C反买/C0不可判）。
-   读数只来自 freeze_combo.cjs 在赛前封盘快照上算好写回的 an.comboTier（绝不碰赛果），故非马后炮。 */
+/* ★ 2026-12-25 系统方向 = 「实时数据动态分析填写 + 方向随盘口变化 + 赛前锁定」（用户明确口径，零判据变更）
+   算法逐字沿用 G:/football_assets/freeze_combo.cjs 的纯函数（combined + 结构下盘分支），
+   复用本文件已标定/修过 bug 的 _euAsiaGap / panluTrail / _eaPanluRead；输入只含赛前盘口/赔率/模型结论，
+   绝不读比分/state。
+   · 赛前：每次数据刷新重算，方向需要变动就变动（comboLive=true，comboHistory 记变向轨迹）
+   · 开赛时刻起锁死（COMBO_LOCK_BEFORE_MS=0 = 开赛即锁；改此值可提前 N 分钟锁），
+     comboLocked=true 后不再重算，复盘/账本只认锁定值，防马后炮。 */
+const COMBO_LOCK_BEFORE_MS = 0;
+function _comboCombined(a, ea, tr, rd, dir){
+  const side = dir==='W'?'主胜/上盘':'客胜/上盘';
+  if (!ea.ok) return {tier:'C0',label:'无欧亚·跟模型',act:'跟模型方向('+side+')',conf:'—'};
+  if (/折水异常/.test(ea.verdict.t)) return {tier:'C0',label:'折水异常·不可判',act:'跟模型方向('+side+')·欧亚不参与',conf:'—'};
+  const ctrl=/控赔/.test(ea.verdict.t), heat=/造热/.test(ea.verdict.t); const rt=rd?rd.t:'';
+  if(ctrl&&/一致/.test(rt)) return {tier:'A',label:'强推',act:'上盘方向·庄家控赔+盘路双确认',conf:'高'};
+  if(ctrl&&/未动/.test(rt)) return {tier:'A',label:'强推',act:'上盘方向·欧亚控赔(盘路未配合)',conf:'中高'};
+  if(ctrl&&/升赔阻上/.test(rt)) return {tier:'B',label:'减仓/观望',act:'控赔但盘路阻上·减仓，勿重仓',conf:'中'};
+  if(heat&&/阻上/.test(rt)) return {tier:'C',label:'反买警示',act:'上盘过热+阻上·考虑反买下盘',conf:'中'};
+  if(heat) return {tier:'C',label:'减仓',act:'上盘造热·谨慎追高',conf:'中'};
+  return {tier:'B',label:'中性',act:'欧亚吻合·跟模型方向('+side+')',conf:'中'};
+}
+function _kickoffMsOf(m){
+  const ks = (typeof kickTs==='function' && m) ? kickTs(m) : '';
+  if (!/^\d{12}$/.test(String(ks))) return 0;
+  return new Date(+ks.slice(0,4), +ks.slice(4,6)-1, +ks.slice(6,8), +ks.slice(8,10), +ks.slice(10,12)).getTime();
+}
+function _calcComboTier(a){
+  if (!a) return null;
+  const dir = a.dirCode;
+  if (dir==='W'||dir==='L'){
+    const ea=_euAsiaGap(a), tr=panluTrail(a), rd=_eaPanluRead(ea,tr), cp=_comboCombined(a,ea,tr,rd,dir);
+    a.eaGap={ok:ea.ok,gap:ea.gap,foldedWater:ea.foldedWater,actualWater:ea.actualWater,verdict:ea.verdict?ea.verdict.t:null,coverProb:ea.coverProb};
+    return {tier:cp.tier,label:cp.label,act:cp.act,conf:cp.conf,dir};
+  }
+  const pg=(a.pan_gap!=null&&isFinite(+a.pan_gap))?+a.pan_gap:null;
+  const pp=a.pan_predict;
+  if (pg!=null && pg>=-0.4 && pg<-0.13 && (pp==='下盘'||pp==='观望')){
+    const _num=v=>(v==null||v===''||isNaN(+v))?null:+v;
+    const line=_num(a.p1)!=null?_num(a.p1):_num(a.a0);
+    const isFlat=(line!=null&&Math.abs(line)<0.001);   // 平手盘=唯一扛住留出检验的边(+21.3% ROI)
+    const isPick=(pp==='下盘');
+    let tier,label,conf,act;
+    if(isFlat){tier='A';label='强推·下盘';conf='高';act='下盘方向(受让·结构下盘·平手盘·留出验证+21.3%)';}
+    else if(isPick){tier='B';label='下盘精选';conf='中高';act='下盘方向(受让·结构下盘精选·标定+28.9%但留出仅+1.1%)';}
+    else {tier='C0';label='不可判·观望';conf='—';act='结构下盘候选池·盘口观望·仅观察不下注';}
+    const _ea=_euAsiaGap(a); if(_ea&&_ea.ok) a.eaGap={ok:true,gap:_ea.gap,foldedWater:_ea.foldedWater,actualWater:_ea.actualWater,verdict:_ea.verdict?_ea.verdict.t:null,coverProb:_ea.coverProb};
+    return {tier,label,act,conf,dir:'下盘'};
+  }
+  return null;
+}
+function _applyComboTier(a, m){
+  if (!a) return a;
+  const now=Date.now();
+  const ko=_kickoffMsOf(m) || (+a.kickoff>0 ? +a.kickoff : 0);
+  const lockAt=ko>0 ? ko-COMBO_LOCK_BEFORE_MS : 0;
+  if (lockAt>0 && now>=lockAt){ if (a.comboTier) a.comboLocked=true; return a; }   // 赛前锁定后绝不再改
+  const ct=_calcComboTier(a);
+  const prev=a.comboTier;
+  if (ct){
+    if (!a.comboHistory) a.comboHistory=[];
+    if (!prev || prev.tier!==ct.tier || prev.label!==ct.label || prev.dir!==ct.dir)
+      a.comboHistory.push({ts:now,tier:ct.tier,label:ct.label,dir:ct.dir});
+    a.comboTier=ct; a.comboCalcAt=now; a.comboLive=true; a.comboLocked=false;
+  } else { a.comboTier=null; a.comboLive=true; a.comboLocked=false; }
+  return a;
+}
+/* ★ 合成方向分级单元格（实时动态·赛前锁定）：把「模型方向 + 庄家视角 + 盘路」合成结论做成每场一列。
+   读数优先级：行内摊到的 comboTier → 实时 MATCHES 的 m.analysis 现场现算（赛前动态、开赛锁定）→
+   离线冻结 an.comboTier（供纯快照/复盘）。绝不再整列显示 —。 */
 function _comboTierCell(x){
-  let t = x.comboTier;
-  // fallback：构造时没摊到 x.comboTier 时，直接读权威冻结位置（OFFLINE_PACK 与 __BAKE_RAW__ 同源，任选其一即可）
-  if ((!t || !t.tier)){
-    const tid = x && x.tid;
-    let a = null;
-    if (typeof OFFLINE_PACK !== 'undefined' && OFFLINE_PACK && tid && OFFLINE_PACK[tid]) a = OFFLINE_PACK[tid].an;
-    if ((!a || !a.comboTier || !a.comboTier.tier) && typeof window !== 'undefined' && window.__BAKE_RAW__ && window.__BAKE_RAW__.packs && tid){
-      const p = window.__BAKE_RAW__.packs[tid]; if (p) a = p.an;
+  let t = x && x.comboTier, src = (x && x.comboLive) ? 'live' : (x && x.comboLocked ? 'lock' : '');
+  const tid = x && x.tid;
+  if ((!t || !t.tier) && tid && typeof MATCHES!=='undefined' && MATCHES){
+    const m = MATCHES.find(z=>String(z.tid)===String(tid));
+    const a = m && m.analysis ? _applyComboTier(m.analysis, m) : null;
+    if (a && a.comboTier && a.comboTier.tier){ t=a.comboTier; src=a.comboLocked?'lock':'live'; }
+  }
+  if ((!t || !t.tier) && tid){
+    let a = (typeof OFFLINE_PACK!=='undefined' && OFFLINE_PACK && OFFLINE_PACK[tid]) ? OFFLINE_PACK[tid].an : null;
+    if ((!a || !a.comboTier || !a.comboTier.tier) && typeof window!=='undefined' && window.__BAKE_RAW__ && window.__BAKE_RAW__.packs){
+      const p=window.__BAKE_RAW__.packs[tid]; if(p) a=p.an;
     }
-    if (a && a.comboTier && a.comboTier.tier) t = a.comboTier;
+    if (a && a.comboTier && a.comboTier.tier){ t=a.comboTier; src=src||'lock'; }
+    else if (a){ a=_applyComboTier(a, null); if(a && a.comboTier){ t=a.comboTier; src='live'; } }
   }
   if (!t || !t.tier) return '<span style="font-size:10px;color:var(--mut)">—</span>';
   const MAP = {
@@ -19266,7 +19396,9 @@ function _comboTierCell(x){
   const st = MAP[t.tier] || MAP.C0;
   const dirTxt = t.dir==='W'?'主胜方向':(t.dir==='L'?'客胜方向':(t.dir==='下盘'?'下盘方向(受让)':(t.dir==='监测'?'监测·只读':'')));
   const _txt = (t.label && t.label!==st.txt) ? t.label : st.txt;   // 结构下盘等带专属 label 时优先显示
-  return `<div style="display:inline-block;padding:2px 7px;border-radius:6px;font-weight:800;font-size:11px;color:${st.c};background:${st.bg};border:1px solid ${st.c}">${t.tier}·${_txt}</div>`
+  const _tag = src==='lock' ? '<span style="font-size:8.5px;color:var(--mut);margin-left:4px">🔒赛前锁定</span>'
+             : src==='live' ? '<span style="font-size:8.5px;color:#38bdf8;margin-left:4px">●实时动态</span>' : '';
+  return `<div style="display:inline-block;padding:2px 7px;border-radius:6px;font-weight:800;font-size:11px;color:${st.c};background:${st.bg};border:1px solid ${st.c}">${t.tier}·${_txt}${_tag}</div>`
        + (dirTxt?`<div style="font-size:9.5px;color:${st.c};margin-top:2px;font-weight:700">${dirTxt}</div>`:'')
        + `<div style="font-size:9px;color:var(--mut);margin-top:1px;line-height:1.3">${t.act||''}</div>`;
 }
