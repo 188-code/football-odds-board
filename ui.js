@@ -19373,18 +19373,23 @@ function _applyComboTier(a, m){
 function _comboTierCell(x){
   let t = x && x.comboTier, src = (x && x.comboLive) ? 'live' : (x && x.comboLocked ? 'lock' : '');
   const tid = x && x.tid;
-  if ((!t || !t.tier) && tid && typeof MATCHES!=='undefined' && MATCHES){
-    const m = MATCHES.find(z=>String(z.tid)===String(tid));
-    const a = m && m.analysis ? _applyComboTier(m.analysis, m) : null;
+  const m = (tid && typeof MATCHES!=='undefined' && MATCHES) ? MATCHES.find(z=>String(z.tid)===String(tid)) : null;
+  const ko = _kickoffMsOf(m);
+  const past = ko > 0 && Date.now() >= ko - COMBO_LOCK_BEFORE_MS;   // 已过赛前锁定时刻
+  if ((!t || !t.tier) && m && m.analysis){
+    const a = _applyComboTier(m.analysis, m);
     if (a && a.comboTier && a.comboTier.tier){ t=a.comboTier; src=a.comboLocked?'lock':'live'; }
   }
+  /* 赛后不补方向：开赛后才首次加载、且内存里没有赛前锁定值的场次，一律留空，绝不事后回算冒充赛前方向。 */
+  if (past && (!t || !t.tier)) return '<span style="font-size:10px;color:var(--mut)" title="开赛后不补方向（赛前未锁定）">—</span>';
+  if (past && t && t.tier) src = 'lock';
   if ((!t || !t.tier) && tid){
     let a = (typeof OFFLINE_PACK!=='undefined' && OFFLINE_PACK && OFFLINE_PACK[tid]) ? OFFLINE_PACK[tid].an : null;
     if ((!a || !a.comboTier || !a.comboTier.tier) && typeof window!=='undefined' && window.__BAKE_RAW__ && window.__BAKE_RAW__.packs){
       const p=window.__BAKE_RAW__.packs[tid]; if(p) a=p.an;
     }
     if (a && a.comboTier && a.comboTier.tier){ t=a.comboTier; src=src||'lock'; }
-    else if (a){ a=_applyComboTier(a, null); if(a && a.comboTier){ t=a.comboTier; src='live'; } }
+    else if (a && !past){ a=_applyComboTier(a, m); if(a && a.comboTier){ t=a.comboTier; src='live'; } }
   }
   if (!t || !t.tier) return '<span style="font-size:10px;color:var(--mut)">—</span>';
   const MAP = {
