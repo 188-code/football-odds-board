@@ -11616,7 +11616,7 @@ function renderTriElite(){
   const d = window.__TRI_ELITE__;
   if(!d){ host.innerHTML = '<p class="note">精选数据尚未注入完成，请稍后重开本板。</p>'; return; }
   const st = d.summary && d.summary.stats ? d.summary.stats : {};
-  const el = st.elite || {};
+  const el = st.elite || {}, elT = st.eliteTrain || {}, elH = st.eliteHoldout || {};
   const pf = st.prefer || {}, pfT = st.preferTrain || {}, pfH = st.preferHoldout || {};
   const kpi = '<div class="rcard" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px">'
     + '<div class="rcard"><div class="rn" style="color:#f59e0b">'+((d.elite||[]).length)+'</div><div class="rl">S级精选场数</div></div>'
@@ -11628,7 +11628,7 @@ function renderTriElite(){
     + '</div>';
   const preferNote = '<p class="note" style="margin:10px 0;border-left:3px solid #2563eb"><b>A级优选口径：</b>两盘齐 + 浅盘|hcap|≤0.5 + 有明确方向 + 盘口可信（S级 ⊂ 优选，是上位池不是独立新信号）。'
     + '全期 <b>'+(pf.w==null?'—':pf.w+'/'+pf.settled+' ('+pf.pct+'%)')+'</b>，训练 <b>'+(pfT.w==null?'—':pfT.w+'/'+pfT.settled+' ('+pfT.pct+'%)')+'</b>，留出 <b>'+(pfH.w==null?'—':pfH.w+'/'+pfH.settled+' ('+pfH.pct+'%)')+'</b>。'
-    + '穷举 100+ 组合后唯一「双端站住且产量放大」的放宽口径；本质是把端数门槛从三端降到两端，<b>命价从 87.5% 降到 '+(pf.pct==null?'—':pf.pct+'%')+'</b>。'
+    + '穷举 100+ 组合后唯一「双端站住且产量放大」的放宽口径；本质是把端数门槛从三端降到两端，<b>命价从 '+(el.pct==null?'—':el.pct+'%')+' 降到 '+(pf.pct==null?'—':pf.pct+'%')+'</b>。'
     + '这是项目早已站住的「浅盘买受让」边的扩大复用，<b>不是新发现信号</b>；剔掉 S 级后剩 32 场留出仅 3 场 33.3%，站不住，故不单列独立边。</p>';
   host.innerHTML = kpi
     + '<h3>★ S级精选（三盘合流）</h3>' + triEliteRowsHTML(d.elite || [], false, 'S')
@@ -11636,7 +11636,7 @@ function renderTriElite(){
     + '<h3>A级优选（两盘齐·浅盘·有方向；含S级）</h3>' + triEliteRowsHTML(d.prefer || [], false, 'A')
     + '<h3>准精选（两盘齐·非三盘，不冒称合流）</h3>' + triEliteRowsHTML(d.near || [], false, 'N')
     + '<h3>旧正式强推但未进精选</h3>' + triEliteRowsHTML(d.formalRejected || [], true, '')
-    + '<p class="note" style="margin-top:10px"><b>边界：</b>两级都是小样本（S级训练4/留出4，优选留出'+((pfH.settled)||0)+'场），只做逐场复盘与展示，<b>不并入主账KPI，不改冻结方向，不放量</b>。'
+    + '<p class="note" style="margin-top:10px"><b>边界：</b>样本仍有限（S级训练'+((elT.settled)||0)+'场/留出'+((elH.settled)||0)+'场，优选留出'+((pfH.settled)||0)+'场），只做逐场复盘与展示，<b>不并入主账KPI，不改冻结方向，不放量</b>。'
     + '<br><b style="color:#0f766e">浅主让+0.25·观察：</b>11-28/29 S/A 中 18 场 15 中（83.3%，z=2.07，训练70%/留出8/8，最近两天7/7）；这是<b>独立观察标记</b>，n=18 小样本，不参与 S/A 判定/冻结方向/结算/命中率分母，非下注指令。</p>';
 }
 function openTriElite(){
