@@ -1,6 +1,6 @@
 {
   "version": "basket_tier_grade_v53_20261218",
-  "updated": "2026-12-25T22:06:28.345Z",
+  "updated": "2026-12-25T23:06:49.450Z",
   "summary": {
     "total": 362,
     "byGrade": {
@@ -56107,11 +56107,11 @@
       "settledByLine": null,
       "settleNote": null,
       "mnlWin": null,
-      "mnlResult": null,
-      "mnlScore": null,
-      "mnlResultSrc": null,
-      "scoreOrder": null,
-      "lineWinSide": null,
+      "mnlResult": "home",
+      "mnlScore": "131-85",
+      "mnlResultSrc": "ESPN NBA scoreboard event=401909098 date=2026-12-25T19:30Z 迈阿密热火85@波士顿凯尔特人131 | calc:131-85 → home",
+      "scoreOrder": "home-away",
+      "lineWinSide": "home",
       "sources": [
         {
           "src": "365独赢",
@@ -59157,7 +59157,7 @@
       "ygSrc365": "D盘eu",
       "ygN365": 18,
       "ygNJc": 9,
-      "ygNBd": 68,
+      "ygNBd": 69,
       "ygDevJc365": -1.45,
       "bookAudit": {
         "tag": "等效赔率降-0.33/强方概率升10.4pt·标准变化(p76) / 高热62.0%：资金超覆盖疑点(p20) / 跨源偏差-1.4pt·无异常",
@@ -59194,7 +59194,7 @@
           "away": 1.55
         },
         "bd": {
-          "home": 2.32,
+          "home": 2.33,
           "away": 1.75,
           "line": "4.5"
         }
@@ -59242,7 +59242,7 @@
         },
         {
           "src": "北单sfgg",
-          "homeP": 43,
+          "homeP": 42.9,
           "hot": "away",
           "via": null
         }
