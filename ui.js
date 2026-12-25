@@ -8351,13 +8351,13 @@ function openStructDown(){
              + panluTrailHtml({ a0:r.a0, h0:r.h0, p1:r.p1, h1:r.h1 })
              + _ljCell(r)
              + '<td style="color:#2faa6a;font-weight:700">'+esc(r.bet)+'</td>'
-             + '<td style="vertical-align:top;font-size:10px">'+_comboTierCell(r)+'</td>'
              + (()=>{ const b=r.bk||_bookSdRead(null); return '<td style="vertical-align:top;font-size:10px;white-space:nowrap" title="'+esc(b.tip||'')+'">'
                  + '<b style="color:'+b.col+'">'+esc(b.tag)+'</b>'
                  + (b.sub?'<div style="color:var(--mut);font-size:9px">'+esc(b.sub)+'</div>':'') + '</td>'; })()
+             + '<td style="vertical-align:top;font-size:10px">'+_comboTierCell(r)+'</td>'
              + '</tr>';
   const _tbl = (list, showStar, showGrade) => '<table class="tbl" style="width:100%"><thead><tr>'
-             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>'+(showGrade?'等级':'星级')+'</th><th>盘分差</th><th>让球</th><th>上盘水</th><th>盘路演变(初→临)</th><th>临场重判</th><th>推荐(下盘/受让)</th><th>系统方向<br><span style="font-size:9px;font-weight:400">实时动态·赛前锁定·下盘方向·A强推/B精选/C0观望</span></th><th>书中判读<br><span style="font-size:9px;font-weight:400">《足彩投资宝典》×《赔率足彩》</span></th>'
+             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>'+(showGrade?'等级':'星级')+'</th><th>盘分差</th><th>让球</th><th>上盘水</th><th>盘路演变(初→临)</th><th>临场重判</th><th>推荐(下盘/受让)</th><th>书中判读<br><span style="font-size:9px;font-weight:400">《足彩投资宝典》×《赔率足彩》</span></th><th>系统方向<br><span style="font-size:9px;font-weight:400">实时动态·赛前锁定·下盘方向·A强推/B精选/C0观望</span></th>'
              + '</tr></thead><tbody>'
              + list.map(r=>_rowHtml(r, showStar, showGrade)).join('')
              + '</tbody></table>';
@@ -8376,13 +8376,13 @@ function openStructDown(){
              + '<td>'+(r.p1>0?'主让':'客让')+Math.abs(r.p1).toFixed(2).replace(/0$/,'')+'</td>'
              + '<td style="font-size:12px;white-space:nowrap"><b style="font-size:13px">'+r.hs+':'+r.as+'</b></td>'
              + _settleCell(r)
-             + _sdReviewTierCell(r)
              + (()=>{ const b=r.bk||_bookSdRead(null); return '<td style="vertical-align:top;font-size:10px;white-space:nowrap" title="'+esc(b.tip||'')+'">'
                  + '<b style="color:'+b.col+'">'+esc(b.tag)+'</b>'
                  + (b.sub?'<div style="color:var(--mut);font-size:9px">'+esc(b.sub)+'</div>':'') + '</td>'; })()
+             + _sdReviewTierCell(r)
              + '</tr>';
   const _finTbl = (list) => '<table class="tbl" style="width:100%"><thead><tr>'
-             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>档</th><th>让球</th><th>赛果</th><th>下盘结算·本注盈亏</th><th>系统方向<br><span style="font-size:9px;font-weight:400">复盘回算·下盘方向(基于赛前盘口)</span></th><th>书中判读</th>'
+             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>档</th><th>让球</th><th>赛果</th><th>下盘结算·本注盈亏</th><th>书中判读</th><th>系统方向<br><span style="font-size:9px;font-weight:400">复盘回算·下盘方向(基于赛前盘口)</span></th>'
              + '</tr></thead><tbody>'
              + list.map(_finRowHtml).join('')
              + '</tbody></table>';
