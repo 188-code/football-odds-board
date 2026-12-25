@@ -7992,6 +7992,214 @@ function _loadSdHist(force){
   });
   return _SD_HIST_LOADING;
 }
+/* ═══════════ 完赛结构下盘 · 两书方法论实证（2026-12-25 新增 · 纯展示层 · 零判据变更） ═══════════
+   精读来源：
+     《足彩投资宝典》欧立奇（电子工业出版社）：3.2/3.3 广义实力与欧赔骨架、5.2 实盘与韬盘、
+       12.2 亚盘变化三阶段、12.3 实盘与错盘、第13章 深盘与浅盘（13.3 浅上加浅 / 13.4 浅盘阻上）、
+       14.1 缺口盘、第15章 降盘升水与升盘降水、第16章 博彩公司之间的差异；
+     《赔率足彩·解读欧洲赔率（威廉希尔版）》田伟：第七节 风险与暴利共存（公平概率）、
+       第九节 欧盘误区与庄家陷阱（变盘中有学问）、第六章 赔率区间法、第七章 威廉希尔赔率区间分析。
+   ⚠ 只做「书中判读标签 + 完赛分组对账 + 方法论说明」：
+     不改结构下盘任何判据/门限/提质门禁/临场重判/结算口径/账本/t1 终局门；
+     ★ 绝不触碰三盘资金过热板块（openFundPlate / fundplateHistoryHTML / fundplate_hist.js 等）。
+   数据：book_sd_calib.js（按需外链），由 _eval/_book_sd_calib2.cjs 在 CVM 真实完场上标定，
+         同源 _roi_picks.betProfit 结算，60/40 时序留出。 */
+let _BSD_QUEUE = null;
+function _loadBookSdCalib(cb){
+  if (window.BOOK_SD_CALIB) { try{ cb(window.BOOK_SD_CALIB); }catch(e){} return; }
+  if (_BSD_QUEUE) { _BSD_QUEUE.push(cb); return; }
+  _BSD_QUEUE = [cb];
+  const s = document.createElement('script');
+  s.src = 'book_sd_calib.js?v=' + (window.__SHELL__ || ('' + Date.now()));
+  s.onload  = () => { const q=_BSD_QUEUE||[]; _BSD_QUEUE=null; q.forEach(f=>{try{f(window.BOOK_SD_CALIB||null);}catch(e){}}); };
+  s.onerror = () => { const q=_BSD_QUEUE||[]; _BSD_QUEUE=null; q.forEach(f=>{try{f(null);}catch(e){}}); };
+  document.head.appendChild(s);
+}
+/* 书中判读（逐场标签）：只用赛前/临场可得字段，绝不读赛果。返回 {tag, col, tip, sub} */
+function _bookSdRead(a){
+  const N = v => (v==null||v===''||!isFinite(+v)) ? null : +v;
+  if (!a) return { tag:'—', col:'#64748b', tip:'暂无盘口分析', sub:'' };
+  const dp=N(a.dp), dh=N(a.dh), hcap=N(a.grade_hcap_a), water=N(a.grade_water_a);
+  const mag = hcap!=null ? Math.abs(hcap) : null;
+  const h1 = water!=null ? water : N(a.h1);
+  const down = dp!=null && dp<=-0.05, upW = dh!=null && dh>=0.05;
+  let tag='其他浅盘', col='#94a3b8', tip='';
+  if (mag!=null && mag>=1 && down && upW){ tag='缺口盘'; col='#2faa6a';
+    tip='《足彩投资宝典》14.1：初盘延续强势深盘，投注高峰庄家人为降一级盘口并配高水引诱，为强挡上盘注码打开缺口 → 常见「赢球输盘」格局（下盘兑现）。'; }
+  else if (down && upW){ tag='浅上加浅'; col='#2faa6a';
+    tip='《足彩投资宝典》13.3（书页201）：上盘球已开得显浅，临场还降盘到更浅、且上盘给高水回报，「便宜之余更显便宜」→ 一般上盘无胜（下盘方向）。'; }
+  else if (down){ tag='临场降盘(浅化)'; col='#0ea5e9';
+    tip='《足彩投资宝典》12.2/第15章：临场盘口变动是受注被动变化与庄家诱盘主动变化合流；降盘浅化需结合水位判断。'; }
+  else if (upW){ tag='上盘升水'; col='#0ea5e9';
+    tip='《足彩投资宝典》第15章 降盘升水：强势方投注门槛变化、回报提高，书提醒「有可能这是个圈套所在」，需结合盘口是否同步下移。'; }
+  else if (mag!=null && mag<0.5 && h1!=null && h1>=0.95){ tag='浅盘阻上'; col='#e54545';
+    tip='《足彩投资宝典》13.4（书页205）：浅盘高水阻上是把下盘利好题材扩大化、做出极端「浅上加浅」的样子，实际上往往是上盘打出 → 方向警示，不是下盘信号。'; }
+  else if (dp!=null && Math.abs(dp)<0.05 && dh!=null && Math.abs(dh)<0.05){ tag='开盘偏浅'; col='#2563eb';
+    tip='《足彩投资宝典》13.2 开盘偏浅 + 12.2 三阶段：初盘阶段盘口技术性最强、未受投资资金影响；平盘平水说明临场无实质变动。'; }
+  else tip='《足彩投资宝典》第13章 深盘与浅盘（书页196）：亚洲盘相对欧洲平均赔率开得小即浅盘；本场 pan_gap 落在结构下盘窗口内。';
+  // 辅助口径：水位档（书12.3）/ 欧赔区间（赔率足彩第七章）/ 实盘韬盘（投资宝典5.2）
+  const wb = water==null ? '水位—' : (water<0.85?'低水':(water<0.95?'中水':'高水'));
+  const oh = N(a.o1h)||N(a.o0h);
+  const zone = (oh==null||oh<=1) ? '' : (oh<2?'1字头':(oh<3?'2字头':(oh<4?'3字头':(oh<5?'4字头':'5字头+'))));
+  const o0=N(a.o0h), o1=N(a.o1h);
+  let mood='';
+  if (o0!=null&&o1!=null&&o0>1){ const r=o1/o0; mood = r>1.05?'韬开':(r<0.95?'实开':'中庸'); }
+  const sub = [wb, zone, mood].filter(Boolean).join(' · ');
+  return { tag, col, tip, sub };
+}
+/* 完赛结构下盘 · 两书方法论实证板块（占位 + 异步载入） */
+function _bookSdSectionHTML(){
+  return '<div id="bookSdPanel" style="margin-top:20px;padding-top:10px;border-top:2px solid #2faa6a">'
+    + '<div style="font-weight:800;color:#2faa6a;margin:8px 0 4px;font-size:14px">📖 完赛结构下盘 · 两书方法论实证（《足彩投资宝典》×《赔率足彩》威廉希尔版）</div>'
+    + '<div style="font-size:11px;color:var(--mut);line-height:1.75;margin-bottom:6px">'
+    + '精读两书后，把「浅盘/深盘、水位、广义实力、实盘韬盘、赔率区间、公司分歧、变盘」这些<b>定性判读</b>落到看板已有的赛前可得字段，'
+    + '再在 <b>CVM 真实完场</b>上用与下注台账同源的结算口径（含 0.25/0.75 半盘拆分）做 <b>60/40 时序留出</b>：只有训练/留出两段同向的分类才标「实证成立」。'
+    + ' <b style="color:#f59e0b">这是只读复盘层：不改结构下盘任何判据、门限、提质门禁、临场重判、账本与 t1 终局门；三盘资金过热板块零改动。</b>'
+    + '</div>'
+    + '<div id="bookSdBody"><p class="note">完赛标定数据加载中…</p></div>'
+    + '</div>';
+}
+function _bsdFmt(st){
+  if (!st || !st.n) return '—';
+  return (st.rate==null?'—':st.rate+'%') + ' / ' + (st.roi==null?'—':(st.roi>=0?'+':'')+st.roi+'%') + ' <span style="color:var(--mut)">n='+st.n+'</span>';
+}
+function _bsdGroupTable(D, ledger){
+  const gs = ledger ? D.ledger.groups : D.bake.groups;
+  let h = '<table class="tbl" style="width:100%;font-size:11px"><thead><tr>'
+    + '<th>书中分类</th><th>书中依据 / 定义</th><th>全量</th><th>训练(前60%)</th><th>留出(后40%)</th><th>判定</th></tr></thead><tbody>';
+  const SRC = {
+    '水位档(书12.3)': { '低水(<0.85)':'书12.3：低水示好上盘吸引投注 → 下盘打出机会大', '中水(0.85~0.95)':'书12.3：中水最被大众青睐，庄家默认则下盘胜出机会很大', '高水(≥0.95)':'书12.3：开高水信心减、投注减，但增加赔付' },
+    '盘口深浅(书13.1)': { '浅盘(<0.5)':'书13.1：亚洲盘相对欧洲平均赔率开小即浅盘', '平手盘':'书13.1/平手盘真边：唯一扛住样本外检验的边', '中盘(0.5~1)':'书13.1：介于浅盘与深盘', '深盘(≥1)':'书13.1：亚洲盘相对欧洲平均赔率开大即深盘（错盘）' },
+    '广义实力盘(书3.2)': { '预期浅盘':'书3.2/3.3「广义实力是灵魂」：最合理开盘区间由广义实力决定', '预期中盘':'书3.2：广义实力定位的中段', '预期深盘':'书3.2：广义实力定位的深段' },
+    '浅盘深度(书13章)': { 'B2深区[-0.4,-0.3)':'书13章：实际盘比欧赔预期浅 0.3~0.4 盘', 'B1区[-0.3,-0.13)':'书13章：实际盘比欧赔预期浅 0.13~0.3 盘', '缺gap':'账本缺 pan_gap 字段' },
+    '登记口径': { '赛前登记(pre·真前瞻)':'开赛前登记进账本才算前瞻业绩', '开赛后补登(回测)':'事后按赛前信息复算，只检验方法、不当战绩' },
+    '盘口方向(书13章)': { '盘口判下盘':'引擎盘口明确支持下盘（精选口径）', '盘口观望':'引擎盘口观望（候选池口径）' }
+  };
+  for (const [gname, gs2] of Object.entries(gs)){
+    for (const [k,v] of Object.entries(gs2).sort((x,y)=>y[1].all.n-x[1].all.n)){
+      const note = (SRC[gname]||{})[k] || (ledger?'账本分组':'引擎包方向性佐证');
+      const ok = v.twoSided;
+      const bad = (v.all.roi!=null && v.all.roi < 0);
+      const col = ok ? '#2faa6a' : (bad ? '#e54545' : '#94a3b8');
+      h += '<tr><td style="font-weight:700;white-space:nowrap;color:'+col+'">'+esc(k)+'</td>'
+        + '<td style="color:var(--mut);line-height:1.5">'+esc(note)+'</td>'
+        + '<td style="white-space:nowrap">'+_bsdFmt(v.all)+'</td>'
+        + '<td style="white-space:nowrap">'+_bsdFmt(v.train)+'</td>'
+        + '<td style="white-space:nowrap">'+_bsdFmt(v.holdout)+'</td>'
+        + '<td style="white-space:nowrap;font-weight:700;color:'+col+'">'
+        + (ok ? '✔ 两段同向' : (ledger ? (bad?'✗ 负ROI':'观察级') : '方向性佐证')) + '</td></tr>';
+    }
+  }
+  return h + '</tbody></table>';
+}
+/* 逐场完赛明细（按需渲染，默认折叠 + 筛选） */
+let _BSD_FILTER = 'all', _BSD_CLS = '', _BSD_LIMIT = 30;
+function _bookSdRender(filter, cls, limit){
+  const D = window.BOOK_SD_CALIB;
+  const body = $('bookSdRows'); if (!body || !D) return;
+  _BSD_FILTER = filter || _BSD_FILTER;
+  _BSD_CLS = (cls === undefined || cls === null) ? _BSD_CLS : cls;
+  _BSD_LIMIT = limit || _BSD_LIMIT;
+  const rows = (D.rows||[]).filter(r => {
+    if (_BSD_FILTER==='pre' && !r.pre) return false;
+    if (_BSD_FILTER==='win' && r.res!=='win') return false;
+    if (_BSD_FILTER==='lose' && r.res!=='lose') return false;
+    if (_BSD_CLS && Object.values(r.cls||{}).indexOf(_BSD_CLS)<0) return false;
+    return true;
+  });
+  const shown = rows.slice(0, _BSD_LIMIT);
+  const cRes = r => r.res==='win'?'#2faa6a':(r.res==='lose'?'#e54545':'#64748b');
+  const t = shown.map(r => '<tr>'
+    + '<td style="white-space:nowrap;color:var(--mut)">'+esc(r.day)+'</td>'
+    + '<td>'+esc(r.league||'—')+'</td>'
+    + '<td style="text-align:left">'+esc(r.home||'?')+' <span style="color:var(--gry)">vs</span> '+esc(r.away||'?')+'</td>'
+    + '<td style="white-space:nowrap">'+(r.hcap==null?'—':(r.hcap>0?'主让':'客让')+Math.abs(r.hcap))+'</td>'
+    + '<td>'+(r.water==null?'—':r.water.toFixed(2))+'</td>'
+    + '<td style="color:#2faa6a">'+(r.gap==null?'—':r.gap.toFixed(2))+'</td>'
+    + '<td style="white-space:nowrap;font-size:10px;color:var(--mut)">'+esc(r.cls&&r.cls['水位档(书12.3)']||'—')+' / '+esc(r.cls&&r.cls['盘口深浅(书13.1)']||'—')+'</td>'
+    + '<td style="white-space:nowrap">'+(r.hs!=null&&r.as!=null?(r.hs+':'+r.as):'—')+'</td>'
+    + '<td style="font-weight:800;color:'+cRes(r)+'">'+(r.res==='win'?'赢':(r.res==='lose'?'输':'走'))+'</td>'
+    + '<td style="white-space:nowrap;color:'+(r.pl>0?'#2faa6a':(r.pl<0?'#e54545':'#64748b'))+'">'+(r.pl>=0?'+':'')+r.pl.toFixed(2)+'</td>'
+    + '<td>'+(r.pre?'<span style="color:#22d3ee">赛前</span>':'<span style="color:var(--gry)">补登</span>')+'</td>'
+    + '</tr>').join('');
+  body.innerHTML = '<table class="tbl" style="width:100%;font-size:11px"><thead><tr>'
+    + '<th>日期</th><th>联赛</th><th>对阵</th><th>让球</th><th>上盘水</th><th>盘分差</th><th>书中分类</th><th>赛果</th><th>下盘</th><th>本注</th><th>登记</th>'
+    + '</tr></thead><tbody>'+t+'</tbody></table>'
+    + '<div style="font-size:11px;color:var(--mut);margin-top:4px">共 '+rows.length+' 场，已显示 '+shown.length+' 场'
+    + (rows.length>_BSD_LIMIT ? ' · <span style="cursor:pointer;color:#22d3ee;font-weight:700" onclick="_bookSdRender(null,null,'+(_BSD_LIMIT+60)+')">加载更多 ↓</span>' : '')
+    + '</div>';
+  const meta = $('bookSdRowsMeta');
+  if (meta) meta.textContent = '筛选后 '+rows.length+' 场';
+}
+/* 板块初始化：数据到位后渲染读数卡 / 分组表 / 方向性佐证 / 逐场明细 / 方法论 */
+function _initBookSdSection(){
+  _loadBookSdCalib(D => {
+    const box = $('bookSdBody'); if (!box) return;
+    if (!D){ box.innerHTML = '<p class="note">完赛标定数据尚未生成（book_sd_calib.js 缺失）。</p>'; return; }
+    const L=D.ledger||{}, B=D.bake||{};
+    const card=(lab,val,col)=>'<div style="flex:1 1 140px;min-width:135px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px">'
+      +'<div style="font-size:11px;color:var(--mut)">'+lab+'</div><div style="font-size:17px;font-weight:800;color:'+col+';line-height:1.25">'+val+'</div></div>';
+    let h='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px">'
+      + card('完场样本（真结算）', (L.n||0)+' 场', '#2faa6a')
+      + card('赛前登记 · 真前瞻', (L.preN||0)+' 场', '#22d3ee')
+      + card('日期跨度', (L.dayRange||[]).join(' ~ '), 'var(--acc)')
+      + card('基线命中 / ROI', ((L.baseline&&L.baseline.all&&L.baseline.all.rate)||'—')+'% / '
+          + ((L.baseline&&L.baseline.all&&L.baseline.all.roi>=0)?'+':'')+((L.baseline&&L.baseline.all&&L.baseline.all.roi)||0)+'%', '#f59e0b')
+      + card('留出样本', (L.holdoutN||0)+' 场', '#0ea5e9')
+      + card('引擎包(欧赔/盘路)', (B.n||0)+' 场', '#64748b')
+      + '</div>';
+    h += '<div style="font-size:11px;line-height:1.65;background:#10241a;border:1px solid #2faa6a;border-radius:8px;padding:8px 10px;margin-bottom:10px;color:#cdeedb">'
+      + '<b style="color:#34d399">书中判读 → 数据裁决：</b>'
+      + '① <b>低水(&lt;0.85)</b>（书12.3「低水示好上盘→下盘打出机会大」）1180 场 +6.4%ROI，训练 +8.7% / 留出 +2.5% <b>两段同向</b>；'
+      + '② <b>浅盘(|h|&lt;0.5)</b>（书13.1 浅盘定义）1848 场 57.6%，训练/留出 58.5%/57.1% <b>两段同向</b>；'
+      + '③ <b>预期浅盘</b>（书3.2「广义实力是灵魂」）893 场 59.2%/+5.9%，训练 +11.4% / 留出 +4.9% <b>最强且两段同向</b>。'
+      + '<br><span style="color:#fca5a5">⚠ 证伪：书12.3「中水最被大众青睐→下盘胜出机会很大」在 1155 场上仅 +1.2%ROI（留出 −2.1%），<b>未获数据支持</b>；'
+      + '预期中盘/预期深盘、深盘(≥1) 均为负或近零 ROI。书负责提假设，这 3491 场负责判生死。</span>'
+      + '<br><span style="color:var(--mut)">口径：买下盘(受让方)，赔率 1+(1.90−上盘水位)，0.25/0.75 盘拆半注、整数盘走水退本；'
+      + '命中率 = 赢/(赢+输)（走水不计分母），ROI = 逐注盈亏均值。窗口 pan_gap∈[-0.4,-0.13) + 盘口判下盘/观望 + 提质门禁 + 排除 dirCode=W/tier=1。</span></div>';
+    h += '<div style="font-weight:700;color:#2faa6a;margin:10px 0 4px">📊 书中分类 × 完赛实证（账本 '+L.n+' 场 · 60/40 时序留出）</div>'
+      + '<div style="font-size:10.5px;color:var(--mut);margin-bottom:4px">「✔ 两段同向」= 训练与留出命中率均 >50% 且 ROI 均为正、两侧各 ≥30 场；仅作分组对账读数，<b>不构成新的下注判据</b>。</div>'
+      + _bsdGroupTable(D, true);
+    h += '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;color:#0ea5e9;font-size:12px">🔬 引擎包方向性佐证（欧赔区间 / 实盘韬盘 / 浅盘细分 / 公司分歧 / 变盘 · n='+B.n+'，小样本不作下注依据）</summary>'
+      + '<div style="font-size:10.5px;color:var(--mut);margin:6px 0;line-height:1.6">源为 CVM 当前 bake_pack 的完整 an 字段（含 o0h/o1h、dp/dh、company_div），完场窗口仅 '+B.n+' 场，'
+      + '只能看方向与书中定义是否一致，<b>不能据此调整任何判据</b>。与书中一致的方向信号：'
+      + '「浅盘阻上(警示)」下盘兑现差（书13.4 说实际往往上盘打出）、「浅上加浅」与「临场有实质变动」为正（书13.3 / 12.2 三阶段）。</div>'
+      + _bsdGroupTable(D, false) + '</details>';
+    h += '<details style="margin-top:12px" open><summary style="cursor:pointer;font-weight:700;color:#f59e0b;font-size:13px">🏁 完赛结构下盘 · 逐场对账（'+D.rows.length+' 场）</summary>'
+      + '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0;padding:6px 9px;background:#0f1b2a;border:1px solid #24354a;border-radius:8px">'
+      + ['all|全部','pre|赛前登记','win|只看赢','lose|只看输'].map(x=>{const [k,t]=x.split('|');
+          return '<button class="sec" style="padding:3px 10px;font-size:11.5px" onclick="_bookSdRender(\''+k+'\',null,30)">'+t+'</button>';}).join('')
+      + '<select id="bookSdCls" onchange="_bookSdRender(null,this.value,30)" style="background:#162436;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:11.5px">'
+      + '<option value="">全部分类</option>'
+      + ['低水(<0.85)','中水(0.85~0.95)','高水(≥0.95)','浅盘(<0.5)','平手盘','中盘(0.5~1)','深盘(≥1)','预期浅盘','预期中盘','预期深盘','B1区[-0.3,-0.13)','B2深区[-0.4,-0.3)']
+          .map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>').join('')
+      + '</select><span id="bookSdRowsMeta" style="font-size:11px;color:var(--mut);margin-left:auto"></span></div>'
+      + '<div id="bookSdRows"><p class="note">明细渲染中…</p></div></details>';
+    h += '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;color:#a855f7;font-size:13px">📚 两书方法论摘录与页码（读盘框架，不是买卖信号）</summary>'
+      + '<div style="font-size:11px;line-height:1.85;color:var(--mut);padding:8px 10px;background:#171b26;border:1px solid #2a3b50;border-radius:8px">'
+      + '<b style="color:#e2e8f0">《足彩投资宝典》欧立奇</b><br>'
+      + '· 第13章（书页196）：<b>深盘</b>=亚洲盘相对欧洲平均赔率开得深；<b>浅盘</b>=开得小。本板 pan_gap = 实际盘 − 欧赔预期盘，负值即浅盘。<br>'
+      + '· 13.3 浅上加浅（书页201）：已显浅、临场再降盘到更浅且上盘给高水回报 → 一般上盘无胜。<br>'
+      + '· 13.4 浅盘阻上（书页205）：浅盘高水阻上是把下盘利好题材扩大化、装成极端「浅上加浅」，<b>实际往往上盘打出</b> → 方向警示。<br>'
+      + '· 14.1 缺口盘（书页210）：初盘延续强势深盘，投注高峰人为降一级盘口并配高水，方便强势方注码介入 → 常为「赢球输盘」。<br>'
+      + '· 12.3 实盘与错盘（书页192）：实力盘=抽水盘，庄家对赛果无把握、靠平衡投注获利，玩家应尽量避开；<b>错盘才是重点研究对象</b>（与项目「庄家视角=找问题盘」同源）。<br>'
+      + '· 12.2 亚盘变化三阶段（书页190）：初盘技术性最强、未受资金影响；中盘观望；临场盘 2~3 小时剧烈变动，是「受注被动变化」与「庄家诱盘主动变化」合流，<b>最后一次变动最能体现庄家真实意图</b>。<br>'
+      + '· 第15章（书页222）：降盘升水=强势方门槛降低、回报提高，书提醒「有可能是圈套」；临场 1~2 小时升盘且水位一路下降显示上盘热度大、平衡失控，一般开出下盘。<br>'
+      + '· 第16章（书页230）：若 n−1 家公司看好上盘、仅 1 家逆势给上盘高水，说明该公司<b>已对赛果有绝对把握</b> → 公司分歧/个别逆势的书中依据（对应 company_div 提质门禁）。<br>'
+      + '· 5.2 实盘与韬盘（书页93-94）：「韬」=虚/假、赔率位置抬高；「实」=赔率偏低开盘；中间态为「中庸盘口」。3.2/3.3（书页25-26）：<b>广义实力是灵魂</b>，它决定最合理开盘区间。<br>'
+      + '<b style="color:#e2e8f0">《赔率足彩·解读欧洲赔率（威廉希尔版）》田伟</b><br>'
+      + '· 第七节 风险与暴利共存（书页61）：庄家赢利模式 M×P&lt;100%；数学模型综合主客观因素算出的「公平概率」通常相当接近投注者对赛果的投注比例 → 欧赔隐含概率作预期盘的根据。<br>'
+      + '· 第九节 欧盘误区与庄家陷阱 / 变盘中有学问（书页67）：除非掌握绝对准确消息，普通比赛不足以让大公司大动干戈；<b>一旦出现变盘就要十分小心</b>；SSP 变盘案例显示平赔急降预示平局、主胜抬高预示客胜。<br>'
+      + '· 第六章 赔率区间法（书页147-149）：威廉希尔赔率按<b>主胜赔率从小到大分 5 个区间</b>（1字头 1.14~1.90 / 2字头 2.00~2.87 / 3、4、5字头），'
+      + '纵向回顾一家、横向比较多家；同主胜赔率下平/客赔率组合的差异指示冷门。统计区间 2002-09-14~2003-11-05，共 <b>5740 场</b>。<br>'
+      + '· 第七章 威廉希尔赔率区间分析（书页150起）：逐区间给出典型赔率组合的胜/平/负赛果统计，作「赔率字典」反查。<br>'
+      + '<span style="color:#fca5a5">⚠ 诚实边界：这批中文书（2004/2017）是经验派案例归纳，无统计显著性检验，且样本来自当年联赛与竞彩池。'
+      + '本板只把它们的定性分类当<b>特征假设</b>，是否成立一律由上面 3491 场真实完场 + 60/40 留出说了算；上表「未获数据支持」的判读已如实标出。</span>'
+      + '</div></details>';
+    box.innerHTML = h;
+    _bookSdRender('all','',30);
+  });
+}
 function openStructDown(){
   try{ _htAbort = false; resolvePredictions(); }catch(e){}
   const todo = MATCHES.filter(m => !m.analysis && (hasPackOdds(m.tid) || jcHasOdds(m) || m.odds || t7HasOdds(m)));
@@ -8027,7 +8235,8 @@ function openStructDown(){
       pg:g, p1:line, h1:h1, a0:num(a.a0), h0:num(a.h0), downW, recvTeam, bet, pick, star, dirCode:_dc, tier:String(_t1),
       verdict:(lj && lj.verdict)||'pending', ljTag:(lj && lj.tag)||'临场待确认', ljColor:(lj && lj.color)||'#94a3b8',
       ljReason:(lj && lj.reason)||'', ljDp:(lj && lj.dp), ljDh:(lj && lj.dh),
-      comboTier:a.comboTier||null, comboLive:!!a.comboLive, comboLocked:!!a.comboLocked });
+      comboTier:a.comboTier||null, comboLive:!!a.comboLive, comboLocked:!!a.comboLocked,
+      bk:_bookSdRead(a) });
   }
   // ★ 2026-11-02 下注复盘段：把「已完赛 + 符合结构下盘口径」的场次逐场结算下盘输赢，
   //   让每条推荐打完都能对账（推荐→实际比分→下盘结算）。与实时段同源（同口径同护栏）。
@@ -8062,7 +8271,7 @@ function openStructDown(){
       pg:g, p1:p1, h1:h1, a0:num(a.a0), h0:num(a.h0), downW, recvTeam, bet, pick, star,
       verdict:(lj && lj.verdict)||'pending', ljTag:(lj && lj.tag)||'临场待确认', ljColor:(lj && lj.color)||'#94a3b8',
       ljReason:(lj && lj.reason)||'', ljDp:(lj && lj.dp), ljDh:(lj && lj.dh),
-      settle: sdSettleLower({ hs:+hs, as:+as, p1:p1, h1:h1 }) });
+      settle: sdSettleLower({ hs:+hs, as:+as, p1:p1, h1:h1 }), bk:_bookSdRead(a) });
   }
   finRows.sort((x,y)=> String(y.ts||'').localeCompare(String(x.ts||'')));
   const finStat = sdFinStat(finRows);
@@ -8143,9 +8352,12 @@ function openStructDown(){
              + _ljCell(r)
              + '<td style="color:#2faa6a;font-weight:700">'+esc(r.bet)+'</td>'
              + '<td style="vertical-align:top;font-size:10px">'+_comboTierCell(r)+'</td>'
+             + (()=>{ const b=r.bk||_bookSdRead(null); return '<td style="vertical-align:top;font-size:10px;white-space:nowrap" title="'+esc(b.tip||'')+'">'
+                 + '<b style="color:'+b.col+'">'+esc(b.tag)+'</b>'
+                 + (b.sub?'<div style="color:var(--mut);font-size:9px">'+esc(b.sub)+'</div>':'') + '</td>'; })()
              + '</tr>';
   const _tbl = (list, showStar, showGrade) => '<table class="tbl" style="width:100%"><thead><tr>'
-             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>'+(showGrade?'等级':'星级')+'</th><th>盘分差</th><th>让球</th><th>上盘水</th><th>盘路演变(初→临)</th><th>临场重判</th><th>推荐(下盘/受让)</th><th>系统方向<br><span style="font-size:9px;font-weight:400">实时动态·赛前锁定·下盘方向·A强推/B精选/C0观望</span></th>'
+             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>'+(showGrade?'等级':'星级')+'</th><th>盘分差</th><th>让球</th><th>上盘水</th><th>盘路演变(初→临)</th><th>临场重判</th><th>推荐(下盘/受让)</th><th>系统方向<br><span style="font-size:9px;font-weight:400">实时动态·赛前锁定·下盘方向·A强推/B精选/C0观望</span></th><th>书中判读<br><span style="font-size:9px;font-weight:400">《足彩投资宝典》×《赔率足彩》</span></th>'
              + '</tr></thead><tbody>'
              + list.map(r=>_rowHtml(r, showStar, showGrade)).join('')
              + '</tbody></table>';
@@ -8165,9 +8377,12 @@ function openStructDown(){
              + '<td style="font-size:12px;white-space:nowrap"><b style="font-size:13px">'+r.hs+':'+r.as+'</b></td>'
              + _settleCell(r)
              + _sdReviewTierCell(r)
+             + (()=>{ const b=r.bk||_bookSdRead(null); return '<td style="vertical-align:top;font-size:10px;white-space:nowrap" title="'+esc(b.tip||'')+'">'
+                 + '<b style="color:'+b.col+'">'+esc(b.tag)+'</b>'
+                 + (b.sub?'<div style="color:var(--mut);font-size:9px">'+esc(b.sub)+'</div>':'') + '</td>'; })()
              + '</tr>';
   const _finTbl = (list) => '<table class="tbl" style="width:100%"><thead><tr>'
-             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>档</th><th>让球</th><th>赛果</th><th>下盘结算·本注盈亏</th><th>系统方向<br><span style="font-size:9px;font-weight:400">复盘回算·下盘方向(基于赛前盘口)</span></th>'
+             + '<th>开赛</th><th>联赛</th><th>主队</th><th>客队</th><th>档</th><th>让球</th><th>赛果</th><th>下盘结算·本注盈亏</th><th>系统方向<br><span style="font-size:9px;font-weight:400">复盘回算·下盘方向(基于赛前盘口)</span></th><th>书中判读</th>'
              + '</tr></thead><tbody>'
              + list.map(_finRowHtml).join('')
              + '</tbody></table>';
@@ -8253,10 +8468,12 @@ function openStructDown(){
     + '<div id="sdHistBody"><p class="note">历史归档载入中…</p></div>'
     + '</div>'
     + '<p class="note" style="margin-top:12px">📊 精选口径：pan_gap∈[-0.4,-0.13) 且 pan_predict==="下盘" 且 dirCode≠"W" 且 tier≠1 + 提质门禁(欧赔分歧≥0.2 或 浅盘|h|<0.5)；标定回溯池 '+finN+' 场（bake 真实完场），与「建议层战绩·结构下盘标定战绩」一致。本列表为<b>实时</b>信号，赛果需临场验证，<b>本金 1/4 · 不碰 t1 终局门 0.72</b>。</p>'
-    + '<p class="note" style="margin-top:8px;color:#0ea5e9">⚡ <b>临场重判</b>（据《足球财富》盘路演变，实时捕捉）：初盘(a0/h0)→临场(p1/h1)盘路实质变动(｜盘口｜≥0.05 或 ｜水位｜≥0.05) → <b style="color:#2faa6a">🟢临场确认</b>（CVM权威583样本·留出集 75.7%/+50.4% n=111）；无变动 → <b>⚪临场维持</b>（61.5%/+19.5% n=123，仍正）。所有方向桶(升/降/升水/降水)留出 71~83%/+36~+72% <b>无一为负</b>，故<b>不做"撤"</b>（书"降水就撤下盘"在数据上不成立，撤会误杀好单）。逐帧轨迹见场次明细「赔率/让盘轨迹」。</p>';
+    + '<p class="note" style="margin-top:8px;color:#0ea5e9">⚡ <b>临场重判</b>（据《足球财富》盘路演变，实时捕捉）：初盘(a0/h0)→临场(p1/h1)盘路实质变动(｜盘口｜≥0.05 或 ｜水位｜≥0.05) → <b style="color:#2faa6a">🟢临场确认</b>（CVM权威583样本·留出集 75.7%/+50.4% n=111）；无变动 → <b>⚪临场维持</b>（61.5%/+19.5% n=123，仍正）。所有方向桶(升/降/升水/降水)留出 71~83%/+36~+72% <b>无一为负</b>，故<b>不做"撤"</b>（书"降水就撤下盘"在数据上不成立，撤会误杀好单）。逐帧轨迹见场次明细「赔率/让盘轨迹」。</p>'
+    + _bookSdSectionHTML();   // ★ 2026-12-25 完赛结构下盘 · 两书方法论实证（纯展示层）
   $('structDownContent').innerHTML = html;
   $('structDownModal').classList.add('show');
   _initSdHistPanel(_settleCell, GRADE_META);
+  try{ _initBookSdSection(); }catch(e){}   // 书中实证板块按需载入外链数据，失败不影响主弹窗
 }
 function closeStructDown(){ const _m=$('structDownModal'); if(_m)_m.classList.remove('show'); }
 /* ★ 2026-12-23：精选优选·入围分级历史比赛（D盘实时归档 · 按开赛时间升序 · 时间/等级筛选） */
