@@ -123344,11 +123344,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-26T11:20:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "win",
+   "pl": 0.36,
+   "settleSrc": "ESPN NBA scoreboard event=401910191 date=2026-12-27T00:00Z 多伦多猛龙84@奥兰多魔术94 | calc:94-84 → home",
+   "settledAt": 1798339856,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1798255253,
@@ -123363,7 +123363,8 @@
      "dB": 0,
      "obs": "2026-12-26T11:20:03+08:00"
     }
-   ]
+   ],
+   "finalScore": "94-84"
   },
   "2043719:hdc": {
    "id": "2043719",
@@ -123395,11 +123396,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-26T11:20:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "win",
+   "pl": 0.7,
+   "settleSrc": "ESPN NBA scoreboard event=401910191 date=2026-12-27T00:00Z 多伦多猛龙84@奥兰多魔术94 | calc:94-4.5=89.5 vs 84 → home",
+   "settledAt": 1798339856,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1798255253,
@@ -123427,7 +123428,8 @@
      "dB": -1.4705882352941235,
      "obs": "2026-12-26T20:10:05+08:00"
     }
-   ]
+   ],
+   "finalScore": "94-84"
   },
   "2043719:hilo": {
    "id": "2043719",
@@ -123459,11 +123461,11 @@
    "captureTimeVerified": true,
    "observed_at": "2026-12-26T11:20:03+08:00",
    "state": "Selling",
-   "result": null,
-   "pl": null,
-   "settleSrc": null,
-   "settledAt": null,
-   "verified": false,
+   "result": "lose",
+   "pl": -1,
+   "settleSrc": "ESPN NBA scoreboard event=401910191 date=2026-12-27T00:00Z 多伦多猛龙84@奥兰多魔术94 | calc:94+84=178 vs 216.5 → under",
+   "settledAt": 1798339856,
+   "verified": true,
    "dirTrail": [
     {
      "t": 1798255253,
@@ -123543,7 +123545,8 @@
      "dB": 2.3529411764705968,
      "obs": "2026-12-26T20:10:05+08:00"
     }
-   ]
+   ],
+   "finalScore": "94-84"
   },
   "2043720:mnl": {
    "id": "2043720",
@@ -124143,7 +124146,7 @@
    "kickoff": "2026-12-27T11:30:00+08:00",
    "kickTs": 1798342200,
    "firstSeen": 1798255253,
-   "lastSeen": 1798338082,
+   "lastSeen": 1798339856,
    "pre": true,
    "home": "洛杉矶快船",
    "away": "孟菲斯灰熊",
@@ -124198,6 +124201,19 @@
      "dA": -1.3181138741676839,
      "dB": 1.3181138741676923,
      "obs": "2026-12-26T18:10:03+08:00"
+    },
+    {
+     "t": 1798339853,
+     "pick": "客胜",
+     "side": "b",
+     "a": 3.7,
+     "b": 1.1,
+     "pa": 0.22916666666666663,
+     "pb": 0.7708333333333334,
+     "line": null,
+     "dA": -2.6438714499252667,
+     "dB": 2.6438714499252614,
+     "obs": "2026-12-27T10:50:02+08:00"
     }
    ]
   },
@@ -124207,7 +124223,7 @@
    "kickoff": "2026-12-27T11:30:00+08:00",
    "kickTs": 1798342200,
    "firstSeen": 1798255253,
-   "lastSeen": 1798338082,
+   "lastSeen": 1798339856,
    "pre": true,
    "home": "洛杉矶快船",
    "away": "孟菲斯灰熊",
@@ -124323,7 +124339,7 @@
    "kickoff": "2026-12-27T11:30:00+08:00",
    "kickTs": 1798342200,
    "firstSeen": 1798255253,
-   "lastSeen": 1798338082,
+   "lastSeen": 1798339856,
    "pre": true,
    "home": "洛杉矶快船",
    "away": "孟菲斯灰熊",
@@ -124435,55 +124451,55 @@
   }
  },
  "summary": {
-  "updatedAt": 1798338082,
+  "updatedAt": 1798339856,
   "srcUsed": "cloud_app basket_heat.json(离线兜底)(竞彩真实报价·赛前冻结)",
   "ruleV": "basket_odds_lean_observe_1",
   "total": 1356,
-  "settled": 1001,
-  "pending": 355,
+  "settled": 1004,
+  "pending": 352,
   "pre": 1356,
   "post": 0,
   "all": {
-   "n": 1001,
-   "win": 488,
-   "lose": 513,
+   "n": 1004,
+   "win": 490,
+   "lose": 514,
    "push": 0,
    "hit": 48.8,
-   "roi": -24.9,
+   "roi": -24.8,
    "se": 3.2,
    "significant": true,
    "crossZero": false
   },
   "byPick": {
    "主胜": {
-    "n": 195,
-    "win": 105,
+    "n": 196,
+    "win": 106,
     "lose": 90,
     "push": 0,
-    "hit": 53.8,
-    "roi": -30.4,
-    "se": 7.2,
+    "hit": 54.1,
+    "roi": -30.1,
+    "se": 7.1,
     "significant": true,
     "crossZero": false
    },
    "让分主胜": {
-    "n": 261,
-    "win": 108,
+    "n": 262,
+    "win": 109,
     "lose": 153,
     "push": 0,
-    "hit": 41.4,
-    "roi": -30.4,
+    "hit": 41.6,
+    "roi": -30.1,
     "se": 6.2,
     "significant": true,
     "crossZero": false
    },
    "大分": {
-    "n": 342,
+    "n": 343,
     "win": 155,
-    "lose": 187,
+    "lose": 188,
     "push": 0,
-    "hit": 45.3,
-    "roi": -23.8,
+    "hit": 45.2,
+    "roi": -24.1,
     "se": 5.4,
     "significant": true,
     "crossZero": false
@@ -124524,34 +124540,34 @@
   },
   "byMarket": {
    "mnl": {
-    "n": 315,
-    "win": 180,
+    "n": 316,
+    "win": 181,
     "lose": 135,
     "push": 0,
-    "hit": 57.1,
-    "roi": -25.1,
+    "hit": 57.3,
+    "roi": -24.9,
     "se": 5.6,
     "significant": true,
     "crossZero": false
    },
    "hdc": {
-    "n": 343,
-    "win": 152,
+    "n": 344,
+    "win": 153,
     "lose": 191,
     "push": 0,
-    "hit": 44.3,
-    "roi": -26,
+    "hit": 44.5,
+    "roi": -25.7,
     "se": 5.4,
     "significant": true,
     "crossZero": false
    },
    "hilo": {
-    "n": 343,
+    "n": 344,
     "win": 156,
-    "lose": 187,
+    "lose": 188,
     "push": 0,
-    "hit": 45.5,
-    "roi": -23.6,
+    "hit": 45.3,
+    "roi": -23.8,
     "se": 5.4,
     "significant": true,
     "crossZero": false
@@ -124977,25 +124993,25 @@
     "crossZero": false
    },
    "2026-12-27": {
-    "n": 12,
-    "win": 5,
-    "lose": 7,
+    "n": 15,
+    "win": 7,
+    "lose": 8,
     "push": 0,
-    "hit": 41.7,
-    "roi": -33.2,
-    "se": 28.9,
+    "hit": 46.7,
+    "roi": -26.1,
+    "se": 25.8,
     "significant": false,
     "crossZero": false
    }
   },
   "byRuleV": {
    "basket_odds_lean_observe_1": {
-    "n": 1001,
-    "win": 488,
-    "lose": 513,
+    "n": 1004,
+    "win": 490,
+    "lose": 514,
     "push": 0,
     "hit": 48.8,
-    "roi": -24.9,
+    "roi": -24.8,
     "se": 3.2,
     "significant": true,
     "crossZero": false
