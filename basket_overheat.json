@@ -1,11 +1,11 @@
 {
   "version": "basket_overheat_seqchain_mnl_20261202t7bbbdguard",
-  "updated": "2026-12-27T03:21:23.537Z",
+  "updated": "2026-12-27T04:07:02.471Z",
   "note": "★★2026-11-19框架重构:洋哥三盘=顺序链。一盘=竞彩独赢mnl资金趋势→大热门方(隐含概率高方)→站对面给方向(篮球完全可得);三盘北单sfgg让分近似确认(共振/分歧,缺失则降档仅一盘,不吞方向)。★★2026-11-20二盘补位:365篮球此前被567封死长期缺位,自今日起用球探(titan007)滚动帧补位——ch_nbaGoal8.xml(365让分/总分/半场/独赢)+sbOddsDataBsk第3组(皇冠,双场实测与ch_nbaGoal3全字段一致),t7_bb.py每5分钟只为白名单场落帧,kick前硬护栏;365是滚动变更表,历史场无365=真实缺,不回补不编造。★强置信口径=三端合流:heatScore=1(竞彩)+北单同侧+365同侧,3/3才标【强置信·观察】,前瞻口径无历史回测(365篮球无历史源),引擎门槛见 summary.significant(n≥40 且相对盈亏平衡 z≥1.96),当前为观察档不进引擎。★统计修正(11-30):significant改真实z检验、crossZero改与盈亏平衡线比较、caveat动态带n。★符号约定(球探篮球让分线正=主让,与竞彩相反;独赢列[13]=主[14]=客,736161/740063双场验证)。★赛果兜底:球探完场比分(t7_bb results_t7.json,含欧篮联——修ESPN无赛果缺口)按比分推独赢胜方,resSrc标注。结算=站对面方向vs独赢赛果。★★2026-11-24修:①D盘快照eu帧按竞彩id读入,不再丢365;②竞彩mnl未开售但jc hdc+bd sfgg+365独赢齐、且竞彩/北单让分线一致的场单列_hdcCandidate观察候选,方向只取365独赢强方(≥55%/≤45%)对面并按真实让分线记settleByLine,hotFlag=false不进统计/引擎/账本/投注方向;③二次复核修正:无365独赢不得候选、主统计集严格排除候选、D盘快照按账本kickTs过滤赛后帧;④候选只复现外部精选错位线索,训练/留出未验证。展示集=统计集=版本集。",
   "summary": {
-    "totalMatches": 450,
+    "totalMatches": 449,
     "withNorth": 110,
-    "noNorth": 340,
+    "noNorth": 339,
     "resonanceN": 0,
     "withB365": 222,
     "strongN": 0,
@@ -14,22 +14,22 @@
     "strongHitRate": null,
     "strongSe": null,
     "t7SettledN": 0,
-    "hotFlagged": 363,
+    "hotFlagged": 362,
     "candidateN": 3,
     "candidateWith365": 3,
     "candidateSettledN": 3,
     "candidateHitN": 2,
     "candidateHitRate": 66.7,
     "settledN": 280,
-    "hit": 113,
-    "hitRate": 40.4,
+    "hit": 112,
+    "hitRate": 40,
     "se": 2.9,
     "balanceRate": 37.6,
-    "zEdge": 0.97,
+    "zEdge": 0.83,
     "sampleEnough": true,
     "significant": false,
     "crossZero": true,
-    "caveat": "当前结算样本 n=280（已达n≥40档；z=0.97 未达显著(1.96)，仍观察档不进引擎）;一盘=竞彩独赢隐含概率高方(赔率隐含,非真实资金占比;洋哥PPI资金趋势在篮球无逐笔源,属迁移取舍);二盘365自2026-11-20起用球探滚动帧补位(此前缺位,历史场无365=真实缺,不回补);三盘北单让分近似确认;强置信=三端合流(JC+365+北单同侧),前瞻口径无历史回测,不进引擎;第4步临场序列篮球做不到;★★2026-11-24新增并二次修正hdc观察候选:竞彩mnl未开售但D盘jc hdc+bd sfgg+365独赢齐、同线且365强方≥55%/≤45%时单列,方向仅取强方对面,按真实让分线记settleByLine,不写hotFlag/不进stats/不进引擎/不给投注方向;主汇总已排除候选,D盘快照按kickTs过滤赛后帧"
+    "caveat": "当前结算样本 n=280（已达n≥40档；z=0.83 未达显著(1.96)，仍观察档不进引擎）;一盘=竞彩独赢隐含概率高方(赔率隐含,非真实资金占比;洋哥PPI资金趋势在篮球无逐笔源,属迁移取舍);二盘365自2026-11-20起用球探滚动帧补位(此前缺位,历史场无365=真实缺,不回补);三盘北单让分近似确认;强置信=三端合流(JC+365+北单同侧),前瞻口径无历史回测,不进引擎;第4步临场序列篮球做不到;★★2026-11-24新增并二次修正hdc观察候选:竞彩mnl未开售但D盘jc hdc+bd sfgg+365独赢齐、同线且365强方≥55%/≤45%时单列,方向仅取强方对面,按真实让分线记settleByLine,不写hotFlag/不进stats/不进引擎/不给投注方向;主汇总已排除候选,D盘快照按kickTs过滤赛后帧"
   },
   "items": [
     {
@@ -2732,8 +2732,10 @@
       },
       "eu": {
         "mnl": {
-          "home": 1.1,
-          "away": 7.5
+          "home": 1.11,
+          "away": 7.25,
+          "line": null,
+          "observed_at": "2026-11-21T02:15:21+08:00"
         },
         "hdc": {
           "line": 14.5,
@@ -2772,7 +2774,7 @@
       "metrics": {
         "hdcHomeProb": 51.5,
         "bdHomeProb": 48.8,
-        "p365MnlHome": 87.2,
+        "p365MnlHome": 86.7,
         "hot365": "home",
         "lineJc": -14.5,
         "lineBd": -14.5,
@@ -3633,8 +3635,10 @@
       },
       "eu": {
         "mnl": {
-          "home": 1.07,
-          "away": 9.75
+          "home": 1.05,
+          "away": 12,
+          "line": null,
+          "observed_at": "2026-11-22T08:45:26+08:00"
         },
         "hdc": {
           "line": 16.5,
@@ -3673,7 +3677,7 @@
       "metrics": {
         "hdcHomeProb": 50,
         "bdHomeProb": 54.6,
-        "p365MnlHome": 90.1,
+        "p365MnlHome": 92,
         "hot365": "home",
         "lineJc": -16.5,
         "lineBd": -16.5,
@@ -23537,61 +23541,6 @@
       "resSrc": "verified"
     },
     {
-      "id": "2043611",
-      "day": "2026-12-20",
-      "league": "澳大利亚篮球联赛",
-      "home": "伊拉瓦拉老鹰",
-      "away": "墨尔本联",
-      "capturedAt": "2026-12-20T11:40:03+08:00",
-      "mnl": {
-        "home": 2.78,
-        "away": 1.22
-      },
-      "jc": {
-        "home": 1.7,
-        "away": 1.7,
-        "line": 7.5
-      },
-      "bd": null,
-      "b365": null,
-      "metrics": {
-        "mnlFallback": false,
-        "Rjc": 84.79,
-        "gap": 15.21,
-        "pH": 30.5,
-        "pA": 69.5,
-        "hot1": "away",
-        "hotPct": 69.5,
-        "fadeSide": "home",
-        "resonance": "无北单·仅一盘",
-        "p365H": null,
-        "p365A": null,
-        "hot365": null,
-        "b365Agree": null,
-        "bdAgree": null,
-        "heatScore": 1,
-        "sumBd": null,
-        "shareHome": null,
-        "shareAway": null,
-        "hotBd": null,
-        "devHome": null,
-        "devAway": null,
-        "upDev": null,
-        "sameLine": null,
-        "lineJc": null,
-        "lineBd": null,
-        "bdComparable": false
-      },
-      "verdict": "一盘大热客·仅一盘→站对面(主)",
-      "hotFlag": true,
-      "fadeSide": "home",
-      "strongTier": false,
-      "settle": "hit",
-      "result": "home",
-      "resultScore": "112-97",
-      "resSrc": "verified"
-    },
-    {
       "id": "2043612",
       "day": "2026-12-20",
       "league": "澳大利亚篮球联赛",
@@ -24326,16 +24275,16 @@
         "line": -13.5
       },
       "bd": {
-        "home": 1.73,
-        "away": 2.36,
+        "home": 1.7,
+        "away": 2.42,
         "line": -13.5
       },
       "eu": {
         "mnl": {
-          "home": 1.15,
-          "away": 5.75,
+          "home": 1.13,
+          "away": 6.5,
           "line": null,
-          "observed_at": "2026-12-20T11:40:49+08:00"
+          "observed_at": "2026-12-21T05:47:23+08:00"
         },
         "hdc": null
       },
@@ -24351,8 +24300,8 @@
       "settleByLine": "hitByLine",
       "metrics": {
         "hdcHomeProb": 51.5,
-        "bdHomeProb": 57.7,
-        "p365MnlHome": 83.3,
+        "bdHomeProb": 58.7,
+        "p365MnlHome": 85.2,
         "hot365": "home",
         "lineJc": -13.5,
         "lineBd": -13.5,
@@ -27705,10 +27654,10 @@
       "hotFlag": true,
       "fadeSide": "away",
       "strongTier": false,
-      "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "settle": "miss",
+      "result": "home",
+      "resultScore": "117-109",
+      "resSrc": "verified"
     },
     {
       "id": "2043721",
@@ -27761,9 +27710,9 @@
       "fadeSide": "home",
       "strongTier": false,
       "settle": null,
-      "result": null,
-      "resultScore": null,
-      "resSrc": null
+      "result": "away",
+      "resultScore": "106-115",
+      "resSrc": "verified"
     },
     {
       "id": "2043722",
@@ -27826,26 +27775,26 @@
       "league": "澳大利亚篮球联赛",
       "home": "伊拉瓦拉老鹰",
       "away": "新西兰破坏者",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T11:32:52+08:00",
       "mnl": {
-        "home": 1.39,
-        "away": 2.18
+        "home": 1.35,
+        "away": 2.28
       },
       "jc": {
-        "home": 1.6,
-        "away": 1.81,
+        "home": 1.7,
+        "away": 1.7,
         "line": -4.5
       },
       "bd": null,
       "b365": null,
       "metrics": {
         "mnlFallback": false,
-        "Rjc": 84.88,
-        "gap": 15.12,
-        "pH": 61.1,
-        "pA": 38.9,
+        "Rjc": 84.79,
+        "gap": 15.21,
+        "pH": 62.8,
+        "pA": 37.2,
         "hot1": "home",
-        "hotPct": 61.1,
+        "hotPct": 62.8,
         "fadeSide": "away",
         "resonance": "无北单·仅一盘",
         "p365H": null,
@@ -27881,26 +27830,26 @@
       "league": "澳大利亚篮球联赛",
       "home": "布里斯班子弹",
       "away": "凯恩斯毒蛇",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
-        "home": 1.81,
-        "away": 1.6
+        "home": 1.86,
+        "away": 1.56
       },
       "jc": {
         "home": 1.75,
         "away": 1.65,
-        "line": 1.5
+        "line": 2.5
       },
       "bd": null,
       "b365": null,
       "metrics": {
         "mnlFallback": false,
-        "Rjc": 84.93,
-        "gap": 15.07,
-        "pH": 46.9,
-        "pA": 53.1,
+        "Rjc": 84.84,
+        "gap": 15.16,
+        "pH": 45.6,
+        "pA": 54.4,
         "hot1": "away",
-        "hotPct": 53.1,
+        "hotPct": 54.4,
         "fadeSide": "home",
         "resonance": "无北单·仅一盘",
         "p365H": null,
@@ -27921,7 +27870,7 @@
         "lineBd": null,
         "bdComparable": false
       },
-      "verdict": "一盘趋势弱(53.1%)·方向参考",
+      "verdict": "一盘趋势弱(54.4%)·方向参考",
       "hotFlag": false,
       "fadeSide": "home",
       "strongTier": false,
@@ -27936,7 +27885,7 @@
       "league": "西班牙篮球联赛",
       "home": "约文图特",
       "away": "曼雷萨",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.15,
         "away": 3.24
@@ -27991,7 +27940,7 @@
       "league": "西班牙篮球联赛",
       "home": "巴斯克尼亚",
       "away": "卢戈",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.04,
         "away": 4.6
@@ -28046,7 +27995,7 @@
       "league": "西班牙篮球联赛",
       "home": "特内里费",
       "away": "毕尔巴鄂",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.21,
         "away": 2.84
@@ -28101,7 +28050,7 @@
       "league": "德国篮球联赛",
       "home": "汉堡塔楼",
       "away": "柏林阿尔巴",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 3.6,
         "away": 1.11
@@ -28156,7 +28105,7 @@
       "league": "西班牙篮球联赛",
       "home": "拉科鲁尼亚",
       "away": "马拉加",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 3.24,
         "away": 1.15
@@ -28211,7 +28160,7 @@
       "league": "西班牙篮球联赛",
       "home": "布尔戈斯",
       "away": "萨拉戈萨",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.75,
         "away": 1.65
@@ -28266,7 +28215,7 @@
       "league": "德国篮球联赛",
       "home": "耶拿科学城",
       "away": "奥尔登堡",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.87,
         "away": 1.55
@@ -28321,7 +28270,7 @@
       "league": "西班牙篮球联赛",
       "home": "安道尔BC",
       "away": "列伊达",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.45,
         "away": 2.04
@@ -28376,7 +28325,7 @@
       "league": "德国篮球联赛",
       "home": "班堡",
       "away": "维尔茨堡",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.31,
         "away": 2.41
@@ -28431,7 +28380,7 @@
       "league": "西班牙篮球联赛",
       "home": "奥布拉多伊罗",
       "away": "穆尔西亚天主大学",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 2.34,
         "away": 1.33
@@ -28486,7 +28435,7 @@
       "league": "西班牙篮球联赛",
       "home": "赫罗纳",
       "away": "巴伦西亚",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 3.4,
         "away": 1.13
@@ -28541,7 +28490,7 @@
       "league": "西班牙篮球联赛",
       "home": "巴塞罗那",
       "away": "皇家马德里",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.95,
         "away": 1.5
@@ -28596,7 +28545,7 @@
       "league": "美国职业篮球联盟",
       "home": "奥兰多魔术",
       "away": "密尔沃基雄鹿",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.14,
         "away": 3.32
@@ -28651,7 +28600,7 @@
       "league": "美国职业篮球联盟",
       "home": "克利夫兰骑士",
       "away": "华盛顿奇才",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.05,
         "away": 4.4
@@ -28662,8 +28611,8 @@
         "line": -10.5
       },
       "bd": {
-        "home": 2.1,
-        "away": 1.9,
+        "home": 2.61,
+        "away": 1.61,
         "line": "-11.5"
       },
       "b365": null,
@@ -28683,13 +28632,13 @@
         "b365Agree": null,
         "bdAgree": null,
         "heatScore": 1,
-        "sumBd": 1.0025,
-        "shareHome": 47.5,
-        "shareAway": 52.5,
+        "sumBd": 1.0043,
+        "shareHome": 38.2,
+        "shareAway": 61.8,
         "hotBd": "away",
-        "devHome": -39.06,
-        "devAway": 39.36,
-        "upDev": 39.36,
+        "devHome": -50.04,
+        "devAway": 50.54,
+        "upDev": 50.54,
         "sameLine": false,
         "lineJc": -10.5,
         "lineBd": -11.5,
@@ -28710,7 +28659,7 @@
       "league": "美国职业篮球联盟",
       "home": "萨克拉门托国王",
       "away": "犹他爵士",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.87,
         "away": 1.55
@@ -28765,7 +28714,7 @@
       "league": "美国职业篮球联盟",
       "home": "纽约尼克斯",
       "away": "布鲁克林篮网",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.06,
         "away": 4.25
@@ -28820,7 +28769,7 @@
       "league": "美国职业篮球联盟",
       "home": "迈阿密热火",
       "away": "夏洛特黄蜂",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.08,
         "away": 3.95
@@ -28875,7 +28824,7 @@
       "league": "美国职业篮球联盟",
       "home": "圣安东尼奥马刺",
       "away": "亚特兰大老鹰",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.25,
         "away": 2.64
@@ -28930,7 +28879,7 @@
       "league": "美国职业篮球联盟",
       "home": "底特律活塞",
       "away": "波特兰开拓者",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.48,
         "away": 1.99
@@ -28985,7 +28934,7 @@
       "league": "美国职业篮球联盟",
       "home": "丹佛掘金",
       "away": "印第安那步行者",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.12,
         "away": 3.5
@@ -29040,7 +28989,7 @@
       "league": "美国职业篮球联盟",
       "home": "金州勇士",
       "away": "明尼苏达森林狼",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.81,
         "away": 1.6
@@ -29095,7 +29044,7 @@
       "league": "美国职业篮球联盟",
       "home": "洛杉矶快船",
       "away": "费城76人",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 3.32,
         "away": 1.14
@@ -29150,7 +29099,7 @@
       "league": "美国职业篮球联盟",
       "home": "洛杉矶湖人",
       "away": "孟菲斯灰熊",
-      "capturedAt": "2026-12-27T11:20:03+08:00",
+      "capturedAt": "2026-12-27T12:03:15+08:00",
       "mnl": {
         "home": 1.52,
         "away": 1.92
