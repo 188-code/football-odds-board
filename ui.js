@@ -9516,6 +9516,47 @@ function fundplateHistoryHTML(){
     }catch(_e){ return ''; }
   };
   const H = (typeof window !== 'undefined' && window.__FUNDPLATE_HISTORY__) || {};
+  /* ★ 2026-12-27 纯展示层：把 heatScore 分数加到三盘资金过热板块【每一个未开赛场次】。
+     只读现有已算 heatScore（账本 __FUNDPLATE_HISTORY__ / __TRI_ELITE__ / __TRI_ELITE_LIVE__ / __S_CANDIDATE__），
+     不重算、不写回、不改任何判定/阈值/方向/账本/S级机制/结算/ROI/分母。
+     来源均无值时显示 0（六因子均未触发的语义），title 如实注明「仅展示、不参与判定」。 */
+  const _fpHeatMap = (function(){
+    const m = {};
+    const put = function(r){
+      if (!r) return;
+      const k = String(r.tid || '');
+      if (!k || r.heatScore == null || r.heatScore === '') return;
+      const v = +r.heatScore;
+      if (!isFinite(v)) return;
+      if (m[k] == null || v > m[k]) m[k] = v;
+    };
+    try{ (Array.isArray(H) ? H : (H.items || [])).forEach(put); }catch(_e){}
+    try{
+      const E = window.__TRI_ELITE__ || {};
+      ['elite','prefer','near','formalRejected','pending'].forEach(function(k){ (E[k]||[]).forEach(put); });
+      ['elite','prefer','near'].forEach(function(k){ ((E.upcoming||{})[k]||[]).forEach(put); });
+    }catch(_e){}
+    try{
+      const E2 = window.__TRI_ELITE_LIVE__ || {};
+      ['elite','prefer','near','formalRejected','pending'].forEach(function(k){ (E2[k]||[]).forEach(put); });
+      ['elite','prefer','near'].forEach(function(k){ ((E2.upcoming||{})[k]||[]).forEach(put); });
+    }catch(_e){}
+    try{ ((window.__S_CANDIDATE__ || {}).items || []).forEach(put); }catch(_e){}
+    return m;
+  })();
+  const _fpHeatBadge = function(ownVal, tid, kick){
+    try{
+      const kt = (typeof kick === 'number') ? kick : ((typeof _kickTsH === 'function' && kick) ? _kickTsH(kick) : 0);
+      if (!kt || kt <= Date.now()) return '';   // 只贴未开赛场次
+      let v = (ownVal != null && ownVal !== '' && isFinite(+ownVal)) ? +ownVal : null;
+      if (v == null) v = _fpHeatMap[String(tid || '')];
+      if (v == null) v = 0;
+      const col = v >= 3 ? '#f59e0b' : (v >= 2 ? '#93c5fd' : '#94a3b8');
+      return '<span data-fp-heat-score="'+v+'" class="pill" style="color:'+col+';border-color:'+col
+        + ';font-size:9.5px;padding:0 5px;margin-left:5px" title="heatScore='+v
+        + '（六因子热度分：破缺口/盘级差/造热/浅盘/净超买/竞彩偏差；只读展示，未入账且无 op 数据时记 0，不参与任何判定/阈值/方向/S级）">heat '+v+'</span>';
+    }catch(_e){ return ''; }
+  };
   /* ★ 2026-11-13 强推荐（新规律）派生：与 gen_index.recDirAltOf 完全一致；账本已有 recDirAlt 列则用之，否则本地派生。
      规律① 买受让·过热反买类(大热必死/破缺口/造热) 仅 heatScore≥2 保留，<2 转观察（小联赛高热不过滤）；
      规律② 买强队 仅「主流」且「强队主场」保留，非主流/客场转观察。
@@ -10250,7 +10291,7 @@ function fundplateHistoryHTML(){
         + '<td style="padding:4px 6px;white-space:nowrap;opacity:.75">' + esc(String(it.league || '')) + '</td>'
         + '<td style="padding:4px 6px">' + esc(_fpName(it.tid, it.home, it.away)) + ' vs ' + esc(_fpName(it.tid, it.away, it.home)) + '</td>'
         + '<td style="padding:4px 6px;white-space:nowrap">' + esc(r.hcapTxt) + '</td>'
-        + '<td style="padding:4px 6px;white-space:nowrap;font-size:10.5px;opacity:.8">' + esc(segTxt || '—') + '</td>'
+        + '<td style="padding:4px 6px;white-space:nowrap;font-size:10.5px;opacity:.8">' + esc(segTxt || '—') + _fpHeatBadge(it.heatScore, it.tid, r.kickTs) + '</td>'
         + '<td style="padding:4px 6px;white-space:nowrap;' + (r.netPt != null ? 'color:' + (r.netPt >= 0 ? '#f87171' : '#4ade80') : 'opacity:.4') + '">'
           + (r.netPt == null ? '—' : ((r.netPt > 0 ? '+' : '') + r.netPt + 'pp')) + '</td>'
         + '<td style="padding:4px 6px;color:' + r.tone + '">' + esc(r.rec) + '</td>'
@@ -10269,7 +10310,7 @@ function fundplateHistoryHTML(){
       + '每场都列：日期 / 联赛 / 对阵 / 盘口 / 三盘帧数 / 北单−365 资金偏差 / 意见。'
       + '<b>只作观察，不进业绩/命中率分母</b>；意见口径：三盘同向 &gt; 北单隐含−365隐含超买≥3pp &gt; 观察。</div>'
       + '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px">'
-      + '<thead><tr style="opacity:.55;font-size:10px;text-align:left"><th>日期</th><th>联赛</th><th>对阵</th><th>盘口</th><th>三盘</th><th>北单−365</th><th>意见</th><th>源</th></tr></thead>'
+      + '<thead><tr style="opacity:.55;font-size:10px;text-align:left"><th>日期</th><th>联赛</th><th>对阵</th><th>盘口</th><th>三盘·热度</th><th>北单−365</th><th>意见</th><th>源</th></tr></thead>'
       + '<tbody>' + body + '</tbody></table></div></div></details>';
   };
 
@@ -10343,7 +10384,7 @@ function fundplateHistoryHTML(){
         return '<tr style="border-bottom:1px solid rgba(148,163,184,.12)' + (isMz ? ';background:rgba(251,191,36,.10)' : '') + '">'
           + '<td style="padding:4px 6px;white-space:nowrap;opacity:.75">' + esc(r.day.slice(4, 6) + '-' + r.day.slice(6, 8) + ' ' + String(e.kickoff || '')) + '</td>'
           + '<td style="padding:4px 6px">' + esc(h) + ' vs ' + esc(a) + (isMz ? ' <b style="color:#fbbf24">★蒙扎</b>' : '') + '</td>'
-          + '<td style="padding:4px 6px;white-space:nowrap;font-size:10px;opacity:.7">' + r.nSrc + '端/' + r.same + '同</td>'
+          + '<td style="padding:4px 6px;white-space:nowrap;font-size:10px;opacity:.7">' + r.nSrc + '端/' + r.same + '同' + _fpHeatBadge(e.heatScore, e.tid, _kickTsH(e)) + '</td>'
           + '<td style="padding:4px 6px;white-space:nowrap;text-align:right;' + tone(r.jn) + '">' + fmt(r.jn) + '</td>'
           + '<td style="padding:4px 6px;white-space:nowrap;text-align:right;' + tone(r.bn) + '">' + fmt(r.bn) + '</td>'
           + '<td style="padding:4px 6px;white-space:nowrap;text-align:right;' + tone(r.en) + '">' + fmt(r.en) + '</td>'
@@ -10363,7 +10404,7 @@ function fundplateHistoryHTML(){
         + '<br><b style="color:#fbbf24">为什么资金指向不等于下注方向</b>：严格训练/留出验证——净资金变化方向在留出段是 <b>49.4% / 50.0%（≈抛硬币）</b>，无论用 net 还是 dStrong、无论是否剔除脏端。按项目铁律（训练/留出同向+n≥40+ROI/z达标）不构成下注方向，故本区<b style="color:#f87171">只给资金分析、不给买受让/买强队建议</b>。'
         + '<br><b style="color:#93c5fd">蒙扎(tid 2993871)已复核</b>：此前因北单补登帧 o.date 销售周标签污染分组（4天478帧并进一条），已在本地修复；修复后 bd 临盘 [20.25,24.27,55.47] 与真实快照 20.2/23.7/56.1 吻合。修复上线前方向口径不变。'
         + '</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px">'
-        + '<thead><tr style="opacity:.6;font-size:10px;text-align:left"><th>日期</th><th>对阵</th><th>三端</th>'
+        + '<thead><tr style="opacity:.6;font-size:10px;text-align:left"><th>日期</th><th>对阵</th><th>三端·热度</th>'
         + '<th style="text-align:right">竞彩Δ</th><th style="text-align:right">北单Δ</th><th style="text-align:right">365Δ</th><th>资金指向</th><th>入围判定</th><th>结算</th></tr></thead>'
         + '<tbody>' + body + '</tbody></table></div></div></details>';
     }catch(_e){ return ''; }
@@ -10410,7 +10451,7 @@ function fundplateHistoryHTML(){
           + '<td style="padding:4px 6px">'+tag+'</td>'
           + '<td style="padding:4px 6px;font-size:10.5px;max-width:280px">'+esc(String(r.dir||'').slice(0,56))+'</td>'
           + '<td style="padding:4px 6px;white-space:nowrap">'+esc(r.hcap==null?'—':r.hcap)+'</td>'
-          + '<td style="padding:4px 6px;font-size:10.5px">'+esc(sig)+'</td>'
+          + '<td style="padding:4px 6px;font-size:10.5px">'+esc(sig)+_fpHeatBadge(r.heatScore, r.tid, r.kickTs)+'</td>'
           + '<td style="padding:4px 6px;white-space:nowrap;color:#94a3b8;font-size:10px">'+esc(stateTxt)+'</td></tr>';
       }).join('');
       return '<div id="fpUpcomingElite" data-upcoming-elite="1" style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.35)">'
@@ -10448,7 +10489,7 @@ function fundplateHistoryHTML(){
           + '<td style="padding:5px 6px;white-space:nowrap;opacity:.85">'+esc(String(r.day||'').slice(4,6)+'-'+String(r.day||'').slice(6,8)+' '+String(r.kickoff||''))+'</td>'
           + '<td style="padding:5px 6px;white-space:nowrap">'+esc(fn(r.home))+' vs '+esc(fn(r.away))+'</td>'
           + '<td style="padding:5px 6px;white-space:nowrap"><span class="pill" style="color:'+(String(r.curTier||'')==='S'?'#f59e0b':'#fca5a5')+';border-color:'+(String(r.curTier||'')==='S'?'#f59e0b':'#fca5a5')+'" title="生产池当前档位">'+(String(r.curTier||'')==='S'?'S(已入池)':'A(锁档压制)')+'</span> <span style="opacity:.5">→</span> <span class="pill" style="color:#f59e0b;border-color:#f59e0b" title="同一 S 判据、隔离空锁复现的档位">S候选</span></td>'
-          + '<td style="padding:5px 6px;font-size:10.5px;line-height:1.5">'+flags+'</td>'
+          + '<td style="padding:5px 6px;font-size:10.5px;line-height:1.5">'+flags+_fpHeatBadge(r.heatScore, r.tid, r.kickTs)+'</td>'
           + '<td style="padding:5px 6px;font-size:10.5px;max-width:300px" title="'+esc(String(r.dir||''))+'">'+esc(String(r.dir||'').slice(0,50))+'</td>'
           + '<td style="padding:5px 6px;white-space:nowrap;color:#94a3b8;font-size:10px">'+(r.kickTs?('未开赛 · '+left+'分后'):'待定')+'</td></tr>';
       }).join('');
@@ -10625,6 +10666,7 @@ function fundplateHistoryHTML(){
       +'<td style="padding:6px 7px;white-space:nowrap;opacity:.85">'+esc((e.day||'')+' '+(e.kickoff||''))+_ri.txt+'</td>'
       +'<td style="padding:6px 7px;font-size:12px">'+esc(lgD)+'<div style="font-size:10px;opacity:.55">'+esc(_hcTxt)+_hcSrc+(e.water!=null?(' · 水'+ (+e.water).toFixed(2)):'')+'</div></td>'
       +'<td style="padding:6px 7px"><b>'+esc(homeD)+'</b> vs <b>'+esc(awayD)+'</b>'+_fpEliteTag(e)
+      + (_futureRow ? _fpHeatBadge(e.heatScore, e.tid, _kickH) : '')   /* ★ 2026-12-27 纯展示：未开赛逐场 heatScore */
       /* ★ 2026-11-28 v29 胜率80%选场：每场后面追加胜负差指数迷你列（同源只读）。
          sf80.js 未加载/无该场数据时返回空串；只加 span 到现有 td，不改列数/表头/判定/统计/分母。 */
       + (function(){ try{ return (typeof window.sf80MiniForTid==='function') ? window.sf80MiniForTid(e && e.tid) : ''; }catch(_x){ return ''; } })()
@@ -10826,7 +10868,7 @@ function fundplateHistoryHTML(){
           +'<td style="padding:6px 7px;vertical-align:top"><b style="color:'+dirCol+'">🎯 '+esc(dirTxt)+'</b>'
             +'<div style="font-size:10px;opacity:.8;margin-top:2px">冻结净Δ <b>'+netTxt+'</b>'
             +' · 同向 '+((wd.sameN)||0)+'/'+((it.align&&it.align.nSrc)||0)+(wd.lead?(' · 先动'+esc(String(wd.lead))):'')+'</div>'
-            +'<div style="font-size:9.5px;opacity:.65;line-height:1.5;margin-top:2px">'+_lpSeqLine(it)+'</div></td>'
+            +'<div style="font-size:9.5px;opacity:.65;line-height:1.5;margin-top:2px">'+_lpSeqLine(it)+_fpHeatBadge(it.heatScore, it.tid, it.kickTs)+'</div></td>'
           +'<td style="padding:6px 7px;font-size:10px;color:'+(_isRef?'#fbbf24':'#34d399')+';font-weight:700;white-space:normal">'+(_isRef?(((it.align&&+it.align.nSrc>=3)?'三盘合流':'多盘合流')+'·'+((it.align&&+it.align.nSrc>=3&&it.align.converge)?'三端同向':(((it.align&&it.align.nSrc)||0)+'端同向'))+'·'+((it.align&&it.align.nSrc)||0)+'端序列齐·独赢口径'):'A门真临盘·序列齐·赛前冻结方向')+'</td>'
           +'<td style="padding:6px 7px;white-space:nowrap;font-weight:700">'+sc+'</td>'
           +'<td style="padding:6px 7px;font-weight:800;color:'+settleCol+';white-space:nowrap;font-size:10.5px">'+settle
@@ -11104,6 +11146,7 @@ function fundplateHistoryHTML(){
           + '<div style="margin-top:2px;opacity:.8">同向 <b>' + ((it.align && it.align.same) || 0) + '/' + ((it.align && it.align.nSrc) || 0) + '</b>'
           + (it.align && it.align.lead ? ' · 先动 ' + esc(String(it.align.lead)) : '')
           + ' · ' + (it.ok ? '<span style="color:#34d399">序列齐</span>' : '<span style="color:#fca5a5">' + esc(it.why || '序列不齐') + '→只观察</span>')
+          + _fpHeatBadge(it.heatScore, it.tid, it.kickTs)
           + '</div></div>';
         return '<tr data-watch-row="1" style="border-top:1px solid var(--line)">'
           + '<td style="padding:5px 7px;white-space:nowrap;opacity:.85">' + esc(_fmtDay(String(it.day||''))) + ' ' + esc(String(it.kickoff||'')) + '</td>'
