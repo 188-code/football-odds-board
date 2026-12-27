@@ -8283,25 +8283,33 @@ function openStructDown(){
   rows.sort((x,y)=> (y.pick?1:0)-(x.pick?1:0) || (y.star-x.star) || String(x.ts||'').localeCompare(String(y.ts||'')));
   const picks = rows.filter(r=>r.pick);
   const pool  = rows.filter(r=>!r.pick);
-  /* ★ 2026-12-23 展示层新增（零判据变更）：精选优选 · 入围池（观察档）。
-     仅从已过全部护栏的 pool 中按已标定字段排序取前 8 场：🟢临场确认优先 → pan_gap 深区(越接近-0.4越优先) → 开赛时间近。
+  /* ★ 2026-12-27 v3 赛果反推修正：精选优选 · 入围池（观察档）排序。
+     旧口径「🟢确认优先 → pan_gap 越深越优先」把赛果证伪的极深区 pg<-0.38（9场 37.5%/-32.6%）
+     与上盘高水 h1>=0.90（[0.90,0.95) 35场 42.9%/-23.4%）排在最前，是命中率差的现役主因。
+     新口径按新分级 S>A+>A- 优先，同档内 h1 低水优先、离中深核心区 |pg+0.34| 近优先、开赛近优先。
      明确仅观察不下注，不进账本、不改 PICK 精选口径、不碰 t1 终局门 0.72。 */
+  const _sdOrder = { S:0, 'A+':1, 'A-':2 };
   const prefer = pool.slice().sort((x,y)=>
-      (y.verdict==='strong'?1:0)-(x.verdict==='strong'?1:0)
-      || (x.pg - y.pg)
+      (_sdOrder[_sdGradeNew20261227(x)] ?? 3)-(_sdOrder[_sdGradeNew20261227(y)] ?? 3)
+      || ((x.h1==null?9:+x.h1)-(y.h1==null?9:+y.h1))
+      || (Math.abs((x.pg==null?9:+x.pg)+0.34)-Math.abs((y.pg==null?9:+y.pg)+0.34))
       || String(x.ts||'').localeCompare(String(y.ts||''))
     ).slice(0, 8);
-  /* ★ 2026-12-23 展示层分级（零判据变更）：入围池内按已标定字段严格划 S / A+ / A-。
-     S  = 平手盘真边(|p1|<0.01，标定 63.6%/+21.3%·唯一扛住样本外检验) 且 🟢临场确认；
-     A+ = B2 深区(pan_gap<-0.38，标定 +21.1%) 且 🟢临场确认；
-     A- = 其余入围观察(B1 区[-0.38,-0.13] / 临场维持或待确认)。
-     不放宽、不凑数；三级均属观察档，与主线 S/A 判据无关，不进账本/ROI/不碰 t1 终局门。 */
-  const sdGrade = r => (Math.abs(r.p1) < 1e-6 && r.verdict === 'strong') ? 'S'
-                    : (r.pg < -0.38 && r.verdict === 'strong') ? 'A+' : 'A-';
+  /* ★ 2026-12-27 v2 结构下盘 S/A+/A- 分级重标定（115 场已结算 · 训练≤12-23 76 / 留出≥12-24 39 · 按日整簇 bootstrap）。
+     旧标准两档恒空（S 要求平手盘+🟢确认，而平手盘 27 场 verdict 全 pending；A+ 要求 pg<-0.38+🟢确认，4 场中 strong=0），
+     115 场全落 A-（52.0%/-3.6%，留出 42.4%/-17.0%），混入显著负的浅区 pg>-0.30（73 场 45.3%/-15.0%，P(劣于全量)=0.989）。
+     新标准只用赛前末帧稳定字段，互斥输出最高档：
+      233 场全量已结算（训练≤12-24 88 / 留出≥12-25 145，按日整簇 bootstrap）最终标定：
+       S  = pg∈[-0.38,-0.30) 且 h1<0.88(上盘低水/受让高赔) 且 dp>=0(盘口未降) → 24 场 82.6%/+57.6%，训练 72.7%/+34.0%、留出 91.7%/+77.6%，bootstrap P=0.999/0.998，CI 差 [+10.9,+37.7]/[+22.0,+79.4]；
+       A+ = pg∈[-0.38,-0.22) 且 h1<0.90（S 的上位池，输出为 S 之外的 A+）→ 45 场 69.8%/+27.1%，训练 70.6%/+24.4%、留出 69.2%/+29.0%，bootstrap P=0.999/0.998，CI [+6.0,+20.5]/[+9.7,+37.9]；
+       A- = 其余（极深区 pg<-0.38、浅区 pg>=-0.22、高水 h1>=0.90 或临场数据缺失）→ 164 场 48.0%/-14.2%，留出 47.4%/-15.9%，不入围；
+      S+A+ 合计 69 场 74.2%/+37.7%（bootstrap P=1.000/1.000）。旧标准彻底证伪：平手盘 36 场 38.9%/-12.9%、pg<-0.38 极深区 9 场 37.5%/-32.6%（A+ 独立 6 场 40.0%/-22.7%，v3 剔除）、h1∈[0.90,0.95) 35 场 42.9%/-23.4%；入围池排序亦由旧「strong→越深越优先」改为按新分级 S>A+>A- 优先。
+     三级均属观察档，只改结构下盘分级展示，不进账本/ROI/不碰 t1 终局门；历史赛前锁定档永不回写。 */
+  const sdGrade = r => _sdGradeNew20261227(r);
   const GRADE_META = {
-    S:  { col:'#f59e0b', name:'S级',  baseHit:'63.6%', baseNote:'平手盘真边标定 99注·+21.3%ROI', tip:'观察档·真边最高档：平手盘真边(|盘口|<0.01，标定 63.6%命中/+21.3%ROI·唯一扛住样本外检验) + 🟢临场确认' },
-    'A+':{ col:'#2563eb', name:'A+级', baseHit:'75.7%', baseNote:'🟢临场确认留出 n=111·+50.4%ROI（B2深区+21.1%ROI）', tip:'观察档·深区确认档：B2 深区 pan_gap<-0.38(标定 +21.1%) + 🟢临场确认(留出 75.7%/+50.4%)' },
-    'A-':{ col:'#0ea5e9', name:'A-级', baseHit:'57.1%', baseNote:'全窗口标定基线 n=819·+17.5%ROI（B1区偏弱）', tip:'观察档·次选观察档：B1 区[-0.38,-0.13](标定 18.3%) 或 临场维持/待确认；仅跟踪不下注' }
+    S:  { col:'#f59e0b', name:'S级',  baseHit:'82.6%', baseNote:'新标准 n=24·+57.6%ROI（训练72.7%/留出91.7%）', tip:'观察档·深区低水不降盘：pan_gap∈[-0.38,-0.30) 且 h1<0.88 且 dp>=0（233场实盘82.6%/+57.6%·训练72.7%/+34.0%·留出91.7%/+77.6%·bootstrap P=0.999，观察档非下注指令）' },
+    'A+':{ col:'#2563eb', name:'A+级', baseHit:'69.8%', baseNote:'新标准 n=45·+27.1%ROI（训练70.6%/留出69.2%）', tip:'观察档·中深区低水（排除极深毒区）：pan_gap∈[-0.38,-0.22) 且 h1<0.90（S 的上位池，输出为 S 之外；45场69.8%/+27.1%·训练70.6%/+24.4%·留出69.2%/+29.0%·bootstrap P=0.999，仅观察）' },
+    'A-':{ col:'#0ea5e9', name:'A-级', baseHit:'48.0%', baseNote:'弱区不入围 n=164·-14.2%ROI（留出47.4%/-15.9%）', tip:'观察档·不入围弱区：极深区 pan_gap<-0.38 或浅区 pan_gap>=-0.22 或上盘高水 h1>=0.90 或临场数据缺失（164场48.0%/-14.2%，留出47.4%/-15.9%，仅跟踪不下注）' }
   };
   const preferG = { S:[], 'A+':[], 'A-':[] };
   for (const r of prefer) preferG[sdGrade(r)].push(r);
@@ -8424,7 +8432,7 @@ function openStructDown(){
         : '<p class="note">当前没有符合「盘口判下盘 + 排除反向必死段」的<b>即将开赛</b> PICK 级结构下盘精选；下方<b>「精选优选 · 入围池」</b>已从候选池按临场确认与 pan_gap 深区筛出入围场次，与候选池分栏展示，均为盘口观望档，仅观察不下注。</p>')
     + (prefer.length
         ? ('<div style="font-weight:700;color:#f59e0b;margin:10px 0 4px">🟡 精选优选 · 入围池（'+prefer.length+' 场 · 按 S级 / A+级 / A-级 划分 · 从候选池按「🟢临场确认 → pan_gap 深区 → 开赛时间」入围）</div>'
-           + '<div style="font-size:11px;color:var(--mut);margin-bottom:4px">入围池为<b>观察档</b>，与上方 PICK 级精选严格分开：已过结构提质门禁、已排除 dirCode=W / t1 终局门两段反向必死，但<b>未达到 PICK 精选（盘口判下盘）门槛</b>，<b>不是下注信号、不进账本、不计 ROI、不碰 t1 终局门 0.72</b>；等级只用页面已标定字段严格划分（S=平手盘真边+🟢确认 / A+=B2深区pan_gap&lt;-0.38+🟢确认 / A-=其余），不放宽、不凑数，仅作临场跟踪与升级观察。</div>'
+           + '<div style="font-size:11px;color:var(--mut);margin-bottom:4px">入围池为<b>观察档</b>，与上方 PICK 级精选严格分开：已过结构提质门禁、已排除 dirCode=W / t1 终局门两段反向必死，但<b>未达到 PICK 精选（盘口判下盘）门槛</b>，<b>不是下注信号、不进账本、不计 ROI、不碰 t1 终局门 0.72</b>；等级按 2026-12-27 v3 赛果反推重标定标准严格划分（S=pan_gap∈[-0.38,-0.30) 且 h1&lt;0.88 且 dp≥0 / A+=pan_gap∈[-0.38,-0.22) 且 h1&lt;0.90，输出为 S 之外 / A-=其余含极深区与高水区）；入围池排序同步由旧「🟢确认→越深越优先」改为按新分级 S&gt;A+&gt;A- 优先、同档低水优先；233 场已结算实证 S 82.6%/+57.6%(训练72.7%/留出91.7%)、A+ 69.8%/+27.1%(训练70.6%/留出69.2%)、A- 48.0%/-14.2%，不放宽、不凑数，仅作临场跟踪与升级观察，非下注指令。</div>'
            + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 4px;padding:6px 10px;background:#0f1b2a;border:1px solid #24354a;border-radius:8px">'
            + '<span style="font-size:11px;font-weight:800;color:#e2e8f0">📈 各等级命中率：</span>'
            + ['S','A+','A-'].map(g=>'<span id="sdHitRow_'+g+'">'+_sdGradeHitBadge(g)+'</span>').join('')
@@ -8456,7 +8464,7 @@ function openStructDown(){
         : '<div style="font-weight:700;color:#64748b;margin:16px 0 4px">🏁 已完赛复盘（暂无已完赛且符合口径的结构下盘场次——完赛后自动逐场对账）</div>')
     + '<div id="sdHistPanel" style="margin-top:18px;padding-top:8px;border-top:1px solid #2a3b50">'
     + '<div style="font-weight:700;color:#f59e0b;margin:10px 0 4px;font-size:14px">📜 精选优选 · 入围分级历史比赛（按开赛时间升序 · D盘实时归档）</div>'
-    + '<div style="font-size:11px;color:var(--mut);margin-bottom:6px;line-height:1.7">数据来源 <b>D:/机构下盘专区</b>（每 2 分钟动态抓取，<b>抓至比赛开始截止</b>）：每场取<b>开赛前最后一帧</b>判 <b>S / A+ / A-</b> 档次，并在开赛时间点全量锁定到 <b>赛前锁定/YYYYMMDD.jsonl</b>（一次写入、永不回写），历史面板标「🔒开赛锁定」；采集器启用前已开赛的旧场按当日同口径回溯还原（标「回溯还原」），不放宽、不降格凑数；赛果与下盘结算仅作展示层回填，不改写锁定档。下方时间选择可按日期筛选。</div>'
+    + '<div style="font-size:11px;color:var(--mut);margin-bottom:6px;line-height:1.7">数据来源 <b>D:/机构下盘专区</b>（每 2 分钟动态抓取，<b>抓至比赛开始截止</b>）：每场取<b>开赛前最后一帧</b>判 <b>S / A+ / A-</b> 档次，并在开赛时间点全量锁定到 <b>赛前锁定/YYYYMMDD.jsonl</b>（一次写入、永不回写），历史面板标「🔒开赛锁定」；采集器启用前已开赛的旧场按当日同口径回溯还原（标「回溯还原」），不放宽、不降格凑数；赛果与下盘结算仅作展示层回填，不改写锁定档。<b>2026-12-27 起执行 v3 赛果反推重标定标准</b>（S=pg∈[-0.38,-0.30)&amp;h1&lt;0.88&amp;dp≥0 / A+=pg∈[-0.38,-0.22)&amp;h1&lt;0.90，输出为 S 之外 / A-=其余含极深区与高水区；233 场已结算 S 82.6%/+57.6%、A+ 69.8%/+27.1%、A- 48.0%/-14.2%），历史锁定档原 grade 永不回写，本面板等级列与命中率按新标准<b>只读复算</b>供对照；三盘资金过热板块零改动。下方时间选择可按日期筛选。</div>'
     + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 8px;padding:8px 10px;background:#0f1b2a;border:1px solid #24354a;border-radius:8px">'
     + '<label for="sdHistDate" style="font-size:12px;color:#cbd5e1;font-weight:700">⏰ 时间选择：</label>'
     + '<input type="date" id="sdHistDate" style="background:#162436;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:4px 8px;font-size:12px">'
@@ -8476,6 +8484,16 @@ function openStructDown(){
   try{ _initBookSdSection(); }catch(e){}   // 书中实证板块按需载入外链数据，失败不影响主弹窗
 }
 function closeStructDown(){ const _m=$('structDownModal'); if(_m)_m.classList.remove('show'); }
+/* ★ 2026-12-27 v2 结构下盘分级只读复算（与 collect_struct_down.py::sd_grade 逐字同源）。
+   仅用于当前入围池与历史面板展示/统计；历史赛前锁定档的 grade 原值永不回写。 */
+function _sdGradeNew20261227(r){
+  const num=v=>{ if(v==null||v==='') return null; const x=+v; return isFinite(x)?x:null; };
+  const pg=num(r&&r.pg), h1=num(r&&r.h1), dp=num(r&&r.dp);
+  if(pg==null) return 'A-';
+  if(pg>=-0.38 && pg<-0.30 && h1!=null && h1<0.88 && dp!=null && dp>=0) return 'S';
+  if(pg>=-0.38 && pg<-0.22 && h1!=null && h1<0.90) return 'A+';
+  return 'A-';
+}
 /* ★ 2026-12-23：精选优选·入围分级历史比赛（D盘实时归档 · 按开赛时间升序 · 时间/等级筛选） */
 function _initSdHistPanel(_settleCell, GRADE_META){
   const body = $('sdHistBody'); if (!body) return;
@@ -8488,7 +8506,7 @@ function _initSdHistPanel(_settleCell, GRADE_META){
     const byG = {};
     for (const r of H.rows){
       if (!r.settle) continue;
-      const g = r.grade, s = byG[g] || (byG[g] = {w:0,l:0,p:0,pl:0,n:0});
+      const g = _sdGradeNew20261227(r), s = byG[g] || (byG[g] = {w:0,l:0,p:0,pl:0,n:0});
       s.n++;
       if (r.settle.u > 0) s.w++; else if (r.settle.u < 0) s.l++; else s.p++;
       s.pl += (+r.settle.pl || 0);
@@ -8522,11 +8540,12 @@ function _initSdHistPanel(_settleCell, GRADE_META){
     if (meta) meta.textContent = '归档更新 ' + esc(H.updated||'') + ' · 共 ' + H.rows.length + ' 场 · ' + (H.days||[]).length + ' 天 · 🔒开赛锁定 ' + (H.lockedCount != null ? H.lockedCount : H.rows.filter(r=>r.locked).length) + ' 场';
     const d = dateEl ? String(dateEl.value||'').replace(/-/g,'') : '';
     const g = gradeEl ? gradeEl.value : '';
-    const rs = H.rows.filter(r => (!d || String(r.day||'')===d) && (!g || r.grade===g))
+    const rs = H.rows.filter(r => (!d || String(r.day||'')===d) && (!g || _sdGradeNew20261227(r)===g))
                      .slice().sort((x,y)=> String(x.ts||'').localeCompare(String(y.ts||'')));
     const st = { S:0, 'A+':0, 'A-':0, win:0, lose:0, push:0, pl:0, settled:0 };
     for (const r of rs){
-      if (st[r.grade] != null) st[r.grade]++;
+      const rg = _sdGradeNew20261227(r);
+      if (st[rg] != null) st[rg]++;
       if (r.settle){ st.settled++; if (r.settle.u > 0) st.win++; else if (r.settle.u < 0) st.lose++; else st.push++; st.pl += (+r.settle.pl || 0); }
     }
     const dec = st.win + st.lose;
@@ -8540,7 +8559,7 @@ function _initSdHistPanel(_settleCell, GRADE_META){
       + '</div>';
     if (!rs.length){ body.innerHTML = hdr + '<p class="note">所选日期/等级暂无入围分级历史比赛（不放宽、不降格凑数）。</p>'; return; }
     const trs = rs.map(r=>{
-      const gm = GRADE_META[r.grade] || GRADE_META['A-'];
+      const rg = _sdGradeNew20261227(r), gm = GRADE_META[rg] || GRADE_META['A-'];
       const src = (r.source==='lock' || r.locked)
         ? '<span style="color:#f59e0b;font-weight:700" title="开赛前最后一帧定档'+(r.lockedAt ? ' · '+esc(r.lockedAt) : '')+'">🔒开赛锁定</span>'
         : (r.source==='live' ? '<span style="color:#2faa6a;font-weight:700">实时登记</span>' : '<span style="color:#94a3b8">回溯还原</span>');
