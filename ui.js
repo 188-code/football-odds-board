@@ -679,10 +679,22 @@ function _shellPostponedNow(){
     return sessionStorage.getItem('__shellUpdatePostponed') || '';
   }catch(e){ return ''; }
 }
+/* ★ 2026-12-27：appHash 抖动时同一哈希可能被反复推出，按哈希集合记忆「稍后」，
+   服务端指纹来回跳也不会对同一版外壳重复弹提示。 */
+function _shellPostponedSet(){
+  try{ return (sessionStorage.getItem('__shellUpdatePostponedSet') || '').split(',').filter(Boolean); }
+  catch(e){ return []; }
+}
+function _shellHashPostponed(hash){
+  if (!hash) return false;
+  const key = 'shell:' + hash;
+  if ((window.__shellUpdatePostponedKey || '') === key) return true;
+  return _shellPostponedSet().indexOf(key) >= 0;
+}
 function offerShellUpdate(ts, shellHash){
   const _ts = ts || Date.now();
   const _key = _shellPostponeKey(shellHash, _ts);
-  if (_shellPostponedNow() === _key) return false;   // 用户已对这一版外壳点过「稍后」
+  if (shellHash ? _shellHashPostponed(shellHash) : (_shellPostponedNow() === _key)) return false;   // 用户已对这一版外壳点过「稍后」
   try{
     window.__shellUpdateTs = _ts;
     window.__shellUpdatePostponedKey = _key;
@@ -715,18 +727,32 @@ function hideShellUpdateOffer(userPostponed){
       const key = window.__shellUpdatePostponedKey || _shellPostponeKey('', window.__shellUpdateTs);
       window.__shellUpdatePostponed = key;
       window.__shellUpdatePostponedKey = key;
-      try{ sessionStorage.setItem('__shellUpdatePostponed', key); }catch(e){}
+      try{
+        sessionStorage.setItem('__shellUpdatePostponed', key);
+        const set = _shellPostponedSet();
+        if (key && set.indexOf(key) < 0){ set.push(key); sessionStorage.setItem('__shellUpdatePostponedSet', set.slice(-40).join(',')); }
+      }catch(e){}
     }
   }catch(e){}
 }
 function clearShellUpdateOffer(){
   try{
     window.__shellUpdateTs = 0; window.__shellUpdatePostponed = 0; window.__shellUpdatePostponedKey = '';
-    try{ sessionStorage.removeItem('__shellUpdatePostponed'); }catch(e){}
+    try{ sessionStorage.removeItem('__shellUpdatePostponed'); sessionStorage.removeItem('__shellUpdatePostponedSet'); }catch(e){}
     const t = document.getElementById('shellUpdateToast'); if (t) t.style.display = 'none';
   }catch(e){}
 }
-function applyShellUpdate(){
+async function applyShellUpdate(){
+  // 若服务端外壳已回到本页指纹（appHash 抖动），只收起提示，不做无意义重载
+  try{
+    const r = await fetch('version.json?_=' + Date.now(), { cache:'no-store' });
+    if (r.ok){
+      const j = await r.json();
+      if (j && j.appHash && window.__SHELL__ && j.appHash === window.__SHELL__){
+        hideShellUpdateOffer(false); return;
+      }
+    }
+  }catch(e){}
   const ts = window.__shellUpdateTs || Date.now();
   try{ captureViewState(ts); }catch(e){}
   try{ __verSeenSet(ts); }catch(e){}
@@ -875,9 +901,16 @@ function startVersionWatch(){
       const shellOutdated = !!(remoteShell && (!window.__SHELL__ || remoteShell !== window.__SHELL__));
       /* ★ 2026-11-07：新版外壳只提示、绝不整页跳，也绝不 return ——
          数据软刷新必须继续照常跑，否则用户点「稍后」期间连比赛数据都不更新了。 */
-      /* 已是最新时不做任何清理：CDN 边缘偶尔回旧 version.json，若这里主动清提示，
-         会出现「提示闪一下又没」的抖动；页面重载后本来就没有提示，无需清。 */
-      if (shellOutdated) offerShellUpdate(ts || Date.now(), remoteShell);
+      /* ★ 2026-12-27：服务端 appHash 因回滚/重建短暂来回跳时，旧策略「已是最新也不清提示」
+         会让提示条一直挂着（即使本页已是最新外壳）。改为连续 2 轮确认服务端指纹与本页一致
+         即自动收起提示；单轮一致不清，避免 CDN 边缘偶发回旧造成闪烁。 */
+      if (shellOutdated){
+        window.__shellHashMatchStreak = 0;
+        offerShellUpdate(ts || Date.now(), remoteShell);
+      } else if (window.__SHELL__ && remoteShell === window.__SHELL__){
+        window.__shellHashMatchStreak = (window.__shellHashMatchStreak || 0) + 1;
+        if (window.__shellHashMatchStreak >= 2) hideShellUpdateOffer(false);
+      }
       if (ts && ts > seen + 3000){ maybeReload(ts, false); }
     }catch(e){}
   };
