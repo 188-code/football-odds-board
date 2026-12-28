@@ -46,6 +46,17 @@
     if(pg>=-0.32&&pg<-0.20&&dh!=null&&dh<0&&w!=null&&w>=0.85&&ahc!=null&&ahc>=0.5)return 'A+';   // A+ 通道③
     return 'A-';
   }
+  /* ★ 2026-12-29 v4 开赛即锁定：已锁定场次直接采用开赛时刻锁定的 lockGrade，
+     赛后只回填赛果/结算，绝不以开赛后盘口或后续规则变化改写分析结果。 */
+  function _suGradeOf(r){
+    if(r&&r.locked&&(r.lockGrade==='S'||r.lockGrade==='A+'||r.lockGrade==='A-'))return r.lockGrade;
+    return _suGrade(r);
+  }
+  function _suKickMs(r){
+    var d=String(r&&r.day||''),t=String(r&&r.time||'').slice(-5);
+    if(!/^\d{8}$/.test(d)||!/^\d{2}:\d{2}$/.test(t))return 0;
+    return new Date(d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8)+'T'+t+':00').getTime();
+  }
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function f2(v){return v==null?'—':(+v).toFixed(2);}
   function pct(v){return v==null?'—':(v>0?'+':'')+(v*100).toFixed(1)+'%';}
@@ -153,7 +164,7 @@
       +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;margin-top:8px">'
       +CALIB.tests.map(function(x){return '<div style="font-size:11.5px;border-top:1px solid var(--line);padding-top:5px"><b>'+esc(x[0])+'</b>：'+esc(x[1])+'<br><span style="color:var(--mut)">'+esc(x[2])+'</span></div>';}).join('')+'</div></div>';
     h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="padding:4px 9px;border-radius:7px;background:#7c2d12;color:#fed7aa;font-size:12px">S：去雷区 ①pg[-0.44,-0.28)+不升盘+高水≥0.95+盘深≥0.5 ②pg[-0.26,-0.14)+不降水+水≥0.85+盘深≥0.75</span><span style="padding:4px 9px;border-radius:7px;background:#1e3a5f;color:#bfdbfe;font-size:12px">A+：S外 ①pg[-0.24,-0.18)+不升盘+dh≤0.05 ②pg[-0.32,-0.16)+不升盘+dh≥0.05+盘深≥0.75 ③pg[-0.32,-0.20)+降水+水≥0.85+盘深≥0.5</span><span style="padding:4px 9px;border-radius:7px;background:#334155;color:#cbd5e1;font-size:12px">A-：其余弱区</span><span style="padding:4px 9px;border-radius:7px;background:#4c0519;color:#fda4af;font-size:12px">上盘雷区：pg[-0.44,-0.30)+dh≥0.05 → 强制 A-（67 场仅 30.8%）</span></div>';
-    h+='<div style="font-size:11px;color:var(--mut);line-height:1.7">★ 2026-12-29 纠错：旧版结算把「下盘赢盘」当成「上盘赢盘」，且旧 S=降盘升水在真实上盘结算下仅 55.2%、线上归档实盘 40%。现按让球方赢盘（favDiff&gt;盘口）重算。★ v2 复盘：D盘竞彩/北单完整逐帧 44.4 万帧映射 200 场，175 场北单 sfgg 让分盘 + 真实比分独立结算。★ v3（本轮命中率复盘）：651 场 × 84.2 万组全维网格重扫，定位旧 S 输盘主因是「pg[-0.44,-0.30) 且 dh≥0.05 升水区」（67 场 30.8%，核心 pg[-0.36,-0.30) 47 场仅 22.2%），整段强制降 A- 并打雷区标；S 增不降水深盘通道、A+ 增两通道。S 27 场 73.1% → <b>37 场 83.8%</b>（训练 83.3% / 留出 84.2% / 官方独立结算 76.9% / 线上归档 77.8%，bootstrap P=1.000），A+ 59 场 58.6% → <b>78 场 61.0%</b>，S+A+ 覆盖 86 场 63.1% → <b>115 场 68.4%</b>。结构下盘 / 三盘资金过热板块零改动。</div>';
+    h+='<div style="font-size:11px;color:var(--mut);line-height:1.7">★ 2026-12-29 纠错：旧版结算把「下盘赢盘」当成「上盘赢盘」，且旧 S=降盘升水在真实上盘结算下仅 55.2%、线上归档实盘 40%。现按让球方赢盘（favDiff&gt;盘口）重算。★ v2 复盘：D盘竞彩/北单完整逐帧 44.4 万帧映射 200 场，175 场北单 sfgg 让分盘 + 真实比分独立结算。★ v3（本轮命中率复盘）：651 场 × 84.2 万组全维网格重扫，定位旧 S 输盘主因是「pg[-0.44,-0.30) 且 dh≥0.05 升水区」（67 场 30.8%，核心 pg[-0.36,-0.30) 47 场仅 22.2%），整段强制降 A- 并打雷区标；S 增不降水深盘通道、A+ 增两通道。S 27 场 73.1% → <b>37 场 83.8%</b>（训练 83.3% / 留出 84.2% / 官方独立结算 76.9% / 线上归档 77.8%，bootstrap P=1.000），A+ 59 场 58.6% → <b>78 场 61.0%</b>，S+A+ 覆盖 86 场 63.1% → <b>115 场 68.4%</b>。★ v4：开赛瞬间以赛前最后一帧锁定分析结果（档位/评分/盘口/水位/标签），开赛后数据一律不进分析，只回填赛果与结算；未开赛候选不进历史表。结构下盘 / 三盘资金过热板块零改动。</div>';
     h+=liveStatHtml();
     return h;
   }
@@ -168,9 +179,9 @@
   }
   function liveStatBody(){
     var rows=(window.__SU_HIST__&&window.__SU_HIST__.rows)||[],g={S:[],'A+':[],'A-':[]};
-    rows.forEach(function(r){var x=_suGrade(r);g[x]=g[x]||[];g[x].push(r);});
+    rows.forEach(function(r){var x=_suGradeOf(r);g[x]=g[x]||[];g[x].push(r);});
     var out='';
-    out+='<div style="font-weight:800;color:#34d399">线上归档实盘 · 上盘赢盘命中率（只读复算，走盘不计命中分母）</div>';
+    out+='<div style="font-weight:800;color:#34d399">线上归档实盘 · 上盘赢盘命中率（赛前锁定档，走盘不计命中分母）</div>';
     out+='<div style="font-size:12px;margin-top:4px">共 '+rows.length+' 场已登记，其中 '+rows.filter(function(r){return r.settle;}).length+' 场有赛果结算。</div>';
     out+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin-top:7px">';
     ['S','A+','A-'].forEach(function(k){var s=statOf(g[k]||[]);out+='<div style="font-size:11.5px;border-top:1px solid var(--line);padding-top:5px"><b style="color:'+(k==='S'?'#f59e0b':k==='A+'?'#60a5fa':'#94a3b8')+'">'+k+'</b>：'+s.n+' 场 · '+s.w+'胜'+s.l+'负'+s.p+'走 · 命中 '+s.rate+'% · ROI '+(s.roi>0?'+':'')+s.roi+'%</div>';});
@@ -189,18 +200,29 @@
   function historyHtml(){
     var D=window.__SU_HIST__||{},rows=D.rows||[],days=D.days||[];
     var h='<div id="suHistTitle" style="font-weight:800;font-size:14px;margin:14px 0 5px;color:#38bdf8">赛前锁定 / 完赛上盘分档历史（'+rows.length+' 场）</div>';
-    h+='<div style="margin-bottom:6px"><label style="font-size:12px;color:var(--mut)">日期 <input id="suHistDay" type="date" style="margin-left:5px" onchange="filterSuHistory()"></label> <span id="suHistCount" style="font-size:11px;color:var(--mut);margin-left:8px"></span></div>';
-    h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>赛期</th><th>档位</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口/水</th><th>标签</th><th>锁定</th><th>赛果</th><th>上盘结算</th></tr></thead><tbody id="suHistBody"></tbody></table></div>';
-    h+='<p style="font-size:11px;color:var(--mut)">历史赛前原档保留 origGrade/origSettle 审计，展示层按上盘赢盘标准只读复算；赛果按让球方赢盘结算。来源：'+esc(D.source||'struct_up_hist.js')+'</p>';
+    h+='<div style="margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
+      +'<label style="font-size:12px;color:var(--mut)">日期 <input id="suHistDay" type="date" style="margin-left:5px" onchange="filterSuHistory()"></label>'
+      +'<label style="font-size:12px;color:var(--mut)">等级 <select id="suHistGrade" style="margin-left:5px" onchange="filterSuHistory()"><option value="">全部</option><option value="S">S</option><option value="A+">A+</option><option value="A-">A-</option><option value="雷区">上盘雷区</option></select></label>'
+      +'<span id="suHistCount" style="font-size:11px;color:var(--mut)"></span></div>';
+    h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>赛期</th><th>档位</th><th title="结构标签命中数（标签评分）">评分</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口/水</th><th>标签</th><th>锁定</th><th>赛果</th><th>上盘结算</th></tr></thead><tbody id="suHistBody"></tbody></table></div>';
+    h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">★ 开赛即锁定：比赛开始瞬间取 <b>赛前最后一帧</b> 锁定分析结果（档位/盘口/水位/评分/标签），开赛后任何盘口与赔率数据都不再进入分析；赛果与结算只读回填。未开赛场次只在「未开赛上盘候选」展示，不进历史。历史原档保留 origGrade/origSettle 审计；赛果按让球方赢盘结算。来源：'+esc(D.source||'struct_up_hist.js')+'</p>';
     return h;
   }
   window.filterSuHistory=function(){
-    var v=document.getElementById('suHistDay').value,body=document.getElementById('suHistBody');if(!body)return;
-    var all=(window.__SU_HIST__&&window.__SU_HIST__.rows)||[],rows=v?all.filter(function(r){return String(r.day||'')===v.replace(/-/g,'');}):all;
+    var dv=document.getElementById('suHistDay'),gv=document.getElementById('suHistGrade'),body=document.getElementById('suHistBody');if(!body)return;
+    var v=dv?dv.value:'',g=gv?gv.value:'';
+    var all=(window.__SU_HIST__&&window.__SU_HIST__.rows)||[],rows=all;
+    if(v)rows=rows.filter(function(r){return String(r.day||'')===v.replace(/-/g,'');});
+    if(g==='雷区')rows=rows.filter(function(r){return _suTrap(r);});
+    else if(g)rows=rows.filter(function(r){return _suGradeOf(r)===g;});
+    var now=Date.now();
     body.innerHTML=rows.length?rows.slice().reverse().map(function(r){
-      var s=r.settle,res=r.hs==null?'—':r.hs+' : '+r.as_,gr=_suGrade(r),settle=s?(s.label+(s.pl==null?' <span style="color:var(--mut)">仅方向·无水位</span>':' <span style="color:'+(s.pl>=0?'#34d399':'#fb7185')+'">'+(s.pl>=0?'+':'')+(s.pl*100).toFixed(1)+'%</span>')):'—';
-      return '<tr><td>'+esc(r.day||'—')+' '+esc(r.time||'')+'</td><td style="font-weight:800;color:'+(gr==='S'?'#f59e0b':gr==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(gr)+(_suTrap(r)?'<span style="font-size:9px;color:#fda4af"> 雷区</span>':'')+(r.origGrade&&r.origGrade!==gr?'<span style="font-size:9px;color:var(--mut)"> 原'+esc(r.origGrade)+'</span>':'')+'</td><td>'+esc(r.league)+'</td><td>'+esc(r.home)+' vs '+esc(r.away)+'</td><td style="color:#fb7185">'+esc(r.upperTeam||'—')+'</td><td>'+lineText(r.p1)+' / '+f2(r.h1)+'</td><td>'+tagHtml(r.tags||[])+'</td><td>'+(r.locked?'已锁定':'回溯')+'</td><td>'+res+'</td><td>'+settle+'</td></tr>';
-    }).join(''):emptyRow(10,'该日期暂无上盘分档历史');
+      var s=r.settle,km=_suKickMs(r),started=km>0&&km<=now;
+      var res=r.hs==null?(started?'<span style="color:var(--mut)">待赛果</span>':'—'):r.hs+' : '+r.as_;
+      var gr=_suGradeOf(r);
+      var settle=s?(s.label+(s.pl==null?' <span style="color:var(--mut)">仅方向·无水位</span>':' <span style="color:'+(s.pl>=0?'#34d399':'#fb7185')+'">'+(s.pl>=0?'+':'')+(s.pl*100).toFixed(1)+'%</span>')):(started?'<span style="color:var(--mut)">待结算</span>':'—');
+      return '<tr data-su-key="'+esc(r.key||'')+'"><td>'+esc(r.day||'—')+' '+esc(r.time||'')+'</td><td style="font-weight:800;color:'+(gr==='S'?'#f59e0b':gr==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(gr)+(_suTrap(r)?'<span style="font-size:9px;color:#fda4af"> 雷区</span>':'')+(r.origGrade&&r.origGrade!==gr?'<span style="font-size:9px;color:var(--mut)"> 原'+esc(r.origGrade)+'</span>':'')+'</td><td style="text-align:center;font-weight:700;color:#fbbf24">'+(r.score==null?'—':esc(r.score))+'</td><td>'+esc(r.league)+'</td><td>'+esc(r.home)+' vs '+esc(r.away)+'</td><td style="color:#fb7185">'+esc(r.upperTeam||'—')+'</td><td>'+lineText(r.p1)+' / '+f2(r.h1)+'</td><td>'+tagHtml(r.tags||[])+'</td><td>'+(r.locked?'已锁定':'回溯')+'</td><td>'+res+'</td><td>'+settle+'</td></tr>';
+    }).join(''):emptyRow(11,(v||g)?'该筛选条件下暂无上盘分档历史':'暂无上盘分档历史');
     var c=document.getElementById('suHistCount');if(c)c.textContent='显示 '+rows.length+' 场';
     var t=document.getElementById('suHistTitle');if(t)t.textContent='赛前锁定 / 完赛上盘赢盘分档历史（'+all.length+' 场）';
   };
