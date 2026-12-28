@@ -1,20 +1,23 @@
-/* 结构上盘 · 上盘赢盘 S/A+/A-（2026-12-29 重标定 + 结算方向纠错）
+/* 结构上盘 · 上盘赢盘 S/A+/A-（2026-12-29 重标定 + 结算方向纠错 + D盘竞彩北单完整逐帧复盘修正 v2）
  * 与 ui.js / 结构下盘 / 三盘资金过热完全隔离：本文件只追加入口、弹窗与只读展示。
  * 651 场唯一真实完场（467 完整引擎 + D盘365真逐帧 184 独立场）时间 60/40 留出 + 按日整簇 bootstrap。
  * ★ 命中定义：让球方(上盘)赢盘 = favDiff > 盘口；走盘不计命中分母；ROI 按上盘水位 1+water。
  *   旧版把「下盘赢盘」误当上盘赢盘结算（favDiff < line），历史 S 实盘只有 40%，已纠正。
+ * ★ v2：D盘竞彩/北单「开盘→开赛」完整逐帧 44.4 万帧 / 2433 场次组，按 365 saleNumbers + 开赛时刻
+ *   映射 200 场；其中 175 场用北单 sfgg 让分盘末帧 + 真实比分独立结算，作为完全独立的样本外验证集。
+ *   S 双源网格已最优不动；A+ 由 pg[-0.24,-0.13)&dh≤0 收紧为 pg[-0.24,-0.18)&dh≤0.05，消除训练段失效区。
  */
 (function(){
   'use strict';
   var CALIB={
     n:651,range:'2026-11-09 ~ 2026-12-28',baseline:'47.4% / ROI -7.1%',
     train:'391 场 / 45.6%',holdout:'260 场 / 50.0%',
-    conclusion:'正式发放「上盘赢盘」S / A+ / A-；命中=让球方赢盘，赛前锁定，赛果只读回填。',
-    official:'样本=467 场完整引擎/D盘结构下盘历史 + D盘365真逐帧 184 场独立完场，按 tid 去重；书籍框架特征 pan_gap(实际初盘−欧赔预期盘)、上盘盘口变化 lineUp、上盘水位变化 dh、上盘水 water、盘深 |hcap| 作网格，降盘升水/升盘降水/浅盘高水只作定性解释。',
+    conclusion:'「上盘赢盘」S / A+ / A-；命中=让球方赢盘，赛前锁定，赛果只读回填。A+ 经 D盘竞彩北单完整逐帧复盘收紧，S 双源验证最优不改。',
+    official:'样本=467 场完整引擎/D盘结构下盘历史 + D盘365真逐帧 184 场独立完场，按 tid 去重；书籍框架特征 pan_gap(实际初盘−欧赔预期盘)、上盘盘口变化 lineUp、上盘水位变化 dh、上盘水 water、盘深 |hcap| 作网格，降盘升水/升盘降水/浅盘高水只作定性解释。D盘竞彩/北单完整逐帧复盘：45 天 444,222 帧 / 2,433 场次组，映射 200 场（竞彩46/北单199），其中 175 场北单 sfgg 让分盘末帧 + 真实比分独立结算，与亚盘结算同向 148/175、上盘方一致 158/175；官方口径 S 10场70.0%、A+ 30场60.0%、A- 135场36.3%、基线42.3%，分层与主样本一致。竞彩/北单盘口是整数让球/0.5步长，与亚盘0.25盘口径不同，故只作独立复盘验证、不并入主标定分母。',
     tests:[
-      ['S · 不升盘高水中深偏浅区','27 场 · 73.1% / ROI +38.1%','pg∈[-0.44,-0.28) & lineUp≤0 & water≥0.95 & |hcap|≥0.5；训练 73.3%/+36.7%，留出 72.7%/+40.1%；按日整簇 bootstrap P(命中/ROI优于全量)=1.000/1.000，95%CI差 [+11.7,+42.6]/[+22.8,+76.0]'],
-      ['A+ · S外不升盘降水浅偏区','82 场 · 56.8% / ROI +9.9%','pg∈[-0.24,-0.13) & lineUp≤0 & dh≤0；训练 55.2%/+6.5%；留出 60.9%/+18.3%'],
-      ['A- · 其余弱区','542 场 · 44.6% / ROI -12.0%','含升盘降水、极深/极浅 pan_gap 毒区；两段同向为负，不入围不强推']
+      ['S · 不升盘高水中深偏浅区（双源最优，本轮不改）','27 场 · 73.1% / ROI +38.1%','pg∈[-0.44,-0.28) & lineUp≤0 & water≥0.95 & |hcap|≥0.5；训练 80.0%/+49.1%，留出 68.8%/+30.5%；官方独立结算 10 场 70.0%/+38.7%；168+ 组双源网格确认现行 S 已最优；按日整簇 bootstrap P=1.000'],
+      ['A+ · S外不升盘降水浅偏区（本轮收紧）','59 场 · 58.6% / ROI +11.4%','pg∈[-0.24,-0.18) & lineUp≤0 & dh≤0.05；训练 60.0%/+10.1%、留出 57.6%/+12.3%（两段同向且 ROI 均正）；官方独立结算 21 场 57.1%/+8.2%；bootstrap P=0.968。旧 A+ = pg[-0.24,-0.13)&dh≤0 共 82 场 56.8%/+9.9%，但训练段仅 51.1%/-0.4% 为失效区'],
+      ['A- · 其余弱区','565 场 · 44.9% / ROI -11.2%','含升盘降水、极深/极浅 pan_gap 毒区；A- 区官方逐帧特征升级通道经训练/留出/官方结算三重检验零候选，不硬凑弱区升级']
     ]
   };
   function num(v){if(v==null||v===''||!isFinite(+v))return null;return +v;}
@@ -25,7 +28,7 @@
     var hc=num(r&&r.p1);if(hc==null)hc=num(r&&r.hcap);
     if(pg==null)return 'A-';
     if(pg>=-0.44&&pg<-0.28&&lu!=null&&lu<=0&&w!=null&&w>=0.95&&hc!=null&&Math.abs(hc)>=0.5)return 'S';
-    if(pg>=-0.24&&pg<-0.13&&lu!=null&&lu<=0&&dh!=null&&dh<=0)return 'A+';
+    if(pg>=-0.24&&pg<-0.18&&lu!=null&&lu<=0&&dh!=null&&dh<=0.05)return 'A+';
     return 'A-';
   }
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -135,7 +138,7 @@
       +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;margin-top:8px">'
       +CALIB.tests.map(function(x){return '<div style="font-size:11.5px;border-top:1px solid var(--line);padding-top:5px"><b>'+esc(x[0])+'</b>：'+esc(x[1])+'<br><span style="color:var(--mut)">'+esc(x[2])+'</span></div>';}).join('')+'</div></div>';
     h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="padding:4px 9px;border-radius:7px;background:#7c2d12;color:#fed7aa;font-size:12px">S：pg[-0.44,-0.28) + 不升盘 + 上盘高水≥0.95 + 盘深≥0.5</span><span style="padding:4px 9px;border-radius:7px;background:#1e3a5f;color:#bfdbfe;font-size:12px">A+：S外 pg[-0.24,-0.13) + 不升盘 + 不升水</span><span style="padding:4px 9px;border-radius:7px;background:#334155;color:#cbd5e1;font-size:12px">A-：其余弱区</span></div>';
-    h+='<div style="font-size:11px;color:var(--mut);line-height:1.7">★ 2026-12-29 纠错：旧版结算把「下盘赢盘」当成「上盘赢盘」，且旧 S=降盘升水在真实上盘结算下仅 55.2%、线上归档实盘 40%。现按让球方赢盘（favDiff&gt;盘口）重算，并按书籍盘口结构特征在 651 场上重标定三档；结构下盘 / 三盘资金过热板块零改动。</div>';
+    h+='<div style="font-size:11px;color:var(--mut);line-height:1.7">★ 2026-12-29 纠错：旧版结算把「下盘赢盘」当成「上盘赢盘」，且旧 S=降盘升水在真实上盘结算下仅 55.2%、线上归档实盘 40%。现按让球方赢盘（favDiff&gt;盘口）重算，并按书籍盘口结构特征在 651 场上重标定三档。★ v2 复盘：D盘竞彩/北单从开盘到开赛完整逐帧 44.4 万帧映射 200 场，其中 175 场北单 sfgg 让分盘 + 真实比分独立结算，验证 S 双源最优不改、A+ 收紧至 pg[-0.24,-0.18)&dh≤0.05；A- 官方逐帧升级通道三重检验零候选，不硬凑。结构下盘 / 三盘资金过热板块零改动。</div>';
     h+=liveStatHtml();
     return h;
   }
@@ -163,7 +166,7 @@
     var rows=liveRows(),top=rows.slice(0,12),gc={S:0,'A+':0,'A-':0};rows.forEach(function(r){gc[r.grade||'A-']++;});var h='<div style="font-weight:800;font-size:14px;margin:12px 0 5px;color:#fb7185">未开赛上盘候选（'+rows.length+' 场：S '+gc.S+' / A+ '+gc['A+']+' / A- '+gc['A-']+'，展示前 12）</div>';
     h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>开赛</th><th>档位</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口</th><th>上盘水</th><th>盘路</th><th>欧赔变化</th><th>结构标签</th><th>评分</th></tr></thead><tbody>';
     h+=top.length?top.map(rowHtml).join(''):emptyRow(11,'当前没有符合上盘分档的未开赛场次');h+='</tbody></table></div>';
-    h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">方向按实际让球方计算：主让看主赔/主盘，客让看客赔且盘口变化取反。档位按 651 场真实完场「上盘赢盘」标定的 S/A+/A- 只读复算；标签只是书籍方法论中的盘口结构记录，不是下注信号；点击行可定位主看板。</p>';
+    h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">方向按实际让球方计算：主让看主赔/主盘，客让看客赔且盘口变化取反。档位按 651 场真实完场 + D盘竞彩北单完整逐帧复盘标定的 S/A+/A- 只读复算；标签只是书籍方法论中的盘口结构记录，不是下注信号；点击行可定位主看板。</p>';
     return h;
   }
   function historyHtml(){
