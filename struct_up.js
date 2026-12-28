@@ -1,18 +1,18 @@
-/* 结构上盘 · 独立观察板块（2026-12-28）
+/* 结构上盘 · 上盘打出 S/A+/A-（2026-12-28）
  * 与 ui.js / 结构下盘 / 三盘资金过热完全隔离：本文件只追加入口、弹窗与只读展示。
- * 430 场真实完场时间留出未支持 S/A+/A-，故只发 OBS 观察档，不伪造强推。
+ * 467 场真实完场（含 D盘结构下盘 37 场非重叠）时间 60/40 留出正式分档。
  */
 (function(){
   'use strict';
   var CALIB={
-    n:430,range:'2026-11-09 ~ 2026-12-28',baseline:'49.3% / ROI -4.5%',
-    train:'258 场 / 49.6% / ROI -4.8%',holdout:'172 场 / 48.8% / ROI -4.1%',
-    conclusion:'S / A+ / A- 暂不放行；只记录 OBS 观察档，赛前锁定、赛果回填。',
+    n:467,range:'2026-11-09 ~ 2026-12-28',baseline:'49.3% / ROI -3.8%',
+    train:'280 场 / 49.2% / ROI -5.5%',holdout:'187 场 / 49.4% / ROI -1.3%',
+    conclusion:'正式发放上盘打出 S / A+ / A-；赛前锁定，赛果回填。',
+    official:'D盘官方逐帧审计：882 个场次组，唯一映射赛果 139 场；严格变化样本 33 场，其中仅 6 场具可结算亚盘水位，作为旁证不混入主标定。',
     tests:[
-      ['升盘降水','24 场 · 36.4% / -29.9%','训练 25.0%/-50.5%；留出 66.7%/+20.0% → 两段反转，证伪'],
-      ['欧赔上盘变热','66 场 · 43.5% / -14.5%','训练 43.2%/-17.1%；留出 44.4%/-8.2% → 两段均负，证伪'],
-      ['浅盘高水','38 场 · 48.5% / +6.7%','训练 52.6%/+12.1%；留出 42.9%/-0.7% → 未站住'],
-      ['降盘升水','28 场 · 57.1% / +10.4%','训练 54.5%/+6.1%；留出 66.7%/+25.8% → 仅小样本候选，不定级']
+      ['S · 降盘升水','29 场 · 55.2% / ROI +8.3%','训练 54.5%/+6.1%；留出 57.1%/+15.0% → 两段同向'],
+      ['A+ · S外结构窗口','285 场 · 52.2% / ROI +2.0%','pan_gap∈[-0.40,-0.13)；训练 52.0%/+0.1%；留出 52.5%/+4.4%'],
+      ['A- · 其余','153 场 · 42.8% / ROI -17.0%','训练 43.6%/-17.1%；留出 41.2%/-16.8% → 弱区，不作为强推']
     ]
   };
   function num(v){if(v==null||v===''||!isFinite(+v))return null;return +v;}
@@ -63,7 +63,7 @@
       if(/^\d{8}$/.test(ad)&&/^\d{2}:\d{2}$/.test(at))km=new Date(ad.slice(0,4)+'-'+ad.slice(4,6)+'-'+ad.slice(6,8)+'T'+at+':00').getTime();
       if(km&&km<=now)return null;
       seen[key]=1;
-      return {tid:String(r.tid||''),day:String(r.day||''),time:String(r.time||''),league:r.league||'—',home:r.home||'—',away:r.away||'—',state:'0',p1:num(r.p1),h1:num(r.h1),water:num(r.h1),a0:num(r.a0),h0:num(r.h0),dp:num(r.dp),dh:num(r.dh),lineUp:num(r.lineUp),dPup:num(r.dPup),upperHome:!!r.upperHome,upperTeam:r.upperTeam||'—',tags:r.tags||[],score:r.score||0,pg:num(r.pg),pan_predict:r.pan_predict||'—',dirCode:r.dirCode||'—',tier:r.tier||'—',kickMs:km};
+      return {tid:String(r.tid||''),day:String(r.day||''),time:String(r.time||''),grade:r.grade||'A-',league:r.league||'—',home:r.home||'—',away:r.away||'—',state:'0',p1:num(r.p1),h1:num(r.h1),water:num(r.water)!=null?num(r.water):num(r.h1),a0:num(r.a0),h0:num(r.h0),dp:num(r.dp),dh:num(r.dh),lineUp:num(r.lineUp),dPup:num(r.dPup),upperHome:!!r.upperHome,upperTeam:r.upperTeam||'—',oddsSource:r.oddsSource||'',tags:r.tags||[],score:r.score||0,pg:num(r.pg),pan_predict:r.pan_predict||'—',dirCode:r.dirCode||'—',tier:r.tier||'—',kickMs:km};
     }
     // 独立实时包优先：全量未开赛候选，不受主看板日期筛选影响。
     if(window.__SU_LIVE__&&Array.isArray(window.__SU_LIVE__.rows))window.__SU_LIVE__.rows.forEach(function(r){var x=fromArchive(r);if(x)out.push(x);});
@@ -77,7 +77,7 @@
     }
     // 独立包尚未到位时，才用历史档中的未开赛条目兜底。
     if(!out.length&&window.__SU_HIST__&&Array.isArray(window.__SU_HIST__.rows))window.__SU_HIST__.rows.forEach(function(r){var x=fromArchive(r);if(x)out.push(x);});
-    out.sort(function(a,b){return b.score-a.score||a.kickMs-b.kickMs||a.tid.localeCompare(b.tid);});
+    var gr={S:0,'A+':1,'A-':2};out.sort(function(a,b){return (gr[a.grade||'A-']-gr[b.grade||'A-'])||b.score-a.score||a.kickMs-b.kickMs||a.tid.localeCompare(b.tid);});
     return out;
   }
   function tagHtml(tags){
@@ -85,12 +85,12 @@
   }
   function rowHtml(r){
     return '<tr onclick="closeStructUp();if(typeof jumpToMatch===\'function\')jumpToMatch(\''+esc(r.tid)+'\')" style="cursor:pointer">'
-      +'<td style="white-space:nowrap">'+esc(r.time)+'</td><td>'+esc(r.league)+'</td>'
+      +'<td style="white-space:nowrap">'+esc(r.time)+'</td><td style="font-weight:800;color:'+(r.grade==='S'?'#f59e0b':r.grade==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(r.grade||'A-')+'</td><td>'+esc(r.league)+'</td>'
       +'<td><b>'+esc(r.home)+'</b> <span style="color:var(--mut)">vs</span> '+esc(r.away)+'</td>'
       +'<td style="color:#fb7185;font-weight:700;white-space:nowrap">'+esc(r.upperTeam)+'</td>'
       +'<td style="white-space:nowrap">'+lineText(r.p1)+'</td><td>'+f2(r.water)+'</td>'
       +'<td style="white-space:nowrap">lineUp '+(r.lineUp>0?'+':'')+f2(r.lineUp)+'<br>dh '+(r.dh>0?'+':'')+f2(r.dh)+'</td>'
-      +'<td style="white-space:nowrap">'+pct(r.dPup)+'</td><td>'+tagHtml(r.tags)+'</td><td style="font-weight:800">'+r.score+'</td></tr>';
+      +'<td style="white-space:nowrap">'+pct(r.dPup)+(r.oddsSource?'<br><span style="font-size:9.5px;color:var(--mut)">'+esc(r.oddsSource)+'</span>':'')+'</td><td>'+tagHtml(r.tags)+'</td><td style="font-weight:800">'+r.score+'</td></tr>';
   }
   function emptyRow(cols,text){return '<tr><td colspan="'+cols+'" style="padding:18px;text-align:center;color:var(--mut)">'+esc(text)+'</td></tr>';}
   function ensureModal(){
@@ -109,30 +109,31 @@
   }
   function refreshBtn(){
     var b=document.getElementById('btnStructUp');if(!b)return;
-    var n=liveRows().length;b.textContent='结构上盘 · '+n;b.title=n+' 场未开赛观察候选；S/A+/A-尚未定标';
+    var rows=liveRows(),n=rows.length,c={S:0,'A+':0,'A-':0};rows.forEach(function(r){c[r.grade||'A-']=(c[r.grade||'A-']||0)+1;});b.textContent='结构上盘 · '+n;b.title='S '+c.S+' / A+ '+c['A+']+' / A- '+c['A-']+'；上盘打出分档';
   }
   function calibrationHtml(){
     var h='<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card2)">'
-      +'<div style="font-weight:800;color:#fbbf24">标定纪律：不拿极少样本拍 S/A</div>'
+      +'<div style="font-weight:800;color:#fbbf24">上盘打出分档：让球方赢盘为命中，走盘不计命中分母</div>'
       +'<div style="font-size:12px;margin-top:4px">真实完场 <b>'+CALIB.n+'</b> 场（'+CALIB.range+'）；全量基线 '+CALIB.baseline+'。时间 60/40：'+CALIB.train+'；留出 '+CALIB.holdout+'。</div>'
       +'<div style="font-size:12px;margin-top:4px">结论：'+CALIB.conclusion+'</div>'
+      +'<div style="font-size:11.5px;margin-top:4px;color:var(--mut)">'+esc(CALIB.official)+'</div>'
       +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;margin-top:8px">'
       +CALIB.tests.map(function(x){return '<div style="font-size:11.5px;border-top:1px solid var(--line);padding-top:5px"><b>'+esc(x[0])+'</b>：'+esc(x[1])+'<br><span style="color:var(--mut)">'+esc(x[2])+'</span></div>';}).join('')+'</div></div>';
-    h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="padding:4px 9px;border-radius:7px;background:#334155;color:#cbd5e1;font-size:12px">S：暂不放行</span><span style="padding:4px 9px;border-radius:7px;background:#334155;color:#cbd5e1;font-size:12px">A+：暂不放行</span><span style="padding:4px 9px;border-radius:7px;background:#334155;color:#cbd5e1;font-size:12px">A-：暂不放行</span><span style="padding:4px 9px;border-radius:7px;background:#7c2d12;color:#fed7aa;font-size:12px">OBS：观察档（当前唯一发放档）</span></div>';
+    h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="padding:4px 9px;border-radius:7px;background:#7c2d12;color:#fed7aa;font-size:12px">S：降盘升水</span><span style="padding:4px 9px;border-radius:7px;background:#1e3a5f;color:#bfdbfe;font-size:12px">A+：S外结构窗口</span><span style="padding:4px 9px;border-radius:7px;background:#334155;color:#cbd5e1;font-size:12px">A-：其余弱区</span></div>';
     return h;
   }
   function renderLive(){
-    var rows=liveRows(),top=rows.slice(0,12),h='<div style="font-weight:800;font-size:14px;margin:12px 0 5px;color:#fb7185">未开赛观察候选（'+rows.length+' 场，展示前 12）</div>';
-    h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>开赛</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口</th><th>上盘水</th><th>盘路</th><th>欧赔变化</th><th>结构标签</th><th>评分</th></tr></thead><tbody>';
-    h+=top.length?top.map(rowHtml).join(''):emptyRow(10,'当前没有符合观察标签的未开赛场次');h+='</tbody></table></div>';
+    var rows=liveRows(),top=rows.slice(0,12),gc={S:0,'A+':0,'A-':0};rows.forEach(function(r){gc[r.grade||'A-']++;});var h='<div style="font-weight:800;font-size:14px;margin:12px 0 5px;color:#fb7185">未开赛上盘候选（'+rows.length+' 场：S '+gc.S+' / A+ '+gc['A+']+' / A- '+gc['A-']+'，展示前 12）</div>';
+    h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>开赛</th><th>档位</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口</th><th>上盘水</th><th>盘路</th><th>欧赔变化</th><th>结构标签</th><th>评分</th></tr></thead><tbody>';
+    h+=top.length?top.map(rowHtml).join(''):emptyRow(11,'当前没有符合上盘分档的未开赛场次');h+='</tbody></table></div>';
     h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">方向按实际让球方计算：主让看主赔/主盘，客让看客赔且盘口变化取反。标签只是书中假设的实证记录，不是下注信号；点击行可定位主看板。</p>';
     return h;
   }
   function historyHtml(){
     var D=window.__SU_HIST__||{},rows=D.rows||[],days=D.days||[];
-    var h='<div id="suHistTitle" style="font-weight:800;font-size:14px;margin:14px 0 5px;color:#38bdf8">赛前锁定 / 完赛观察历史（'+rows.length+' 场）</div>';
+    var h='<div id="suHistTitle" style="font-weight:800;font-size:14px;margin:14px 0 5px;color:#38bdf8">赛前锁定 / 完赛上盘分档历史（'+rows.length+' 场）</div>';
     h+='<div style="margin-bottom:6px"><label style="font-size:12px;color:var(--mut)">日期 <input id="suHistDay" type="date" style="margin-left:5px" onchange="filterSuHistory()"></label> <span id="suHistCount" style="font-size:11px;color:var(--mut);margin-left:8px"></span></div>';
-    h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>赛期</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口/水</th><th>标签</th><th>锁定</th><th>赛果</th><th>上盘结算</th></tr></thead><tbody id="suHistBody"></tbody></table></div>';
+    h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>赛期</th><th>档位</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口/水</th><th>标签</th><th>锁定</th><th>赛果</th><th>上盘结算</th></tr></thead><tbody id="suHistBody"></tbody></table></div>';
     h+='<p style="font-size:11px;color:var(--mut)">历史赛前档一次写入永不回写；赛果只回填展示层。来源：'+esc(D.source||'struct_up_hist.js')+'</p>';
     return h;
   }
@@ -140,16 +141,16 @@
     var v=document.getElementById('suHistDay').value,body=document.getElementById('suHistBody');if(!body)return;
     var all=(window.__SU_HIST__&&window.__SU_HIST__.rows)||[],rows=v?all.filter(function(r){return String(r.day||'')===v.replace(/-/g,'');}):all;
     body.innerHTML=rows.length?rows.slice().reverse().map(function(r){
-      var s=r.settle,res=r.hs==null?'—':r.hs+' : '+r.as_,settle=s?(s.label+' <span style="color:'+(s.pl>=0?'#34d399':'#fb7185')+'">'+(s.pl>=0?'+':'')+(s.pl*100).toFixed(1)+'%</span>'):'—';
-      return '<tr><td>'+esc(r.day||'—')+' '+esc(r.time||'')+'</td><td>'+esc(r.league)+'</td><td>'+esc(r.home)+' vs '+esc(r.away)+'</td><td style="color:#fb7185">'+esc(r.upperTeam||'—')+'</td><td>'+lineText(r.p1)+' / '+f2(r.h1)+'</td><td>'+tagHtml(r.tags||[])+'</td><td>'+(r.locked?'已锁定':'回溯')+'</td><td>'+res+'</td><td>'+settle+'</td></tr>';
-    }).join(''):emptyRow(9,'该日期暂无观察历史');
+      var s=r.settle,res=r.hs==null?'—':r.hs+' : '+r.as_,settle=s?(s.label+(s.pl==null?' <span style="color:var(--mut)">仅方向·无水位</span>':' <span style="color:'+(s.pl>=0?'#34d399':'#fb7185')+'">'+(s.pl>=0?'+':'')+(s.pl*100).toFixed(1)+'%</span>')):'—';
+      return '<tr><td>'+esc(r.day||'—')+' '+esc(r.time||'')+'</td><td style="font-weight:800;color:'+(r.grade==='S'?'#f59e0b':r.grade==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(r.grade||'A-')+'</td><td>'+esc(r.league)+'</td><td>'+esc(r.home)+' vs '+esc(r.away)+'</td><td style="color:#fb7185">'+esc(r.upperTeam||'—')+'</td><td>'+lineText(r.p1)+' / '+f2(r.h1)+'</td><td>'+tagHtml(r.tags||[])+'</td><td>'+(r.locked?'已锁定':'回溯')+'</td><td>'+res+'</td><td>'+settle+'</td></tr>';
+    }).join(''):emptyRow(10,'该日期暂无上盘分档历史');
     var c=document.getElementById('suHistCount');if(c)c.textContent='显示 '+rows.length+' 场';
     var t=document.getElementById('suHistTitle');if(t)t.textContent='赛前锁定 / 完赛观察历史（'+all.length+' 场）';
   };
   function loadHist(){
     if(window.__SU_HIST__){window.filterSuHistory();return;}
     var s=document.createElement('script');s.src='struct_up_hist.js?v='+Date.now();
-    s.onload=function(){window.filterSuHistory();};s.onerror=function(){var b=document.getElementById('suHistBody');if(b)b.innerHTML=emptyRow(9,'历史文件读取失败');};
+    s.onload=function(){window.filterSuHistory();};s.onerror=function(){var b=document.getElementById('suHistBody');if(b)b.innerHTML=emptyRow(10,'历史文件读取失败');};
     document.head.appendChild(s);
   }
   window.openStructUp=function(){
