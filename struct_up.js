@@ -1,21 +1,33 @@
-/* 结构上盘 · 上盘打出 S/A+/A-（2026-12-28）
+/* 结构上盘 · 上盘赢盘 S/A+/A-（2026-12-29 重标定 + 结算方向纠错）
  * 与 ui.js / 结构下盘 / 三盘资金过热完全隔离：本文件只追加入口、弹窗与只读展示。
- * 467 场真实完场（含 D盘结构下盘 37 场非重叠）时间 60/40 留出正式分档。
+ * 651 场唯一真实完场（467 完整引擎 + D盘365真逐帧 184 独立场）时间 60/40 留出 + 按日整簇 bootstrap。
+ * ★ 命中定义：让球方(上盘)赢盘 = favDiff > 盘口；走盘不计命中分母；ROI 按上盘水位 1+water。
+ *   旧版把「下盘赢盘」误当上盘赢盘结算（favDiff < line），历史 S 实盘只有 40%，已纠正。
  */
 (function(){
   'use strict';
   var CALIB={
-    n:467,range:'2026-11-09 ~ 2026-12-28',baseline:'49.3% / ROI -3.8%',
-    train:'280 场 / 49.2% / ROI -5.5%',holdout:'187 场 / 49.4% / ROI -1.3%',
-    conclusion:'正式发放上盘打出 S / A+ / A-；赛前锁定，赛果回填。',
-    official:'D盘官方逐帧审计：882 个场次组，唯一映射赛果 139 场；严格变化样本 33 场，其中仅 6 场具可结算亚盘水位，作为旁证不混入主标定。',
+    n:651,range:'2026-11-09 ~ 2026-12-28',baseline:'47.4% / ROI -7.1%',
+    train:'391 场 / 45.6%',holdout:'260 场 / 50.0%',
+    conclusion:'正式发放「上盘赢盘」S / A+ / A-；命中=让球方赢盘，赛前锁定，赛果只读回填。',
+    official:'样本=467 场完整引擎/D盘结构下盘历史 + D盘365真逐帧 184 场独立完场，按 tid 去重；书籍框架特征 pan_gap(实际初盘−欧赔预期盘)、上盘盘口变化 lineUp、上盘水位变化 dh、上盘水 water、盘深 |hcap| 作网格，降盘升水/升盘降水/浅盘高水只作定性解释。',
     tests:[
-      ['S · 降盘升水','29 场 · 55.2% / ROI +8.3%','训练 54.5%/+6.1%；留出 57.1%/+15.0% → 两段同向'],
-      ['A+ · S外结构窗口','285 场 · 52.2% / ROI +2.0%','pan_gap∈[-0.40,-0.13)；训练 52.0%/+0.1%；留出 52.5%/+4.4%'],
-      ['A- · 其余','153 场 · 42.8% / ROI -17.0%','训练 43.6%/-17.1%；留出 41.2%/-16.8% → 弱区，不作为强推']
+      ['S · 不升盘高水中深偏浅区','27 场 · 73.1% / ROI +38.1%','pg∈[-0.44,-0.28) & lineUp≤0 & water≥0.95 & |hcap|≥0.5；训练 73.3%/+36.7%，留出 72.7%/+40.1%；按日整簇 bootstrap P(命中/ROI优于全量)=1.000/1.000，95%CI差 [+11.7,+42.6]/[+22.8,+76.0]'],
+      ['A+ · S外不升盘降水浅偏区','82 场 · 56.8% / ROI +9.9%','pg∈[-0.24,-0.13) & lineUp≤0 & dh≤0；训练 55.2%/+6.5%；留出 60.9%/+18.3%'],
+      ['A- · 其余弱区','542 场 · 44.6% / ROI -12.0%','含升盘降水、极深/极浅 pan_gap 毒区；两段同向为负，不入围不强推']
     ]
   };
   function num(v){if(v==null||v===''||!isFinite(+v))return null;return +v;}
+  /* ★ 2026-12-29 上盘赢盘标准只读复算（与 collect_struct_up.py::su_grade 逐字同源）。 */
+  function _suGrade(r){
+    var pg=num(r&&r.pg),lu=num(r&&r.lineUp),dh=num(r&&r.dh),w=num(r&&r.water);
+    if(w==null)w=num(r&&r.h1);
+    var hc=num(r&&r.p1);if(hc==null)hc=num(r&&r.hcap);
+    if(pg==null)return 'A-';
+    if(pg>=-0.44&&pg<-0.28&&lu!=null&&lu<=0&&w!=null&&w>=0.95&&hc!=null&&Math.abs(hc)>=0.5)return 'S';
+    if(pg>=-0.24&&pg<-0.13&&lu!=null&&lu<=0&&dh!=null&&dh<=0)return 'A+';
+    return 'A-';
+  }
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function f2(v){return v==null?'—':(+v).toFixed(2);}
   function pct(v){return v==null?'—':(v>0?'+':'')+(v*100).toFixed(1)+'%';}
@@ -51,7 +63,9 @@
       league:m.league||'—',home:m.home||'—',away:m.away||'—',state:String(m.state),
       p1:p1,h1:h1,water:water,a0:a0,h0:h0,dp:dp,dh:dh,lineUp:lineUp,dPup:dpup,
       upperHome:home,upperTeam:home?(m.home||'主队'):(m.away||'客队'),tags:tags,score:tags.length,
-      pg:num(a.pan_gap),pan_predict:a.pan_predict||'—',dirCode:a.dirCode||'—',tier:a.tier!=null?a.tier:(a.grade_tier||'—'),
+      pg:num(a.pan_gap),p1:p1,h1:h1,water:water,hcap:hcap,dp:dp,dh:dh,lineUp:lineUp,dPup:dpup,
+      grade:_suGrade({pg:num(a.pan_gap),lineUp:lineUp,dh:dh,water:water,p1:p1,h1:h1}),
+      pan_predict:a.pan_predict||'—',dirCode:a.dirCode||'—',tier:a.tier!=null?a.tier:(a.grade_tier||'—'),
       kickMs:kickMs(m)};
   }
   function liveRows(){
@@ -63,7 +77,8 @@
       if(/^\d{8}$/.test(ad)&&/^\d{2}:\d{2}$/.test(at))km=new Date(ad.slice(0,4)+'-'+ad.slice(4,6)+'-'+ad.slice(6,8)+'T'+at+':00').getTime();
       if(km&&km<=now)return null;
       seen[key]=1;
-      return {tid:String(r.tid||''),day:String(r.day||''),time:String(r.time||''),grade:r.grade||'A-',league:r.league||'—',home:r.home||'—',away:r.away||'—',state:'0',p1:num(r.p1),h1:num(r.h1),water:num(r.water)!=null?num(r.water):num(r.h1),a0:num(r.a0),h0:num(r.h0),dp:num(r.dp),dh:num(r.dh),lineUp:num(r.lineUp),dPup:num(r.dPup),upperHome:!!r.upperHome,upperTeam:r.upperTeam||'—',oddsSource:r.oddsSource||'',tags:r.tags||[],score:r.score||0,pg:num(r.pg),pan_predict:r.pan_predict||'—',dirCode:r.dirCode||'—',tier:r.tier||'—',kickMs:km};
+      var x={tid:String(r.tid||''),day:String(r.day||''),time:String(r.time||''),grade:'A-',league:r.league||'—',home:r.home||'—',away:r.away||'—',state:'0',p1:num(r.p1),h1:num(r.h1),water:num(r.water)!=null?num(r.water):num(r.h1),hcap:num(r.hcap),a0:num(r.a0),h0:num(r.h0),dp:num(r.dp),dh:num(r.dh),lineUp:num(r.lineUp),dPup:num(r.dPup),upperHome:!!r.upperHome,upperTeam:r.upperTeam||'—',oddsSource:r.oddsSource||'',tags:r.tags||[],score:r.score||0,pg:num(r.pg),pan_predict:r.pan_predict||'—',dirCode:r.dirCode||'—',tier:r.tier||'—',kickMs:km};
+      x.grade=_suGrade(x);return x;
     }
     // 独立实时包优先：全量未开赛候选，不受主看板日期筛选影响。
     if(window.__SU_LIVE__&&Array.isArray(window.__SU_LIVE__.rows))window.__SU_LIVE__.rows.forEach(function(r){var x=fromArchive(r);if(x)out.push(x);});
@@ -113,20 +128,42 @@
   }
   function calibrationHtml(){
     var h='<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card2)">'
-      +'<div style="font-weight:800;color:#fbbf24">上盘打出分档：让球方赢盘为命中，走盘不计命中分母</div>'
+      +'<div style="font-weight:800;color:#fbbf24">上盘赢盘 S/A+/A- 标准：让球方赢盘为命中，走盘不计命中分母</div>'
       +'<div style="font-size:12px;margin-top:4px">真实完场 <b>'+CALIB.n+'</b> 场（'+CALIB.range+'）；全量基线 '+CALIB.baseline+'。时间 60/40：'+CALIB.train+'；留出 '+CALIB.holdout+'。</div>'
       +'<div style="font-size:12px;margin-top:4px">结论：'+CALIB.conclusion+'</div>'
       +'<div style="font-size:11.5px;margin-top:4px;color:var(--mut)">'+esc(CALIB.official)+'</div>'
       +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;margin-top:8px">'
       +CALIB.tests.map(function(x){return '<div style="font-size:11.5px;border-top:1px solid var(--line);padding-top:5px"><b>'+esc(x[0])+'</b>：'+esc(x[1])+'<br><span style="color:var(--mut)">'+esc(x[2])+'</span></div>';}).join('')+'</div></div>';
-    h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="padding:4px 9px;border-radius:7px;background:#7c2d12;color:#fed7aa;font-size:12px">S：降盘升水</span><span style="padding:4px 9px;border-radius:7px;background:#1e3a5f;color:#bfdbfe;font-size:12px">A+：S外结构窗口</span><span style="padding:4px 9px;border-radius:7px;background:#334155;color:#cbd5e1;font-size:12px">A-：其余弱区</span></div>';
+    h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="padding:4px 9px;border-radius:7px;background:#7c2d12;color:#fed7aa;font-size:12px">S：pg[-0.44,-0.28) + 不升盘 + 上盘高水≥0.95 + 盘深≥0.5</span><span style="padding:4px 9px;border-radius:7px;background:#1e3a5f;color:#bfdbfe;font-size:12px">A+：S外 pg[-0.24,-0.13) + 不升盘 + 不升水</span><span style="padding:4px 9px;border-radius:7px;background:#334155;color:#cbd5e1;font-size:12px">A-：其余弱区</span></div>';
+    h+='<div style="font-size:11px;color:var(--mut);line-height:1.7">★ 2026-12-29 纠错：旧版结算把「下盘赢盘」当成「上盘赢盘」，且旧 S=降盘升水在真实上盘结算下仅 55.2%、线上归档实盘 40%。现按让球方赢盘（favDiff&gt;盘口）重算，并按书籍盘口结构特征在 651 场上重标定三档；结构下盘 / 三盘资金过热板块零改动。</div>';
+    h+=liveStatHtml();
     return h;
+  }
+  function statOf(a){
+    var w=0,l=0,p=0,pl=0,n=0;
+    for(var i=0;i<a.length;i++){var s=a[i].settle;if(!s)continue;n++;if(s.u>0)w++;else if(s.u<0)l++;else p++;pl+=(+s.pl||0);}
+    return {n:n,w:w,l:l,p:p,rate:(w+l)?(100*w/(w+l)).toFixed(1):'—',roi:n?(100*pl/n).toFixed(1):'—'};
+  }
+  function liveStatHtml(){
+    var out=liveStatBody();
+    return '<div id="suLiveStat" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card2);margin-top:9px">'+out+'</div>';
+  }
+  function liveStatBody(){
+    var rows=(window.__SU_HIST__&&window.__SU_HIST__.rows)||[],g={S:[],'A+':[],'A-':[]};
+    rows.forEach(function(r){var x=_suGrade(r);g[x]=g[x]||[];g[x].push(r);});
+    var out='';
+    out+='<div style="font-weight:800;color:#34d399">线上归档实盘 · 上盘赢盘命中率（只读复算，走盘不计命中分母）</div>';
+    out+='<div style="font-size:12px;margin-top:4px">共 '+rows.length+' 场已登记，其中 '+rows.filter(function(r){return r.settle;}).length+' 场有赛果结算。</div>';
+    out+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin-top:7px">';
+    ['S','A+','A-'].forEach(function(k){var s=statOf(g[k]||[]);out+='<div style="font-size:11.5px;border-top:1px solid var(--line);padding-top:5px"><b style="color:'+(k==='S'?'#f59e0b':k==='A+'?'#60a5fa':'#94a3b8')+'">'+k+'</b>：'+s.n+' 场 · '+s.w+'胜'+s.l+'负'+s.p+'走 · 命中 '+s.rate+'% · ROI '+(s.roi>0?'+':'')+s.roi+'%</div>';});
+    out+='</div>';
+    return out;
   }
   function renderLive(){
     var rows=liveRows(),top=rows.slice(0,12),gc={S:0,'A+':0,'A-':0};rows.forEach(function(r){gc[r.grade||'A-']++;});var h='<div style="font-weight:800;font-size:14px;margin:12px 0 5px;color:#fb7185">未开赛上盘候选（'+rows.length+' 场：S '+gc.S+' / A+ '+gc['A+']+' / A- '+gc['A-']+'，展示前 12）</div>';
     h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>开赛</th><th>档位</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口</th><th>上盘水</th><th>盘路</th><th>欧赔变化</th><th>结构标签</th><th>评分</th></tr></thead><tbody>';
     h+=top.length?top.map(rowHtml).join(''):emptyRow(11,'当前没有符合上盘分档的未开赛场次');h+='</tbody></table></div>';
-    h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">方向按实际让球方计算：主让看主赔/主盘，客让看客赔且盘口变化取反。标签只是书中假设的实证记录，不是下注信号；点击行可定位主看板。</p>';
+    h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">方向按实际让球方计算：主让看主赔/主盘，客让看客赔且盘口变化取反。档位按 651 场真实完场「上盘赢盘」标定的 S/A+/A- 只读复算；标签只是书籍方法论中的盘口结构记录，不是下注信号；点击行可定位主看板。</p>';
     return h;
   }
   function historyHtml(){
@@ -134,23 +171,24 @@
     var h='<div id="suHistTitle" style="font-weight:800;font-size:14px;margin:14px 0 5px;color:#38bdf8">赛前锁定 / 完赛上盘分档历史（'+rows.length+' 场）</div>';
     h+='<div style="margin-bottom:6px"><label style="font-size:12px;color:var(--mut)">日期 <input id="suHistDay" type="date" style="margin-left:5px" onchange="filterSuHistory()"></label> <span id="suHistCount" style="font-size:11px;color:var(--mut);margin-left:8px"></span></div>';
     h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>赛期</th><th>档位</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口/水</th><th>标签</th><th>锁定</th><th>赛果</th><th>上盘结算</th></tr></thead><tbody id="suHistBody"></tbody></table></div>';
-    h+='<p style="font-size:11px;color:var(--mut)">历史赛前档一次写入永不回写；赛果只回填展示层。来源：'+esc(D.source||'struct_up_hist.js')+'</p>';
+    h+='<p style="font-size:11px;color:var(--mut)">历史赛前原档保留 origGrade/origSettle 审计，展示层按上盘赢盘标准只读复算；赛果按让球方赢盘结算。来源：'+esc(D.source||'struct_up_hist.js')+'</p>';
     return h;
   }
   window.filterSuHistory=function(){
     var v=document.getElementById('suHistDay').value,body=document.getElementById('suHistBody');if(!body)return;
     var all=(window.__SU_HIST__&&window.__SU_HIST__.rows)||[],rows=v?all.filter(function(r){return String(r.day||'')===v.replace(/-/g,'');}):all;
     body.innerHTML=rows.length?rows.slice().reverse().map(function(r){
-      var s=r.settle,res=r.hs==null?'—':r.hs+' : '+r.as_,settle=s?(s.label+(s.pl==null?' <span style="color:var(--mut)">仅方向·无水位</span>':' <span style="color:'+(s.pl>=0?'#34d399':'#fb7185')+'">'+(s.pl>=0?'+':'')+(s.pl*100).toFixed(1)+'%</span>')):'—';
-      return '<tr><td>'+esc(r.day||'—')+' '+esc(r.time||'')+'</td><td style="font-weight:800;color:'+(r.grade==='S'?'#f59e0b':r.grade==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(r.grade||'A-')+'</td><td>'+esc(r.league)+'</td><td>'+esc(r.home)+' vs '+esc(r.away)+'</td><td style="color:#fb7185">'+esc(r.upperTeam||'—')+'</td><td>'+lineText(r.p1)+' / '+f2(r.h1)+'</td><td>'+tagHtml(r.tags||[])+'</td><td>'+(r.locked?'已锁定':'回溯')+'</td><td>'+res+'</td><td>'+settle+'</td></tr>';
+      var s=r.settle,res=r.hs==null?'—':r.hs+' : '+r.as_,gr=_suGrade(r),settle=s?(s.label+(s.pl==null?' <span style="color:var(--mut)">仅方向·无水位</span>':' <span style="color:'+(s.pl>=0?'#34d399':'#fb7185')+'">'+(s.pl>=0?'+':'')+(s.pl*100).toFixed(1)+'%</span>')):'—';
+      return '<tr><td>'+esc(r.day||'—')+' '+esc(r.time||'')+'</td><td style="font-weight:800;color:'+(gr==='S'?'#f59e0b':gr==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(gr)+(r.origGrade&&r.origGrade!==gr?'<span style="font-size:9px;color:var(--mut)"> 原'+esc(r.origGrade)+'</span>':'')+'</td><td>'+esc(r.league)+'</td><td>'+esc(r.home)+' vs '+esc(r.away)+'</td><td style="color:#fb7185">'+esc(r.upperTeam||'—')+'</td><td>'+lineText(r.p1)+' / '+f2(r.h1)+'</td><td>'+tagHtml(r.tags||[])+'</td><td>'+(r.locked?'已锁定':'回溯')+'</td><td>'+res+'</td><td>'+settle+'</td></tr>';
     }).join(''):emptyRow(10,'该日期暂无上盘分档历史');
     var c=document.getElementById('suHistCount');if(c)c.textContent='显示 '+rows.length+' 场';
-    var t=document.getElementById('suHistTitle');if(t)t.textContent='赛前锁定 / 完赛观察历史（'+all.length+' 场）';
+    var t=document.getElementById('suHistTitle');if(t)t.textContent='赛前锁定 / 完赛上盘赢盘分档历史（'+all.length+' 场）';
   };
+  function refreshLiveStat(){var e=document.getElementById('suLiveStat');if(e)e.innerHTML=liveStatBody();}
   function loadHist(){
-    if(window.__SU_HIST__){window.filterSuHistory();return;}
+    if(window.__SU_HIST__){window.filterSuHistory();refreshLiveStat();return;}
     var s=document.createElement('script');s.src='struct_up_hist.js?v='+Date.now();
-    s.onload=function(){window.filterSuHistory();};s.onerror=function(){var b=document.getElementById('suHistBody');if(b)b.innerHTML=emptyRow(10,'历史文件读取失败');};
+    s.onload=function(){window.filterSuHistory();refreshLiveStat();};s.onerror=function(){var b=document.getElementById('suHistBody');if(b)b.innerHTML=emptyRow(10,'历史文件读取失败');};
     document.head.appendChild(s);
   }
   window.openStructUp=function(){
