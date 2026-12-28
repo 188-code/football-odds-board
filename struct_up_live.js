@@ -1,2 +1,2 @@
 /* 结构上盘·全量未开赛S/A+/A-候选（独立实时包，不受主看板日期筛选影响）*/
-window.__SU_LIVE__ = {"updated":"2026-12-29 02:06:06","version_built":"2026-12-29 02:05:08","count":0,"rows":[]};
+window.__SU_LIVE__ = {"updated":"2026-12-29 02:28:06","version_built":"2026-12-29 02:27:37","count":0,"rows":[]};
