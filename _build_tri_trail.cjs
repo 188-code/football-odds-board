@@ -97,7 +97,13 @@ const ALIAS = [
      「基尔马诺克/基尔马」是苏超另一队，先归一后禁止与「基尔」互配。
      联赛一致+开赛±10min+唯一候选护栏全部保留，不模糊放宽。 */
   [/基尔马诺克|基尔马/g, '基尔马诺克'],
-  [/荷尔斯泰因基尔|荷尔斯泰因/g, '基尔']
+  [/荷尔斯泰因基尔|荷尔斯泰因/g, '基尔'],
+  /* ★ 2026-12-26 严格译名归一（仅身份配对，联赛+开赛±10min+唯一候选护栏不变）：
+     竞彩/北单短名与 365/官方全名同一支球队，sim<0.8 导致同场被拆成两条 W_ 或
+     主项 bd=null（实测 12-26：加的夫城↔卡迪夫城、西布罗姆↔西布朗维奇、
+     伍尔弗↔狼队、曼联/诺丁汉森林短名）。逐场核对过的一一映射，不模糊放宽。 */
+  [/加的夫/g, '卡迪夫'], [/西布罗姆/g, '西布朗'],
+  [/伍尔弗/g, '狼队'], [/曼彻斯特联/g, '曼联'], [/诺丁汉森林/g, '诺丁汉']
 ];
 /* ★★ 2026-12-04 未开赛全集审计：365 逐帧同 tid 出现「同队异写」触发 changed →
    eu365Meta.conflict 永久锁死 → eu 段被清空（账本路径 1165 行 mt.conflict）。
@@ -116,6 +122,28 @@ const META_TEAM_ALIAS = [
      页面只剩北单321帧并显示「序列不齐」。只归这一支西甲队，且下方仍要求 kick_ts/day
      完全一致，避免跨场误并。 */
   [/^维戈塞尔塔$/, '塞尔塔'],
+  /* ★ 2026-12-26：365 同一 tid 3008423 同时写「谢菲尔德联/米德尔斯堡」与「谢菲联/米堡」，
+     开赛时间/day/联赛全一致，LCS<0.8 → conflict 锁死 → 121 帧 365 欧赔整段被扔、页面显示
+     「③365开盘序列 序列不齐」。只归这两支英冠队，且仍要求 kick_ts/day 完全一致。 */
+  [/^谢菲尔德联$/, '谢菲联'],
+  [/^米德尔斯堡$/, '米堡'],
+
+  /* ★ 2026-12-26 17:40：D盘365逐帧同tid同kick_ts同day严格异写逐组核对，仅入元数据同队判定，
+     不进 wnorm/ALIAS/sim/方向/账本/结算；真改期(kick_ts不同)仍被 changed 分支拒绝。 */
+  [/^朴茨茅斯$/, '朴次茅'], [/^沃特福德$/, '沃特福'],
+  [/^加的夫城$/, '卡迪夫城'], [/^加的夫$/, '卡迪夫城'], [/^米尔沃$/, '米尔沃尔'],
+  [/^阿斯顿维拉$/, '维拉'], [/^伊普斯维奇$/, '伊普斯'], [/^布伦特福德$/, '布伦特'],
+  [/^托特纳姆热刺$/, '热刺'], [/^西悉尼流浪者$/, '西悉尼'], [/^纽卡斯尔喷气机$/, '纽喷气机'],
+  [/^西布罗姆维奇$/, '西布朗'], [/^西布罗姆$/, '西布朗'], [/^西布朗维奇$/, '西布朗'],
+  [/^雷克瑟姆$/, '雷克斯'], [/^牛津联队$/, '牛津联'], [/^布里斯托尔流浪者$/, '布里斯托流浪'],
+  [/^纽波特郡$/, '纽波特'], [/^邓弗姆林竞技$/, '邓弗姆林'], [/^帕尔蒂克蓟花$/, '帕尔蒂克'],
+  [/^纽卡斯尔联$/, '纽卡斯尔'], [/^曼彻斯特城$/, '曼城'], [/^阿德莱德联$/, '阿德莱德'],
+  [/^中央海岸水手$/, '中央海岸'], [/^圣吉罗斯联合$/, '圣吉罗斯'], [/^旧海弗莱鲁汶$/, '奥德赫维里鲁汶'],
+  [/^圣图尔登$/, '圣特赖登'], [/^圣塔克拉拉$/, '圣克拉拉'], [/^阿马多拉之星$/, '阿马多拉'],
+  [/^查维斯$/, '沙维什'], [/^杜连斯$/, '托里什恩斯'], [/^SC法伦斯$/, '法伦斯'],
+  [/^波尔蒂芒斯$/, '朴迪莫伦斯'], [/^麦克阿瑟FC$/, '麦克阿瑟'],
+  /* ★ 2026-12-30：斯旺西场 eu365 同tid同kick_ts同day 异写「女王公园巡游者/女王巡游/女王巡」(bd快照写「女王巡」)，LCS<0.8→supported/sameTeamNames 失败→conflict 锁死→246帧eu整段清空页面显示365不齐。只归这一支英冠队，仍要求 kick_ts/day 完全一致。 */
+  [/^女王公园巡游者$/, '女王巡'], [/^女王巡游$/, '女王巡'],
 ];
 function metaTeamEq(a, b) {
   const cv = s => { let v = String(s || '').trim(); for (const [re, x] of META_TEAM_ALIAS) v = v.replace(re, x); return v; };
@@ -856,6 +884,23 @@ const used = new Set(), pairs = new Map();
 const proposals = [];
 /* 2026-11-23 配对断点诊断计数（只读，不改判定） */
 const pairDiag = { bdNoCand: 0, bdNoMulti: 0, bdProposed: 0, jcNoCand: 0, bdOwnerDrop: 0, jcOwnerDrop: 0, bdLooseHit: 0, bdLooseAmbig: 0, bdTimeHit: 0, bdTimeAmbig: 0, bdNoKeyHit: 0, bdNoKeyAmbig: 0 };
+/* ★★ 2026-12-24 北单官方全名参与身份配对（治「北单明明有 200+ 帧，主项却序列不齐」）：
+   快照顶层 away 常写短名（如 本菲卡），官方 XML 是 本菲卡B队。sim 的 sameIdentity 把
+   B队/一线队判为不同身份 → sim=0 → strict/loose 全拒 → 北单整段被桥进 W_ 观察区，
+   主 tid 3023869 只剩 365 独赢 13 帧 → 页面「仅365独赢序列·北单让球序列缺失」。
+   只把【北单组用于身份比对的队名】换成逐帧官方 bdOfficial.host/guest（组内唯一时），
+   组 key/归组/日期/帧/玩法/阈值/方向/账本一字不动；官方名不唯一时退回原快照名。 */
+const _bdOffNameCache = new Map();
+for (const g of glist) {
+  if (g.src !== '北单') continue;
+  const s = new Set(), offs = [];
+  for (const f of (g.frames || [])) {
+    const o = f && f.bdOfficial;
+    if (o && o.host && o.guest) { const k = wnorm(o.host) + '|' + wnorm(o.guest); if (!s.has(k)) { s.add(k); offs.push([o.host, o.guest]); } }
+  }
+  if (s.size === 1) _bdOffNameCache.set(g, { home: offs[0][0], away: offs[0][1] });
+}
+const teamNamesOf = g => (g && _bdOffNameCache.get(g)) || { home: g && g.home, away: g && g.away };
 for (const e of hist) {
   const tid = String(e.tid), kick = ledgerKick(e); pairs.set(tid, { jc: null, bd: null });
   for (const src of ['竞彩', '北单']) {
@@ -910,19 +955,44 @@ for (const e of hist) {
             return timeOK && realN >= 2;
           });
           if (_near.length === 1) { cand = _near; pairDiag.bdNoKeyHit = (pairDiag.bdNoKeyHit || 0) + 1; pairDiag.bdNoSigHeal = (pairDiag.bdNoSigHeal || 0) + 1; }
+          else if (_near.length > 1) {
+            /* ★★ 2026-12-26 同编号跨销售日/跨零点合规分片不得判歧义：
+               实测 3008419 林肯城vs西布罗姆：no=12 的 12/25(152帧) 与 12/26(95帧)
+               两组同时满足 timeOK+真实spf>=2，旧逻辑 _near.length=2 一律拒绝 → bd=null、
+               两组落 W_ 观察区。这里只在【同编号 + 同开赛±10min + 同联赛 + 官方名一致
+               + 队名前3字一致】已全部锁死时按既有帧签名去重合并（与 L962 跨文件合并同口径）；
+               不同场/不同编号/队名冲突仍一律拒绝，不动任何判据/阈值/方向/结算。 */
+            const _off = g => { const o = (g.frames.find(f => (f.bdOfficial || {}).host) || {}).bdOfficial || {};
+              return wnorm(o.host || g.home) + '|' + wnorm(o.guest || g.away); };
+            const _offU = new Set(_near.map(_off));
+            const _hU = new Set(_near.map(g => wnorm(g.home).slice(0, 3)));
+            const _aU = new Set(_near.map(g => wnorm(g.away).slice(0, 3)));
+            if (_offU.size === 1 && _hU.size === 1 && _aU.size === 1) {
+              const _seenF = new Set(), _frames = [];
+              for (const g of _near.slice().sort((a, b) => b.frames.length - a.frames.length))
+                for (const f of g.frames) { const _sig = f.ts + '|' + JSON.stringify(f.pools || {}); if (!_seenF.has(_sig)) { _seenF.add(_sig); _frames.push(f); } }
+              _frames.sort((a, b) => tsOf(a.ts) - tsOf(b.ts));
+              cand = [Object.assign({}, _near[0], { frames: _frames })];
+              pairDiag.bdNoKeyHeal = (pairDiag.bdNoKeyHeal || 0) + 1;
+              pairDiag.bdNoSigHeal = (pairDiag.bdNoSigHeal || 0) + 1;
+            } else pairDiag.bdNoKeyAmbig = (pairDiag.bdNoKeyAmbig || 0) + 1;
+          }
           else pairDiag.bdNoKeyAmbig = (pairDiag.bdNoKeyAmbig || 0) + 1;
         }
       }
     }
-    if (!cand) cand = glist.filter(g => g.src === src && timeCompatible(g, kick)
-      && sim(e.home, g.home) >= 0.8 && sim(e.away, g.away) >= 0.8
-      && (!e.league || !g.league || leagueOK(e.league, g.league)));
+    if (!cand) cand = glist.filter(g => { const tn = teamNamesOf(g); return g.src === src && timeCompatible(g, kick)
+      && ((sim(e.home, g.home) >= 0.8 && sim(e.away, g.away) >= 0.8)
+        || (sim(e.home, tn.home) >= 0.8 && sim(e.away, tn.away) >= 0.8))
+      && (!e.league || !g.league || leagueOK(e.league, g.league)); });
     const _isBd = src === '北单';
     if (!cand.length) {
       /* 宽松兜底：strict 全无候选时，用"包含即同队"再找一次，必须全局唯一。 */
-      const looseCand = glist.filter(g => g.src === src && timeCompatible(g, kick)
-        && looseTeam(e.home, g.home) >= 0.9 && looseTeam(e.away, g.away) >= 0.9
-        && (!e.league || !g.league || leagueOK(e.league, g.league)));
+      const looseCand = glist.filter(g => { const tn = teamNamesOf(g);
+        const _lo = (h, a) => looseTeam(e.home, h) >= 0.9 && looseTeam(e.away, a) >= 0.9;
+        return g.src === src && timeCompatible(g, kick)
+        && (_lo(g.home, g.away) || _lo(tn.home, tn.away))
+        && (!e.league || !g.league || leagueOK(e.league, g.league)); });
       if (looseCand.length === 1) { cand = looseCand; if (_isBd) pairDiag.bdLooseHit++; }
       else if (looseCand.length > 1) { if (_isBd) pairDiag.bdLooseAmbig++; }
       /* 第三级兜底：译名完全不同的场（北单「瑞模」 vs 账本「雷莫」→ 无包含关系，任何 sim 都救不了）。
@@ -1108,6 +1178,23 @@ for (const x of proposals) {
   const _clean = (x.g.keys || [x.g.key]).every(key => owners.get(key).size === 1);
   if (_clean) { pairs.get(x.tid)[x.kind] = x.g; for (const key of (x.g.keys || [x.g.key])) used.add(key); }
   else if (x.kind === 'bd') pairDiag.bdOwnerDrop++; else pairDiag.jcOwnerDrop++;
+}
+/* ★★ 2026-12-24 同场跨销售日旧分片不再重复挂 W_ 观察行（纯展示去重，不动帧/阈值）：
+   北单同场会在多个销售日重复挂同一编号（本菲卡B队 no14 在 12-22/23/24 各一组）。
+   配对时按既有 kDay±1 规则只并入 12-23+12-24 帧，12-22 旧组未被消费 → 又生成一条
+   W_ 观察行，页面同一场出现「齐的 tid 行 + 旧分片 W_ 行」。这里只把与已配对北单组
+   【同编号+开赛±10min+官方队名逐字相同】的剩余分片标记为已消费，不让它再冒充独立观察场；
+   这些旧帧不进 seg、不改那场任何数据，原护栏/阈值/方向/账本一字不动。 */
+{
+  const _pairedBd = [...pairs.values()].map(p => p && p.bd).filter(Boolean);
+  for (const g of glist) {
+    if (g.src !== '北单' || used.has(g.key)) continue;
+    for (const pb of _pairedBd) {
+      if (String(g.no || '') !== String(pb.no || '') || !g.kick || !pb.kick || Math.abs(g.kick - pb.kick) > 10 * 60e3) continue;
+      const n1 = _officialNames(g), n2 = _officialNames(pb);
+      if (n1.home && n2.home && wnorm(n1.home) === wnorm(n2.home) && wnorm(n1.away) === wnorm(n2.away)) { used.add(g.key); break; }
+    }
+  }
 }
 function alignSegments(seg, kick, conflict) {
   const { jc, bd, eu, rq } = seg;
@@ -1366,7 +1453,15 @@ for (const g of glist) {
         const t1 = g1.kick || (g1.frames[0] && tsOf(g1.frames[0].ts));
         const t2 = g2.kick || (g2.frames[0] && tsOf(g2.frames[0].ts));
         if (t1 && t2 && Math.abs(t1 - t2) > 180 * 60e3) continue;
-        if (!leagueOK(g1.league, g2.league) || !_sigMatch(g1, g2)) continue;
+        /* ★ 2026-12-26：同官方编号 + 官方全名一致的短名碎片（如 no65 卡坦扎罗/卡坦萨
+           与 no79 SC法伦斯/法伦斯）被前3字签名拆成两条 W_，各显示「不齐」。
+           编号+开赛≤180min+联赛+官方全名 sim>=0.8 已严格锁定同场，只并同源帧、不动判据。 */
+        const _offN = g => { const o = (g.frames.find(f => (f.bdOfficial || {}).host) || {}).bdOfficial || {};
+          return { home: o.host || g.home, away: o.guest || g.away }; };
+        const _o1 = _offN(g1), _o2 = _offN(g2);
+        const _sameNo = g1.no != null && g2.no != null && String(g1.no) === String(g2.no);
+        const _sameOff = sim(_o1.home, _o2.home) >= 0.8 && sim(_o1.away, _o2.away) >= 0.8;
+        if (!leagueOK(g1.league, g2.league) || (!_sigMatch(g1, g2) && !(_sameNo && _sameOff))) continue;
         const seen = new Set(g1.frames.map(f => f.ts + '|' + JSON.stringify(f.pools)));
         const more = g2.frames.filter(f => !seen.has(f.ts + '|' + JSON.stringify(f.pools)));
         b[kind] = Object.assign({}, g1, { frames: g1.frames.concat(more).sort((a, c) => tsOf(a.ts) - tsOf(c.ts)) });
@@ -1420,6 +1515,40 @@ for (const [k1] of loose) {
   if (tid && keepKey !== k1 && wb.has(keepKey)) continue;
   wb.delete(k1); for (const [k2] of cand) wb.delete(k2);
   wb.set(keepKey, merged); watchBridged++;
+}
+/* ★★ 2026-12-24 同一场「365主项(仅eu) ↔ 北单观察项(仅bd)」身份桥接：
+   不碰任何判据/阈值/方向/账本：只为身份链断裂的北单 W_ 观察项补上已验证的 365 身份，
+   后续仍走原 buildSegments / alignSegments / _abGate 严格门（ends>=2 + 同向 + 真临盘）。
+   护栏：同日 + 开赛≤10min + 同联赛 + 官方名双向 sim>=0.8 + 北单真独赢>=8帧 + 唯一候选。 */
+{
+  let euBridge = 0;
+  for (const [k, b] of [...wb.entries()]) {
+    if (!wb.has(k) || b.tid || b.euOnly || b.jc || !b.bd) continue;
+    const gbd = b.bd;
+    const singles = gbd.frames.filter(f => { const s = (f.pools || {}).spf; return s && Number(s.rq) === 0 && s.h && s.d && s.a; }).length;
+    if (singles < 8) continue;
+    const bdKick = gbd.kick || (gbd.frames[0] && tsOf(gbd.frames[0].ts));
+    const bdDay = dayOf(bdKick) || String(gbd.date || '');
+    if (!bdKick || !bdDay) continue;
+    const n1 = _officialNames(gbd), cand = [];
+    for (const [tid, mt] of eu365Meta) {
+      const it = items[tid];
+      if (!it || it.watch || mt.conflict || !mt.kick_ts) continue;
+      const seg = it.seg || {};
+      if (!(seg.eu && seg.eu.ok && seg.eu.n >= 8)) continue;
+      if (Math.abs(mt.kick_ts - bdKick) > 10 * 60e3 || dayOf(mt.kick_ts) !== bdDay) continue;
+      if (!leagueOK(gbd.league, mt.league)) continue;
+      // 译名词序颠倒（如 雅典AEK ↔ AEK雅典）按字符多重集严格相等兼容，不改任何判据门槛
+      const _wo = (x, y) => { const a = wnorm(x), b = wnorm(y); return a.length >= 4 && a.split('').sort().join('') === b.split('').sort().join(''); };
+      const _match = (x, y) => sim(x, y) >= 0.8 || _wo(x, y);
+      if (!_match(n1.home, mt.home) || !_match(n1.away, mt.away)) continue;
+      cand.push(tid);
+    }
+        if (cand.length !== 1) continue;
+    b.bridgeEuTid = cand[0];
+    euBridge++;
+  }
+  if (euBridge) console.log('[tri_trail] euIdentityBridged=' + euBridge);
 }
 const EU_ONLY_LG_OK = /欧国联|世界杯|欧洲杯|美洲杯|欧冠|欧联|英超|西甲|意甲|德甲|法甲|英冠|西乙|德乙|意乙|荷甲|葡超|友谊/;
 const EU_ONLY_BAD = /U\d|女|后备|业余|青年|预备|B队|丙|丁/i;
@@ -1615,8 +1744,9 @@ function _abGate(x, nowMs, tsFn, sgnFn) {
     fresh, gapMin, end: best && best.k, why, shortSeq };
 }
 for (const [key, b] of wb) {
-  const mt = b.tid ? eu365Meta.get(b.tid) : null, conflict = !!(b.scheduleConflict || (mt && mt.conflict));
-  const g = b.tid && !conflict ? eu365ByTid.get(b.tid) : null;
+  const _euTid = b.tid || b.bridgeEuTid || null;
+  const mt = _euTid ? eu365Meta.get(_euTid) : null, conflict = !!(b.scheduleConflict || (b.tid && mt && mt.conflict));
+  const g = _euTid && !conflict ? eu365ByTid.get(_euTid) : null;
   const sg = g ? { eu: preFrames(g.eu, b.kick), asia: preFrames(g.asia, b.kick) } : null;
   let strongIdx = 0, strongNote = '';
   if (sg && sg.asia.length && sg.asia[0].hcap !== 0) strongIdx = sg.asia[0].hcap > 0 ? 0 : 2;
@@ -1665,6 +1795,7 @@ for (const [key, b] of wb) {
   items[key] = { day: b.day, kickoff: b.kick ? new Date(b.kick + 8 * 3600e3).toISOString().slice(11, 16) : '', kickTs: b.kick,
     home: b.home, away: b.away, league: b.league, noJc: b.jc ? String(b.jc.no || '') : '', noBd: b.bd ? String(b.bd.no || '') : '',
     watch: true, promoted, promotedDisplay: ab.promotedDisplay, displayOnly: ab.displayOnly,
+    bridgeEuTid: b.bridgeEuTid || null,
     late: { fresh: ab.fresh, gapMin: ab.gapMin, end: ab.end, why: ab.why, computed: ab.computed },
     watchWhy: reasons.join('；'), tid: b.tid, originalTid: b.tid, statisticsEligible: false, settlementEligible: false,
     matchInfo: b.mi ? { score: b.mi.score, timeEq: b.mi.timeEq, sh: b.mi.sh, sa: b.mi.sa, kickDiffMin: b.mi.kickDiffMin } : null,
