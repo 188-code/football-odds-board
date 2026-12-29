@@ -121,15 +121,19 @@
     }
     // 独立包尚未到位时，才用历史档中的未开赛条目兜底。
     if(!out.length&&window.__SU_HIST__&&Array.isArray(window.__SU_HIST__.rows))window.__SU_HIST__.rows.forEach(function(r){var x=fromArchive(r);if(x)out.push(x);});
-    var gr={S:0,'A+':1,'A-':2};out.sort(function(a,b){return (gr[a.grade||'A-']-gr[b.grade||'A-'])||b.score-a.score||a.kickMs-b.kickMs||a.tid.localeCompare(b.tid);});
+    var gr={S:0,'A+':1,'A-':2};out.sort(function(a,b){return ((a.kickMs||9e15)-(b.kickMs||9e15))||(gr[a.grade||'A-']-gr[b.grade||'A-'])||b.score-a.score||String(a.tid).localeCompare(String(b.tid));});
     return out;
+  }
+  function dayTime(r){
+    var d=String(r&&r.day||''),t=String(r&&r.time||'').slice(-5);
+    return /^\d{8}$/.test(d)?(d.slice(4,6)+'-'+d.slice(6,8)+' '+t):(t||'—');
   }
   function tagHtml(tags){
     return tags.map(function(t){var c=t==='升盘降水'?'#f59e0b':t==='降盘升水'?'#38bdf8':t==='欧赔上盘变热'?'#fb7185':t==='欧赔上盘变冷'?'#34d399':'#a78bfa';return '<span style="display:inline-block;padding:2px 6px;margin:2px 3px 2px 0;border:1px solid '+c+';border-radius:6px;color:'+c+';font-size:10.5px;white-space:nowrap">'+esc(t)+'</span>';}).join('');
   }
   function rowHtml(r){
     return '<tr onclick="closeStructUp();if(typeof jumpToMatch===\'function\')jumpToMatch(\''+esc(r.tid)+'\')" style="cursor:pointer">'
-      +'<td style="white-space:nowrap">'+esc(r.time)+'</td><td style="font-weight:800;color:'+(r.grade==='S'?'#f59e0b':r.grade==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(r.grade||'A-')+(_suTrap(r)?'<span style="display:block;font-size:9.5px;color:#fda4af">上盘雷区</span>':'')+'</td><td>'+esc(r.league)+'</td>'
+      +'<td style="white-space:nowrap">'+esc(dayTime(r))+'</td><td style="font-weight:800;color:'+(r.grade==='S'?'#f59e0b':r.grade==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(r.grade||'A-')+(_suTrap(r)?'<span style="display:block;font-size:9.5px;color:#fda4af">上盘雷区</span>':'')+'</td><td>'+esc(r.league)+'</td>'
       +'<td><b>'+esc(r.home)+'</b> <span style="color:var(--mut)">vs</span> '+esc(r.away)+'</td>'
       +'<td style="color:#fb7185;font-weight:700;white-space:nowrap">'+esc(r.upperTeam)+'</td>'
       +'<td style="white-space:nowrap">'+lineText(r.p1)+'</td><td>'+f2(r.water)+'</td>'
@@ -191,7 +195,7 @@
     return out;
   }
   function renderLive(){
-    var rows=liveRows(),top=rows.slice(0,12),gc={S:0,'A+':0,'A-':0};rows.forEach(function(r){gc[r.grade||'A-']++;});var h='<div style="font-weight:800;font-size:14px;margin:12px 0 5px;color:#fb7185">未开赛上盘候选（'+rows.length+' 场：S '+gc.S+' / A+ '+gc['A+']+' / A- '+gc['A-']+'，展示前 12）</div>';
+    var rows=liveRows(),top=rows.slice(0,12),gc={S:0,'A+':0,'A-':0};rows.forEach(function(r){gc[r.grade||'A-']++;});var h='<div style="font-weight:800;font-size:14px;margin:12px 0 5px;color:#fb7185">未开赛上盘候选（'+rows.length+' 场：S '+gc.S+' / A+ '+gc['A+']+' / A- '+gc['A-']+'，按开赛时间升序，展示前 12）</div>';
     h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>开赛</th><th>档位</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口</th><th>上盘水</th><th>盘路</th><th>欧赔变化</th><th>结构标签</th><th>评分</th></tr></thead><tbody>';
     h+=top.length?top.map(rowHtml).join(''):emptyRow(11,'当前没有符合上盘分档的未开赛场次');h+='</tbody></table></div>';
     h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">方向按实际让球方计算：主让看主赔/主盘，客让看客赔且盘口变化取反。档位按 651 场真实完场 + D盘竞彩北单完整逐帧复盘 v3 全维网格标定的 S/A+/A- 只读复算；命中「上盘雷区」形态的场次一律 A- 并标注，规避；标签只是书籍方法论中的盘口结构记录，不是下注信号；点击行可定位主看板。</p>';
