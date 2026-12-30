@@ -10,23 +10,25 @@ const UI_V = '2026-12-09-三盘过热角标判定盲区-v39';   // ★ v39（用
 /* ★ 2026-11-27 v19~v21：精选/优选标签的 tid 索引。__TRI_ELITE__ 是异步 gzip 注入，
    到达后建索引并触发一次卡片增量刷新（只更新标签，不重建整页）。
    v21 增 upS/upA/upN：赛前候选（未来场未结算），只在资金板展示，不进命中/ROI 分母。 */
-window._triEliteTag = { elite:{}, prefer:{}, near:{}, upS:{}, upA:{}, upN:{}, pS:{}, pA:{}, pN:{}, ready:false };
+window._triEliteTag = { elite:{}, aPlus:{}, prefer:{}, near:{}, upS:{}, upAp:{}, upA:{}, upN:{}, pS:{}, pAp:{}, pA:{}, pN:{}, ready:false };
 function _buildTriEliteTag(){
   try{
     const d = window.__TRI_ELITE__ || {};
     const T = window._triEliteTag;
-    T.elite = {}; T.prefer = {}; T.near = {}; T.upS = {}; T.upA = {}; T.upN = {}; T.pS = {}; T.pA = {}; T.pN = {};
+    T.elite = {}; T.aPlus = {}; T.prefer = {}; T.near = {}; T.upS = {}; T.upAp = {}; T.upA = {}; T.upN = {}; T.pS = {}; T.pAp = {}; T.pA = {}; T.pN = {};
     (d.elite||[]).forEach(r=>{ T.elite[String(r.tid)] = r; });
+    (d.aPlus||[]).forEach(r=>{ T.aPlus[String(r.tid)] = r; });
     (d.prefer||[]).forEach(r=>{ T.prefer[String(r.tid)] = r; });
     (d.near||[]).forEach(r=>{ T.near[String(r.tid)] = r; });
     (d.upcoming && d.upcoming.elite||[]).forEach(r=>{ T.upS[String(r.tid)] = r; });
+    (d.upcoming && d.upcoming.aPlus||[]).forEach(r=>{ T.upAp[String(r.tid)] = r; });
     (d.upcoming && d.upcoming.prefer||[]).forEach(r=>{ T.upA[String(r.tid)] = r; });
     (d.upcoming && d.upcoming.near||[]).forEach(r=>{ T.upN[String(r.tid)] = r; });
     /* ★ v30：已开赛未结算（锁档承接）按锁定 tier 分池，best-effort 不覆盖已结算池。
        注意 near 在既有口径里不是 prefer 子集，必须按 r.tier 而不是 r.elite/r.prefer 判档。 */
     (d.pending||[]).forEach(r=>{
       const k = String(r && r.tid || ''), t = String(r && r.tier || '');
-      if (t === 'S') T.pS[k] = r; else if (t === 'A') T.pA[k] = r; else if (t === 'N') T.pN[k] = r;
+      if (t === 'S') T.pS[k] = r; else if (t === 'A+') T.pAp[k] = r; else if (t === 'A') T.pA[k] = r; else if (t === 'N') T.pN[k] = r;
     });
     T.ready = true;
   }catch(e){}
@@ -9544,7 +9546,7 @@ function fundplateHistoryHTML(){
      ⚠ n小、未放量，仅观察提示·非投注建议；不改 S/A/N 判定、方向、阈值、账本、结算、ROI、任何分母。 */
   const _fpWaterTag = function(e, code){
     try{
-      if (!e || (code !== 'A' && code !== 'uA' && code !== 'pA')) return '';
+      if (!e || (code !== 'A' && code !== 'A+' && code !== 'uA' && code !== 'uAp' && code !== 'pA' && code !== 'pAp')) return '';
       var w = (e.water != null && isFinite(+e.water)) ? +e.water : null;
       if (w == null) return '';
       var tier, col, tip;
@@ -9565,13 +9567,16 @@ function fundplateHistoryHTML(){
       const tid = String((e && e.tid) || '');
       let code = '', label = '', col = '', title = '';
       if (T.elite[tid])       { code='S';   label='★S级精选';       col='#f59e0b'; title='S级精选三盘合流：三端齐+方向+浅盘+资金/序列合流（已结算）'; }
-      else if (T.prefer[tid]) { code='A';   label='★A级优选';       col='#2563eb'; title='A级优选：两盘齐+浅盘+有方向（S级⊂优选，已结算）'; }
+      else if (T.aPlus[tid])  { code='A+';  label='★A+优选';        col='#a855f7'; title='A+优选：两盘齐+浅盘+与S同级的资金/合流确认信号（已结算，观察子档·不放量）'; }
+      else if (T.prefer[tid]) { code='A';   label='★A级优选';       col='#2563eb'; title='A级优选：两盘齐+浅盘+有方向+信号确认或超浅（S/A+⊂优选，已结算）'; }
       else if (T.near[tid])   { code='N';   label='准精选';         col='#7c3aed'; title='准精选：两盘齐但非三盘合流，不冒称三盘（已结算）'; }
       else if (T.upS[tid])    { code='uS';  label='★S级精选·赛前';  col='#f59e0b'; title='S级精选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
+      else if (T.upAp[tid])   { code='uAp'; label='★A+优选·赛前';   col='#a855f7'; title='A+优选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
       else if (T.upA[tid])    { code='uA';  label='★A级优选·赛前';  col='#2563eb'; title='A级优选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
       else if (T.upN[tid])    { code='uN';  label='准精选·赛前';    col='#7c3aed'; title='准精选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
       /* ★ v30：已开赛未结算——沿用赛前锁定档位，标签不因开赛消失；明确标注待结算、不进任何分母。 */
       else if (T.pS[tid])     { code='pS';  label='★S级精选·待结算'; col='#f59e0b'; title='S级精选：赛前已锁定档位，已开赛未结算；沿用赛前判断，不进业绩/命中率分母'; }
+      else if (T.pAp[tid])    { code='pAp'; label='★A+优选·待结算';  col='#a855f7'; title='A+优选：赛前已锁定档位，已开赛未结算；沿用赛前判断，不进业绩/命中率分母'; }
       else if (T.pA[tid])     { code='pA';  label='★A级优选·待结算'; col='#2563eb'; title='A级优选：赛前已锁定档位，已开赛未结算；沿用赛前判断，不进业绩/命中率分母'; }
       else if (T.pN[tid])     { code='pN';  label='准精选·待结算';   col='#7c3aed'; title='准精选：赛前已锁定档位，已开赛未结算；沿用赛前判断，不进业绩/命中率分母'; }
       /* ★ v31：+0.25 浅主让独立观察标——追加在 S/A 主标签之后；无 S/A 档位也照常提示。
@@ -10498,7 +10503,7 @@ function fundplateHistoryHTML(){
       const _pendingTid = {}; P.forEach(function(r){ _pendingTid[String(r && r.tid || '')] = 1; });
       /* S级 ⊂ A级优选 ⊂ 准精选（上位池），按 tid 去重只显示最高档，避免同场列三行 */
       const _seenU = {};
-      const allU = [].concat(U.elite||[], U.prefer||[], U.near||[], P).filter(function(r){
+      const allU = [].concat(U.elite||[], U.aPlus||[], U.prefer||[], U.near||[], P).filter(function(r){
         const kt = Number(r && r.kickTs) || 0;
         if (!kt) return false;
         const k = String(r && r.tid || '');
@@ -10510,7 +10515,8 @@ function fundplateHistoryHTML(){
       }).sort(function(a,b){ return (a.kickTs||0)-(b.kickTs||0); });
       if (!allU.length) return '';
       const nS = allU.filter(r=>String(r.tier||'')==='S'||r.elite).length;
-      const nA = allU.filter(r=>(String(r.tier||'')==='A'||r.prefer) && String(r.tier||'')!=='S' && !r.elite).length;
+      const nAp = allU.filter(r=>String(r.tier||'')==='A+'||(r.aPlus&&!r.elite)).length;
+      const nA = allU.filter(r=>(String(r.tier||'')==='A'||r.prefer) && String(r.tier||'')!=='S' && String(r.tier||'')!=='A+' && !r.elite && !r.aPlus).length;
       const nP = allU.filter(r=>_pendingTid[String(r && r.tid || '')]).length;
       const body = allU.map(function(r){
         const tag = _fpEliteTag(r);
@@ -10529,7 +10535,7 @@ function fundplateHistoryHTML(){
           + '<td style="padding:4px 6px;white-space:nowrap;color:#94a3b8;font-size:10px">'+esc(stateTxt)+'</td></tr>';
       }).join('');
       return '<div id="fpUpcomingElite" data-upcoming-elite="1" style="margin:0 0 10px;padding:8px 10px;border-radius:8px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.35)">'
-        + '<div style="font-size:12px;font-weight:800;color:#f59e0b;margin-bottom:4px">🎯 赛前精选/优选候选（S '+nS+' · A '+nA+' · 共 '+allU.length+' 场）— <span style="font-weight:400;opacity:.85">开赛前可见'+(nP?' · 含 '+nP+' 场已开赛待结算（档位已锁定）':'')+'</span></div>'
+        + '<div style="font-size:12px;font-weight:800;color:#f59e0b;margin-bottom:4px">🎯 赛前精选/优选候选（S '+nS+' · A+ '+nAp+' · A '+nA+' · 共 '+allU.length+' 场）— <span style="font-weight:400;opacity:.85">开赛前可见'+(nP?' · 含 '+nP+' 场已开赛待结算（档位已锁定）':'')+'</span></div>'
         + '<div style="font-size:10.5px;opacity:.82;line-height:1.6;margin-bottom:6px">与历史精选<b>同一严格口径</b>算出的场次；<b style="color:#fca5a5">未结算，不进业绩/命中率/ROI 分母，不是下注指令</b>。<b style="color:#fbbf24">赛前档位一经符合即锁定，开赛后沿用到结算，不会中途消失</b>；结算后按锁定档位转入下方历史行。</div>'
         + '<div style="overflow-x:auto"><table style="width:100%;border-collapse-collapse:collapse;font-size:11px"><thead><tr style="opacity:.6;font-size:10px;text-align:left"><th>开赛</th><th>对阵</th><th>档位</th><th>冻结方向</th><th>盘口</th><th>信号</th><th>状态</th></tr></thead><tbody>'+body+'</tbody></table></div></div>';
     }catch(_e){ return ''; }
@@ -10656,10 +10662,12 @@ function fundplateHistoryHTML(){
      修法：把带 S/A/N/uS/uA/uN 标签的场排到表格最前，首屏即见。统计口径不动（仍用全 items）。 */
   const _eliteRank = function(e){
     try{ const T=window._triEliteTag||{}; const k=String((e&&e.tid)||'');
-      if (T.elite&&T.elite[k]) return 6;
+      if (T.elite&&T.elite[k]) return 7;
+      if (T.aPlus&&T.aPlus[k]) return 6;
       if (T.prefer&&T.prefer[k]) return 5;
       if (T.near&&T.near[k]) return 4;
       if (T.upS&&T.upS[k]) return 3;
+      if (T.upAp&&T.upAp[k]) return 2.5;
       if (T.upA&&T.upA[k]) return 2;
       if (T.upN&&T.upN[k]) return 1;
     }catch(_e){}
@@ -11973,9 +11981,10 @@ function triEliteRowsHTML(rows, withWhy, tier){
   if(!rows || !rows.length) return '<p class="note">暂无入选场次。</p>';
   /* ★ v19：每行首列打「精选/优选」标签，tier 由调用方给定；无 tier 时按行字段兜底 */
   const _tag = r => {
-    const t = tier || (r.elite ? 'S' : (r.prefer ? 'A' : (r.near ? 'N' : '')));
+    const t = tier || (r.elite ? 'S' : (r.aPlus ? 'A+' : (r.prefer ? 'A' : (r.near ? 'N' : ''))));
     const obs = triShallowObsPill(triShallowHcapOf(r, r && r.tid));
     if (t === 'S') return '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" data-tri-elite-tag="S">★S级精选</span>' + obs;
+    if (t === 'A+') return '<span class="pill" style="color:#a855f7;border-color:#a855f7;font-weight:800" data-tri-elite-tag="A+">★A+优选</span>' + obs;
     if (t === 'A') return '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" data-tri-elite-tag="A">★A级优选</span>' + obs;
     if (t === 'N') return '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" data-tri-elite-tag="N">准精选</span>' + obs;
     return '<span style="opacity:.4">—</span>' + obs;
@@ -12012,23 +12021,29 @@ function renderTriElite(){
   if(!d){ host.innerHTML = '<p class="note">精选数据尚未注入完成，请稍后重开本板。</p>'; return; }
   const st = d.summary && d.summary.stats ? d.summary.stats : {};
   const el = st.elite || {}, elT = st.eliteTrain || {}, elH = st.eliteHoldout || {};
+  const ap = st.aPlus || {}, apT = st.aPlusTrain || {}, apH = st.aPlusHoldout || {};
   const pf = st.prefer || {}, pfT = st.preferTrain || {}, pfH = st.preferHoldout || {};
   const kpi = '<div class="rcard" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px">'
     + '<div class="rcard"><div class="rn" style="color:#f59e0b">'+((d.elite||[]).length)+'</div><div class="rl">S级精选场数</div></div>'
     + '<div class="rcard"><div class="rn" style="color:#dc2626">'+(el.w==null?'—':el.w+'/'+(el.settled||0))+'</div><div class="rl">S级命中</div></div>'
     + '<div class="rcard"><div class="rn">'+(el.pct==null?'—':el.pct+'%')+'</div><div class="rl">S级命中率</div></div>'
+    + '<div class="rcard"><div class="rn" style="color:#a855f7">'+((d.aPlus||[]).length)+'</div><div class="rl">A+优选场数</div></div>'
+    + '<div class="rcard"><div class="rn" style="color:#a855f7">'+(ap.w==null?'—':ap.w+'/'+(ap.settled||0))+'</div><div class="rl">A+命中</div></div>'
     + '<div class="rcard"><div class="rn" style="color:#2563eb">'+((d.prefer||[]).length)+'</div><div class="rl">A级优选场数</div></div>'
     + '<div class="rcard"><div class="rn" style="color:#dc2626">'+(pf.w==null?'—':pf.w+'/'+(pf.settled||0))+'</div><div class="rl">优选命中</div></div>'
     + '<div class="rcard"><div class="rn">'+(pf.pct==null?'—':pf.pct+'%')+'</div><div class="rl">优选命中率</div></div>'
     + '</div>';
-  const preferNote = '<p class="note" style="margin:10px 0;border-left:3px solid #2563eb"><b>A级优选口径：</b>两盘齐 + 浅盘|hcap|≤0.5 + 有明确方向 + 盘口可信（S级 ⊂ 优选，是上位池不是独立新信号）。'
+  const aPlusNote = '<p class="note" style="margin:10px 0;border-left:3px solid #a855f7"><b>A+优选口径（1950场复盘新增）：</b>两盘齐 + 浅盘|hcap|≤0.5 + 有明确方向 + 盘口可信 + 与S同级资金/合流确认信号（非S）。'
+    + '全期 <b>'+(ap.w==null?'—':ap.w+'/'+ap.settled+' ('+ap.pct+'%)')+'</b>，训练 <b>'+(apT.w==null?'—':apT.w+'/'+apT.settled+' ('+apT.pct+'%)')+'</b>，留出 <b>'+(apH.w==null?'—':apH.w+'/'+apH.settled+' ('+apH.pct+'%)')+'</b>；普通A为 '+((st.preferPlain||{}).w==null?'—':st.preferPlain.w+'/'+st.preferPlain.settled+' ('+st.preferPlain.pct+'%)')+'。按日簇bootstrap分差跨0，仅作高质量观察子档，非统计显著独立边，不放量。</p>';
+  const preferNote = '<p class="note" style="margin:10px 0;border-left:3px solid #2563eb"><b>A级优选口径（v33收窄）：</b>两盘齐 + 浅盘|hcap|≤0.5 + 有明确方向 + 盘口可信 +（资金/合流确认信号 或 超浅|hcap|≤0.25），剔除0.25＜|hcap|≤0.5且无信号弱区（S ⊂ A+ ⊂ 优选，A为上位池）。'
     + '全期 <b>'+(pf.w==null?'—':pf.w+'/'+pf.settled+' ('+pf.pct+'%)')+'</b>，训练 <b>'+(pfT.w==null?'—':pfT.w+'/'+pfT.settled+' ('+pfT.pct+'%)')+'</b>，留出 <b>'+(pfH.w==null?'—':pfH.w+'/'+pfH.settled+' ('+pfH.pct+'%)')+'</b>。'
-    + '穷举 100+ 组合后唯一「双端站住且产量放大」的放宽口径；本质是把端数门槛从三端降到两端，<b>命价从 '+(el.pct==null?'—':el.pct+'%')+' 降到 '+(pf.pct==null?'—':pf.pct+'%')+'</b>。'
-    + '这是项目早已站住的「浅盘买受让」边的扩大复用，<b>不是新发现信号</b>；剔掉 S 级后剩 32 场留出仅 3 场 33.3%，站不住，故不单列独立边。</p>';
+    + '1950场已结算复盘：剔除「0.25＜|hcap|≤0.5 且无确认信号」33场48.5%弱区后，A池由107场57.9%提至74场62.2%，三个时间切分全部同向；按日簇bootstrap分差CI跨0，仍属观察优化而非统计显著独立边。</p>';
   host.innerHTML = kpi
     + '<h3>★ S级精选（三盘合流）</h3>' + triEliteRowsHTML(d.elite || [], false, 'S')
+    + aPlusNote
+    + '<h3>★ A+优选（两盘信号确认·观察子档）</h3>' + triEliteRowsHTML(d.aPlus || [], false, 'A+')
     + preferNote
-    + '<h3>A级优选（两盘齐·浅盘·有方向；含S级）</h3>' + triEliteRowsHTML(d.prefer || [], false, 'A')
+    + '<h3>A级优选（两盘齐·信号确认或超浅；含S/A+）</h3>' + triEliteRowsHTML(d.prefer || [], false, 'A')
     + '<h3>准精选（两盘齐·非三盘，不冒称合流）</h3>' + triEliteRowsHTML(d.near || [], false, 'N')
     + '<h3>旧正式强推但未进精选</h3>' + triEliteRowsHTML(d.formalRejected || [], true, '')
     + '<p class="note" style="margin-top:10px"><b>边界：</b>样本仍有限（S级训练'+((elT.settled)||0)+'场/留出'+((elH.settled)||0)+'场，优选留出'+((pfH.settled)||0)+'场），只做逐场复盘与展示，<b>不并入主账KPI，不改冻结方向，不放量</b>。'
@@ -18668,11 +18683,13 @@ function _triEliteBadge(m){
     const T = window._triEliteTag; if(!T || !T.ready) return '';
     const tid = String(m && m.tid);
     let main = '';
-    if (T.elite[tid])  main = '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" title="S级精选三盘合流：三端齐+方向+浅盘+资金/序列合流；训练4/4·留出3/4，小样本不放量">★S级精选</span>';
-    else if (T.prefer[tid]) main = '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" title="A级优选：两盘齐+浅盘+有方向（S级⊂优选）；全期60%·训练60.6%·留出57.1%，是已知浅盘边的扩大复用，不放量">★A级优选</span>';
+    if (T.elite[tid])  main = '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" title="S级精选三盘合流：三端齐+方向+浅盘+资金/序列合流；1950场复盘16场75.0%，小样本不放量">★S级精选</span>';
+    else if (T.aPlus[tid]) main = '<span class="pill" style="color:#a855f7;border-color:#a855f7;font-weight:800" title="A+优选：两盘齐+浅盘+与S同级的资金/合流确认信号；1950场复盘21场66.7%，观察子档不放量">★A+优选</span>';
+    else if (T.prefer[tid]) main = '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" title="A级优选：两盘齐+浅盘+方向+信号确认或超浅（S/A+⊂优选）；1950场复盘74场62.2%，不放量">★A级优选</span>';
     else if (T.near[tid])   main = '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" title="准精选：两盘齐但非三盘，不冒称三盘合流">准精选</span>';
     /* ★ v30：赛前锁档承接——已开赛未结算仍显示原档位，标注待结算，不进分母。 */
     else if (T.pS[tid])     main = '<span class="pill" style="color:#f59e0b;border-color:#f59e0b;font-weight:800" title="S级精选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">★S级精选·待结算</span>';
+    else if (T.pAp[tid])    main = '<span class="pill" style="color:#a855f7;border-color:#a855f7;font-weight:800" title="A+优选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">★A+优选·待结算</span>';
     else if (T.pA[tid])     main = '<span class="pill" style="color:#2563eb;border-color:#2563eb;font-weight:800" title="A级优选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">★A级优选·待结算</span>';
     else if (T.pN[tid])     main = '<span class="pill" style="color:#7c3aed;border-color:#7c3aed" title="准精选：赛前锁定档位，已开赛未结算；沿用赛前判断，不进分母">准精选·待结算</span>';
     if (!main) return '';
@@ -18708,7 +18725,8 @@ function _triEliteHistoryHTML(){
     // 当前视图是否允许看到历史（日期筛选命中的天）；"全部"范围也应显示
     const sets = [
       { tier:'S', label:'★S级精选', color:'#f59e0b', rows:(d.elite||[]) },
-      { tier:'A', label:'★A级优选', color:'#2563eb', rows:(d.prefer||[]) },
+      { tier:'A+', label:'★A+优选', color:'#a855f7', rows:(d.aPlus||[]) },
+      { tier:'A', label:'★A级优选', color:'#2563eb', rows:(d.prefer||[]).filter(function(r){ return !(d.aPlus||[]).some(function(x){ return String(x.tid)===String(r.tid); }); }) },
       { tier:'N', label:'准精选', color:'#7c3aed', rows:(d.near||[]) }
     ];
     const buckets = sets.map(s=>({...s, hit:s.rows.filter(r=>String(r.day)===fday)}));
@@ -18725,7 +18743,7 @@ function _triEliteHistoryHTML(){
         + '<th style="padding:3px 5px">tid</th><th>比赛</th><th>联赛</th><th>冻结方向</th><th>盘口</th><th>热度/信号</th><th>结果</th></tr>';
       for(const r of b.hit){
         const res = r.result==null ? '待结算' : (r.result===1?'<b style="color:#dc2626">中</b>':'<b style="color:#16a34a">错</b>');
-        const sig = [r.fund?'资金破缺口':'', r.converge?'三端同向'+((r.same)||'')+'/3':'', r.elite?'S级':'', r.prefer&&!r.elite?'A级优选':''].filter(Boolean).join('·')||'—';
+        const sig = [r.fund?'资金破缺口':'', r.converge?'三端同向'+((r.same)||'')+'/3':'', r.elite?'S级':'', r.aPlus&&!r.elite?'A+优选':'', r.prefer&&!r.elite&&!r.aPlus?'A级优选':''].filter(Boolean).join('·')||'—';
         const home = (typeof decodeName==='function')?decodeName(r.home||''):(r.home||'');
         const away = (typeof decodeName==='function')?decodeName(r.away||''):(r.away||'');
         const lgn  = (typeof decodeName==='function')?decodeName(r.league||''):(r.league||'');
