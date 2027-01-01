@@ -1584,11 +1584,15 @@ async function _awaitTeamData(){
     /* 🔴 2026-10-03 修：这两个包（ratings 633KB + form 418KB）原来**串行** await，
        首屏第 0 批分析要到 45s 才起步 —— 用户这段时间打开档位看板／主看板全是空的，
        观感就是"t1 到底有没有做"。改成并行 + 各自 12s 超时（合计 1.05MB，实测 4s 内到位）。 */
+    /* ★ 2027-01-01 性能修复：team_ratings/team_form 已改为 index.html 直接 async 外链，
+       到位时 _DEFER_ST 为空（_loadJs 不会被调用），旧代码仍无条件 _loadJsWait → 每次强刷白等 12s 超时。
+       两个包已到位即直接返回；未到位才按需加载并等待。 */
+    if (window.TEAM_RATINGS && window.TEAM_FORM) return;
     if (!window.TEAM_RATINGS && _deferMap()['team_ratings']) _loadJs('team_ratings');
     if (!window.TEAM_FORM    && _deferMap()['team_form'])    _loadJs('team_form');
     await Promise.all([
-      _loadJsWait('team_ratings', 12000).catch(function(){}),
-      _loadJsWait('team_form',    12000).catch(function(){})
+      window.TEAM_RATINGS ? Promise.resolve(true) : _loadJsWait('team_ratings', 12000).catch(function(){}),
+      window.TEAM_FORM    ? Promise.resolve(true) : _loadJsWait('team_form',    12000).catch(function(){})
     ]);
   }catch(e){ /* 拿不到就走 engine 的空值回退，别拦住首屏 */ }
 }
