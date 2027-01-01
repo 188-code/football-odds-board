@@ -279,56 +279,62 @@ function startFundFreshTimer(){
   const pull = (src, cb) => {
     try{
       const s = document.createElement('script');
-      s.src = src + '?_r=' + Date.now();
+      // ★ 2027-01-01 性能：固定 URL → 浏览器走 Caddy ETag 304 条件请求，
+      //   文件未变时 0 字节返回，不再每 2 分钟重复下载 1MB 账本（不碰账本内容与判定）
+      s.src = src;
       s.async = true; s.onload = cb; s.onerror = cb;
       (document.head || document.getElementsByTagName('head')[0]).appendChild(s);
     }catch(e){ if (cb) cb(); }
   };
   window.__fundFreshTimer = setInterval(() => {
     if (document.hidden) return;
-    pull('fundplate_hist.js', () => {
-      pull('tri_yg_live.js', () => {
-       pull('tri_elite_live.js', () => {   // ★ v32：赛前 S/A/N 候选（tri_elite_picks 产出）也走高频外链
-        pull('s_candidate_live.js', () => {   // ★ 2026-12-12 S候选区（隔离空锁复现·纯展示）高频外链
+    // ★ 2027-01-01 性能：原 5 层串行回调（每个 RTT 叠加，慢线路每轮多等数秒）改为一次并行发起，
+    //   全部落地后才做一次签名比对；仅展示层新鲜度，判定/账本/结算零改动。
+    let _left = 5;
+    const _done = () => { if (--_left > 0) return;
+      try{
+        const fp = window.__FUNDPLATE_HISTORY__ || {};
+        const yg = window.__TRI_YG_LIVE__ || {};
+        const te = window.__TRI_ELITE_LIVE__ || {};
+        const el = te.upcoming || {};
+        const sc = window.__S_CANDIDATE_LIVE__ || {};
+        const sig = String((fp.items||[]).length) + '|' + String(fp.summary && fp.summary.settled || '')
+                  + '|' + String(yg.generated || '') + '|' + String(yg.n || '')
+                  + '|TE' + String((el.elite||[]).length) + '/' + String((el.prefer||[]).length)
+                  + '/' + String((el.near||[]).length) + '/' + String((te.pending||[]).length)
+                  + '|SC' + String(sc.built || '') + '/' + String((sc.items||[]).length)
+                  + '|PK' + String((window.__PREKICK_LOCK__||{}).n || 0);
+        if (sig === window.__fundFreshSig) return;   // 数据未变，零重渲（不制造页面跳动）
+        window.__fundFreshSig = sig;
+        // ★ v32：用最新外链覆盖只读展示池 __TRI_ELITE__（不碰判定/账本），并重建标签索引 + 就地重渲赛前候选区
         try{
-          const fp = window.__FUNDPLATE_HISTORY__ || {};
-          const yg = window.__TRI_YG_LIVE__ || {};
-          const te = window.__TRI_ELITE_LIVE__ || {};
-          const el = te.upcoming || {};
-          const sc = window.__S_CANDIDATE_LIVE__ || {};
-          const sig = String((fp.items||[]).length) + '|' + String(fp.summary && fp.summary.settled || '')
-                    + '|' + String(yg.generated || '') + '|' + String(yg.n || '')
-                    + '|TE' + String((el.elite||[]).length) + '/' + String((el.prefer||[]).length)
-                    + '/' + String((el.near||[]).length) + '/' + String((te.pending||[]).length)
-                    + '|SC' + String(sc.built || '') + '/' + String((sc.items||[]).length);
-          if (sig === window.__fundFreshSig) return;   // 数据未变，零重渲（不制造页面跳动）
-          window.__fundFreshSig = sig;
-          // ★ v32：用最新外链覆盖只读展示池 __TRI_ELITE__（不碰判定/账本），并重建标签索引 + 就地重渲赛前候选区
-          try{
-            if (window.__TRI_ELITE_LIVE__ && (window.__TRI_ELITE_LIVE__.elite || window.__TRI_ELITE_LIVE__.upcoming)){
-              window.__TRI_ELITE__ = window.__TRI_ELITE_LIVE__;
-              if (typeof _triEliteReadyFn === 'function') _triEliteReadyFn();
-              // 赛前候选区卡片/资金板历史行标签一并补画（均为纯展示函数）
-              try{ if (typeof _paintTriEliteTags === 'function') _paintTriEliteTags(); }catch(e){}
-            }
-            // ★ 2026-12-12 S候选区：用外链覆盖只读展示数据（不碰判定）
-            if (window.__S_CANDIDATE_LIVE__) window.__S_CANDIDATE__ = window.__S_CANDIDATE_LIVE__;
-          }catch(e){}
-          // 资金板弹窗正开着 → 就地重渲历史块（含诊断区），不关弹窗、不跳页
-          try{
-            const m = $('fundPlateModal');
-            if (m && m.classList.contains('show')){
-              const host = $('fpHistHost');
-              if (host && typeof fundplateHistoryHTML === 'function') host.innerHTML = fundplateHistoryHTML();
-            }
-          }catch(e){}
-          // 若三盘实时榜面板正开着，也重渲（若存在对应渲染函数）
-          try{ if (typeof renderFundToday === 'function') renderFundToday(); }catch(e){}
+          if (window.__TRI_ELITE_LIVE__ && (window.__TRI_ELITE_LIVE__.elite || window.__TRI_ELITE_LIVE__.upcoming)){
+            window.__TRI_ELITE__ = window.__TRI_ELITE_LIVE__;
+            if (typeof _triEliteReadyFn === 'function') _triEliteReadyFn();
+            // 赛前候选区卡片/资金板历史行标签一并补画（均为纯展示函数）
+            try{ if (typeof _paintTriEliteTags === 'function') _paintTriEliteTags(); }catch(e){}
+          }
+          // ★ 2026-12-12 S候选区：用外链覆盖只读展示数据（不碰判定）
+          if (window.__S_CANDIDATE_LIVE__) window.__S_CANDIDATE__ = window.__S_CANDIDATE_LIVE__;
         }catch(e){}
-        });   // s_candidate_live.js
-       });   // tri_elite_live.js
-      });   // tri_yg_live.js
-    });   // fundplate_hist.js
+        // 资金板弹窗正开着 → 就地重渲历史块（含诊断区），不关弹窗、不跳页
+        try{
+          const m = $('fundPlateModal');
+          if (m && m.classList.contains('show')){
+            const host = $('fpHistHost');
+            if (host && typeof fundplateHistoryHTML === 'function') host.innerHTML = fundplateHistoryHTML();
+          }
+        }catch(e){}
+        // 若三盘实时榜面板正开着，也重渲（若存在对应渲染函数）
+        try{ if (typeof renderFundToday === 'function') renderFundToday(); }catch(e){}
+      }catch(e){}
+
+    };
+    pull('fundplate_hist.js', _done);
+    pull('tri_yg_live.js', _done);
+    pull('tri_elite_live.js', _done);
+    pull('s_candidate_live.js', _done);
+    pull('prekick_lock_live.js', _done);
   }, 2*60*1000);   // 每 2 分钟
 }
 /* 三段盘路状态文案（横幅用）
@@ -794,7 +800,7 @@ async function softRefreshData(ts, shellChanged){
     await new Promise((res) => {
       try{
         const el = document.createElement('script');
-        el.src = 'bake_data.js?_r=' + Date.now();
+        el.src = 'bake_data.js?_r=' + ts;
         el.async = true;
         el.onload = res; el.onerror = res;
         (document.head || document.getElementsByTagName('head')[0]).appendChild(el);
@@ -807,7 +813,7 @@ async function softRefreshData(ts, shellChanged){
     await new Promise((res) => {
       try{
         const el2 = document.createElement('script');
-        el2.src = 'fundplate_hist.js?_r=' + Date.now();
+        el2.src = 'fundplate_hist.js?_r=' + ts;
         el2.async = true;
         el2.onload = res; el2.onerror = res;
         (document.head || document.getElementsByTagName('head')[0]).appendChild(el2);
@@ -1578,11 +1584,15 @@ async function _awaitTeamData(){
     /* 🔴 2026-10-03 修：这两个包（ratings 633KB + form 418KB）原来**串行** await，
        首屏第 0 批分析要到 45s 才起步 —— 用户这段时间打开档位看板／主看板全是空的，
        观感就是"t1 到底有没有做"。改成并行 + 各自 12s 超时（合计 1.05MB，实测 4s 内到位）。 */
+    /* ★ 2027-01-01 性能修复：team_ratings/team_form 已改为 index.html 直接 async 外链，
+       到位时 _DEFER_ST 为空（_loadJs 不会被调用），旧代码仍无条件 _loadJsWait → 每次强刷白等 12s 超时。
+       两个包已到位即直接返回；未到位才按需加载并等待。 */
+    if (window.TEAM_RATINGS && window.TEAM_FORM) return;
     if (!window.TEAM_RATINGS && _deferMap()['team_ratings']) _loadJs('team_ratings');
     if (!window.TEAM_FORM    && _deferMap()['team_form'])    _loadJs('team_form');
     await Promise.all([
-      _loadJsWait('team_ratings', 12000).catch(function(){}),
-      _loadJsWait('team_form',    12000).catch(function(){})
+      window.TEAM_RATINGS ? Promise.resolve(true) : _loadJsWait('team_ratings', 12000).catch(function(){}),
+      window.TEAM_FORM    ? Promise.resolve(true) : _loadJsWait('team_form',    12000).catch(function(){})
     ]);
   }catch(e){ /* 拿不到就走 engine 的空值回退，别拦住首屏 */ }
 }
@@ -9546,7 +9556,7 @@ function fundplateHistoryHTML(){
      ⚠ n小、未放量，仅观察提示·非投注建议；不改 S/A/N 判定、方向、阈值、账本、结算、ROI、任何分母。 */
   const _fpWaterTag = function(e, code){
     try{
-      if (!e || (code !== 'A' && code !== 'A+' && code !== 'uA' && code !== 'uAp' && code !== 'pA' && code !== 'pAp')) return '';
+      if (!e || (code !== 'A' && code !== 'A-' && code !== 'A+' && code !== 'uA' && code !== 'uAp' && code !== 'pA' && code !== 'pAp')) return '';
       var w = (e.water != null && isFinite(+e.water)) ? +e.water : null;
       if (w == null) return '';
       var tier, col, tip;
@@ -9568,7 +9578,7 @@ function fundplateHistoryHTML(){
       let code = '', label = '', col = '', title = '';
       if (T.elite[tid])       { code='S';   label='★S级精选';       col='#f59e0b'; title='S级精选三盘合流：三端齐+方向+浅盘+资金/序列合流（已结算）'; }
       else if (T.aPlus[tid])  { code='A+';  label='★A+优选';        col='#a855f7'; title='A+优选：两盘齐+浅盘+与S同级的资金/合流确认信号（已结算，观察子档·不放量）'; }
-      else if (T.prefer[tid]) { code='A';   label='★A级优选';       col='#2563eb'; title='A级优选：两盘齐+浅盘+有方向+信号确认或超浅（S/A+⊂优选，已结算）'; }
+      else if (T.prefer[tid]) { code='A-';  label='★A-级观察';      col='#2563eb'; title='A-级观察(v34)：两盘齐+浅盘+买方向但无 over≥10 确认信号，低于基线、仅观察不放量'; }
       else if (T.near[tid])   { code='N';   label='准精选';         col='#7c3aed'; title='准精选：两盘齐但非三盘合流，不冒称三盘（已结算）'; }
       else if (T.upS[tid])    { code='uS';  label='★S级精选·赛前';  col='#f59e0b'; title='S级精选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
       else if (T.upAp[tid])   { code='uAp'; label='★A+优选·赛前';   col='#a855f7'; title='A+优选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
@@ -9635,6 +9645,24 @@ function fundplateHistoryHTML(){
         + ';font-size:9.5px;padding:0 5px;margin-left:5px" title="heatScore='+v
         + '（六因子热度分：破缺口/盘级差/造热/浅盘/净超买/竞彩偏差；只读展示，未入账且无 op 数据时记 0，不参与任何判定/阈值/方向/S级）">heat '+v+'</span>';
     }catch(_e){ return ''; }
+  };
+  /* ★ 2027-01-01 赛前锁定列：开赛时间到达后立即核查是否漏抓→开盘至赛前截止再分析→
+     一次性锁定分档/合流信号，写入 prekick_lock.json + 赛前锁定/YYYYMMDD.jsonl，永不回改。
+     只读展示 window.__PREKICK_LOCK__，完成的该行写「赛前锁定」四字；未完成写「—」。 */
+  const _fpPrekickCell = function(e){
+    try{
+      const P = window.__PREKICK_LOCK__ || {};
+      const rec = (P.rows || {})[String((e && e.tid) || '')];
+      if (!rec) return '<td data-fp-prekick="0" style="padding:6px 7px;white-space:nowrap;color:#94a3b8">—</td>';
+      const a = rec.analysis || {}, f = rec.frameAudit || {};
+      const miss = (f.missing || []).join('、') || '无';
+      const tip = '赛前锁定：开赛后立即核查漏抓（' + miss + '）并用开盘至赛前截止数据再分析；'
+        + '锁定档 ' + (a.grade || 'N') + ' / 合流' + (a.convergeConfirmed ? '确认' : (a.converge ? '三端同向未确认' : '无'))
+        + ' / over ' + (a.over == null ? '—' : a.over) + ' / nSrc ' + (a.nSrc || 0)
+        + '；锁定时刻 ' + String(rec.lockedAt || '') + '，一次写入永不回改';
+      return '<td data-fp-prekick="1" data-fp-prekick-grade="' + esc(a.grade || 'N') + '" style="padding:6px 7px;white-space:nowrap;font-weight:800;color:#0d9488">'
+        + '<span title="' + esc(tip) + '">赛前锁定</span></td>';
+    }catch(_x){ return '<td data-fp-prekick="0" style="padding:6px 7px;color:#94a3b8">—</td>'; }
   };
   /* ★ 2026-11-13 强推荐（新规律）派生：与 gen_index.recDirAltOf 完全一致；账本已有 recDirAlt 列则用之，否则本地派生。
      规律① 买受让·过热反买类(大热必死/破缺口/造热) 仅 heatScore≥2 保留，<2 转观察（小联赛高热不过滤）；
@@ -10796,6 +10824,7 @@ function fundplateHistoryHTML(){
       +'<td style="padding:6px 7px;font-weight:800;color:'+rc+';white-space:nowrap">'+rs+margin
         +'<div style="margin-top:3px;font-size:10.5px;font-weight:700;white-space:normal">'+recBadge+'</div></td>'
       + _yanggeGapCell(e)   /* ★ 2026-11-19 洋哥动态缺口核对列（只读观察·不进引擎） */
+      + _fpPrekickCell(e)   /* ★ 2027-01-01 赛前锁定列（开赛即核查+一次性锁定） */
       +'</tr>';
   }); // ★ v26：保留数组以做首屏限量（原 .join('') 全量 6.89MB DOM 会让资金板卡数分钟）
   /* ★ 2026-11-28 v26 分页：精选/优选已置顶，首屏只渲染前 FP_ROW_CAP 行，其余点按钮展开。
@@ -10805,7 +10834,7 @@ function fundplateHistoryHTML(){
   const rowsTotal = rows.length;
   const rowsHTML = (_fpShowAll ? rows : rows.slice(0, FP_ROW_CAP)).join('');
   const _moreBtn = (!_fpShowAll && rowsTotal > FP_ROW_CAP)
-    ? '<tr><td colspan="9" style="padding:10px;text-align:center">'
+    ? '<tr><td colspan="10" style="padding:10px;text-align:center">'
       + '<button type="button" onclick="_fpHistSet(\'showAll\',1)" style="font-size:12px;padding:6px 16px;border-radius:8px;cursor:pointer;border:1px solid #a855f7;background:rgba(168,85,247,.2);color:#e9d5ff;font-weight:700">显示其余 '+(rowsTotal-FP_ROW_CAP)+' 场（首屏 '+FP_ROW_CAP+' 行，已含全部精选/优选）</button>'
       + '</td></tr>' : '';
   /* ★★ 2026-11-21 用户："入账为什么没有进完整意见片区"。
@@ -11064,6 +11093,7 @@ function fundplateHistoryHTML(){
        + '<th style="padding:5px 7px;font-weight:500">最终比分</th>'
        + '<th style="padding:5px 7px;font-weight:500">结算·按顺买强队</th>'
        + '<th style="padding:5px 7px;font-weight:500" title="洋哥L174动态缺口口径：缺口=100%−365返还率，偏差>缺口才算大热站对面(买受让)，弃用固定15%。只读观察列，不进引擎/方向/仓位。">洋哥动态缺口核对<br><span style="font-size:9px;font-weight:400;opacity:.7">观察·不进引擎</span></th>'
+       + '<th style="padding:5px 7px;font-weight:500" title="开赛时间到达后立即核查漏抓数据，结合开盘至赛前截止数据再分析，确定分档/合流信号后一次写入、永不回改；完成的行写「赛前锁定」">赛前锁定</th>'
        /* ★ v26：精选/优选标签场优先置顶——rowsHTML 内部已按 _eliteRank 把标签场排最前，
           故整段放在 _lpPromotedRows 之前；否则近300行临盘入账场(无标签)会把标签挤到肉眼翻不到的位置。 */
        + '</tr></thead><tbody>'+rowsHTML+_moreBtn+_lpPromotedRows+'</tbody></table>';
@@ -11445,9 +11475,17 @@ function _fpIsLiveFallback(tid){
 function showFundPlateAlert(){
   // ★ 过热扫描依赖 odds.eu（在 bake_detail.js）；明细未加载时无信号，需确保加载后再算角标。
   if (!window.__BAKE_DETAIL__){
-    try{ _ensureDetail().then(function(){ try{ showFundPlateAlert(); }catch(e){} }).catch(function(){}); }catch(e){}
+    /* ★ 2027-01-01 死锁修复：_ensureDetail() 已 resolve(false) 时，.then 里直接递归调用自身
+       会形成无限微任务自循环，饿死所有 setTimeout/宏任务 → _awaitTeamData(12s 超时) 与
+       offlineBatchAnalyze(30ms 切片) 永久停摆，用户强刷后几分钟看不到最终版。
+       改为有界延时重试（最多 3 次 × 800ms），保证事件循环不被霸占。 */
+    showFundPlateAlert._retry = (showFundPlateAlert._retry || 0) + 1;
+    if (showFundPlateAlert._retry <= 3){
+      setTimeout(function(){ try{ showFundPlateAlert(); }catch(e){} }, 800);
+    }
     return;
   }
+  showFundPlateAlert._retry = 0;
   const picks=_fundPlateTodayPicks();
   const _b=document.getElementById('btnFundPlate');
   if (_b){
@@ -11543,9 +11581,16 @@ function openFundPlate(){
   //   过热扫描依赖 odds.eu，必须先确保明细就位再渲染，否则恒为 0 行。
   if (!window.__BAKE_DETAIL__){
     try{ $('fundPlateContent').innerHTML='<p class="note">正在加载赔率明细（首次打开约 1~2 秒）…</p>'; $('fundPlateModal').classList.add('show'); }catch(e){}
-    _ensureDetail().then(function(){ try{ openFundPlate(); }catch(e){} }).catch(function(){ try{ openFundPlate(); }catch(e){} });
+    /* ★ 2027-01-01 同上：失败时不得无限微任务自递归，最多延时重试 1 次 */
+    if (!openFundPlate._detailRetry){
+      openFundPlate._detailRetry = true;
+      setTimeout(function(){
+        try{ _ensureDetail().then(function(){ try{ openFundPlate(); }catch(e){} }).catch(function(){}); }catch(e){}
+      }, 800);
+    }
     return;
   }
+  openFundPlate._detailRetry = false;
   const rows=_fundPlateTodayPicks();
   const dRows=_fundPlateDiverge();          // ★ 方向背离·观察档（bdDirOk=false 但有北单真实资金）
   const qRows=_fundPlateRqCover();          // ★ 北单让球池覆盖档（rq≠0，纯展示）
