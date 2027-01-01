@@ -9578,7 +9578,7 @@ function fundplateHistoryHTML(){
       let code = '', label = '', col = '', title = '';
       if (T.elite[tid])       { code='S';   label='★S级精选';       col='#f59e0b'; title='S级精选三盘合流：三端齐+方向+浅盘+资金/序列合流（已结算）'; }
       else if (T.aPlus[tid])  { code='A+';  label='★A+优选';        col='#a855f7'; title='A+优选：两盘齐+浅盘+与S同级的资金/合流确认信号（已结算，观察子档·不放量）'; }
-      else if (T.prefer[tid]) { code='A-';  label='★A-级观察';      col='#2563eb'; title='A-级观察(v34)：两盘齐+浅盘+买方向但无 over≥10 确认信号，低于基线、仅观察不放量'; }
+      else if (T.prefer[tid]) { code='A';    label='★A级优选';       col='#2563eb'; title='A级优选：两盘齐+浅盘+有方向+信号确认或超浅（S/A+⊂优选，已结算）'; }
       else if (T.near[tid])   { code='N';   label='准精选';         col='#7c3aed'; title='准精选：两盘齐但非三盘合流，不冒称三盘（已结算）'; }
       else if (T.upS[tid])    { code='uS';  label='★S级精选·赛前';  col='#f59e0b'; title='S级精选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
       else if (T.upAp[tid])   { code='uAp'; label='★A+优选·赛前';   col='#a855f7'; title='A+优选·赛前候选：未开赛未结算，不进业绩/命中率分母'; }
