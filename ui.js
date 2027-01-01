@@ -11471,9 +11471,17 @@ function _fpIsLiveFallback(tid){
 function showFundPlateAlert(){
   // ★ 过热扫描依赖 odds.eu（在 bake_detail.js）；明细未加载时无信号，需确保加载后再算角标。
   if (!window.__BAKE_DETAIL__){
-    try{ _ensureDetail().then(function(){ try{ showFundPlateAlert(); }catch(e){} }).catch(function(){}); }catch(e){}
+    /* ★ 2027-01-01 死锁修复：_ensureDetail() 已 resolve(false) 时，.then 里直接递归调用自身
+       会形成无限微任务自循环，饿死所有 setTimeout/宏任务 → _awaitTeamData(12s 超时) 与
+       offlineBatchAnalyze(30ms 切片) 永久停摆，用户强刷后几分钟看不到最终版。
+       改为有界延时重试（最多 3 次 × 800ms），保证事件循环不被霸占。 */
+    showFundPlateAlert._retry = (showFundPlateAlert._retry || 0) + 1;
+    if (showFundPlateAlert._retry <= 3){
+      setTimeout(function(){ try{ showFundPlateAlert(); }catch(e){} }, 800);
+    }
     return;
   }
+  showFundPlateAlert._retry = 0;
   const picks=_fundPlateTodayPicks();
   const _b=document.getElementById('btnFundPlate');
   if (_b){
@@ -11569,9 +11577,16 @@ function openFundPlate(){
   //   过热扫描依赖 odds.eu，必须先确保明细就位再渲染，否则恒为 0 行。
   if (!window.__BAKE_DETAIL__){
     try{ $('fundPlateContent').innerHTML='<p class="note">正在加载赔率明细（首次打开约 1~2 秒）…</p>'; $('fundPlateModal').classList.add('show'); }catch(e){}
-    _ensureDetail().then(function(){ try{ openFundPlate(); }catch(e){} }).catch(function(){ try{ openFundPlate(); }catch(e){} });
+    /* ★ 2027-01-01 同上：失败时不得无限微任务自递归，最多延时重试 1 次 */
+    if (!openFundPlate._detailRetry){
+      openFundPlate._detailRetry = true;
+      setTimeout(function(){
+        try{ _ensureDetail().then(function(){ try{ openFundPlate(); }catch(e){} }).catch(function(){}); }catch(e){}
+      }, 800);
+    }
     return;
   }
+  openFundPlate._detailRetry = false;
   const rows=_fundPlateTodayPicks();
   const dRows=_fundPlateDiverge();          // ★ 方向背离·观察档（bdDirOk=false 但有北单真实资金）
   const qRows=_fundPlateRqCover();          // ★ 北单让球池覆盖档（rq≠0，纯展示）
