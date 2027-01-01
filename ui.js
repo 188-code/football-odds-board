@@ -279,59 +279,62 @@ function startFundFreshTimer(){
   const pull = (src, cb) => {
     try{
       const s = document.createElement('script');
-      s.src = src + '?_r=' + Date.now();
+      // ★ 2027-01-01 性能：固定 URL → 浏览器走 Caddy ETag 304 条件请求，
+      //   文件未变时 0 字节返回，不再每 2 分钟重复下载 1MB 账本（不碰账本内容与判定）
+      s.src = src;
       s.async = true; s.onload = cb; s.onerror = cb;
       (document.head || document.getElementsByTagName('head')[0]).appendChild(s);
     }catch(e){ if (cb) cb(); }
   };
   window.__fundFreshTimer = setInterval(() => {
     if (document.hidden) return;
-    pull('fundplate_hist.js', () => {
-      pull('tri_yg_live.js', () => {
-       pull('tri_elite_live.js', () => {   // ★ v32：赛前 S/A/N 候选（tri_elite_picks 产出）也走高频外链
-        pull('s_candidate_live.js', () => {   // ★ 2026-12-12 S候选区（隔离空锁复现·纯展示）高频外链
-        pull('prekick_lock_live.js', () => {  // ★ 2027-01-01 开赛即核查+赛前锁定列（只读展示）
+    // ★ 2027-01-01 性能：原 5 层串行回调（每个 RTT 叠加，慢线路每轮多等数秒）改为一次并行发起，
+    //   全部落地后才做一次签名比对；仅展示层新鲜度，判定/账本/结算零改动。
+    let _left = 5;
+    const _done = () => { if (--_left > 0) return;
+      try{
+        const fp = window.__FUNDPLATE_HISTORY__ || {};
+        const yg = window.__TRI_YG_LIVE__ || {};
+        const te = window.__TRI_ELITE_LIVE__ || {};
+        const el = te.upcoming || {};
+        const sc = window.__S_CANDIDATE_LIVE__ || {};
+        const sig = String((fp.items||[]).length) + '|' + String(fp.summary && fp.summary.settled || '')
+                  + '|' + String(yg.generated || '') + '|' + String(yg.n || '')
+                  + '|TE' + String((el.elite||[]).length) + '/' + String((el.prefer||[]).length)
+                  + '/' + String((el.near||[]).length) + '/' + String((te.pending||[]).length)
+                  + '|SC' + String(sc.built || '') + '/' + String((sc.items||[]).length)
+                  + '|PK' + String((window.__PREKICK_LOCK__||{}).n || 0);
+        if (sig === window.__fundFreshSig) return;   // 数据未变，零重渲（不制造页面跳动）
+        window.__fundFreshSig = sig;
+        // ★ v32：用最新外链覆盖只读展示池 __TRI_ELITE__（不碰判定/账本），并重建标签索引 + 就地重渲赛前候选区
         try{
-          const fp = window.__FUNDPLATE_HISTORY__ || {};
-          const yg = window.__TRI_YG_LIVE__ || {};
-          const te = window.__TRI_ELITE_LIVE__ || {};
-          const el = te.upcoming || {};
-          const sc = window.__S_CANDIDATE_LIVE__ || {};
-          const sig = String((fp.items||[]).length) + '|' + String(fp.summary && fp.summary.settled || '')
-                    + '|' + String(yg.generated || '') + '|' + String(yg.n || '')
-                    + '|TE' + String((el.elite||[]).length) + '/' + String((el.prefer||[]).length)
-                    + '/' + String((el.near||[]).length) + '/' + String((te.pending||[]).length)
-                    + '|SC' + String(sc.built || '') + '/' + String((sc.items||[]).length)
-                    + '|PK' + String((window.__PREKICK_LOCK__||{}).n || 0);
-          if (sig === window.__fundFreshSig) return;   // 数据未变，零重渲（不制造页面跳动）
-          window.__fundFreshSig = sig;
-          // ★ v32：用最新外链覆盖只读展示池 __TRI_ELITE__（不碰判定/账本），并重建标签索引 + 就地重渲赛前候选区
-          try{
-            if (window.__TRI_ELITE_LIVE__ && (window.__TRI_ELITE_LIVE__.elite || window.__TRI_ELITE_LIVE__.upcoming)){
-              window.__TRI_ELITE__ = window.__TRI_ELITE_LIVE__;
-              if (typeof _triEliteReadyFn === 'function') _triEliteReadyFn();
-              // 赛前候选区卡片/资金板历史行标签一并补画（均为纯展示函数）
-              try{ if (typeof _paintTriEliteTags === 'function') _paintTriEliteTags(); }catch(e){}
-            }
-            // ★ 2026-12-12 S候选区：用外链覆盖只读展示数据（不碰判定）
-            if (window.__S_CANDIDATE_LIVE__) window.__S_CANDIDATE__ = window.__S_CANDIDATE_LIVE__;
-          }catch(e){}
-          // 资金板弹窗正开着 → 就地重渲历史块（含诊断区），不关弹窗、不跳页
-          try{
-            const m = $('fundPlateModal');
-            if (m && m.classList.contains('show')){
-              const host = $('fpHistHost');
-              if (host && typeof fundplateHistoryHTML === 'function') host.innerHTML = fundplateHistoryHTML();
-            }
-          }catch(e){}
-          // 若三盘实时榜面板正开着，也重渲（若存在对应渲染函数）
-          try{ if (typeof renderFundToday === 'function') renderFundToday(); }catch(e){}
+          if (window.__TRI_ELITE_LIVE__ && (window.__TRI_ELITE_LIVE__.elite || window.__TRI_ELITE_LIVE__.upcoming)){
+            window.__TRI_ELITE__ = window.__TRI_ELITE_LIVE__;
+            if (typeof _triEliteReadyFn === 'function') _triEliteReadyFn();
+            // 赛前候选区卡片/资金板历史行标签一并补画（均为纯展示函数）
+            try{ if (typeof _paintTriEliteTags === 'function') _paintTriEliteTags(); }catch(e){}
+          }
+          // ★ 2026-12-12 S候选区：用外链覆盖只读展示数据（不碰判定）
+          if (window.__S_CANDIDATE_LIVE__) window.__S_CANDIDATE__ = window.__S_CANDIDATE_LIVE__;
         }catch(e){}
-        });   // prekick_lock_live.js
-        });   // s_candidate_live.js
-       });   // tri_elite_live.js
-      });   // tri_yg_live.js
-    });   // fundplate_hist.js
+        // 资金板弹窗正开着 → 就地重渲历史块（含诊断区），不关弹窗、不跳页
+        try{
+          const m = $('fundPlateModal');
+          if (m && m.classList.contains('show')){
+            const host = $('fpHistHost');
+            if (host && typeof fundplateHistoryHTML === 'function') host.innerHTML = fundplateHistoryHTML();
+          }
+        }catch(e){}
+        // 若三盘实时榜面板正开着，也重渲（若存在对应渲染函数）
+        try{ if (typeof renderFundToday === 'function') renderFundToday(); }catch(e){}
+      }catch(e){}
+
+    };
+    pull('fundplate_hist.js', _done);
+    pull('tri_yg_live.js', _done);
+    pull('tri_elite_live.js', _done);
+    pull('s_candidate_live.js', _done);
+    pull('prekick_lock_live.js', _done);
   }, 2*60*1000);   // 每 2 分钟
 }
 /* 三段盘路状态文案（横幅用）
@@ -797,7 +800,7 @@ async function softRefreshData(ts, shellChanged){
     await new Promise((res) => {
       try{
         const el = document.createElement('script');
-        el.src = 'bake_data.js?_r=' + Date.now();
+        el.src = 'bake_data.js?_r=' + ts;
         el.async = true;
         el.onload = res; el.onerror = res;
         (document.head || document.getElementsByTagName('head')[0]).appendChild(el);
@@ -810,7 +813,7 @@ async function softRefreshData(ts, shellChanged){
     await new Promise((res) => {
       try{
         const el2 = document.createElement('script');
-        el2.src = 'fundplate_hist.js?_r=' + Date.now();
+        el2.src = 'fundplate_hist.js?_r=' + ts;
         el2.async = true;
         el2.onload = res; el2.onerror = res;
         (document.head || document.getElementsByTagName('head')[0]).appendChild(el2);
