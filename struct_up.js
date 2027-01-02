@@ -1,4 +1,4 @@
-/* 结构上盘 · 上盘赢盘 S/A+/A-（2027-01-02 v8：412667帧T-60s独立1419场五段验证，S不动、A+剔除实证弱支路）
+/* 结构上盘 · 上盘赢盘 S/A+/A-（2027-01-01 v7 四本书理论 + D盘三大区 3237 场 + 402540 帧全序列复盘重标定）
  * 与 ui.js / 结构下盘 / 三盘资金过热完全隔离：本文件只追加入口、弹窗与只读展示。
  * 3237 场独立已结算 = D盘北单竞彩区365逐帧 1615(T-60s硬截止) + 结构上盘专区 188
  *   + 结构下盘专区 117(真实比分统一重算为上盘赢盘) + 引擎 an 同源 1849，按 tid 去重，11/07~01/01。
@@ -14,24 +14,19 @@
  *   引擎源26.7%/实盘29.0%)，但在 0.50 半球盘 51.5%(33场)、0.75 半一盘 58.3%(12场) 并非弱区；
  *   v6 一刀切误杀。v7 把 dPup 弱区按盘型定位收窄至浅盘/0.25球半/整数盘，四重一致提升。
  *   已锁定档永不回刷。
- * ★ 2027-01-02 v8：v7 把402540帧/3237场写在标定文案里，但判定函数只用6个标量。以D盘412667帧按T-60s硬截止
- *   重算1419场独立样本复现：S 75场65.3%/ROI+6.0%，A+ 176场55.7%/ROI-2.6%，A- 1168场41.6%(占82.3%，5段全负超额)。
- *   拆解A+三条支路：「半球小幅降盘+低水」37场仅48.6%/ROI-10.6%(S2仅27.3%)为拖累源，v8 剔除该支路；
- *   A+ 139场57.6%/ROI-0.5%、线上归档31场58.1%，5段中4段提升。S 精度不动、硬弱区单列规避。
  */
 (function(){
   'use strict';
   var CALIB={
-    n:1419,range:'2026-11-15 ~ 2027-01-01',baseline:'365全序列 T-60s 全池 44.6%（ROI -10.8%）',
-    train:'按日 5 段滚动（11/15–12/05、12/06–12/15、12/16–12/25、12/26–12/30、12/31–01/01）',holdout:'线上归档 410 场独立复算（近3天 231 场）',
-    conclusion:'「上盘赢盘」S/A+/A-；让球方赢盘为命中，走盘不计分母。v8 以 D 盘 412667 帧严格 T-60s 截止重算 1419 场独立样本：S 不动（75 场 65.3% / ROI+6.0%，线上 10 场 70.0% / ROI+20.4%）；A+ 剔除实证拖后腿的「半球小幅降盘+低水」支路，由 176 场 55.7%/ROI-2.6% 升至 139 场 57.6%/ROI-0.5%（线上 31 场 58.1%，5 段中 4 段提升）。',
-    official:'样本来源：D:/北单竞彩数据/365逐帧 全部 20261115~20270102 文件共 412667 帧，eu+asia 双市场严格 T-60s 硬截止（杜绝开赛前1分钟及滚球污染），以 D:/北单竞彩数据/赛果 23441 场真实比分按上盘方向结算，得到 1419 场独立已结算全序列样本；另以线上归档 410 场（近3天 231 场）做第二数据集对照。v7 声称的 402540 帧/3237 场只写在标定文案，判定函数仅用 6 个标量；本次对 25 维全序列路径特征与北单官方资金流做了单变量+组合网格+按日5段滚动验证，只有「0.75 盘型」是跨段全正的稳健强信号。三盘资金过热 / 结构下盘 / 红线零改动。',
+    n:3237,range:'2026-11-07 ~ 2027-01-01',baseline:'全池 43.4%（365源 40.6% / 引擎源 46.5%）',
+    train:'11/07–12/25 共 2911 场（P1 43.9%）',holdout:'12/26–01/01 共 222 场（P2 36.0% / P3 37.5%，上盘弱周期）',
+    conclusion:'「上盘赢盘」S/A+/A-；让球方赢盘为命中，走盘不计分母。v7 以四本书「盘型定位先行 + 欧亚差异法」修正 v6 的 dPup 一刀切：欧赔上盘变热只在浅盘/0.25球半/整数盘为弱区（0.25盘 21.1%，跨源18.5/26.7/实盘29.0%），0.50/0.75盘不误杀。S 83 场 65.1% / ROI+10.5%（双源64.9%/64.9%、实盘75.0%）、A+ 417 场 54.2%（实盘57.4%）、A- 2633 场 41.1%。',
+    official:'样本来源：D盘三大区 + 引擎 an 同源全量逐场去重 = 3237 场独立已结算。①北单竞彩区 365逐帧 402540 帧/2820 场，eu+asia 双市场严格 T-60s 截止，取 1615 场，并提取 25 维全序列路径特征（水位波动/末段斜率/盘口变化次数/欧赔路径）做独立验证；②结构上盘专区观察入围历史 7222 行快照/341 场，已按 D盘赛果真值全部结算（340/341）；③结构下盘专区精选优选入围历史 664 行，原表为下盘赢盘结算，本次按 D盘赛果真值与盘口统一重算为上盘赢盘，取 117 场；④引擎 an 同源 1849 场。全部以 D:/北单竞彩数据/赛果 23441 场真值结算，剔除烘焙未开赛伪 0:0。近一周属上盘弱周期，历史锁定档不回刷。三盘资金过热 / 结构下盘 / 红线零改动。',
     tests:[
-      ['S · 0.75 半一盘 + 上盘降水（精度不动）','365独立 75 场 65.3% / ROI +6.0% · 线上 10 场 70.0%','0.75≤|p1|<1.0 & water<0.95 & dh≤-0.05 & 非弱区。5段超额 +9.2/+29.7/+26.7/+63.1/+47.1pp；这是全网格中唯一命中≥65%且 ROI 为正的高精度通道，故 v8 不动。'],
-      ['S 扩面备选（只读观察，不升 S）','163 场 62.0% / ROI +3.6% · 5段全正','盘口小数≈0.75（含 0.75/1.75/2.75）& water<0.95 & 非硬弱区，覆盖是现 S 的 2.17 倍，5段超额 +12.1/+21.0/+14.2/+46.4/+47.1pp，唯 S1 ROI -5.7%；扩面会拉低 S 命中率至 62%，故仅作候选池「S·扩面」标记，不并入 S 档。'],
-      ['A+ · 剔除半球弱支路后的纯盘型通道','365独立 139 场 57.6% / ROI -0.5% · 线上 31 场 58.1%','S 之外仅保留 mod≈0.75 或 0.75≤|p1|<1.0（非弱区）。剔除的「lineUp∈[-0.26,-0.05)&water<0.90&|p1|≥0.5」37 场仅 48.6%/ROI-10.6%（S2 27.3%），是 v7 A+ 拖累源。'],
-      ['A- · 其余观察档 + 硬弱区单列','A- 全池 41.8%，硬弱区 36~40%','A- 是兜底观察档，不构成投注建议。硬弱区（water≥1.0 39.5%、浅盘[0.25,0.5) 36.2%、mod≈0.25 37.8%）在 5 段全部负超额，单列「上盘弱区·规避」，不与可投注池混读。'],
-      ['北单官方资金流（历史证伪，不接实盘）','175 场独立验证','sfggUpper.delta≥+1.01 上盘仅 8.3%(36场)、flowDh≥+3.9 仅 17.1%(35场)，信号极强；但 697273 帧官方流水止于 12/28，实时快照无逐帧资金占比，无法覆盖当前 297 场未开赛，故只作历史证伪留档，不冒充实盘判据。']
+      ['S · 半一盘 + 上盘降水（v7 盘型化弱区）','全池 83 场 65.1% / ROI +10.5%','|p1|∈[0.75,1.0) & water<0.95 & dh≤-0.05 且不命中弱区。双源 365 64.9% / 引擎 64.9%，线上实盘 6/8=75.0% / ROI+27.3%。较 v6 +0.9pp、ROI +1.7pp。'],
+      ['A+ · 全盘深 0.75 小数结构 + 次强通道','全池 417 场 54.2% · 实盘 35/61=57.4%','S 之外：①盘口小数≈0.75（含 1.75/2.75）；②|p1|∈[0.75,1.0)；③lineUp∈[-0.26,-0.05) & water<0.90 & |p1|≥0.5；④v7 释放的 0.50/0.75 盘欧赔上盘变热场（0.50盘 51.5%、0.75盘 58.3%）。弱周期段 P2 64.7%。'],
+      ['A- · 其余观察档','全池 2633 场 41.1%','不构成投注建议；近一周上盘整体弱周期，S+A+ 需配合弱周期警示。'],
+      ['上盘弱区 · 五类（第4类按盘型定位）','全池 1764 场 38.6% · 实盘 41.6%','①water≥1.0；②浅盘 |p1|∈[0.25,0.5)；③lineUp≥0.26；④★v7 dPup≥+0.03 仅在浅盘/0.25球半/整数盘判弱（0.25盘 21.1%，0.50/0.75盘不再误杀）；⑤盘口小数≈0.25 球半结构（全池 37.8%）。']
     ]
   };
   function num(v){if(v==null||v===''||!isFinite(+v))return null;return +v;}
@@ -47,32 +42,17 @@
     return (w!=null&&w>=1.0)||(ahc!=null&&ahc>=0.25&&ahc<0.5)||(lu!=null&&lu>=0.26)
       ||hotNotMid||(mod!=null&&Math.abs(mod-0.25)<0.01);
   }
-  /* ★ 2027-01-02 v8 硬弱区（365独立1419场5段全部负超额：water≥1.0 39.5%、浅盘[0.25,0.5) 36.2%、mod≈0.25 37.8%） */
-  function _suHardWeak(r){
-    var w=num(r&&r.water);if(w==null)w=num(r&&r.h1);
-    var hc=num(r&&r.p1);if(hc==null)hc=num(r&&r.hcap);
-    var ahc=hc==null?null:Math.abs(hc);
-    var mod=ahc==null?null:Math.round((ahc-Math.floor(ahc))*100)/100;
-    return (w!=null&&w>=1.0)||(ahc!=null&&ahc>=0.25&&ahc<0.5)||(mod!=null&&Math.abs(mod-0.25)<0.01);
-  }
-  /* ★ 2027-01-02 v8 S 扩面备选（mod≈0.75 & water<0.95 & 非硬弱区）：163场62.0%/ROI+3.6%、5段全正，仅标记不升档 */
-  function _suExpand(r){
-    var w=num(r&&r.water);if(w==null)w=num(r&&r.h1);
-    var hc=num(r&&r.p1);if(hc==null)hc=num(r&&r.hcap);
-    var ahc=hc==null?null:Math.abs(hc);
-    var mod=ahc==null?null:Math.round((ahc-Math.floor(ahc))*100)/100;
-    return !_suHardWeak(r)&&mod!=null&&Math.abs(mod-0.75)<0.01&&w!=null&&w<0.95;
-  }
-  /* ★ 2027-01-02 v8 上盘赢盘标准只读复算（与 collect_struct_up.py::su_grade 逐字同源）。 */
+  /* ★ 2027-01-01 v7 上盘赢盘标准只读复算（与 collect_struct_up.py::su_grade 逐字同源）。 */
   function _suGrade(r){
     var w=num(r&&r.water);if(w==null)w=num(r&&r.h1);
     var hc=num(r&&r.p1);if(hc==null)hc=num(r&&r.hcap);
-    var ahc=hc==null?null:Math.abs(hc),dh=num(r&&r.dh);
+    var ahc=hc==null?null:Math.abs(hc),lu=num(r&&r.lineUp),dh=num(r&&r.dh);
     var mod=ahc==null?null:Math.round((ahc-Math.floor(ahc))*100)/100;
     if(ahc==null||w==null)return 'A-';
     if(_suTrap(r))return 'A-';
     if(ahc>=0.75&&ahc<1.0&&w<0.95&&dh!=null&&dh<=-0.05)return 'S';
-    if((mod!=null&&Math.abs(mod-0.75)<0.01)||(ahc>=0.75&&ahc<1.0))return 'A+';
+    if((mod!=null&&Math.abs(mod-0.75)<0.01)||(ahc>=0.75&&ahc<1.0)
+      ||(lu!=null&&lu>=-0.26&&lu<=-0.05&&w<0.90&&ahc>=0.5))return 'A+';
     return 'A-';
   }
   /* 近7日上盘赢盘基线弱周期只读警示（不改写已锁定档） */
@@ -179,7 +159,7 @@
   }
   function rowHtml(r){
     return '<tr onclick="closeStructUp();if(typeof jumpToMatch===\'function\')jumpToMatch(\''+esc(r.tid)+'\')" style="cursor:pointer">'
-      +'<td style="white-space:nowrap">'+esc(dayTime(r))+'</td><td style="font-weight:800;color:'+(r.grade==='S'?'#f59e0b':r.grade==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(r.grade||'A-')+(_suHardWeak(r)?'<span style="display:block;font-size:9.5px;color:#fda4af">硬弱区·规避</span>':(_suTrap(r)?'<span style="display:block;font-size:9.5px;color:#fda4af">上盘弱区</span>':(r.grade==='A+'&&_suExpand(r)?'<span style="display:block;font-size:9.5px;color:#67e8f9">S·扩面</span>':'')))+'</td><td>'+esc(r.league)+'</td>'
+      +'<td style="white-space:nowrap">'+esc(dayTime(r))+'</td><td style="font-weight:800;color:'+(r.grade==='S'?'#f59e0b':r.grade==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(r.grade||'A-')+(_suTrap(r)?'<span style="display:block;font-size:9.5px;color:#fda4af">上盘弱区</span>':'')+'</td><td>'+esc(r.league)+'</td>'
       +'<td><b>'+esc(r.home)+'</b> <span style="color:var(--mut)">vs</span> '+esc(r.away)+'</td>'
       +'<td style="color:#fb7185;font-weight:700;white-space:nowrap">'+esc(r.upperTeam)+'</td>'
       +'<td style="white-space:nowrap">'+lineText(r.p1)+'</td><td>'+f2(r.water)+'</td>'
@@ -213,10 +193,10 @@
       +'<div style="font-size:11.5px;margin-top:4px;color:var(--mut)">'+esc(CALIB.official)+'</div>'
       +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;margin-top:8px">'
       +CALIB.tests.map(function(x){return '<div style="font-size:11.5px;border-top:1px solid var(--line);padding-top:5px"><b>'+esc(x[0])+'</b>：'+esc(x[1])+'<br><span style="color:var(--mut)">'+esc(x[2])+'</span></div>';}).join('')+'</div></div>';
-    h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="padding:4px 9px;border-radius:7px;background:#7c2d12;color:#fed7aa;font-size:12px">S（不动）：0.75 半一盘 + 水&lt;0.95 + <b>dh≤-0.05（上盘降水）</b>（365独立 75 场 65.3% / ROI+6.0% · 线上 10 场 70.0%）</span><span style="padding:4px 9px;border-radius:7px;background:#1e3a5f;color:#bfdbfe;font-size:12px">A+（v8 剔弱支路）：S外 <b>盘口小数≈0.75（含 1.75/2.75）或 0.75≤|p1|&lt;1.0</b>（139 场 57.6% / ROI-0.5% · 线上 31 场 58.1%；已剔除半球降盘低水 37 场 48.6%/ROI-10.6%）</span><span style="padding:4px 9px;border-radius:7px;background:#334155;color:#cbd5e1;font-size:12px">A-：其余观察档（41.8%）；命中硬弱区单列「硬弱区·规避」</span><span style="padding:4px 9px;border-radius:7px;background:#164e63;color:#a5f3fc;font-size:12px">S·扩面备选（只读标记，不升 S）：mod≈0.75 + 水&lt;0.95 → 163 场 62.0% / ROI+3.6%，5 段全正超额</span><span style="padding:4px 9px;border-radius:7px;background:#4c0519;color:#fda4af;font-size:12px">硬弱区（5段全负）：水≥1.0（39.5%）或 浅盘[0.25,0.5)（36.2%）或 盘口小数≈0.25（37.8%）→ 强制 A-</span></div>';
+    h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0"><span style="padding:4px 9px;border-radius:7px;background:#7c2d12;color:#fed7aa;font-size:12px">S：0.75 半一盘 + 水&lt;0.95 + <b>dh≤-0.05（上盘降水）</b>（83 场 65.1% · 双源 64.9%/64.9% · 实盘 75.0%）</span><span style="padding:4px 9px;border-radius:7px;background:#1e3a5f;color:#bfdbfe;font-size:12px">A+：S外 ①<b>盘口小数≈0.75（含 1.75/2.75）</b> ②|p1|∈[0.75,1.0) ③lineUp∈[-0.26,-0.05)+水&lt;0.90+盘深≥0.5（417 场 54.2% · 实盘 57.4%）</span><span style="padding:4px 9px;border-radius:7px;background:#334155;color:#cbd5e1;font-size:12px">A-：其余（观察档）</span><span style="padding:4px 9px;border-radius:7px;background:#4c0519;color:#fda4af;font-size:12px">上盘弱区：水≥1.0 或 浅盘[0.25,0.5) 或 lineUp≥0.26 或 <b>dPup≥+0.03 且非 0.50/0.75 盘</b>（盘型定位）或 <b>盘口小数≈0.25 球半结构</b> → 强制 A-（全池 38.6%）</span></div>';
     var wc=_suWeakCycle();
-    if(wc&&wc.weak)h+='<div style="padding:7px 10px;border-radius:8px;background:#4c0519;color:#fecdd3;font-size:12px;border:1px solid #9f1239">⚠ 上盘弱周期警示：近 7 日全池上盘赢盘基线仅 '+wc.rate+'%（'+wc.n+' 场已结算 &lt; 40%），历史 S/A+ 超额可能阶段性失效；未开赛新档请按 v8 标准结合硬弱区规避谨慎参考。已锁定历史档永不回刷。</div>';
-    h+='<div style="font-size:11px;color:var(--mut);line-height:1.7">★ 2027-01-02 v8「真用数据库」复核：v7 把 402540 帧 / 3237 场写在标定文案里，但判定函数只用 6 个标量；本次扫描 D:/北单竞彩数据/365逐帧 <b>412667 帧</b>，eu+asia 双市场严格 <b>T-60s 硬截止</b>（杜绝开赛前1分钟与滚球），以 D盘赛果真值 23441 场按上盘方向结算，得 <b>1419 场独立全序列样本</b>（全池 44.6% / ROI-10.8%），再以线上归档 410 场作第二数据集。<br>★ 五段滚动检验（11/15–12/05、12/06–12/15、12/16–12/25、12/26–12/30、12/31–01/01）：唯一跨 5 段全正且样本充足的强信号是「<b>盘口小数≈0.75</b>」——S 75场65.3%/ROI+6.0%，扩面备选 163场62.0%/ROI+3.6%（5段超额 +12.1/+21.0/+14.2/+46.4/+47.1pp）。A+ 三条支路拆解：mod75 支路 36场63.9%/ROI+14.2%、mod75+p075_1 109场56.0%、<b>半球小幅降盘+低水 37场48.6%/ROI-10.6%（S2仅27.3%）</b>——v8 只剔除这条实证拖累支路，A+ 55.7%→57.6%、ROI-2.6%→-0.5%，S 精度不动。<br>★ 25 维全序列路径特征（盘口/水位波动、末段斜率、变盘次数、欧亚背离等）与组合网格搜索：没有出现既把命中率大幅抬高、又把覆盖显著放大的稳健阈值；硬弱区（水≥1.0 / 浅盘[0.25,0.5) / mod≈0.25）5 段全部负超额，单列规避。北单官方资金流 175 场验证 sfggUpper.delta≥+1.01 上盘仅 8.3%(36场)、flowDh≥+3.9 仅 17.1%(35场)，但 697273 帧官方流水止于 12/28、实时快照无逐帧资金占比，无法覆盖当前未开赛，故不接实盘判定、只作历史证伪留档。<br>★ 锁档链不变：开赛前1分钟四路欧赔复核留痕 + T-1分硬截止，已锁定档永不回刷，赛果只读回填；历史表给出「v8只读复算」与「赛前锁定原档」双口径。结构下盘 / 三盘资金过热 / 红线零改动。</div>';
+    if(wc&&wc.weak)h+='<div style="padding:7px 10px;border-radius:8px;background:#4c0519;color:#fecdd3;font-size:12px;border:1px solid #9f1239">⚠ 上盘弱周期警示：近 7 日全池上盘赢盘基线仅 '+wc.rate+'%（'+wc.n+' 场已结算 &lt; 40%），历史 S/A+ 超额可能阶段性失效；未开赛新档请按 v7 标准结合弱区规避谨慎参考。已锁定历史档永不回刷。</div>';
+    h+='<div style="font-size:11px;color:var(--mut);line-height:1.7">★ 2027-01-01 v7「理论 + 数据库」实证：D盘赛果真值库 <b>23441 场</b> / 365逐帧 <b>402540 帧</b> / 竞彩北单快照流水 <b>697273 帧</b> / 四家公司 coLive 欧赔 <b>1668 场</b> + 三大区与引擎 an 同源，去重 <b>3237 场</b>逐场复盘，并逐条实证《足球财富（一/二）》《足彩投资宝典》《赔率足彩·威廉希尔版》核心盘路理论。<br>★ 书理论证实：①盘型定位（0.75半一 54.7% vs 0.25球半 37.8%，差 16.9pp）；②降盘升水弱（34.1%）/升盘降水强（45.6%）；③「盘赔差异」dGap≤-0.15 强势 45.9%、dGap≥0.15 弱势 39.5%；④四家公司一致上调上盘概率仅 31.9%、多数下调 52.6%（公司横向对比法）；⑤★v7 核心：「欧赔上盘变热 dPup≥+0.03」须按盘型定位——0.25 球半盘仅 <b>21.1%</b>（365源18.5%/引擎26.7%/实盘29.0%），而 0.50 半球 <b>51.5%</b>、0.75 半一 <b>58.3%</b>，v6 一刀切误杀；收窄后 S 83场 65.1%/ROI+10.5%、实盘 6/8=75.0%，四重一致提升。<br>★ 书理论证伪（不采纳）：「盘口浅于欧赔理论=造冷阻上→上盘打出」在 D 盘反向（gap0≤-0.25 仅 30.5%）；「临场最后一次变化最能体现真实意图」在独赢/上盘口径不成立；coLive 四家公司分歧与威廉初赔分档仅覆盖 921 场且全在 12/25 前，无时间外验证，不作主轴。<br>★ 锁档链不变：开赛前1分钟四路欧赔复核留痕 + T-1分硬截止，已锁定档永不回刷，赛果只读回填；历史表同时给出「v7只读复算」与「赛前锁定原档」双口径。结构下盘 / 三盘资金过热 / 红线零改动。</div>';
     h+=liveStatHtml();
     return h;
   }
@@ -235,11 +215,11 @@
     var g={S:[],'A+':[],'A-':[]},g4={S:[],'A+':[],'A-':[]};
     rows.forEach(function(r){
       var x=_suGradeOf(r);g[x]=g[x]||[];g[x].push(r);
-      var y=r.v8Grade||_suGrade(r);g4[y]=g4[y]||[];g4[y].push(r);
+      var y=r.v7Grade||_suGrade(r);g4[y]=g4[y]||[];g4[y].push(r);
     });
     var out='<div style="font-weight:800;color:#34d399">线上归档实盘 · 上盘赢盘命中率（走盘不计命中分母）</div>';
     out+='<div style="font-size:12px;margin-top:4px">共 '+rows.length+' 场已登记，其中 '+settled.length+' 场有赛果结算（D盘赛果真值按 tid 精确回填）。已锁定档永不回刷，以下为双口径对照：</div>';
-    out+='<div style="font-size:11.5px;margin-top:8px;color:#67e8f9">① v8 标准只读复算（412667帧 T-60s 独立1419场五段验证：S不动、A+剔弱支路，不改写 lockGrade 留痕）</div>';
+    out+='<div style="font-size:11.5px;margin-top:8px;color:#67e8f9">① v7 标准只读复算（四本书理论 + 3237 场三大区逐场实证，盘型化欧赔热弱区，不改写 lockGrade 留痕）</div>';
     out+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin-top:4px">';
     ['S','A+','A-'].forEach(function(k){var s=statOf(g4[k]||[]);out+='<div style="font-size:11.5px;border-top:1px solid var(--line);padding-top:5px"><b style="color:'+(k==='S'?'#f59e0b':k==='A+'?'#60a5fa':'#94a3b8')+'">'+k+'</b>：'+s.n+' 场 · '+s.w+'胜'+s.l+'负'+s.p+'走 · 命中 '+s.rate+'% · ROI '+(s.roi>0?'+':'')+s.roi+'%</div>';});
     out+='</div>';
@@ -248,17 +228,14 @@
     ['S','A+','A-'].forEach(function(k){var s=statOf(g[k]||[]);out+='<div style="font-size:11.5px;border-top:1px solid var(--line);padding-top:5px"><b style="color:'+(k==='S'?'#f59e0b':k==='A+'?'#60a5fa':'#94a3b8')+'">'+k+'</b>：'+s.n+' 场 · '+s.w+'胜'+s.l+'负'+s.p+'走 · 命中 '+s.rate+'% · ROI '+(s.roi>0?'+':'')+s.roi+'%</div>';});
     out+='</div>';
     var trap=rows.filter(function(r){return _suTrap(r)&&r.settle;}),ts=statOf(trap);
-    var hard=rows.filter(function(r){return _suHardWeak(r)&&r.settle;}),hs=statOf(hard);
-    var exp=rows.filter(function(r){return _suExpand(r)&&r.settle;}),es=statOf(exp);
-    out+='<div style="font-size:11.5px;margin-top:6px;color:#fda4af">v8 硬弱区（水≥1.0 / 浅盘[0.25,0.5) / mod≈0.25，5段全部负超额，强制 A-）：'+hs.n+' 场 · '+hs.w+'胜'+hs.l+'负'+hs.p+'走 · 命中 '+hs.rate+'% · ROI '+(hs.roi>0?'+':'')+hs.roi+'% —— 此形态上盘打不出，单列规避。</div>';
-    out+='<div style="font-size:11.5px;margin-top:4px;color:#a5f3fc">S·扩面备选（mod≈0.75 &amp; 水&lt;0.95，只读标记不升 S）：'+es.n+' 场 · '+es.w+'胜'+es.l+'负'+es.p+'走 · 命中 '+es.rate+'% · ROI '+(es.roi>0?'+':'')+es.roi+'%；其余弱区（lineUp≥0.26 / dPup≥+0.03 且非0.50·0.75盘）'+ts.n+' 场 · 命中 '+ts.rate+'%。</div>';
+    out+='<div style="font-size:11.5px;margin-top:6px;color:#fda4af">v7 上盘弱区（水≥1.0 / 浅盘[0.25,0.5) / lineUp≥0.26 / dPup≥+0.03 且非0.50·0.75盘 / 盘口小数≈0.25 球半结构，已强制 A-）：'+ts.n+' 场 · '+ts.w+'胜'+ts.l+'负'+ts.p+'走 · 命中 '+ts.rate+'% · ROI '+(ts.roi>0?'+':'')+ts.roi+'% —— 此形态上盘打不出，规避。</div>';
     return out;
   }
   function renderLive(){
     var rows=liveRows(),top=rows.slice(0,12),gc={S:0,'A+':0,'A-':0};rows.forEach(function(r){gc[r.grade||'A-']++;});var h='<div style="font-weight:800;font-size:14px;margin:12px 0 5px;color:#fb7185">未开赛上盘候选（'+rows.length+' 场：S '+gc.S+' / A+ '+gc['A+']+' / A- '+gc['A-']+'，按开赛时间升序，展示前 12）</div>';
     h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>开赛</th><th>档位</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口</th><th>上盘水</th><th>盘路</th><th>欧赔变化</th><th>结构标签</th><th>评分</th></tr></thead><tbody>';
     h+=top.length?top.map(rowHtml).join(''):emptyRow(11,'当前没有符合上盘分档的未开赛场次');h+='</tbody></table></div>';
-    h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">方向按实际让球方计算：主让看主赔/主盘，客让看客赔且盘口变化取反。档位按 v8（D盘 412667 帧 T-60s 独立 1419 场五段验证）只读复算：S 保持 0.75 半一盘+水&lt;0.95+上盘降水，A+ 仅保留 mod≈0.75 或 0.75≤|p1|&lt;1.0 的非弱区，A+ 显示「S·扩面」的场次满足 mod≈0.75+水&lt;0.95（163场62.0%/5段全正）但未达 S 降水条件；命中「硬弱区」或「上盘弱区」一律 A- 并标注规避。结构标签只是盘口形态记录，不是下注信号；点击行可定位主看板。</p>';
+    h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">方向按实际让球方计算：主让看主赔/主盘，客让看客赔且盘口变化取反。档位按 v7 四本书理论 + D盘三大区 3237 场逐场复盘标定的 S/A+/A- 只读复算（盘深 |p1|、盘口小数 mod、上盘水位 water、上盘降水 dh、上盘盘口变化 lineUp、盘型化欧赔热钱 dPup）；命中「上盘弱区」的场次一律 A- 并标注，规避；标签只是书籍方法论中的盘口结构记录，不是下注信号；点击行可定位主看板。</p>';
     return h;
   }
   function historyHtml(){
@@ -269,7 +246,7 @@
       +'<label style="font-size:12px;color:var(--mut)">等级 <select id="suHistGrade" style="margin-left:5px" onchange="filterSuHistory()"><option value="">全部</option><option value="S">S</option><option value="A+">A+</option><option value="A-">A-</option><option value="弱区">上盘弱区</option></select></label>'
       +'<span id="suHistCount" style="font-size:11px;color:var(--mut)"></span></div>';
     h+='<div style="overflow-x:auto;border:1px solid var(--line);border-radius:9px"><table style="width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap"><thead><tr style="background:var(--card2);color:var(--mut)"><th>赛期</th><th>档位</th><th title="结构标签命中数（标签评分）">评分</th><th>联赛</th><th>对阵</th><th>上盘方向</th><th>盘口/水</th><th>标签</th><th>锁定</th><th>赛果</th><th>上盘结算</th></tr></thead><tbody id="suHistBody"></tbody></table></div>';
-    h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">★ <b>开赛前1分钟复核锁档</b>（T-1分硬截止，判据 2027-01-02 v8）：在 T-1 分截止前汇总四路欧赔变化（主引擎 o0→o1、coLive 多公司、365逐帧、竞彩/北单官方欧赔），以严格早于开赛前60秒的末帧按 v8 阈值重算并锁定 S/A+/A-；开赛前最后1分钟与开赛后的任何盘口/赔率一律不进分析，赛果与结算由 D盘赛果真值库按 tid 精确只读回填。欧赔一致偏冷/偏热/分歧只是复核警示留痕，不擅自改写 S/A+/A- 阈值。未开赛场次只在「未开赛上盘候选」展示，不进历史；历史已锁定档永不回刷，保留 origGrade/lockGrade 审计并另列 v8Grade 只读复算。来源：'+esc(D.source||'struct_up_hist.js')+'</p>';
+    h+='<p style="font-size:11px;color:var(--mut);line-height:1.7">★ <b>开赛前1分钟复核锁档</b>（T-1分硬截止，判据 2027-01-01 v7）：在 T-1 分截止前汇总四路欧赔变化（主引擎 o0→o1、coLive 多公司、365逐帧、竞彩/北单官方欧赔），以严格早于开赛前60秒的末帧按 v7 阈值重算并锁定 S/A+/A-；开赛前最后1分钟与开赛后的任何盘口/赔率一律不进分析，赛果与结算由 D盘赛果真值库按 tid 精确只读回填。欧赔一致偏冷/偏热/分歧只是复核警示留痕，不擅自改写 S/A+/A- 阈值。未开赛场次只在「未开赛上盘候选」展示，不进历史；历史已锁定档永不回刷，保留 origGrade/lockGrade 审计并另列 v7Grade 只读复算。来源：'+esc(D.source||'struct_up_hist.js')+'</p>';
     return h;
   }
   window.filterSuHistory=function(){
@@ -285,7 +262,7 @@
       var res=r.hs==null?(started?'<span style="color:var(--mut)">待赛果</span>':'—'):r.hs+' : '+r.as_;
       var gr=_suGradeOf(r);
       var settle=s?(s.label+(s.pl==null?' <span style="color:var(--mut)">仅方向·无水位</span>':' <span style="color:'+(s.pl>=0?'#34d399':'#fb7185')+'">'+(s.pl>=0?'+':'')+(s.pl*100).toFixed(1)+'%</span>')):(started?'<span style="color:var(--mut)">待结算</span>':'—');
-      return '<tr data-su-key="'+esc(r.key||'')+'"><td>'+esc(r.day||'—')+' '+esc(r.time||'')+'</td><td style="font-weight:800;color:'+(gr==='S'?'#f59e0b':gr==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(gr)+(_suTrap(r)?'<span style="font-size:9px;color:#fda4af"> 弱区</span>':'')+(r.v8Grade&&r.v8Grade!==gr?'<span style="font-size:9px;color:#67e8f9"> v8:'+esc(r.v8Grade)+'</span>':'')+(r.origGrade&&r.origGrade!==gr?'<span style="font-size:9px;color:var(--mut)"> 原'+esc(r.origGrade)+'</span>':'')+'</td><td style="text-align:center;font-weight:700;color:#fbbf24">'+(r.score==null?'—':esc(r.score))+'</td><td>'+esc(r.league)+'</td><td>'+esc(r.home)+' vs '+esc(r.away)+'</td><td style="color:#fb7185">'+esc(r.upperTeam||'—')+'</td><td>'+lineText(r.p1)+' / '+f2(r.h1)+'</td><td>'+tagHtml(r.tags||[])+'</td><td>'+lockHtml(r)+'</td><td>'+res+'</td><td>'+settle+'</td></tr>';
+      return '<tr data-su-key="'+esc(r.key||'')+'"><td>'+esc(r.day||'—')+' '+esc(r.time||'')+'</td><td style="font-weight:800;color:'+(gr==='S'?'#f59e0b':gr==='A+'?'#60a5fa':'#94a3b8')+'">'+esc(gr)+(_suTrap(r)?'<span style="font-size:9px;color:#fda4af"> 弱区</span>':'')+(r.v7Grade&&r.v7Grade!==gr?'<span style="font-size:9px;color:#67e8f9"> v7:'+esc(r.v7Grade)+'</span>':'')+(r.origGrade&&r.origGrade!==gr?'<span style="font-size:9px;color:var(--mut)"> 原'+esc(r.origGrade)+'</span>':'')+'</td><td style="text-align:center;font-weight:700;color:#fbbf24">'+(r.score==null?'—':esc(r.score))+'</td><td>'+esc(r.league)+'</td><td>'+esc(r.home)+' vs '+esc(r.away)+'</td><td style="color:#fb7185">'+esc(r.upperTeam||'—')+'</td><td>'+lineText(r.p1)+' / '+f2(r.h1)+'</td><td>'+tagHtml(r.tags||[])+'</td><td>'+lockHtml(r)+'</td><td>'+res+'</td><td>'+settle+'</td></tr>';
     }).join(''):emptyRow(11,(v||g)?'该筛选条件下暂无上盘分档历史':'暂无上盘分档历史');
     var c=document.getElementById('suHistCount');if(c)c.textContent='显示 '+rows.length+' 场';
     var t=document.getElementById('suHistTitle');if(t)t.textContent='赛前锁定 / 完赛上盘赢盘分档历史（'+all.length+' 场）';
