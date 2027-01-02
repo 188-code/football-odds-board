@@ -1,15 +1,138 @@
 /* 高命中增强层·独立展示 UI（非红线，不依赖 ui.js，不改变原 S/A 判定） */
 (function () {
+  /* 源站队名/联赛名部分汉字以 PUA 图标字体编码下发给 span.review；
+     内嵌与主站 engine.js 一致的 PUA_MAP，独立解码，不依赖主站脚本加载顺序。 */
+const PUA_MAP = {
+    'e900':'中',
+    'e901':'亚',
+    'e905':'伊',
+    'e906':'伯',
+    'e907':'俄',
+    'e908':'威',
+    'e909':'学',
+    'e90b':'安',
+    'e90c':'尼',
+    'e90d':'尔',
+    'e90e':'巴',
+    'e90f':'希',
+    'e910':'布',
+    'e911':'帕',
+    'e912':'年',
+    'e914':'弗',
+    'e915':'德',
+    'e916':'欧',
+    'e917':'比',
+    'e918':'沃',
+    'e919':'沙',
+    'e91a':'法',
+    'e91b':'波',
+    'e91c':'泰',
+    'e91d':'洛',
+    'e91e':'海',
+    'e91f':'澳',
+    'e922':'米',
+    'e924':'索',
+    'e926':'纳',
+    'e927':'维',
+    'e928':'美',
+    'e929':'罗',
+    'e92c':'诺',
+    'e92e':'赛',
+    'e92f':'赫',
+    'e930':'超',
+    'e931':'足',
+    'e932':'达',
+    'e933':'迪',
+    'e934':'马',
+    'e935':'高',
+    'e936':'鲁',
+    'e937':'加',
+    'e938':'勒',
+    'e939':'古',
+    'e93a':'哈',
+    'e93b':'哥',
+    'e93c':'埃',
+    'e93d':'城',
+    'e93e':'基',
+    'e93f':'士',
+    'e940':'姆',
+    'e941':'拉',
+    'e942':'拿',
+    'e943':'斯',
+    'e944':'日',
+    'e945':'曼',
+    'e946':'森',
+    'e947':'瓦',
+    'e948':'科',
+    'e949':'育',
+    'e94a':'英',
+    'e94b':'莫',
+    'e94d':'里',
+    'e94e':'雷',
+    'e94f':'韩',
+    'e951':'克',
+    'e952':'后',
+    'e953':'塞',
+    'e954':'多',
+    'e955':'夫',
+    'e956':'意',
+    'e957':'普',
+    'e958':'格',
+    'e95a':'瑞',
+    'e95c':'艾',
+    'e95e':'西',
+    'e95f':'队',
+    'e960':'阿',
+    'e963':'兰',
+    'e964':'内',
+    'e965':'利',
+    'e966':'南',
+    'e967':'卡',
+    'e968':'吉',
+    'e969':'圣',
+    'e96a':'堡',
+    'e96b':'塔',
+    'e96c':'备',
+    'e96d':'大',
+    'e96e':'奥',
+    'e970':'女',
+    'e971':'恩',
+    'e972':'托',
+    'e973':'林',
+    'e974':'梅',
+    'e975':'特',
+    'e976':'球',
+    'e977':'甲',
+    'e978':'联',
+    'e979':'萨',
+    'e97a':'葡',
+    'e97c':'青'
+  };
+
+  function decodePua(s) {
+    if (!s) return '';
+    var t = String(s).replace(/<[^>]*>/g, '');
+    t = t.replace(/&#x([eE][0-9a-fA-F]{2,4});/g, function (m, code) {
+      return PUA_MAP[code.toLowerCase()] || '';
+    });
+    t = t.replace(/[\ue000-\uf8ff]/g, function (ch) {
+      return PUA_MAP[ch.codePointAt(0).toString(16)] || '';
+    });
+    return t.replace(/&#x?[0-9a-fA-F]+;/g, '').replace(/\s+/g, '').trim();
+  }
   function plain(s) {
-    var t = String(s == null ? '' : s).replace(/<[^>]*>/g, '');
-    t = t.replace(/&#x([0-9a-fA-F]+);/g, function (_, h) {
-      var n = parseInt(h, 16); return (n >= 0xe000 && n <= 0xf8ff) ? '' : String.fromCharCode(n);
-    });
-    t = t.replace(/&#(\d+);/g, function (_, d) {
-      var n = +d; return (n >= 0xe000 && n <= 0xf8ff) ? '' : String.fromCharCode(n);
-    });
-    t = t.replace(/&x[0-9a-fA-F]+;/gi, '').replace(/&[a-z]+;/gi, '');
-    return t.replace(/\s+/g, ' ').trim();
+    if (s == null || s === '') return '';
+    var raw = String(s);
+    if (/<[^>]*>|&#x[eE][0-9a-fA-F]{2,4};|[\ue000-\uf8ff]/.test(raw)) {
+      try {
+        if (typeof window.decodeName === 'function') {
+          var d = window.decodeName(raw);
+          if (d && String(d).length >= 2) return String(d).replace(/\s+/g, ' ').trim();
+        }
+      } catch (e) {}
+      return decodePua(raw).replace(/\s+/g, ' ').trim();
+    }
+    return raw.replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim();
   }
   function esc(s) {
     return plain(s).replace(/[&<>"]/g, function (c) {
@@ -54,7 +177,7 @@
           '<td style="white-space:nowrap">' + (r.tier ? '<b style="color:#8ff0bd">' + esc(r.tier) + '</b>' : '<span style="color:#ff9a9a">反向区</span>') + '</td>' +
           '<td style="word-break:break-word">' + rules + '</td></tr>';
       }).join('') + '</tbody></table>' +
-      '<div style="font-size:11.5px;color:#7f93ab;margin-top:8px">仅展示独立增强层判定；原页面 S/A/合流标签与红线判据完全不变。临场末盘来自 D:/北单竞彩数据/365逐帧，开赛前30分钟截止。</div>' +
+      '<div style="font-size:11.5px;color:#7f93ab;margin-top:8px">仅展示独立增强层判定；原页面 S/A/合流标签与红线判据完全不变。临场末盘来自线上实时 eu365 逐帧池，开赛前30分钟截止。</div>' +
       '</div>';
     document.body.appendChild(dock);
     var btn = dock.querySelector('#hihitBtn'), box = dock.querySelector('#hihitBox');
